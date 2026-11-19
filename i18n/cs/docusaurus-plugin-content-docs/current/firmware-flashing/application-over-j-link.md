@@ -124,6 +124,12 @@ Aplikační firmware se obvykle distribuuje přes **HARDWARIO Cloud** a funkci *
 
 :::
 
+:::note
+
+Jednotky s katalogovými aplikacemi, na kterých běží sestavení se secure bootem (balíček firmwaru končí na `.sb`), mají uzamčený ladicí port a J-Link do nich firmware nenahraje. Viz [**Zabezpečení firmwaru**](../firmware-sdk/firmware-hardening.md#catalog-application-units).
+
+:::
+
 Firmware aplikace nahrajete do zařízení CHESTER takto:
 
 1. Připojte 10pinový plochý kabel ke konektoru označenému [**APP**](/chester/developer-tools/segger-j-link/#segger-j-link-to-app-port-connection) (nebo `BLE` u hardwarové revize R3.2 a starší).

@@ -44,6 +44,12 @@ Chcete-li vymazat desku, použijte příkaz erase v [**HARDWARIO CLI**](../devel
 
 :::
 
+:::note
+
+Jednotka zabezpečená snippety pro secure boot, včetně jednotek s katalogovými aplikacemi, na kterých běží sestavení se secure bootem, má uzamčený ladicí port a nefungují na ní breakpointy ve flash paměti. Laďte na odemčené jednotce, viz [**Zabezpečení firmwaru**](firmware-hardening.md).
+
+:::
+
 ## Shell přes RTT {#shell-over-rtt}
 
 V levém panelu **Connected devices** můžete se zařízením otevřít komunikaci přes RTT. Používá kanál 0 se shellem Zephyr, takže do terminálu můžete zadávat příkazy. Druhý kanál RTT s logy se tu nezobrazuje.

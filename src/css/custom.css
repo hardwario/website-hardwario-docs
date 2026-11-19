@@ -437,13 +437,14 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   white-space: nowrap;
 }
 
-.firmware-builds-table table th:nth-child(4),
-.firmware-builds-table table td:nth-child(4) {
+/* Columns: name, version, Standard, Secure boot, build date, remark */
+.firmware-builds-table table th:nth-child(5),
+.firmware-builds-table table td:nth-child(5) {
   white-space: nowrap;
 }
 
-.firmware-builds-table table th:nth-child(5),
-.firmware-builds-table table td:nth-child(5) {
+.firmware-builds-table table th:nth-child(6),
+.firmware-builds-table table td:nth-child(6) {
   font-size: 0.85em;
 }
 

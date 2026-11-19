@@ -300,6 +300,7 @@ const sidebars = {
             'firmware-sdk/how-to-cbor',
             'firmware-sdk/how-to-lte-v2',
             'firmware-sdk/how-to-project-generator',
+            'firmware-sdk/firmware-hardening',
             {
               type: 'link',
               label: 'Git repository',

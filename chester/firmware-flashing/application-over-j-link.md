@@ -124,6 +124,12 @@ Usually, the firmware application is distributed via the **HARDWARIO Cloud** and
 
 :::
 
+:::note
+
+Catalog application units that run a secure boot build (the firmware bundle ends in `.sb`) have a locked debug port, and J-Link cannot program them. See [**Firmware Hardening**](../firmware-sdk/firmware-hardening.md#catalog-application-units).
+
+:::
+
 Follow these steps to flash application firmware in the CHESTER device:
 
 1. Connect the 10-pin flat cable to the connector labeled [**APP**](/chester/developer-tools/segger-j-link/#segger-j-link-to-app-port-connection) (or `BLE` on hardware revision R3.2 and earlier).

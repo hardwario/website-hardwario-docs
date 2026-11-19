@@ -44,6 +44,12 @@ For erasing the board use [**HARDWARIO CLI**](../developer-tools/command-line-to
 
 :::
 
+:::note
+
+A unit hardened with the secure boot snippets, including catalog application units that run a secure boot build, has a locked debug port and no breakpoints in flash. Debug on an unlocked unit, see [**Firmware Hardening**](firmware-hardening.md).
+
+:::
+
 ## Shell over RTT
 
 In the **Connected devices** left panel, you can open RTT communication with the device. It uses channel 0 which is Zephyr shell. You can type commands to the terminal. The second RTT channel with logs is not displayed here.

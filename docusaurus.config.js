@@ -316,6 +316,8 @@ const config = {
     // WebP sources for <Image img={require('x.webp')} />: the plugin above resizes PNG and
     // JPEG only. See the file, and scripts/optimize-images.mjs for which format to use.
     require.resolve('./src/plugins/webp-image-size'),
+    // Preloads the Inter files on every page after the build (font-display: block, owner rule R3).
+    require.resolve('./src/plugins/font-preload'),
     require.resolve('docusaurus-plugin-image-zoom'),
   ],
 

@@ -19,12 +19,12 @@
 # and onclick handlers, so the site's CSP (below) does not apply to them.
 /download/ibom/*
   X-Robots-Tag: noindex
-  ! Content-Security-Policy-Report-Only
+  ! Content-Security-Policy
   ! Reporting-Endpoints
 
 /cs/download/ibom/*
   X-Robots-Tag: noindex
-  ! Content-Security-Policy-Report-Only
+  ! Content-Security-Policy
   ! Reporting-Endpoints
 
 # Site search is useful to visitors but not a useful landing page for crawlers.
@@ -43,9 +43,10 @@
   X-Robots-Tag: noindex
 
 # Security response headers for every route (HTML + assets).
-# Content-Security-Policy-Report-Only (from 2026-11-02): violations are reported
-# to /csp-report, which the Worker logs to Workers Logs (filter kind = csp-report);
-# nothing is blocked. After two weeks of reports, decide on enforcing.
+# Content-Security-Policy, enforcing since 2026-11-28 (owner "YES"; report-only from
+# 2026-11-02): the review found only browser-extension reports, and 143 pages loaded
+# with the policy enforced showed no violation. Violations are still reported to
+# /csp-report, which the Worker logs to Workers Logs (filter kind = csp-report).
 # - script-src: no 'unsafe-inline'. The hashes are Docusaurus' inline scripts: the
 #   colour-mode bootstrap on every page and the base-URL banner on the EN and CS
 #   homepages. A Docusaurus upgrade can change them: run `npm run verify:csp`
@@ -66,4 +67,4 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Reporting-Endpoints: csp-endpoint="/csp-report"
-  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'sha256-VSjX2aDQTt9NLoldfwitmTdwi/Q1Ul2H+D/aNhI0EuM=' 'sha256-0MUyFJhUwQbJbxdRddDw1q7CMNQ//leUWFbuI6XcmZo=' 'sha256-/KdKZA1Dc/wxVzoVs+p7ovq4sZz0sO9WUYUsYJE7e4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://docs-chatbot-beta.vercel.app https://docs.google.com https://app.hardwario.cloud; frame-src https://www.youtube-nocookie.com https://app.hardwario.cloud; report-uri /csp-report; report-to csp-endpoint
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'sha256-VSjX2aDQTt9NLoldfwitmTdwi/Q1Ul2H+D/aNhI0EuM=' 'sha256-0MUyFJhUwQbJbxdRddDw1q7CMNQ//leUWFbuI6XcmZo=' 'sha256-/KdKZA1Dc/wxVzoVs+p7ovq4sZz0sO9WUYUsYJE7e4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://docs-chatbot-beta.vercel.app https://docs.google.com https://app.hardwario.cloud; frame-src https://www.youtube-nocookie.com https://app.hardwario.cloud; report-uri /csp-report; report-to csp-endpoint

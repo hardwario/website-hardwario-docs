@@ -337,33 +337,35 @@ const config = {
           // Brand block-diagram style (HBG.261028.01, chapter 06): White nodes with a
           // Hairline frame, Ink type, Gray wires, Panel zones (subgraphs) and notes.
           // The part HARDWARIO provides takes `class X hero`: the gradient frame,
-          // drawn by src/theme/Mermaid (one per diagram, never more than two).
+          // drawn by src/theme/Mermaid (one per diagram, never more than two); a part HARDWARIO does not make
+          // takes `class X ext` (a dashed Gray frame). Values follow company/docs templates/mermaid.json:
+          // Panel #f7f7f7 (guidelines revision 4 and later), notes without a frame.
           themeVariables: {
             fontFamily: 'inherit',
             primaryColor: '#ffffff',
             primaryBorderColor: '#dcdcdc',
             primaryTextColor: '#252532',
-            secondaryColor: '#f5f5f5',
+            secondaryColor: '#f7f7f7',
             tertiaryColor: '#ffffff',
             lineColor: '#6b6a6a',
             textColor: '#252532',
             edgeLabelBackground: '#ffffff',
-            clusterBkg: '#f5f5f5',
-            clusterBorder: '#f5f5f5',
+            clusterBkg: '#f7f7f7',
+            clusterBorder: '#f7f7f7',
             actorBkg: '#ffffff',
             actorBorder: '#dcdcdc',
             actorTextColor: '#252532',
             actorLineColor: '#dcdcdc',
             signalColor: '#6b6a6a',
             signalTextColor: '#252532',
-            labelBoxBkgColor: '#f5f5f5',
+            labelBoxBkgColor: '#f7f7f7',
             labelBoxBorderColor: '#dcdcdc',
             labelTextColor: '#252532',
             loopTextColor: '#252532',
-            noteBkgColor: '#f5f5f5',
-            noteBorderColor: '#dcdcdc',
+            noteBkgColor: '#f7f7f7',
+            noteBorderColor: '#f7f7f7',
             noteTextColor: '#252532',
-            activationBkgColor: '#f5f5f5',
+            activationBkgColor: '#f7f7f7',
             activationBorderColor: '#dcdcdc',
           },
           // Dark mode replaces these colours: src/theme/Mermaid/index.js.

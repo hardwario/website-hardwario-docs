@@ -81,7 +81,7 @@ Pokud místo toho vidíte chyby, je problém na straně hardwaru (nevhodný kabe
 
 Nástroje HARDWARIO pro příkazovou řádku doporučujeme instalovat do **virtualenv** Pythonu. Balíčky jsou tak oddělené od systémového Pythonu a postup funguje na každé současné distribuci Linuxu.
 
-#### Krok 1 – Ověřte, že je nainstalován `python3-venv` {#step-1---verify-python3-venv-is-installed}
+#### Krok 1: Ověřte, že je nainstalován `python3-venv` {#step-1---verify-python3-venv-is-installed}
 
 ```bash
 dpkg -l python3-venv | tail -1
@@ -94,7 +94,7 @@ Pokud chybí:
 sudo apt install python3-venv
 ```
 
-#### Krok 2 – Vytvořte virtualenv {#step-2---create-the-virtualenv}
+#### Krok 2: Vytvořte virtualenv {#step-2---create-the-virtualenv}
 
 Ve složce svého projektu:
 
@@ -102,7 +102,7 @@ Ve složce svého projektu:
 python3 -m venv .venv
 ```
 
-#### Krok 3 – Aktivujte virtualenv {#step-3---activate-the-virtualenv}
+#### Krok 3: Aktivujte virtualenv {#step-3---activate-the-virtualenv}
 
 ```bash
 source .venv/bin/activate
@@ -110,7 +110,7 @@ source .venv/bin/activate
 
 Na začátku výzvy shellu by teď mělo být `(.venv)`.
 
-#### Krok 4 – Nainstalujte potřebné balíčky {#step-4---install-the-required-packages}
+#### Krok 4: Nainstalujte potřebné balíčky {#step-4---install-the-required-packages}
 
 ```bash
 pip install --upgrade pip
@@ -126,7 +126,7 @@ Co jste právě nainstalovali:
 | `loguru` | Strukturované logování |
 | `rttt` | Knihovna konzolového UI od HARDWARIO, která zpracovává rámování `@LOG:` |
 
-#### Krok 5 – Ověřte instalaci {#step-5---verify-the-installation}
+#### Krok 5: Ověřte instalaci {#step-5---verify-the-installation}
 
 ```bash
 west --version

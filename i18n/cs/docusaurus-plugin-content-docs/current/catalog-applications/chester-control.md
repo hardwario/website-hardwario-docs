@@ -469,19 +469,19 @@ import TabItem from '@theme/TabItem';
 
 ## Seznam změn {#changelog}
 
-### v4.0.1 – 2026-09-07 {#v401--2026-09-07}
+### v4.0.1: 2026-09-07 {#v401--2026-09-07}
 
 - **Opraveno**: Analogové vstupy CHESTER-X0 ve verzi v4.0.0 četly sousední kanál (chyba o jedničku v mapování kanálů); konfiguraci není potřeba měnit
 
-### v4.0.0 – 2026-08-10 {#v400--2026-08-10}
+### v4.0.0: 2026-08-10 {#v400--2026-08-10}
 
 - **Změněno**: Snížen maximální počet teploměrů 1-Wire (10 → 5) a půdních senzorů (10 → 3) kvůli nižšímu využití RAM
 
-### v3.5.5 – 2026-06-22 {#v355--2026-06-22}
+### v3.5.5: 2026-06-22 {#v355--2026-06-22}
 
 - **Změněno**: Snížena paměťová náročnost: data půdních senzorů a teploměrů se nyní alokují dynamicky
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Přidáno**: Podpora LoRaWAN: jediný binární soubor firmwaru pro LTE i LoRaWAN; režim se volí příkazem `app config mode lte` / `app config mode lrw`
 - **Přidáno**: Interval downlink watchdogu (`downlink-wdg-interval`) pro detekci ztráty komunikace s cloudem

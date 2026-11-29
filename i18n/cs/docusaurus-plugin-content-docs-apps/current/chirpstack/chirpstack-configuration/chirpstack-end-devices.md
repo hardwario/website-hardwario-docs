@@ -41,7 +41,7 @@ Pokud jako koncové zařízení používáte CHESTER nebo STICKER, najdete pří
 
 ---
 
-## 2. Aplikace – přidání koncových zařízení {#2-applications--adding-end-devices}
+## 2. Aplikace: přidání koncových zařízení {#2-applications--adding-end-devices}
 
 Dále vytvořte aplikaci:  
 

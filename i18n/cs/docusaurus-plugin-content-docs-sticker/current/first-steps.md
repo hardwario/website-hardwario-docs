@@ -140,7 +140,7 @@ nejrychleji poznáte, co zařízení dělá. Tabulky níže uvádějí všechny 
 (5–10 ms), čekejte tedy spíš krátký záblesk než zřetelné bliknutí. Úplný přehled
 včetně časování najdete v části [**Signalizace LED**](/sticker/hardware-description/#led-indication).
 
-### Stavový heartbeat – jeden vzor každé 3 sekundy {#status-heartbeat--one-pattern-every-3-seconds}
+### Stavový heartbeat: jeden vzor každé 3 sekundy {#status-heartbeat--one-pattern-every-3-seconds}
 
 Vždy se ukáže jen jeden vzor. Firmware tyto stavy kontroluje v uvedeném pořadí a
 **platí první shoda**, takže závažnější stav překryje méně závažný.

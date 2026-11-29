@@ -1,11 +1,11 @@
 ---
 slug: chirpstack-abp
-title: ChirpStack v4 – ABP
+title: "ChirpStack v4: ABP"
 description: "Registrace zařízení STICKER v ChirpStack v4 přes ABP: DevAddr, NwkSKey a AppSKey, profil zařízení a aplikace, aktivace zařízení a kontrola uplinků."
 ---
 import Image from '@theme/IdealImage';
 
-# ChirpStack v4 – ABP {#chirpstack-v4--abp}
+# ChirpStack v4: ABP {#chirpstack-v4--abp}
 
 Tato stránka popisuje, jak **HARDWARIO STICKER** zaregistrovat jako koncové zařízení LoRaWAN v **ChirpStack v4** pomocí **ABP (aktivace personalizací)**, včetně doporučeného nastavení profilu zařízení a přidání dekodéru payloadu.
 

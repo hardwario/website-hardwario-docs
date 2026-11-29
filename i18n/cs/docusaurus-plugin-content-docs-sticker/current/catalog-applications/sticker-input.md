@@ -89,7 +89,7 @@ Blikání při aktivaci vstupu je pomůcka pro uvádění do provozu a **skonč�
 
 ## Seznam změn {#changelog}
 
-### 2026-10-19 – v2.0.0 {#2026-10-19--v200}
+### 2026-10-19: v2.0.0 {#2026-10-19--v200}
 
 - Režim každého externího vstupu se volí parametrem `cap-gpio-mode inputs` spolu s `cap-gpio-input-a` / `cap-gpio-input-b`: `digital`, `analog` nebo `pulse`; nahrazují dřívější přepínače `cap-input-a/-b`, jejichž hodnoty se při aktualizaci nepřenášejí
 - Režim `analog` měří na vstupu 0–24 V; hodnotu lze posílat v telemetrii, ukládat do historie a použít v prahových alarmech
@@ -98,7 +98,7 @@ Blikání při aktivaci vstupu je pomůcka pro uvádění do provozu a **skonč�
 - Sonda 1-Wire připojená až po zapnutí do slotu, který na ni čeká (má uloženou ROM nebo `sensorN-type`), se najde bez restartu: sběrnice se kontroluje 2 minuty po startu, potom po dalších 5 a 10 minutách a dále každých 15 minut
 - Každý kanál sondy 1-Wire lze použít v pravidlech alarmů a ukládat do historie; MACHINE PROBE s nefunkčním akcelerometrem dál měří teplotu
 
-### 2025-11-23 – v1.0.0 {#2025-11-23--v100}
+### 2025-11-23: v1.0.0 {#2025-11-23--v100}
 
 - První vydání: digitální vstupy, počítání impulzů, teplotní sondy 1-Wire a analogové měření přes LoRaWAN
 

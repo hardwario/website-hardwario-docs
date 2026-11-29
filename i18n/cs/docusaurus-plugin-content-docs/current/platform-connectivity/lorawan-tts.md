@@ -79,7 +79,7 @@ Poznámky:
 
 ---
 
-## 4) The Things Stack – vytvoření aplikace {#4-the-things-stack--create-application}
+## 4) The Things Stack: vytvoření aplikace {#4-the-things-stack--create-application}
 
 1. Přejděte na **Home**
 2. Klikněte na **Create application**
@@ -91,7 +91,7 @@ Poznámky:
 
 ---
 
-## 5) The Things Stack – registrace koncového zařízení CHESTER {#5-the-things-stack--register-chester-end-device}
+## 5) The Things Stack: registrace koncového zařízení CHESTER {#5-the-things-stack--register-chester-end-device}
 
 1. V aplikaci klikněte na **+ Register end device**
 2. Zvolte **Enter the device manually**

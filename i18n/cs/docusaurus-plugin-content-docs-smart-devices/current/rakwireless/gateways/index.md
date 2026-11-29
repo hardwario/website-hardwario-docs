@@ -1,6 +1,6 @@
 ---
 slug: index
-title: RAKwireless – Brány
+title: "RAKwireless: Brány"
 description: "Brány LoRaWAN od společnosti RAKwireless otestované v HARDWARIO, s referenčními zdroji ke každému zařízení."
 ---
 

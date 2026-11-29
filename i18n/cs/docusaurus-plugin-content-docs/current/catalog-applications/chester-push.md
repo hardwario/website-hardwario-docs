@@ -273,7 +273,7 @@ import TabItem from '@theme/TabItem';
 
 ## Seznam změn {#changelog}
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Přidáno**: Podpora LoRaWAN: jediný binární soubor firmwaru pro LTE i LoRaWAN; režim se volí příkazem `app config mode lte` / `app config mode lrw`
 - **Změněno**: Přepracováno na nový framework LoRaWAN `app_lrw` pokrytý jednotkovými testy

@@ -6,7 +6,7 @@ description: "Videonávod k sestavení základního dashboardu v ThingsBoard s j
 
 import Image from '@theme/IdealImage';
 
-# ThingsBoard – jak vytvořit základní dashboard {#thingsboard--how-to-create-a-basic-dashboard}
+# ThingsBoard: jak vytvořit základní dashboard {#thingsboard--how-to-create-a-basic-dashboard}
 
 ## Přehled návodu {#tutorial-overview}
 

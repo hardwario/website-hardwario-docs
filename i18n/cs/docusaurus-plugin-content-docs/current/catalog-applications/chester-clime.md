@@ -1060,12 +1060,12 @@ Při této konfiguraci obsahuje každá struktura šest agregovaných hodnot. Ka
 
 ## Seznam změn {#changelog}
 
-### v3.5.4 – 2026-04-14 {#v354--2026-04-14}
+### v3.5.4: 2026-04-14 {#v354--2026-04-14}
 
 - **Změněno**: Detekce modulu CHESTER-Z za běhu, jeden firmware tak nyní funguje s modulem CHESTER-Z i bez něj; samostatná varianta **CHESTER Clime Z** byla odstraněna
 - **Opraveno**: Selhání sestavení varianty IAQ při současně zapnutých funkcích CHESTER-Z a CHESTER-X10
 
-### v3.5.1 – 2025-12-08 {#v351--2025-12-08}
+### v3.5.1: 2025-12-08 {#v351--2025-12-08}
 
 - **Přidáno**: Nové varianty: **CHESTER Clime SPS30** (prachové částice: PM1/PM2.5/PM10) a **CHESTER Clime Radon** (koncentrace radonu)
 - **Přidáno**: Nová varianta: **CHESTER Clime TC** pro dva externí termočlánky typu K (přes CHESTER-X3B)

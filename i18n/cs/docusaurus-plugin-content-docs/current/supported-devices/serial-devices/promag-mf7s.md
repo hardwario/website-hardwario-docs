@@ -74,7 +74,7 @@ Pokud je `interval-report > 0`, karty se hromadí v bufferu (max. 32) a odesíla
 
 ---
 
-### Příkazy shellu – ovladač {#shell-commands--driver}
+### Příkazy shellu: ovladač {#shell-commands--driver}
 
 #### Načtení verze firmwaru čtečky {#read-reader-firmware-version}
 
@@ -119,7 +119,7 @@ app send               # Force immediate data send
 
 ---
 
-### Payload – LTE (CBOR) {#payload--lte-cbor}
+### Payload: LTE (CBOR) {#payload--lte-cbor}
 
 V režimu LTE se odesílá zpráva CBOR (max. 8 kB) se všemi nasbíranými kartami. Po úspěšném odeslání se buffer vymaže.
 
@@ -202,7 +202,7 @@ V režimu LTE se odesílá zpráva CBOR (max. 8 kB) se všemi nasbíranými kart
 
 ---
 
-### Payload – LoRaWAN (binární) {#payload--lorawan-binary}
+### Payload: LoRaWAN (binární) {#payload--lorawan-binary}
 
 V režimu LoRaWAN se odesílá kompaktní binární zpráva (max. 51 bajtů). Každá zpráva nese data **jednoho zařízení**.
 

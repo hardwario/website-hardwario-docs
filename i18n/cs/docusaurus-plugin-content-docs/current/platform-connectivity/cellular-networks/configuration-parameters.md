@@ -13,7 +13,7 @@ Všechny parametry vypíše příkaz `lte config show` a uloží příkaz `confi
 
 ---
 
-### `antenna` – Typ antény {#antenna--antenna-type}
+### `antenna`: Typ antény {#antenna--antenna-type}
 Určuje typ antény připojené k zařízení:
 
 - `internal`: Použít vestavěnou anténu.
@@ -21,7 +21,7 @@ Určuje typ antény připojené k zařízení:
 
 ---
 
-### `mode` – Výběr režimu sítě {#mode--network-mode-selection}
+### `mode`: Výběr režimu sítě {#mode--network-mode-selection}
 Určuje preferované režimy síťového připojení a jejich prioritu:
 
 - `lte-m,nb-iot`: Preferovat **LTE-M**, záložně NB-IoT.
@@ -33,7 +33,7 @@ Určuje preferované režimy síťového připojení a jejich prioritu:
 
 ---
 
-### `bands` – Uzamčení frekvenčních pásem {#bands--frequency-band-lock}
+### `bands`: Uzamčení frekvenčních pásem {#bands--frequency-band-lock}
 Omezuje modem na podmnožinu podporovaných frekvenčních pásem:
 
 - Ponechte prázdné (`""`), aby modem **prohledával všechna podporovaná pásma**. To je výchozí a doporučené nastavení.
@@ -43,7 +43,7 @@ Uzamčení pásem zkracuje počáteční vyhledávání sítě, ale zařízení 
 
 ---
 
-### `network` – Výběr PLMN {#network--plmn-selection}
+### `network`: Výběr PLMN {#network--plmn-selection}
 Vynutí registraci u konkrétního operátora podle jeho **PLMN ID** (MCC + MNC, například `23003`):
 
 - Prázdná hodnota (`""`) znamená **automatický** výběr operátora. To je výchozí nastavení.
@@ -53,7 +53,7 @@ PLMN ID roamingových partnerů, které používají SIM karty Vodafone od **HAR
 
 ---
 
-### `apn` – Síťové APN (Access Point Name) {#apn--network-apn-access-point-name}
+### `apn`: Síťové APN (Access Point Name) {#apn--network-apn-access-point-name}
 Definuje APN potřebné pro připojení k mobilní síti:
 
 - **APN** poskytuje **poskytovatel SIM karty**.
@@ -61,7 +61,7 @@ Definuje APN potřebné pro připojení k mobilní síti:
 
 ---
 
-### `auth` – Metoda ověřování {#auth--authentication-method}
+### `auth`: Metoda ověřování {#auth--authentication-method}
 Definuje metodu ověřování APN:
 
 - `"none"`: Bez ověřování.
@@ -72,19 +72,19 @@ Definuje metodu ověřování APN:
 
 ---
 
-### `username` – Uživatelské jméno APN {#username--apn-username}
+### `username`: Uživatelské jméno APN {#username--apn-username}
 Uživatelské jméno použité pro ověřování APN.  
 Ponechte prázdné (`""`), pokud ověřování není vyžadováno.
 
 ---
 
-### `password` – Heslo APN {#password--apn-password}
+### `password`: Heslo APN {#password--apn-password}
 Heslo použité pro ověřování APN.  
 Ponechte prázdné (`""`), pokud ověřování není vyžadováno.
 
 ---
 
-### `addr` – Statická IP adresa {#addr--static-ip-address}
+### `addr`: Statická IP adresa {#addr--static-ip-address}
 Určuje statickou IP adresu přiřazenou síťovému rozhraní LTE.
 Pro globální připojení použijte `"157.245.24.13"`.
 

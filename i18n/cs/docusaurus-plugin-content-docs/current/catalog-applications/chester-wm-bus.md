@@ -399,7 +399,7 @@ Každá zpráva JSON pro cloud obsahuje až 20 paketů wM-Bus. Pokud je v zaří
 
 
 
-## HARDWARIO Cloud – dešifrovací klíče {#hardwario-cloud--decryption-keys}
+## HARDWARIO Cloud: dešifrovací klíče {#hardwario-cloud--decryption-keys}
 
 **Zprávy ze zařízení wM-Bus se přenášejí zašifrované.**  
 
@@ -441,14 +441,14 @@ Níže uvedené měřiče jsme sami otestovali a zdokumentovali, mimo jiné **vo
 
 ## Seznam změn {#changelog}
 
-### v3.5.1 – 2025-12-08 {#v351--2025-12-08}
+### v3.5.1: 2025-12-08 {#v351--2025-12-08}
 
 - **Přidáno**: Režim enroll (učení) pro párování bezdrátových měřičů
 - **Přidáno**: Režim scan-all s podporou konfigurace dekódování v cloudu
 - **Přidáno**: Příkaz send v shellu pro ruční vložení paketu
 - **Přidáno**: Pole výrobce v dekódovaných datech
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Opraveno**: Příjem dlouhých paketů wM-Bus (dříve se zkracovaly nebo zahazovaly)
 - **Přidáno**: Podpora bateriové varianty (6× článek D) vedle stávající varianty s napájením DC

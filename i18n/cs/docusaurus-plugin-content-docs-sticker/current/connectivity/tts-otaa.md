@@ -1,11 +1,11 @@
 ---
 slug: tts-otaa
-title: The Things Stack – OTAA
+title: "The Things Stack: OTAA"
 description: "Registrace zařízení STICKER v The Things Stack přes OTAA: DevEUI, JoinEUI a AppKey, koncové zařízení, formátovač payloadu ttn.js a kontrola uplinků."
 ---
 import Image from '@theme/IdealImage';
 
-# The Things Stack – OTAA {#the-things-stack--otaa}
+# The Things Stack: OTAA {#the-things-stack--otaa}
 
 Tato stránka popisuje, jak **HARDWARIO STICKER** zaregistrovat jako koncové zařízení LoRaWAN v **The Things Stack (TTS)** pomocí **OTAA (bezdrátová aktivace)** a jak přidat formátovač payloadu (dekodér).
 

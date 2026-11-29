@@ -10,7 +10,7 @@ title_meta: "Tools (HARDWARIO Manager for CHESTER)"
 **CHESTER → Tools** holds the three actions that operate on the device itself
 rather than on its configuration.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-tools.png" alt="The CHESTER Tools menu listing Firmware update, Reboot device and Factory reset, each with its description" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-tools.webp" alt="The CHESTER Tools menu listing Firmware update, Reboot device and Factory reset, each with its description" width="320" height="632" />
 
 | Tool | What it does |
 |---|---|
@@ -27,7 +27,7 @@ command at a time.
 
 Restarts the device. The app asks first:
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-reboot.png" alt="The Reboot device? dialog saying the CHESTER will restart and drop the connection, with Cancel and Reboot" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-reboot.webp" alt="The Reboot device? dialog saying the CHESTER will restart and drop the connection, with Cancel and Reboot" width="320" height="632" loading="lazy" />
 
 Choose **Reboot**. The app confirms with **Reboot command sent**. The CHESTER
 drops its Bluetooth link while it restarts, and the app waits for it and

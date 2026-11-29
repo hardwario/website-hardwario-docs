@@ -294,10 +294,13 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
 }
 
 /* HARDWARIO Manager app screenshots on the STICKER pages: a thin rounded frame,
-   so the app's white screen stands apart from the page in both themes. */
+   so the app's white screen stands apart from the page in both themes. Each <img> carries
+   width="320" and its height, so the space is reserved before the file arrives; height: auto
+   keeps the aspect ratio where max-width makes the image narrower than 320 px. */
 .app-screenshot {
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 12px;
+  height: auto;
 }
 
 /* WCAG AA contrast (Lighthouse 2026-09-05): the current-page breadcrumb uses the base text colour

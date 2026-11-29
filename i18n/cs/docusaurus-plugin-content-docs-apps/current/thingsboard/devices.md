@@ -12,7 +12,7 @@ Jakmile máte zařízení [připojená](/apps/thingsboard/cloud-connection), ten
 
 Zařízení najdete v levém menu pod **Devices**. Správci tenantu je najdou pod **Entities → Devices**.
 
-![Seznam zařízení s otevřeným detailem jednoho zařízení vpravo](../../../../../apps/thingsboard/images/devices-details.jpg)
+![Seznam zařízení s otevřeným detailem jednoho zařízení vpravo](../../../../../apps/thingsboard/images/devices-details.webp)
 
 ---
 
@@ -25,7 +25,7 @@ Automaticky připojená zařízení se jmenují `chester-` a sériové číslo. 
 3. Vyplňte **Label**, například *Chladírna A*. Můžete přidat i popis do pole **Description**.
 4. Potvrďte **ikonou fajfky**.
 
-![Detail zařízení v režimu úprav s poli Name, Label a Description](../../../../../apps/thingsboard/images/devices-edit.jpg)
+![Detail zařízení v režimu úprav s poli Name, Label a Description](../../../../../apps/thingsboard/images/devices-edit.webp)
 
 :::tip Název neměňte
 Měňte jen label, ne **Name**. Automatické připojení hledá zařízení podle jeho názvu. Pokud ho přejmenujete, další zpráva vytvoří nové zařízení.
@@ -46,7 +46,7 @@ Detail zařízení má několik záložek:
 
 V **Latest telemetry** zkontrolujete, jestli data přicházejí. Najdete tu také přesné názvy hodnot (klíče), které budete potřebovat pro [dashboardy](/apps/thingsboard/creating-dashboard) a [notifikace](/apps/thingsboard/notifications-manager).
 
-![Záložka Latest telemetry s klíči jako hygrometer.temperature.measurements.avg a jejich hodnotami](../../../../../apps/thingsboard/images/devices-latest-telemetry.jpg)
+![Záložka Latest telemetry s klíči jako hygrometer.temperature.measurements.avg a jejich hodnotami](../../../../../apps/thingsboard/images/devices-latest-telemetry.webp)
 
 ---
 
@@ -71,7 +71,7 @@ Zařízení může být ve více skupinách najednou. Každé zařízení je vž
    - **Remove from group**: zařízení z aktuální skupiny odejdou.
 4. Vyberte existující skupinu, nebo zvolte **Create new entity group** a napište název. Klikněte na **Add**.
 
-![Dialog Add to group s volbou existující skupiny nebo vytvoření nové](../../../../../apps/thingsboard/images/devices-add-to-group.jpg)
+![Dialog Add to group s volbou existující skupiny nebo vytvoření nové](../../../../../apps/thingsboard/images/devices-add-to-group.webp)
 
 :::tip Automatické připojení
 Při [automatickém připojení](/apps/thingsboard/cloud-connection) se nová zařízení vytvoří ve skupině, jejíž ID je v konektoru. Když použijete jeden konektor pro každou skupinu, zařízení se roztřídí sama.

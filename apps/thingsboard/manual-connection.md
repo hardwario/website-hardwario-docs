@@ -46,7 +46,7 @@ The device now appears in the list.
 
 Click the device in the list. In the device details, click **Copy access token**.
 
-![Device details with the Copy access token button](images/devices-details.jpg)
+![Device details with the Copy access token button](images/devices-details.webp)
 
 :::caution
 The access token lets anyone send data to this device. Don't share it outside the connector.
@@ -258,7 +258,7 @@ On the **Transformation** tab, pick your device in **Select device** (1). On the
 
 With the next message of the device, open it in HARDWARIO Dashboards and switch to **Latest telemetry**. The values should appear and update with each new message.
 
-![Latest telemetry tab of a device with its keys and values](images/devices-latest-telemetry.jpg)
+![Latest telemetry tab of a device with its keys and values](images/devices-latest-telemetry.webp)
 
 ### Troubleshooting
 

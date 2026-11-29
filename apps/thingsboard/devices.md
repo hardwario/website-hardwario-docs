@@ -12,7 +12,7 @@ Once your devices are [connected](/apps/thingsboard/cloud-connection), this guid
 
 You find your devices under **Devices** in the left menu. Tenant administrators find them under **Entities → Devices**.
 
-![Devices list with the details of one device open on the right](images/devices-details.jpg)
+![Devices list with the details of one device open on the right](images/devices-details.webp)
 
 ---
 
@@ -25,7 +25,7 @@ Devices connected automatically are named `chester-` plus their serial number. T
 3. Fill in the **Label**, for example *Cold room A*. You can also add a **Description**.
 4. Confirm with the **tick icon**.
 
-![Device details in edit mode with the Name, Label and Description fields](images/devices-edit.jpg)
+![Device details in edit mode with the Name, Label and Description fields](images/devices-edit.webp)
 
 :::tip Keep the name
 Change only the label, not the **Name**. The automatic connection finds the device by its name. If you rename it, the next message creates a new device.
@@ -46,7 +46,7 @@ The device details have several tabs:
 
 **Latest telemetry** is the place to check whether data is arriving. It also shows the exact names of the values (keys), which you'll need for [dashboards](/apps/thingsboard/creating-dashboard) and [notifications](/apps/thingsboard/notifications-manager).
 
-![Latest telemetry tab with keys such as hygrometer.temperature.measurements.avg and their values](images/devices-latest-telemetry.jpg)
+![Latest telemetry tab with keys such as hygrometer.temperature.measurements.avg and their values](images/devices-latest-telemetry.webp)
 
 ---
 
@@ -71,7 +71,7 @@ A device can belong to several groups at once. Every device is always in the gro
    - **Remove from group**: the devices leave the current group.
 4. Pick an existing group, or choose **Create new entity group** and type a name. Click **Add**.
 
-![Add to group dialog with the options to select an existing group or create a new one](images/devices-add-to-group.jpg)
+![Add to group dialog with the options to select an existing group or create a new one](images/devices-add-to-group.webp)
 
 :::tip Automatic connection
 With the [automatic connection](/apps/thingsboard/cloud-connection), new devices land in the group whose ID is in the connector. Use one connector per group to sort devices automatically.

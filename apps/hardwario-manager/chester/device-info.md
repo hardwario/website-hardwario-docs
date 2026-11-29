@@ -9,7 +9,7 @@ description: "CHESTER Device info in HARDWARIO Manager: firmware, uptime, vendor
 Open **CHESTER → Device info** once a device is connected. The screen, titled
 **Device Info**, shows what the device says it is and how long it has been up.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-device-info.png" alt="The Device Info screen: the product name and serial number at the top, then Firmware, Firmware name, Uptime, Vendor, Bluetooth address, a masked Bluetooth passkey, Hardware, Revision and a masked Claim token, with the Share button at the bottom" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-device-info.webp" alt="The Device Info screen: the product name and serial number at the top, then Firmware, Firmware name, Uptime, Vendor, Bluetooth address, a masked Bluetooth passkey, Hardware, Revision and a masked Claim token, with the Share button at the bottom" width="320" height="632" />
 
 ---
 

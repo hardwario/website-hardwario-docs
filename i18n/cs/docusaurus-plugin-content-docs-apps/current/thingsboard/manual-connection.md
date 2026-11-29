@@ -46,7 +46,7 @@ Zařízení se objeví v seznamu.
 
 Klikněte na zařízení v seznamu. V detailu zařízení klikněte na **Copy access token**.
 
-![Detail zařízení s tlačítkem Copy access token](../../../../../apps/thingsboard/images/devices-details.jpg)
+![Detail zařízení s tlačítkem Copy access token](../../../../../apps/thingsboard/images/devices-details.webp)
 
 :::caution
 S access tokenem může do zařízení posílat data kdokoli. Nesdílejte ho nikde jinde než v konektoru.
@@ -258,7 +258,7 @@ Na záložce **Transformation** vyberte zařízení v poli **Select device** (1)
 
 Po další zprávě zařízení ho otevřete v HARDWARIO Dashboards a přepněte na **Latest telemetry**. Hodnoty by se měly objevit a s každou zprávou aktualizovat.
 
-![Záložka Latest telemetry zařízení s klíči a hodnotami](../../../../../apps/thingsboard/images/devices-latest-telemetry.jpg)
+![Záložka Latest telemetry zařízení s klíči a hodnotami](../../../../../apps/thingsboard/images/devices-latest-telemetry.webp)
 
 ### Řešení potíží {#troubleshooting}
 

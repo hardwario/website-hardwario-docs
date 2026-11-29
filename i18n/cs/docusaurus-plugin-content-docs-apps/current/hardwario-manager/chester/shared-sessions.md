@@ -30,7 +30,7 @@ kterým důvěřujete, a sdílení ukončete, jakmile skončíte.
 4. Odkaz pošlete tlačítkem **Kopírovat odkaz** nebo **Sdílet**, případně
    nadiktujte ID relace.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-share-session.png" alt="Panel sdílení nad terminálem: varování, že kdokoli s odkazem může CHESTER vidět a ovládat, ID relace se stavem Čeká se na diváky, odkaz a tlačítka Kopírovat odkaz a Sdílet" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-share-session.webp" alt="Panel sdílení nad terminálem: varování, že kdokoli s odkazem může CHESTER vidět a ovládat, ID relace se stavem Čeká se na diváky, odkaz a tlačítka Kopírovat odkaz a Sdílet" width="320" height="632" />
 
 Dokud relace běží, ukazuje tlačítko v horní liště jinou ikonu a jeho popisek se
 změní na **Relace sdílena – klepnutím zobrazíte odkaz**; klepnutím panel znovu
@@ -50,7 +50,7 @@ K připojení nepotřebujete vlastní zařízení.
 2. Na obrazovce **Připojit k CHESTER** zvolte **Připojit se ke sdílené relaci**.
 3. Zadejte číselné **ID relace**, které vám hostitel dal, a zvolte **Připojit**.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-join-session.png" alt="Obrazovka Připojit se k relaci s pokyny, polem ID relace, tlačítkem Připojit a adresou relay pod nimi" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-join-session.webp" alt="Obrazovka Připojit se k relaci s pokyny, polem ID relace, tlačítkem Připojit a adresou relay pod nimi" width="320" height="632" loading="lazy" />
 
 Obrazovka uvádí relay, přes který relace běží, **Relay:**
 `https://terminal.hardwario.com`, takže ještě před připojením víte, kudy provoz
@@ -63,7 +63,7 @@ spouštění příkazů na jeho zařízení, **Spustit příkaz na hostiteli**. 
 zařízení…** nebo **Čekání, až hostitel připojí zařízení…**, a vedle něj je ID
 relace.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-session-viewer.png" alt="Připojená relace: stav Hostitel připojen s ID relace, výstup konzole hostitele a dole pole Spustit příkaz na hostiteli, v horní liště Opustit" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-session-viewer.webp" alt="Připojená relace: stav Hostitel připojen s ID relace, výstup konzole hostitele a dole pole Spustit příkaz na hostiteli, v horní liště Opustit" width="320" height="632" loading="lazy" />
 
 **Opustit** v horní liště ukončí relaci na vaší straně. Pokud hostitel sdílení
 ukončí, stavový řádek se změní na **Relace ukončena**, upozornění oznámí

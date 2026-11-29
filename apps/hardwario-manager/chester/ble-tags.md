@@ -15,7 +15,7 @@ how its readings are labelled.
 Open **CHESTER → BLE tags**. The app reads the slots (**Reading the BLE
 tags…**).
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-ble-tags.png" alt="The BLE tags screen with the device name, Slots with 2 of 8 in use, one slot card not reporting and one with its readings, the free slots count with Show, and the Nearby, not in a slot section with Scan" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-ble-tags.webp" alt="The BLE tags screen with the device name, Slots with 2 of 8 in use, one slot card not reporting and one with its readings, the free slots count with Show, and the Nearby, not in a slot section with Scan" width="320" height="632" />
 
 :::info Opening the screen can switch the tag scanner on
 Reading tags needs the device's tag scanner. If it is off, the app switches it
@@ -54,7 +54,7 @@ values from every bound tag and then says how many it read.
 
 ## Bind a tag
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-ble-tags-nearby.png" alt="The Nearby, not in a slot section listing tags found by a scan, each with its Bluetooth address, signal strength, readings and an Assign button" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-ble-tags-nearby.webp" alt="The Nearby, not in a slot section listing tags found by a scan, each with its Bluetooth address, signal strength, readings and an Assign button" width="320" height="632" loading="lazy" />
 
 1. Under **Nearby, not in a slot**, tap **Scan**. The scan runs for about 20
    seconds, a little longer for each new tag it finds, 30 seconds at most, and

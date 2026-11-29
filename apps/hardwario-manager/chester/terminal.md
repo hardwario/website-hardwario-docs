@@ -20,7 +20,7 @@ Type a command into **Enter a shell command** and send it. The command is echoed
 into the log as `$ command`, and the device's output follows verbatim in a
 monospace block. Output can be selected and copied.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-terminal.png" alt="The CHESTER terminal showing a command and the device's output, with the Enter a shell command input at the bottom" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-terminal.webp" alt="The CHESTER terminal showing a command and the device's output, with the Enter a shell command input at the bottom" width="320" height="632" />
 
 If a command cannot be sent, the failure is written into the log itself: an
 `[error]` line saying what happened, followed by a `[detail]` line with the raw
@@ -39,7 +39,7 @@ Neither query shows in the log. Matching suggestions appear as chips above the
 input. Tapping one **fills the input**. It never runs the command, so you always
 send it yourself.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-terminal-help.png" alt="The terminal with a partly typed command and suggestion chips above the input" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-terminal-help.webp" alt="The terminal with a partly typed command and suggestion chips above the input" width="320" height="632" loading="lazy" />
 
 Running `help` yourself prints the same list the suggestions are drawn from: the
 command groups this firmware exposes, each with a one-line description.

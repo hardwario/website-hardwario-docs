@@ -22,7 +22,7 @@ the app shows **Connect to CHESTER**, see [**Connect and pair**](./connect.md).
 Once a device is connected, the screen is titled with the device it is attached
 to, for example **CHESTER 2159019023**, and lists what you can do with it.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-menu.png" alt="The CHESTER menu titled CHESTER and the serial number, listing Device info, Configuration, Terminal, Tools and BLE tags, with the Disconnect button at the bottom" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-menu.webp" alt="The CHESTER menu titled CHESTER and the serial number, listing Device info, Configuration, Terminal, Tools and BLE tags, with the Disconnect button at the bottom" width="320" height="632" />
 
 | Entry | What it does |
 |---|---|

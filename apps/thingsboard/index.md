@@ -1,7 +1,7 @@
 ---
 slug: index
 title: ThingsBoard
-description: "ThingsBoard turns data from your HARDWARIO devices into live dashboards, charts, shared links and alerts. Start here: what it does, how to sign in and the step-by-step path."
+description: "ThingsBoard turns data from HARDWARIO devices into live dashboards, charts, shared links and alerts: what it does, how to sign in and the step-by-step path."
 ---
 import Image from '@theme/IdealImage';
 

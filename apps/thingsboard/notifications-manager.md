@@ -22,7 +22,7 @@ A customer operating warehouses wants to be notified when the temperature in any
 3. The **Notifications** page opens. It lists the notifications sent in the last 24 hours, 7 days or 30 days; **Notification Filter** narrows the list down.
 4. Click **Manage rules** to open your rules. The **Notifications** button in the same place takes you back.
 
-![Notifications page with the list of sent notifications and the Manage rules button highlighted](images/notifications-manager-0.jpg)
+![Notifications page with the list of sent notifications and the Manage rules button highlighted](images/notifications-manager-0.webp)
 
 :::caution Note
 The **Notifications** menu item is only visible to customers who have been granted access to this dashboard. If you cannot see it, please contact your platform administrator.
@@ -45,7 +45,7 @@ If you are a Customer User and need to modify a rule, contact your Customer Admi
 
 ## Interface overview
 
-![Empty rules view with the Add Rule icon (+) highlighted in the top-right corner](images/notifications-manager-1.jpg)
+![Empty rules view with the Add Rule icon (+) highlighted in the top-right corner](images/notifications-manager-1.webp)
 
 ### Table columns explained
 
@@ -155,7 +155,7 @@ Once all required fields are filled in, click **Save Rule**. The rule is saved i
 - At least one recipient (e-mail or SMS)
 :::
 
-![New Rule form with the devices (1), variables (2), condition (3) and timing (4) sections filled in](images/notifications-manager-2.jpg)
+![New Rule form with the devices (1), variables (2), condition (3) and timing (4) sections filled in](images/notifications-manager-2.webp)
 
 ---
 
@@ -185,7 +185,7 @@ Deletion is permanent and cannot be undone. If you only want to temporarily stop
 
 Each rule has a toggle switch in the **Enabled** column. Switching it off deactivates the rule: no notifications will be sent, but the rule remains saved and can be re-enabled at any time.
 
-![Rules table with the Cold room temperature rule (1), its Enabled toggle and the Edit, Copy and Delete icons (2)](images/notifications-manager-3.jpg)
+![Rules table with the Cold room temperature rule (1), its Enabled toggle and the Edit, Copy and Delete icons (2)](images/notifications-manager-3.webp)
 
 ---
 

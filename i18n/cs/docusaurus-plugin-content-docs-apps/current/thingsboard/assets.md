@@ -36,7 +36,7 @@ V levém menu otevřete **Assets** (správci tenantu **Entities → Assets**).
 
 Vpravo nahoře klikněte na **Add asset** a zvolte **Add new asset**.
 
-![Prázdný seznam Assets se zvýrazněným tlačítkem Add asset](../../../../../apps/thingsboard/images/assets-1.jpg)
+![Prázdný seznam Assets se zvýrazněným tlačítkem Add asset](../../../../../apps/thingsboard/images/assets-1.webp)
 
 ### Krok 4: Vyplňte údaje {#step-4-fill-in-the-details}
 
@@ -45,7 +45,7 @@ Zadejte informace o assetu:
 - **Asset Profile:** Zvolte profil (výchozí je *default*). Profily určují pravidla zpracování dat.
 - **Label** (2): Volitelný label pro přehlednější uspořádání a filtrování.
 
-![Dialog Add asset se zvýrazněnými poli Name (1), Label (2) a tlačítkem Add (3)](../../../../../apps/thingsboard/images/assets-2.jpg)
+![Dialog Add asset se zvýrazněnými poli Name (1), Label (2) a tlačítkem Add (3)](../../../../../apps/thingsboard/images/assets-2.webp)
 
 ### Krok 5: Uložte {#step-5-save}
 
@@ -55,7 +55,7 @@ Klikněte na **Add** (3). Tím je asset vytvořený.
 
 Na záložce **Relations** můžete vytvořit relace k zařízením nebo k nadřazeným assetům (například relaci „Contains“ směřující dolů k senzorům).
 
-![Dialog Add relation s typem relace Contains (1) a zařízením zvoleným jako cílová entita (2)](../../../../../apps/thingsboard/images/assets-3.jpg)
+![Dialog Add relation s typem relace Contains (1) a zařízením zvoleným jako cílová entita (2)](../../../../../apps/thingsboard/images/assets-3.webp)
 
 ---
 

@@ -89,12 +89,12 @@ Create a **dashboard group** the same way under **Dashboards → Groups** and pu
 1.  Go to the **Users** section and select the **Groups** tab.
 2.  Click **Add entity group** in the top-right corner, enter a name and description.
 
-![Add entity group dialog over the User groups list, with the group name filled in and the default groups visible behind](images/groups-2.jpg)
+![Add entity group dialog over the User groups list, with the group name filled in and the default groups visible behind](images/groups-2.webp)
 
 3.  Click the new group to open it, then click the **pencil icon** next to its name to open the group details.
 4.  Navigate to the **Roles** tab (1).
 
-![User group details panel open on the Roles tab, showing an empty User group roles table with the plus icon](images/groups-4.jpg)
+![User group details panel open on the Roles tab, showing an empty User group roles table with the plus icon](images/groups-4.webp)
 
 ---
 
@@ -110,12 +110,12 @@ Add the roles from [Which roles to use](#which-roles-to-use). Click the **plus (
 5.  Click **Add**.
 6.  Repeat with **Type** *Dashboard* and your dashboard group, so the users also see the dashboards.
 
-![Add group permission dialog with a Group role type, the role, group owner, Device type, and entity group selected](images/groups-6.jpg)
+![Add group permission dialog with a Group role type, the role, group owner, Device type, and entity group selected](images/groups-6.webp)
 
 ### A generic role
 Set **Role Type** to *Generic*, pick the role (for example **Edit profile (required with Group roles)** or **Read only (all devices)**) and click **Add**. Nothing else is needed, a Generic role applies to the whole account.
 
-![Add group permission dialog with a Generic role type where only the role itself needs to be selected](images/groups-7.jpg)
+![Add group permission dialog with a Generic role type where only the role itself needs to be selected](images/groups-7.webp)
 
 :::tip
 One device group can be shared with several user groups. The same devices can be visible to a site team (read only) and to your service team (Admin).
@@ -127,7 +127,7 @@ One device group can be shared with several user groups. The same devices can be
 
 1.  **New users:** Open your group and click **Add user** in the top-right corner. More in [Adding users](/apps/thingsboard/users).
 
-![Warehouse team user group opened, with the Add user button highlighted](images/groups-3.jpg)
+![Warehouse team user group opened, with the Add user button highlighted](images/groups-3.webp)
 
 2.  **Existing users:**
     * Go to the main **Users** -> **Users** section.
@@ -135,7 +135,7 @@ One device group can be shared with several user groups. The same devices can be
     * In the **Details** tab, click the **Manage owner and groups** button.
     * Select the desired user group and click **Update**.
 
-![Manage owner and groups dialog on a user's details with the entity group list open to pick the user group](images/user-2.jpg)
+![Manage owner and groups dialog on a user's details with the entity group list open to pick the user group](images/user-2.webp)
 
 The user gets the permissions of the group right away. Nothing has to be set on the user itself.
 
@@ -149,7 +149,7 @@ If none of the four roles fits, an **Admin** can create a new one, for example a
 2.  Click **Add role** in the top-right corner.
 3.  Enter the **Role Name**, **Description**, and choose the **Role Type**.
 
-![Add Role dialog with the role name filled in and the Role type dropdown open, offering Generic and Group](images/roles-2.jpg)
+![Add Role dialog with the role name filled in and the Role type dropdown open, offering Generic and Group](images/roles-2.webp)
 
 * **Group:** You specify only the operations (e.g., read, write). The role is linked to a device or dashboard group later, when you add it to a user group.
 
@@ -158,10 +158,10 @@ If none of the four roles fits, an **Admin** can create a new one, for example a
 
 <Tabs>
   <TabItem value="group" label="Group">
-![Add Role dialog of Group type where Permissions list only the allowed operations, here Read](images/roles-3.jpg)
+![Add Role dialog of Group type where Permissions list only the allowed operations, here Read](images/roles-3.webp)
   </TabItem>
   <TabItem value="generic" label="Generic">
-![Add Role dialog of Generic type with per-resource permissions: Device with Read and Write, Dashboard with All](images/roles-6.jpg)
+![Add Role dialog of Generic type with per-resource permissions: Device with Read and Write, Dashboard with All](images/roles-6.webp)
   </TabItem>
 </Tabs>
 

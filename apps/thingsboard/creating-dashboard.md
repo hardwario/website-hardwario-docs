@@ -19,15 +19,15 @@ Before you start, your device should be [connected](/apps/thingsboard/cloud-conn
 1. Open **Dashboards** in the left menu.
 2. Click **Add dashboard** in the top-right corner and choose **Create new dashboard**.
 
-   ![Dashboards list with the Add dashboard menu open, offering Create new dashboard and Import dashboard](images/dashboard-add-menu.jpg)
+   ![Dashboards list with the Add dashboard menu open, offering Create new dashboard and Import dashboard](images/dashboard-add-menu.webp)
 
 3. Enter a **Title**, for example *Warehouse*. The other fields are optional. Click **Add**.
 
-   ![Add dashboard dialog with the title Warehouse filled in](images/dashboard-add-dialog.jpg)
+   ![Add dashboard dialog with the title Warehouse filled in](images/dashboard-add-dialog.webp)
 
 The new dashboard opens in **edit mode**, ready for its first widget.
 
-![Empty dashboard in edit mode with the Add new widget button in the middle and the edit toolbar at the top](images/dashboard-edit-empty.jpg)
+![Empty dashboard in edit mode with the Add new widget button in the middle and the edit toolbar at the top](images/dashboard-edit-empty.webp)
 
 ---
 
@@ -36,11 +36,11 @@ The new dashboard opens in **edit mode**, ready for its first widget.
 1. Click **Add new widget** in the middle (or **Add widget** in the top bar).
 2. A list of widget bundles opens. Choose **Cards**.
 
-   ![Select widgets bundle panel with Charts, Cards, Maps, Analogue gauges and other bundles](images/dashboard-widget-bundles.jpg)
+   ![Select widgets bundle panel with Charts, Cards, Maps, Analogue gauges and other bundles](images/dashboard-widget-bundles.webp)
 
 3. Choose **Value card**. It shows one value that updates in real time.
 
-   ![Cards bundle with Value card, Horizontal value card, Label & value card and other cards](images/dashboard-cards-bundle.jpg)
+   ![Cards bundle with Value card, Horizontal value card, Label & value card and other cards](images/dashboard-cards-bundle.webp)
 
 4. Under **Datasource**, type the device name in **Device** and pick your device.
 5. In **Data key**, remove the default `temperature` key, click the field and pick the value you want, for example `hygrometer.temperature.measurements.avg`. You can type part of the name to search.
@@ -50,11 +50,11 @@ The new dashboard opens in **edit mode**, ready for its first widget.
    - **Icon** and colors, if you want.
 7. Click **Add**.
 
-![Value card settings: the device (1), the data key (2), the label Cold room A (3) and the unit with one decimal (4)](images/dashboard-value-card-config.jpg)
+![Value card settings: the device (1), the data key (2), the label Cold room A (3) and the unit with one decimal (4)](images/dashboard-value-card-config.webp)
 
 The card appears on the dashboard and shows the latest value with the time of the last update.
 
-![Dashboard in edit mode with the Cold room A value card showing 4.1 °C](images/dashboard-value-card-result.jpg)
+![Dashboard in edit mode with the Cold room A value card showing 4.1 °C](images/dashboard-value-card-result.webp)
 
 ---
 
@@ -73,7 +73,7 @@ Click **Save** in the top-right corner. The dashboard leaves edit mode. The card
 
 To change the dashboard later, open it and click **Edit mode** in the top bar.
 
-![Saved dashboard with the Edit mode button in the top bar next to the time window](images/dashboard-view-mode.jpg)
+![Saved dashboard with the Edit mode button in the top bar next to the time window](images/dashboard-view-mode.webp)
 
 :::tip The value is empty?
 Check that you picked the right device and key: open the device and compare with its **Latest telemetry**. Charts also depend on the [time window](/apps/thingsboard/time-window).
@@ -85,7 +85,7 @@ Check that you picked the right device and key: open the device and compare with
 
 A finished dashboard can combine value cards, charts, a map and a table:
 
-![Warehouse overview dashboard with four value cards, a map of sites and a temperature chart of two cold rooms](images/dashboard-example-overview.jpg)
+![Warehouse overview dashboard with four value cards, a map of sites and a temperature chart of two cold rooms](images/dashboard-example-overview.webp)
 
 ---
 

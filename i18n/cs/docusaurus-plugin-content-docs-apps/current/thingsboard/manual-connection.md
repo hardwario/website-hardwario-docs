@@ -32,11 +32,11 @@ Pokud zařízení v HARDWARIO Dashboards už existuje, tento krok přeskočte.
 
 1. Otevřete **Devices** (správci tenantu **Entities → Devices**) vpravo nahoře klikněte na **Add device** a zvolte **Add new device**.
 
-   ![Seznam zařízení s otevřenou nabídkou Add device a zvýrazněnou volbou Add new device](../../../../../apps/thingsboard/images/devices-add-menu.jpg)
+   ![Seznam zařízení s otevřenou nabídkou Add device a zvýrazněnou volbou Add new device](../../../../../apps/thingsboard/images/devices-add-menu.webp)
 
 2. Zadejte **Name** (1), například sériové číslo, a **Label** (2), tedy srozumitelný název jako *Chladírna A*. Můžete vybrat i skupiny (**Groups**). Klikněte na **Add** (3).
 
-   ![Dialog Add new device se zvýrazněnými poli Name a Label a tlačítkem Add](../../../../../apps/thingsboard/images/devices-add-dialog.jpg)
+   ![Dialog Add new device se zvýrazněnými poli Name a Label a tlačítkem Add](../../../../../apps/thingsboard/images/devices-add-dialog.webp)
 
 Zařízení se objeví v seznamu.
 
@@ -69,14 +69,14 @@ Otevřete zařízení v [HARDWARIO Cloud](https://hardwario.cloud/):
 
 1. V HARDWARIO Cloud otevřete v levém menu **Connectors**, klikněte na **New connector** a zvolte **Webhook**.
 
-   ![Stránka s výběrem typu konektoru se zvýrazněným Webhookem](../../../../../apps/thingsboard/images/thingsboard-cloud-1.jpg)
+   ![Stránka s výběrem typu konektoru se zvýrazněným Webhookem](../../../../../apps/thingsboard/images/thingsboard-cloud-1.webp)
 
 2. Vyplňte nastavení:
    - **Name** (1): například `dashboards-manual`,
    - **Flows** (2): nechte jen **Uplink data**, tedy data, která zařízení posílá,
    - **Tags** (3): tag z kroku 3.
 
-   ![Nastavení nového webhook konektoru se zvýrazněným polem Name (1), flow Uplink data (2) a polem Tags (3)](../../../../../apps/thingsboard/images/thingsboard-cloud-2.jpg)
+   ![Nastavení nového webhook konektoru se zvýrazněným polem Name (1), flow Uplink data (2) a polem Tags (3)](../../../../../apps/thingsboard/images/thingsboard-cloud-2.webp)
 
 3. Klikněte na **Create**.
 
@@ -88,11 +88,11 @@ HARDWARIO Dashboards očekává vlastní formát dat. Transformační kód do n�
 
 1. Na stránce konektoru otevřete záložku **Transformation**.
 
-   ![Stránka konektoru se zvýrazněnou záložkou Transformation](../../../../../apps/thingsboard/images/thingsboard-cloud-4.jpg)
+   ![Stránka konektoru se zvýrazněnou záložkou Transformation](../../../../../apps/thingsboard/images/thingsboard-cloud-4.webp)
 
 2. Vložte kód níže do prostředního editoru **Transformation** a klikněte na **Save**.
 
-   ![Editor Transformation s transformační funkcí](../../../../../apps/thingsboard/images/thingsboard-cloud-6.jpg)
+   ![Editor Transformation s transformační funkcí](../../../../../apps/thingsboard/images/thingsboard-cloud-6.webp)
 
 Kód pokrývá běžná měření CHESTER a BLE tagy. Před zkopírováním ho můžete upravit přímo tady:
 
@@ -254,7 +254,7 @@ Kód pokrývá běžná měření CHESTER a BLE tagy. Před zkopírováním ho m
 
 Na záložce **Transformation** vyberte zařízení v poli **Select device** (1). Vlevo (**Input**, 2) vidíte poslední zprávu ze zařízení, vpravo (**Output**, 3) transformovaná data, která se posílají do HARDWARIO Dashboards. Pokud zařízení v seznamu ještě není, zapněte **Allow devices without connector tags**.
 
-![Záložka Transformation s vybraným zařízením (1), jeho vstupní zprávou (2) a transformovaným výstupem (3)](../../../../../apps/thingsboard/images/thingsboard-cloud-7.jpg)
+![Záložka Transformation s vybraným zařízením (1), jeho vstupní zprávou (2) a transformovaným výstupem (3)](../../../../../apps/thingsboard/images/thingsboard-cloud-7.webp)
 
 Po další zprávě zařízení ho otevřete v HARDWARIO Dashboards a přepněte na **Latest telemetry**. Hodnoty by se měly objevit a s každou zprávou aktualizovat.
 

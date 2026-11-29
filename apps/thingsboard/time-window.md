@@ -27,9 +27,9 @@ Click the time window in the top bar (for example **Realtime - last 1 day**). A 
 
 Choose the period and click **Update**. All charts on the dashboard redraw.
 
-![Time window panel on the Realtime tab: the last 1 day, Average aggregation and a 10-minute grouping interval](images/time-window-realtime.jpg)
+![Time window panel on the Realtime tab: the last 1 day, Average aggregation and a 10-minute grouping interval](images/time-window-realtime.webp)
 
-![Time window panel on the History tab with the Last, Range and Relative options](images/time-window-history.jpg)
+![Time window panel on the History tab with the Last, Range and Relative options](images/time-window-history.webp)
 
 ---
 
@@ -56,7 +56,7 @@ What you set in the time window while viewing a dashboard is **only temporary**:
 2. Click **Time window** in the edit toolbar and set the period and aggregation. **Save current settings as default time window** is turned on.
 3. Click **Update**, then **Save** the dashboard.
 
-![Time window panel in edit mode with the last 1 day, Average aggregation and the Save current settings as default time window option](images/time-window-edit-default.jpg)
+![Time window panel in edit mode with the last 1 day, Average aggregation and the Save current settings as default time window option](images/time-window-edit-default.webp)
 
 ---
 
@@ -71,7 +71,7 @@ Sometimes one chart should show a different period, for example a weekly overvie
 
 This widget then keeps its own period when you change the time window of the dashboard.
 
-![Widget edit panel with Use widget time window selected and the widget's own time window Realtime - last 1 hour](images/time-window-widget.jpg)
+![Widget edit panel with Use widget time window selected and the widget's own time window Realtime - last 1 hour](images/time-window-widget.webp)
 
 ---
 

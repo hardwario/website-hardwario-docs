@@ -59,14 +59,14 @@ If you do not have a specific group yet, you can create one:
 **Make the Device Group public:**
 1. **Navigate** to **Devices -> Groups** in the left-hand menu.
 
-![Devices list with the Groups tab highlighted in the top bar](images/public-link-3.jpg)
+![Devices list with the Groups tab highlighted in the top bar](images/public-link-3.webp)
 
 2. **Locate** the Device Group containing the devices you want to display on the dashboard.
    > **Tip:** You can use a custom group, or you can use the default **"All"** group. If you make the "All" group public, any new devices added to this customer in the future will automatically become visible to the public link without requiring further configuration.
 3. **Click** the **Share icon** (the icon with three connected dots) on the right side of the group's row. **Alternatively**, open the group, click the **pencil icon** next to its name and click **Make entity group public**.
 4. **Result:** The group is now public and read-only. Its **Public** checkbox is ticked.
 
-![Device groups list with the share icon of the All group circled and its Make public tooltip shown](images/public-link-4.jpg)
+![Device groups list with the share icon of the All group circled and its Make public tooltip shown](images/public-link-4.webp)
 
 ---
 
@@ -83,12 +83,12 @@ If you do not have a specific group for your dashboards yet:
 **Make the Dashboard Group public:**
 1. **Navigate** to **Dashboards -> Groups** in the left-hand menu.
 
-![Dashboards list with the Groups tab highlighted in the top bar](images/public-link-1.jpg)
+![Dashboards list with the Groups tab highlighted in the top bar](images/public-link-1.webp)
 
 2. **Locate** the Dashboard Group that contains the dashboard you want to share.
 3. **Click** the **Share icon** (the icon with three connected dots) on the right side of the group's row. **Alternatively**, open the group, click the **pencil icon** next to its name and click **Make entity group public**.
 
-![Dashboard groups list with the share icon of the All group circled and its Make public tooltip shown](images/public-link-2.jpg)
+![Dashboard groups list with the share icon of the All group circled and its Make public tooltip shown](images/public-link-2.webp)
 
 ---
 
@@ -104,14 +104,14 @@ Now that both the devices and the dashboard are public, you can generate and sha
 
 You can now send this link to your clients or users. Anyone with this link can view the dashboard and its real-time data directly in their browser without needing to log in.
 
-![Dashboard group content with the chain-link icon circled; its Public dashboard link tooltip copies the URL](images/public-link-5.jpg)
+![Dashboard group content with the chain-link icon circled; its Public dashboard link tooltip copies the URL](images/public-link-5.webp)
 
 
 ## Stop sharing {#stop-sharing}
 
 To stop sharing, make the groups private again: on the **Groups** tab, click the **Make private** icon (the curved arrow) in the row of the dashboard group, and do the same for the device group. The public link stops working.
 
-![Dashboard groups list with the Make private tooltip on the public Warehouse dashboards group](images/public-link-make-private.jpg)
+![Dashboard groups list with the Make private tooltip on the public Warehouse dashboards group](images/public-link-make-private.webp)
 
 :::tip
 A group can contain more dashboards or devices than the one you want to share. Make public only a group that contains nothing else you would not show. If needed, create a separate group just for sharing, for example *Public*.
@@ -128,11 +128,11 @@ If you are operating at the parent customer level (Tenant Administrator) and wan
 3. **Find** the **Groups** column in the row of that dashboard.
 4. **Click** directly on the name of the group in that column.
 
-![Main Dashboards list with an arrow pointing to the Public group name in the sub-customer dashboard's Groups column](images/public-link-6.jpg)
+![Main Dashboards list with an arrow pointing to the Public group name in the sub-customer dashboard's Groups column](images/public-link-6.webp)
 
 5. **Result:** This will redirect you straight to the group's content page. From here, you can easily click the **Chain link icon (🔗)** to copy the public link, just as described in [**Step 3**](#step-3-obtain-the-public-link) above. 
 
-![Dashboard group content with the chain-link icon circled; its Public dashboard link tooltip copies the URL](images/public-link-5.jpg)
+![Dashboard group content with the chain-link icon circled; its Public dashboard link tooltip copies the URL](images/public-link-5.webp)
 
 ---
 

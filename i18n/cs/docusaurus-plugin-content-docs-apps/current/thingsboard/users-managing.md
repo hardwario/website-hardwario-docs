@@ -89,12 +89,12 @@ Stejně vytvořte **skupinu dashboardů** v **Dashboards → Groups** a vložte 
 1.  Přejděte do sekce **Users** a zvolte záložku **Groups**.
 2.  Klikněte vpravo nahoře na **Add entity group** a zadejte název a popis.
 
-![Dialog Add entity group nad seznamem uživatelských skupin s vyplněným názvem skupiny a viditelnými výchozími skupinami v pozadí](../../../../../apps/thingsboard/images/groups-2.jpg)
+![Dialog Add entity group nad seznamem uživatelských skupin s vyplněným názvem skupiny a viditelnými výchozími skupinami v pozadí](../../../../../apps/thingsboard/images/groups-2.webp)
 
 3.  Kliknutím novou skupinu otevřete a potom klikněte na **ikonu tužky** vedle jejího názvu, otevře se detail skupiny.
 4.  Přejděte na záložku **Roles** (1).
 
-![Panel s detailem uživatelské skupiny otevřený na záložce Roles s prázdnou tabulkou User group roles a ikonou plus](../../../../../apps/thingsboard/images/groups-4.jpg)
+![Panel s detailem uživatelské skupiny otevřený na záložce Roles s prázdnou tabulkou User group roles a ikonou plus](../../../../../apps/thingsboard/images/groups-4.webp)
 
 ---
 
@@ -110,12 +110,12 @@ Přidejte role podle tabulky [Které role použít](#which-roles-to-use). Pro ka
 5.  Klikněte na **Add**.
 6.  Zopakujte s **Type** *Dashboard* a vaší skupinou dashboardů, aby uživatelé viděli i dashboardy.
 
-![Dialog Add group permission s typem role Group, rolí, vlastníkem skupiny, typem Device a vybranou skupinou entit](../../../../../apps/thingsboard/images/groups-6.jpg)
+![Dialog Add group permission s typem role Group, rolí, vlastníkem skupiny, typem Device a vybranou skupinou entit](../../../../../apps/thingsboard/images/groups-6.webp)
 
 ### Role typu Generic {#a-generic-role}
 **Role Type** nastavte na *Generic*, zvolte roli (například **Edit profile (required with Group roles)** nebo **Read only (all devices)**) a klikněte na **Add**. Nic dalšího není potřeba, role typu Generic platí pro celý účet.
 
-![Dialog Add group permission s typem role Generic, kde je potřeba zvolit jen samotnou roli](../../../../../apps/thingsboard/images/groups-7.jpg)
+![Dialog Add group permission s typem role Generic, kde je potřeba zvolit jen samotnou roli](../../../../../apps/thingsboard/images/groups-7.webp)
 
 :::tip
 Jednu skupinu zařízení můžete sdílet s více uživatelskými skupinami. Stejná zařízení tak může vidět tým pobočky (jen pro čtení) i váš servisní tým (Admin).
@@ -127,7 +127,7 @@ Jednu skupinu zařízení můžete sdílet s více uživatelskými skupinami. St
 
 1.  **Noví uživatelé:** Otevřete skupinu a vpravo nahoře klikněte na **Add user**. Více v [Přidání uživatelů](/apps/thingsboard/users).
 
-![Otevřená uživatelská skupina Warehouse team se zvýrazněným tlačítkem Add user](../../../../../apps/thingsboard/images/groups-3.jpg)
+![Otevřená uživatelská skupina Warehouse team se zvýrazněným tlačítkem Add user](../../../../../apps/thingsboard/images/groups-3.webp)
 
 2.  **Existující uživatelé:**
     * Přejděte do hlavní sekce **Users** -> **Users**.
@@ -135,7 +135,7 @@ Jednu skupinu zařízení můžete sdílet s více uživatelskými skupinami. St
     * Na záložce **Details** klikněte na tlačítko **Manage owner and groups**.
     * Zvolte požadovanou uživatelskou skupinu a klikněte na **Update**.
 
-![Dialog Manage owner and groups v detailu uživatele s otevřeným seznamem skupin entit pro výběr uživatelské skupiny](../../../../../apps/thingsboard/images/user-2.jpg)
+![Dialog Manage owner and groups v detailu uživatele s otevřeným seznamem skupin entit pro výběr uživatelské skupiny](../../../../../apps/thingsboard/images/user-2.webp)
 
 Uživatel získá oprávnění skupiny hned. U samotného uživatele se nic nastavovat nemusí.
 
@@ -149,7 +149,7 @@ Pokud žádná ze čtyř rolí nesedí, **Admin** může vytvořit novou, třeba
 2.  Klikněte vpravo nahoře na **Add role**.
 3.  Zadejte **Role Name**, **Description** a zvolte **Role Type**.
 
-![Dialog Add Role s vyplněným názvem role a otevřenou nabídkou Role type s volbami Generic a Group](../../../../../apps/thingsboard/images/roles-2.jpg)
+![Dialog Add Role s vyplněným názvem role a otevřenou nabídkou Role type s volbami Generic a Group](../../../../../apps/thingsboard/images/roles-2.webp)
 
 * **Group:** Určujete jen operace (například čtení, zápis). Ke skupině zařízení nebo dashboardů se role váže až při přidání do uživatelské skupiny.
 
@@ -158,10 +158,10 @@ Pokud žádná ze čtyř rolí nesedí, **Admin** může vytvořit novou, třeba
 
 <Tabs>
   <TabItem value="group" label="Group">
-![Dialog Add Role typu Group, kde Permissions obsahují jen povolené operace, zde Read](../../../../../apps/thingsboard/images/roles-3.jpg)
+![Dialog Add Role typu Group, kde Permissions obsahují jen povolené operace, zde Read](../../../../../apps/thingsboard/images/roles-3.webp)
   </TabItem>
   <TabItem value="generic" label="Generic">
-![Dialog Add Role typu Generic s oprávněními po zdrojích: Device s Read a Write, Dashboard s All](../../../../../apps/thingsboard/images/roles-6.jpg)
+![Dialog Add Role typu Generic s oprávněními po zdrojích: Device s Read a Write, Dashboard s All](../../../../../apps/thingsboard/images/roles-6.webp)
   </TabItem>
 </Tabs>
 

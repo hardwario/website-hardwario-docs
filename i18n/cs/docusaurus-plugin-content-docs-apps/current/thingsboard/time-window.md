@@ -27,9 +27,9 @@ V horní liště klikněte na časové okno (například **Realtime - last 1 day
 
 Zvolte období a klikněte na **Update**. Všechny grafy na dashboardu se překreslí.
 
-![Panel časového okna na záložce Realtime: poslední 1 den, agregace Average a interval seskupení 10 minut](../../../../../apps/thingsboard/images/time-window-realtime.jpg)
+![Panel časového okna na záložce Realtime: poslední 1 den, agregace Average a interval seskupení 10 minut](../../../../../apps/thingsboard/images/time-window-realtime.webp)
 
-![Panel časového okna na záložce History s volbami Last, Range a Relative](../../../../../apps/thingsboard/images/time-window-history.jpg)
+![Panel časového okna na záložce History s volbami Last, Range a Relative](../../../../../apps/thingsboard/images/time-window-history.webp)
 
 ---
 
@@ -56,7 +56,7 @@ Co nastavíte v časovém okně při prohlížení dashboardu, je **jen dočasn�
 2. V liště úprav klikněte na **Time window** a nastavte období a agregaci. Volba **Save current settings as default time window** je zapnutá.
 3. Klikněte na **Update** a potom dashboard uložte (**Save**).
 
-![Panel časového okna v režimu úprav s posledním 1 dnem, agregací Average a volbou Save current settings as default time window](../../../../../apps/thingsboard/images/time-window-edit-default.jpg)
+![Panel časového okna v režimu úprav s posledním 1 dnem, agregací Average a volbou Save current settings as default time window](../../../../../apps/thingsboard/images/time-window-edit-default.webp)
 
 ---
 
@@ -71,7 +71,7 @@ Někdy má jeden graf ukazovat jiné období, například týdenní přehled ved
 
 Tento widget si pak své období ponechá, i když změníte časové okno dashboardu.
 
-![Panel úprav widgetu s vybranou volbou Use widget time window a vlastním časovým oknem widgetu Realtime - last 1 hour](../../../../../apps/thingsboard/images/time-window-widget.jpg)
+![Panel úprav widgetu s vybranou volbou Use widget time window a vlastním časovým oknem widgetu Realtime - last 1 hour](../../../../../apps/thingsboard/images/time-window-widget.webp)
 
 ---
 

@@ -177,8 +177,8 @@ The Response payloads are:
 
 |               Result               |                              Payload                               |
 | :--------------------------------: | :----------------------------------------------------------------: |
-| <font color="green">Success</font> |       `{"timestamp": float, "id": int, "result": "success"}`       |
-|   <font color="red">Error</font>   | `{"timestamp": float, "id": int, "result": "error", "error": str}` |
+| Success |       `{"timestamp": float, "id": int, "result": "success"}`       |
+|   Error   | `{"timestamp": float, "id": int, "result": "error", "error": str}` |
 
 ### Example
 

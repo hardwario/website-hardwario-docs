@@ -1721,5 +1721,9 @@
   },
   "sticker.templateGenerator.note.plaintext": {
     "message": "nešifrovaná"
+  },
+  "theme.docs.table.scrollRegion": {
+    "message": "Tabulka",
+    "description": "The accessible name of a table scroll region"
   }
 }

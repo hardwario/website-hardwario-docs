@@ -135,8 +135,14 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   color: white; /* Changes color of text */
 }
 
+/* The hero stays brand Red in dark mode too: White on Red is 4.9:1, while the dark primary
+   (#f43f5e) behind a light grey subtitle gave 2.7:1. */
+[data-theme='dark'] .hero--primary {
+  --ifm-hero-background-color: #e30427;
+}
+
 [data-theme='dark'] .hero__subtitle {
-  color: rgb(221, 221, 221); /* Slightly different shade for subtitle */
+  color: #ffffff;
 }
 
 /* --- Top navbar ---
@@ -207,8 +213,9 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
       opacity 0.2s ease;
   }
 
+  /* 8 % keeps the light Red text at 4.5:1 on the pill (12 % gave 4.35:1). */
   [data-theme='dark'] .navbar-active-indicator {
-    background: rgba(244, 63, 94, 0.12);
+    background: rgba(244, 63, 94, 0.08);
   }
 
   .navbar .dropdown > .navbar__link::after {

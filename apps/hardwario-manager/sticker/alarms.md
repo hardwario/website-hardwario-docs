@@ -1,6 +1,7 @@
 ---
 slug: alarms
 title: Alarm rules
+title_meta: "Alarm rules (HARDWARIO Manager for STICKER)"
 description: "Set up to 16 STICKER alarm rules in HARDWARIO Manager: threshold, state or rate rules with a hold time, the alarm settings and a check of active alarms."
 ---
 

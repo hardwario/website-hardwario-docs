@@ -1,6 +1,7 @@
 ---
 slug: device-info
 title: Informace o zařízení
+title_meta: "Informace o zařízení CHESTER (HARDWARIO Manager)"
 description: "Informace o zařízení CHESTER v aplikaci HARDWARIO Manager: firmware, doba provozu, výrobce, adresa a passkey Bluetooth, hardware a token pro nárokování."
 ---
 

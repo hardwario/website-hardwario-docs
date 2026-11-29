@@ -1,6 +1,7 @@
 ---
 slug: sensor-history
 title: Sensor history
+title_meta: "Sensor history (HARDWARIO Manager for STICKER)"
 description: "Read the measurements a STICKER stored on the device over NFC in HARDWARIO Manager and review them as a summary, charts and per-day tables."
 ---
 

@@ -1,6 +1,7 @@
 ---
 slug: configuration
 title: Konfigurace
+title_meta: "Konfigurace přes NFC a downlink (STICKER)"
 description: Jak zařízení STICKER nastavit přes NFC nebo downlinkem, kdy se změna projeví a co s nastavením udělá reset.
 ---
 import LedPattern from '@site/src/components/LedPattern';

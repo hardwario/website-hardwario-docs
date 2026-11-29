@@ -1,6 +1,7 @@
 ---
 slug: device-info
 title: Device info
+title_meta: "Device info (HARDWARIO Manager for CHESTER)"
 description: "CHESTER Device info in HARDWARIO Manager: firmware, uptime, vendor, Bluetooth address and passkey, hardware variant and revision, and the claim token."
 ---
 

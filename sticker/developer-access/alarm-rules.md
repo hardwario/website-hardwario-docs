@@ -1,6 +1,7 @@
 ---
 slug: alarm-rules
 title: Alarm rules
+title_meta: "Alarm rules (STICKER)"
 description: "STICKER alarm engine: threshold, state and rate rules per slot and channel, motion and stillness, the dwell parameter, system alarms and fPort 3 uplinks."
 ---
 import Image from '@theme/IdealImage';

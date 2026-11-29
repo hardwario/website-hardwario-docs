@@ -115,10 +115,6 @@
     "message": "Všechny právní dokumenty",
     "description": "The label of footer link with label=All legal documents linking to https://www.hardwario.com/legal/"
   },
-  "copyright": {
-    "message": "<nav aria-label=\"Další weby HARDWARIO\" style=\"margin-bottom:8px\"><span class=\"footer-sites-label\">Další weby HARDWARIO:</span> <a href=\"https://www.hardwario.com/cs/\" target=\"_blank\" rel=\"noopener noreferrer\">Hlavní stránka</a> · <a href=\"https://hardwario.engineering/cs/\" target=\"_blank\" rel=\"noopener noreferrer\">Engineering</a> · <a href=\"https://hardwario.studio/cs/\" target=\"_blank\" rel=\"noopener noreferrer\">Studio</a> · <a href=\"https://hardwario.academy/cs/\" target=\"_blank\" rel=\"noopener noreferrer\">Academy</a></nav>Copyright © 2026 HARDWARIO a.s.",
-    "description": "The footer copyright"
-  },
   "link.item.label.Terms of Sale": {
     "message": "Všeobecné obchodní podmínky",
     "description": "The label of footer link with label=Terms of Sale linking to https://www.hardwario.com/legal/terms-of-sale/"

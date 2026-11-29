@@ -1,8 +1,8 @@
 ---
 slug: embedding-dashboards
 title: Embedding dashboards
-description: "Put a public HARDWARIO Dashboards dashboard or a single chart on your website with an iframe: plain HTML, WordPress and Docusaurus (MDX)."
-title_meta: "Embedding dashboards (HARDWARIO Dashboards)"
+description: "Put a public ThingsBoard dashboard or a single chart on your website with an iframe: plain HTML, WordPress and Docusaurus (MDX)."
+title_meta: "Embedding dashboards (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -144,5 +144,5 @@ Visitors see the dashboard's **default time window**. To change it, see [Time wi
 :::
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Make dashboard public](https://thingsboard.io/docs/pe/user-guide/dashboards/#make-dashboard-public).
+More details in the official ThingsBoard documentation: [Make dashboard public](https://thingsboard.io/docs/pe/user-guide/dashboards/#make-dashboard-public).
 :::

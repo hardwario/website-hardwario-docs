@@ -1,8 +1,8 @@
 ---
 slug: public-link
 title: Public link
-description: "Share a HARDWARIO Dashboards dashboard through a read-only public link by making its device group and dashboard group public, stop sharing, and handle sub-customers."
-title_meta: "Public link (HARDWARIO Dashboards)"
+description: "Share a ThingsBoard dashboard through a read-only public link by making its device group and dashboard group public, stop sharing, and handle sub-customers."
+title_meta: "Public link (ThingsBoard)"
 ---
 
 import Image from '@theme/IdealImage';
@@ -142,5 +142,5 @@ If you are operating at the parent customer level (Tenant Administrator) and wan
 - [Time window](/apps/thingsboard/time-window#save-the-default-time-window): set which period visitors see first.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Make dashboard public](https://thingsboard.io/docs/pe/user-guide/dashboards/#make-dashboard-public) · [Public entity groups](https://thingsboard.io/docs/pe/user-guide/groups/#make-group-public-or-private).
+More details in the official ThingsBoard documentation: [Make dashboard public](https://thingsboard.io/docs/pe/user-guide/dashboards/#make-dashboard-public) · [Public entity groups](https://thingsboard.io/docs/pe/user-guide/groups/#make-group-public-or-private).
 :::

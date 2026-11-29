@@ -1,8 +1,8 @@
 ---
 slug: public-link
 title: Veřejný odkaz
-description: "Sdílení dashboardu HARDWARIO Dashboards veřejným odkazem jen pro čtení: zveřejnění skupiny zařízení a skupiny dashboardů, zrušení sdílení a podřízení zákazníci."
-title_meta: "Veřejný odkaz (HARDWARIO Dashboards)"
+description: "Sdílení dashboardu ThingsBoard veřejným odkazem jen pro čtení: zveřejnění skupiny zařízení a skupiny dashboardů, zrušení sdílení a podřízení zákazníci."
+title_meta: "Veřejný odkaz (ThingsBoard)"
 ---
 
 import Image from '@theme/IdealImage';
@@ -142,5 +142,5 @@ Pokud pracujete na úrovni nadřazeného zákazníka (Tenant Administrator) a ch
 - [Časové okno](/apps/thingsboard/time-window#save-the-default-time-window): nastavte, jaké období návštěvníci uvidí jako první.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Make dashboard public](https://thingsboard.io/docs/pe/user-guide/dashboards/#make-dashboard-public) · [Public entity groups](https://thingsboard.io/docs/pe/user-guide/groups/#make-group-public-or-private).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Make dashboard public](https://thingsboard.io/docs/pe/user-guide/dashboards/#make-dashboard-public) · [Public entity groups](https://thingsboard.io/docs/pe/user-guide/groups/#make-group-public-or-private).
 :::

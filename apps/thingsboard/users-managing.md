@@ -1,8 +1,8 @@
 ---
 slug: users-managing
 title: Groups, roles & permissions
-description: "Decide which users see which devices and dashboards in HARDWARIO Dashboards: four ready-made roles, user groups and shared device groups."
-title_meta: "Groups, roles & permissions (HARDWARIO Dashboards)"
+description: "Decide which users see which devices and dashboards in ThingsBoard: four ready-made roles, user groups and shared device groups."
+title_meta: "Groups, roles & permissions (ThingsBoard)"
 ---
 
 import Image from '@theme/IdealImage';
@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 # Groups, roles & permissions
 
-HARDWARIO Dashboards lets you decide exactly **what each user can see and do**. Some colleagues see all your devices, others only one site, and an administrator can manage everything.
+ThingsBoard lets you decide exactly **what each user can see and do**. Some colleagues see all your devices, others only one site, and an administrator can manage everything.
 
 ## How it works
 
@@ -49,7 +49,7 @@ Your account comes with four roles, so you don't have to create any. You find th
 - A **Group** role applies only to the group you pick when you add the role to a user group. Use it when the user should see only some devices.
 
 :::tip
-New HARDWARIO Dashboards accounts get these four roles automatically.
+New accounts on our ThingsBoard get these four roles automatically.
 :::
 
 ---
@@ -176,5 +176,5 @@ Users with only a Group role cannot change their password. Always add **Edit pro
 - [Adding users](/apps/thingsboard/users): create a user in the group you've just set up and invite them.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Roles](https://thingsboard.io/docs/pe/user-guide/roles/) · [Entity groups](https://thingsboard.io/docs/pe/user-guide/groups/).
+More details in the official ThingsBoard documentation: [Roles](https://thingsboard.io/docs/pe/user-guide/roles/) · [Entity groups](https://thingsboard.io/docs/pe/user-guide/groups/).
 :::

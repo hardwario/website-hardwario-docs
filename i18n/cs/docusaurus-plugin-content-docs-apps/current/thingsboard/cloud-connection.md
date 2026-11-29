@@ -1,42 +1,42 @@
 ---
 slug: cloud-connection
 title: Připojení zařízení
-description: "Automatické připojení zařízení z HARDWARIO Cloud do HARDWARIO Dashboards: jeden konektor s tagem a ID skupiny a každé otagované zařízení se objeví samo."
-title_meta: "Připojení zařízení z HARDWARIO Cloud (HARDWARIO Dashboards)"
+description: "Automatické připojení zařízení z HARDWARIO Cloud do ThingsBoard: jeden konektor s tagem a ID skupiny a každé otagované zařízení se objeví samo."
+title_meta: "Připojení zařízení z HARDWARIO Cloud (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 import ThingsBoardConnector from '@site/src/components/ThingsBoardConnector';
 
 # Připojení zařízení {#connect-from-hardwario-cloud}
 
-Zařízení z HARDWARIO Cloud dostanete do HARDWARIO Dashboards dvěma způsoby:
+Zařízení z HARDWARIO Cloud dostanete do ThingsBoard dvěma způsoby:
 
 - **[Automatické připojení](#automatic-connection)** (doporučeno, tato stránka): přidáte jeden konektor a každé otagované zařízení se samo vytvoří ve vaší skupině zařízení.
-- **[Ruční připojení](/apps/thingsboard/manual-connection)**: když potřebujete vlastní formát dat nebo vlastní názvy v HARDWARIO Dashboards.
+- **[Ruční připojení](/apps/thingsboard/manual-connection)**: když potřebujete vlastní formát dat nebo vlastní názvy v ThingsBoard.
 
 ---
 
 ## Automatické připojení {#automatic-connection}
 
-Vaše zařízení se **objeví ve vašem účtu HARDWARIO Dashboards sama**, ve skupině zařízení, kterou si zvolíte. Přidáte jeden konektor a otagujete zařízení, která chcete posílat. V HARDWARIO Dashboards už nic dalšího nastavovat nemusíte.
+Vaše zařízení se **objeví ve vašem účtu ThingsBoard sama**, ve skupině zařízení, kterou si zvolíte. Přidáte jeden konektor a otagujete zařízení, která chcete posílat. V ThingsBoard už nic dalšího nastavovat nemusíte.
 
 ```mermaid
 flowchart LR
   Device([Device]) -->|uplink| Cloud[(HARDWARIO Cloud)]
-  Cloud -->|connector + your group ID| TB[(HARDWARIO Dashboards)]
+  Cloud -->|connector + your group ID| TB[(ThingsBoard)]
   TB -->|first message| New[Device created<br/>in your group]
   classDef hero stroke-width:1.5px;
   class Cloud hero;
   class TB hero;
 ```
 
-Potřebujete účet v HARDWARIO Dashboards. Pokud ho ještě nemáte, napište nám na [ask@hardwario.com](mailto:ask@hardwario.com).
+Potřebujete účet v ThingsBoard. Pokud ho ještě nemáte, napište nám na [ask@hardwario.com](mailto:ask@hardwario.com).
 
 ### Krok 1: Najděte svou skupinu zařízení {#step-1-find-your-device-group}
 
-Skupina zařízení říká HARDWARIO Dashboards, kam vaše zařízení patří.
+Skupina zařízení říká ThingsBoard, kam vaše zařízení patří.
 
-1. Přihlaste se do [HARDWARIO Dashboards](https://app.hardwario.cloud), otevřete **Devices** (správci tenantu **Entities → Devices**) a přepněte na záložku **Groups**.
+1. Přihlaste se do [ThingsBoard](https://app.hardwario.cloud), otevřete **Devices** (správci tenantu **Entities → Devices**) a přepněte na záložku **Groups**.
 2. Kliknutím otevřete skupinu, do které chcete zařízení přidávat. Pokud skupiny nepoužíváte, zvolte **All**, nebo si nejdřív [vytvořte novou skupinu](/apps/thingsboard/devices#device-groups).
 3. Klikněte na **ikonu tužky** (Entity group details) vedle názvu skupiny (1) a potom na **Copy entity group Id** (2).
 
@@ -64,13 +64,13 @@ Vložte zkopírované ID níže. Kód se doplní sám.
 
 ### Krok 4: Otagujte zařízení {#step-4-tag-your-devices}
 
-Přidejte tag `thingsboard` každému zařízení, které chcete mít v HARDWARIO Dashboards, viz [Přiřazování tagů](/cloud/tags#assigning-tags), nebo otagujte víc zařízení najednou přes [Hromadné akce](/cloud/bulk-actions#tags).
+Přidejte tag `thingsboard` každému zařízení, které chcete mít v ThingsBoard, viz [Přiřazování tagů](/cloud/tags#assigning-tags), nebo otagujte víc zařízení najednou přes [Hromadné akce](/cloud/bulk-actions#tags).
 
-### Co se stane v HARDWARIO Dashboards {#what-happens-in-thingsboard}
+### Co se stane v ThingsBoard {#what-happens-in-thingsboard}
 
 S **další zprávou** každého otagovaného zařízení se zařízení objeví ve vaší skupině zařízení:
 
-| V HARDWARIO Dashboards | Hodnota |
+| V ThingsBoard | Hodnota |
 |---|---|
 | **Název zařízení** | `chester-<sériové číslo>`, např. `chester-2159012345` |
 | **Label** | sériové číslo |
@@ -82,9 +82,9 @@ Každá další zpráva už jen přidává nová data. Zařízení se hlásí ve
 - **Přejmenování zařízení** v HARDWARIO Cloud změní jen atribut s jeho názvem. Zařízení si ponechá název, label i historii.
 - **Další zařízení později:** stačí je otagovat tagem `thingsboard`.
 - **Jiná skupina:** vložte do konektoru ID nové skupiny. Zařízení se tam přesunou s další zprávou.
-- **Zastavení dat:** odeberte tag `thingsboard`. Zařízení i jeho historie v HARDWARIO Dashboards zůstanou.
-- **Smazání zařízení v HARDWARIO Dashboards** data nezastaví. Dokud má zařízení tag, další zpráva ho přidá znovu, proto nejdřív odeberte tag.
-- **Zařízení, která už v HARDWARIO Dashboards máte:** netagujte je, objevila by se podruhé. Použijte pro ně [ruční připojení](/apps/thingsboard/manual-connection).
+- **Zastavení dat:** odeberte tag `thingsboard`. Zařízení i jeho historie v ThingsBoard zůstanou.
+- **Smazání zařízení v ThingsBoard** data nezastaví. Dokud má zařízení tag, další zpráva ho přidá znovu, proto nejdřív odeberte tag.
+- **Zařízení, která už v ThingsBoard máte:** netagujte je, objevila by se podruhé. Použijte pro ně [ruční připojení](/apps/thingsboard/manual-connection).
 
 ### Řešení potíží {#troubleshooting}
 
@@ -107,5 +107,5 @@ Cokoli dalšího: [ask@hardwario.com](mailto:ask@hardwario.com).
 Ruční připojení má nyní vlastní návod: **[Ruční připojení](/apps/thingsboard/manual-connection)**.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [HTTP device API](https://thingsboard.io/docs/pe/reference/http-api/getting-connected/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [HTTP device API](https://thingsboard.io/docs/pe/reference/http-api/getting-connected/).
 :::

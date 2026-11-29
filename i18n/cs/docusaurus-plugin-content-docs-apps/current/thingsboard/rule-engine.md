@@ -1,18 +1,18 @@
 ---
 slug: rule-engine
 title: Rule Engine
-description: "Co dělá Rule Engine v HARDWARIO Dashboards, co s ním pro vás HARDWARIO postaví (výpočty, alarmy, integrace) a jak o to požádat."
+description: "Co dělá Rule Engine v ThingsBoard, co s ním pro vás HARDWARIO postaví (výpočty, alarmy, integrace) a jak o to požádat."
 ---
 
 # Rule Engine {#rule-engine}
 
-Rule Engine zpracovává každou zprávu, kterou vaše zařízení pošlou do HARDWARIO Dashboards. Pracuje v **rule chainech** (řetězcích pravidel): v diagramech složených z uzlů, kde každý uzel dělá jeden krok, například výpočet, kontrolu limitu, alarm, e-mail nebo volání jiného systému. Data ze zařízení projdou těmito kroky, než se uloží a zobrazí na dashboardech.
+Rule Engine zpracovává každou zprávu, kterou vaše zařízení pošlou do ThingsBoard. Pracuje v **rule chainech** (řetězcích pravidel): v diagramech složených z uzlů, kde každý uzel dělá jeden krok, například výpočet, kontrolu limitu, alarm, e-mail nebo volání jiného systému. Data ze zařízení projdou těmito kroky, než se uloží a zobrazí na dashboardech.
 
 ---
 
 ## Kdo to nastavuje {#who-sets-it-up}
 
-V HARDWARIO Dashboards rule chainy nastavuje a spravuje **HARDWARIO**. Váš účet sekci Řetězy pravidel nemá: rule chainy běží pro celou platformu a chyba v nich by mohla zastavit ukládání dat.
+V naší platformě ThingsBoard rule chainy nastavuje a spravuje **HARDWARIO**. Váš účet sekci Řetězy pravidel nemá: rule chainy běží pro celou platformu a chyba v nich by mohla zastavit ukládání dat.
 
 Vy popíšete, co potřebujete, a my rule chain postavíme, otestujeme a zapojíme.
 
@@ -49,5 +49,5 @@ Některé věci rule chain nepotřebují a nastavíte je přímo ve svém účtu
 - **Uživatelé a přístupy:** viz [Skupiny, role a oprávnění](/apps/thingsboard/users-managing).
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Rule engine](https://thingsboard.io/docs/pe/user-guide/rule-engine/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Rule engine](https://thingsboard.io/docs/pe/user-guide/rule-engine/).
 :::

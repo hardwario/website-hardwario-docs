@@ -1,19 +1,18 @@
 ---
 slug: index
-title: HARDWARIO Dashboards
-description: "HARDWARIO Dashboards turns data from your HARDWARIO devices into live dashboards, charts, shared links and alerts. Start here: what it does, how to sign in and the step-by-step path."
-title_meta: "HARDWARIO Dashboards (ThingsBoard)"
+title: ThingsBoard
+description: "ThingsBoard turns data from your HARDWARIO devices into live dashboards, charts, shared links and alerts. Start here: what it does, how to sign in and the step-by-step path."
 ---
 import Image from '@theme/IdealImage';
 
-# HARDWARIO Dashboards
+# ThingsBoard
 
-**HARDWARIO Dashboards** shows the data from your HARDWARIO devices in live dashboards. You see current values and history in charts, share dashboards with your customers, put them on your website and get alerts when a value crosses a limit.
+**ThingsBoard** shows the data from your HARDWARIO devices in live dashboards. You see current values and history in charts, share dashboards with your customers, put them on your website and get alerts when a value crosses a limit.
 
-HARDWARIO Dashboards is built on the open-source IoT platform [ThingsBoard](https://thingsboard.io/), so you may come across that name in the interface and in the platform's own documentation.
+[ThingsBoard](https://thingsboard.io/) is an open-source IoT platform, and HARDWARIO hosts it for you.
 
 :::info Sign in
-HARDWARIO Dashboards runs at **[app.hardwario.cloud](https://app.hardwario.cloud/)**.
+Our ThingsBoard runs at **[app.hardwario.cloud](https://app.hardwario.cloud/)**.
 
 Don't have an account yet? Write to us at **[ask@hardwario.com](mailto:ask@hardwario.com)**. We'll set it up and help you connect your devices.
 :::
@@ -25,7 +24,7 @@ Don't have an account yet? Write to us at **[ask@hardwario.com](mailto:ask@hardw
 ```mermaid
 flowchart LR
   Device([HARDWARIO device]) -->|data| Cloud[(HARDWARIO Cloud)]
-  Cloud -->|connector| HD[(HARDWARIO Dashboards)]
+  Cloud -->|connector| HD[(ThingsBoard)]
   HD --> Dash[Dashboards & charts]
   HD --> Share[Public link & website]
   HD --> Alert[Notifications]
@@ -35,8 +34,8 @@ flowchart LR
 ```
 
 1. Your devices send data to **HARDWARIO Cloud**.
-2. A **connector** in HARDWARIO Cloud forwards the data to HARDWARIO Dashboards. With the [automatic connection](/apps/thingsboard/cloud-connection#automatic-connection), each device appears in your account by itself.
-3. In HARDWARIO Dashboards, you **show** the data in dashboards, **share** them and **watch** them with notifications.
+2. A **connector** in HARDWARIO Cloud forwards the data to ThingsBoard. With the [automatic connection](/apps/thingsboard/cloud-connection#automatic-connection), each device appears in your account by itself.
+3. In ThingsBoard, you **show** the data in dashboards, **share** them and **watch** them with notifications.
 
 ---
 
@@ -58,7 +57,7 @@ The guides follow the order in which you set things up, from connecting the firs
 
 | # | Guide | What you will do |
 |---|---|---|
-| 01 | **Overview** (this page) | See what HARDWARIO Dashboards can do and how to sign in. |
+| 01 | **Overview** (this page) | See what ThingsBoard can do and how to sign in. |
 | 02 | [Connect devices](/apps/thingsboard/cloud-connection) | Add one connector, and your devices appear by themselves. **Recommended.** |
 | 03 | [Manual connection](/apps/thingsboard/manual-connection) | Use your own data format and names, with an access token. |
 | 04 | [Managing devices](/apps/thingsboard/devices) | Give devices readable labels, sort them into groups and check their data. |
@@ -102,5 +101,5 @@ If you get stuck, or would rather not set it up yourself, write to us at **[ask@
 :::
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [ThingsBoard PE documentation](https://thingsboard.io/docs/pe/).
+More details in the official ThingsBoard documentation: [ThingsBoard PE documentation](https://thingsboard.io/docs/pe/).
 :::

@@ -56,8 +56,8 @@
     "description": "The label for category 'Creating Dashboard' in sidebar 'docs'"
   },
   "sidebar.docs.category.thingsboard": {
-    "message": "HARDWARIO Dashboards",
-    "description": "The label for category 'HARDWARIO Dashboards' in sidebar 'docs'"
+    "message": "ThingsBoard",
+    "description": "The label for category 'ThingsBoard' in sidebar 'docs'"
   },
   "sidebar.docs.category.thingsboard-getting-started": {
     "message": "Začínáme",
@@ -104,8 +104,8 @@
     "description": "The label for category 'Video Tutorials' in sidebar 'docs'"
   },
   "sidebar.docs.category.videos-thingsboard": {
-    "message": "HARDWARIO Dashboards",
-    "description": "The label for category 'HARDWARIO Dashboards' in sidebar 'docs'"
+    "message": "ThingsBoard",
+    "description": "The label for category 'ThingsBoard' in sidebar 'docs'"
   },
   "sidebar.docs.category.ChirpStack v4": {
     "message": "ChirpStack v4",

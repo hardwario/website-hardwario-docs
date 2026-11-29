@@ -1,8 +1,8 @@
 ---
 slug: manual-connection
 title: Manual connection
-description: "Connect a device with your own data format or names to HARDWARIO Dashboards: copy its access token and send its data with a HARDWARIO Cloud connector."
-title_meta: "Manual connection (HARDWARIO Dashboards)"
+description: "Connect a device with your own data format or names to ThingsBoard: copy its access token and send its data with a HARDWARIO Cloud connector."
+title_meta: "Manual connection (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 import EditCodeBlock from './edit-code-block.js';
@@ -10,15 +10,15 @@ import EditCodeBlock from './edit-code-block.js';
 # Manual connection
 
 :::tip Most devices don't need this
-The [automatic connection](/apps/thingsboard/cloud-connection) is simpler: you add one connector and every tagged device appears by itself. Use the manual connection when you need a **custom data format** or **your own names** in HARDWARIO Dashboards, for example your own telemetry keys, a device profile with alarm rules, or a device that already exists there.
+The [automatic connection](/apps/thingsboard/cloud-connection) is simpler: you add one connector and every tagged device appears by itself. Use the manual connection when you need a **custom data format** or **your own names** in ThingsBoard, for example your own telemetry keys, a device profile with alarm rules, or a device that already exists there.
 :::
 
-With the manual connection, each device in HARDWARIO Dashboards has an **access token**. A connector in HARDWARIO Cloud reads the token from a device label and sends the device's data to it.
+With the manual connection, each device in ThingsBoard has an **access token**. A connector in HARDWARIO Cloud reads the token from a device label and sends the device's data to it.
 
 ```mermaid
 flowchart LR
   Device([Device]) -->|uplink| Cloud[(HARDWARIO Cloud)]
-  Cloud -->|connector + access token| HD[(HARDWARIO Dashboards)]
+  Cloud -->|connector + access token| HD[(ThingsBoard)]
   classDef hero stroke-width:1.5px;
   class Cloud hero;
   class HD hero;
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Step 1: Create the device
 
-Skip this step if the device already exists in HARDWARIO Dashboards.
+Skip this step if the device already exists in ThingsBoard.
 
 1. Open **Devices** (**Entities → Devices** for tenant administrators), click **Add device** in the top-right corner and choose **Add new device**.
 
@@ -84,7 +84,7 @@ Open the device in [HARDWARIO Cloud](https://hardwario.cloud/):
 
 ## Step 5: Add the transformation code
 
-HARDWARIO Dashboards expects its own data format. The transformation code converts the device message into it.
+ThingsBoard expects its own data format. The transformation code converts the device message into it.
 
 1. On the connector page, open the **Transformation** tab.
 
@@ -252,11 +252,11 @@ The code covers the common CHESTER measurements and BLE tags. You can edit it ri
 
 ## Step 6: Check the data
 
-On the **Transformation** tab, pick your device in **Select device** (1). On the left (**Input**, 2) you see the last message from the device, on the right (**Output**, 3) the transformed data sent to HARDWARIO Dashboards. If the device is not in the list yet, turn on **Allow devices without connector tags**.
+On the **Transformation** tab, pick your device in **Select device** (1). On the left (**Input**, 2) you see the last message from the device, on the right (**Output**, 3) the transformed data sent to ThingsBoard. If the device is not in the list yet, turn on **Allow devices without connector tags**.
 
 ![Transformation tab with a selected device (1), its input message (2) and the transformed output (3)](images/thingsboard-cloud-7.webp)
 
-With the next message of the device, open it in HARDWARIO Dashboards and switch to **Latest telemetry**. The values should appear and update with each new message.
+With the next message of the device, open it in ThingsBoard and switch to **Latest telemetry**. The values should appear and update with each new message.
 
 ![Latest telemetry tab of a device with its keys and values](images/devices-latest-telemetry.webp)
 
@@ -275,5 +275,5 @@ Anything else: [ask@hardwario.com](mailto:ask@hardwario.com).
 - [Your first dashboard](/apps/thingsboard/creating-dashboard): show the data.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [HTTP device API](https://thingsboard.io/docs/pe/reference/http-api/getting-connected/).
+More details in the official ThingsBoard documentation: [HTTP device API](https://thingsboard.io/docs/pe/reference/http-api/getting-connected/).
 :::

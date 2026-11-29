@@ -1,8 +1,8 @@
 ---
 slug: embedding-dashboards
 title: Vkládání dashboardů
-description: "Vložení veřejného dashboardu HARDWARIO Dashboards nebo jednoho grafu na váš web prvkem iframe: čisté HTML, WordPress a Docusaurus (MDX)."
-title_meta: "Vložení dashboardu do webu (HARDWARIO Dashboards)"
+description: "Vložení veřejného dashboardu ThingsBoard nebo jednoho grafu na váš web prvkem iframe: čisté HTML, WordPress a Docusaurus (MDX)."
+title_meta: "Vložení dashboardu do webu (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -144,5 +144,5 @@ Návštěvníci uvidí **výchozí časové okno** dashboardu. Jak ho změnit, p
 :::
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Make dashboard public](https://thingsboard.io/docs/pe/user-guide/dashboards/#make-dashboard-public).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Make dashboard public](https://thingsboard.io/docs/pe/user-guide/dashboards/#make-dashboard-public).
 :::

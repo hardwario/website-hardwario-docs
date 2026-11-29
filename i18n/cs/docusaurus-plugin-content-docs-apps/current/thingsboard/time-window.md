@@ -1,8 +1,8 @@
 ---
 slug: time-window
 title: Časové okno
-description: "Jaké období grafy v HARDWARIO Dashboards ukazují: realtime nebo historie, agregace, výchozí časové okno dashboardu a vlastní časové okno pro jeden widget."
-title_meta: "Časové okno (HARDWARIO Dashboards)"
+description: "Jaké období grafy v ThingsBoard ukazují: realtime nebo historie, agregace, výchozí časové okno dashboardu a vlastní časové okno pro jeden widget."
+title_meta: "Časové okno (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -81,5 +81,5 @@ Tento widget si pak své období ponechá, i když změníte časové okno dashb
 - [Grafy a jejich vzhled](/apps/thingsboard/charts): dolaďte své grafy.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Dashboard time window](https://thingsboard.io/docs/pe/user-guide/dashboards/#dashboard-time-window).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Dashboard time window](https://thingsboard.io/docs/pe/user-guide/dashboards/#dashboard-time-window).
 :::

@@ -1,18 +1,18 @@
 ---
 slug: rule-engine
 title: Rule engine
-description: "What the Rule Engine in HARDWARIO Dashboards does, what HARDWARIO can build with it (calculations, alarms, integrations) and how to request it."
+description: "What the Rule Engine in ThingsBoard does, what HARDWARIO can build with it (calculations, alarms, integrations) and how to request it."
 ---
 
 # Rule engine
 
-The Rule Engine processes every message that your devices send to HARDWARIO Dashboards. It works in **rule chains**: flowcharts made of nodes, where each node does one step, for example a calculation, a check against a limit, an alarm, an e-mail, or a call to another system. The data from your devices passes through these steps before it is saved and shown on your dashboards.
+The Rule Engine processes every message that your devices send to ThingsBoard. It works in **rule chains**: flowcharts made of nodes, where each node does one step, for example a calculation, a check against a limit, an alarm, an e-mail, or a call to another system. The data from your devices passes through these steps before it is saved and shown on your dashboards.
 
 ---
 
 ## Who sets it up
 
-In HARDWARIO Dashboards, rule chains are set up and maintained by **HARDWARIO**. Your account does not have a Rule chains section: rule chains run for the whole platform, and a mistake in them could stop data from being saved.
+In our ThingsBoard, rule chains are set up and maintained by **HARDWARIO**. Your account does not have a Rule chains section: rule chains run for the whole platform, and a mistake in them could stop data from being saved.
 
 You describe what you need, and we build, test and connect the rule chain for you.
 
@@ -49,5 +49,5 @@ Some things do not need a rule chain, and you can do them directly in your accou
 - **Users and access:** see [Groups, roles & permissions](/apps/thingsboard/users-managing).
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Rule engine](https://thingsboard.io/docs/pe/user-guide/rule-engine/).
+More details in the official ThingsBoard documentation: [Rule engine](https://thingsboard.io/docs/pe/user-guide/rule-engine/).
 :::

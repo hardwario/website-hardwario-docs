@@ -1,7 +1,7 @@
 ---
 slug: notifications-manager
 title: Notifications
-description: "Create email or SMS alert rules in the HARDWARIO Dashboards Notification Rules Manager: pick devices and variables, then set a threshold, duration and cooldown."
+description: "Create email or SMS alert rules in the ThingsBoard Notification Rules Manager: pick devices and variables, then set a threshold, duration and cooldown."
 ---
 import Image from '@theme/IdealImage';
 
@@ -102,7 +102,7 @@ Click a key to add it as a tag. Already-added keys are marked with ✓ and canno
 Type any key name directly in the field and press **Enter** or click **+ Add**. This is useful for devices that have not yet sent any telemetry.
 
 :::caution Important
-The variable name must match the telemetry key exactly as sent by the device (case-sensitive). To verify available keys, open the device in HARDWARIO Dashboards → *Latest telemetry* tab (see [Managing devices](/apps/thingsboard/devices#check-the-device-data)).
+The variable name must match the telemetry key exactly as sent by the device (case-sensitive). To verify available keys, open the device in ThingsBoard → *Latest telemetry* tab (see [Managing devices](/apps/thingsboard/devices#check-the-device-data)).
 :::
 
 ### Step 3: Set the condition
@@ -244,7 +244,7 @@ Use the language selector in the top-right corner of the widget. Your choice is 
 The rule is removed from all devices it was saved on. This action is irreversible.
 
 **How do I find out which telemetry keys my device sends?**  
-Open the device detail in HARDWARIO Dashboards (section *Devices*), then click the *Latest Telemetry* tab. All keys and their current values are listed there.
+Open the device detail in ThingsBoard (section *Devices*), then click the *Latest Telemetry* tab. All keys and their current values are listed there.
 
 **Can I set a rule for a sub-customer's device?**  
 Yes. If you manage sub-customers, select the relevant customer using the filter in the top bar. Only that customer's devices will be shown when creating a rule.
@@ -256,5 +256,5 @@ It shows the number and type of recipients for that rule. Hover over the badge t
 You will receive an e-mail or SMS as configured. The notification contains the device name, variable, measured value and the condition that was triggered.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Notification center](https://thingsboard.io/docs/pe/user-guide/notifications/).
+More details in the official ThingsBoard documentation: [Notification center](https://thingsboard.io/docs/pe/user-guide/notifications/).
 :::

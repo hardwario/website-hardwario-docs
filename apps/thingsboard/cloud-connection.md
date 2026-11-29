@@ -1,42 +1,42 @@
 ---
 slug: cloud-connection
 title: Connect devices
-description: "Bring HARDWARIO Cloud devices into HARDWARIO Dashboards automatically: add one tagged connector with your device group ID, and every tagged device appears by itself."
-title_meta: "Connect devices from HARDWARIO Cloud (HARDWARIO Dashboards)"
+description: "Bring HARDWARIO Cloud devices into ThingsBoard automatically: add one tagged connector with your device group ID, and every tagged device appears by itself."
+title_meta: "Connect devices from HARDWARIO Cloud (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 import ThingsBoardConnector from '@site/src/components/ThingsBoardConnector';
 
 # Connect devices {#connect-from-hardwario-cloud}
 
-There are two ways to get your devices from HARDWARIO Cloud into HARDWARIO Dashboards:
+There are two ways to get your devices from HARDWARIO Cloud into ThingsBoard:
 
 - **[Automatic connection](#automatic-connection)** (recommended, this page): you add one connector, and every tagged device creates itself in your device group.
-- **[Manual connection](/apps/thingsboard/manual-connection)**: when you need a custom data format or your own names in HARDWARIO Dashboards.
+- **[Manual connection](/apps/thingsboard/manual-connection)**: when you need a custom data format or your own names in ThingsBoard.
 
 ---
 
 ## Automatic connection {#automatic-connection}
 
-Your devices **appear in your HARDWARIO Dashboards account by themselves**, in the device group you choose. You add one connector and tag the devices you want to send. There is nothing else to set up in HARDWARIO Dashboards.
+Your devices **appear in your ThingsBoard account by themselves**, in the device group you choose. You add one connector and tag the devices you want to send. There is nothing else to set up in ThingsBoard.
 
 ```mermaid
 flowchart LR
   Device([Device]) -->|uplink| Cloud[(HARDWARIO Cloud)]
-  Cloud -->|connector + your group ID| TB[(HARDWARIO Dashboards)]
+  Cloud -->|connector + your group ID| TB[(ThingsBoard)]
   TB -->|first message| New[Device created<br/>in your group]
   classDef hero stroke-width:1.5px;
   class Cloud hero;
   class TB hero;
 ```
 
-You need a HARDWARIO Dashboards account. If you do not have one yet, contact us at [ask@hardwario.com](mailto:ask@hardwario.com).
+You need a ThingsBoard account. If you do not have one yet, contact us at [ask@hardwario.com](mailto:ask@hardwario.com).
 
 ### Step 1: Find your device group
 
-The device group tells HARDWARIO Dashboards where your devices belong.
+The device group tells ThingsBoard where your devices belong.
 
-1. Sign in to [HARDWARIO Dashboards](https://app.hardwario.cloud), open **Devices** (**Entities → Devices** for tenant administrators) and switch to the **Groups** tab.
+1. Sign in to [ThingsBoard](https://app.hardwario.cloud), open **Devices** (**Entities → Devices** for tenant administrators) and switch to the **Groups** tab.
 2. Click the group you want the devices in to open it. Choose **All** if you do not use groups, or [create a new group](/apps/thingsboard/devices#device-groups) first.
 3. Click the **pencil icon** (Entity group details) next to the group name (1), then **Copy entity group Id** (2).
 
@@ -64,13 +64,13 @@ Paste the copied ID below. The code fills itself in.
 
 ### Step 4: Tag your devices
 
-Add the `thingsboard` tag to each device you want in HARDWARIO Dashboards, see [Assigning tags](/cloud/tags#assigning-tags), or tag many devices at once with [Bulk Actions](/cloud/bulk-actions#tags).
+Add the `thingsboard` tag to each device you want in ThingsBoard, see [Assigning tags](/cloud/tags#assigning-tags), or tag many devices at once with [Bulk Actions](/cloud/bulk-actions#tags).
 
-### What happens in HARDWARIO Dashboards {#what-happens-in-thingsboard}
+### What happens in ThingsBoard {#what-happens-in-thingsboard}
 
 With the **next message** of each tagged device, the device appears in your device group:
 
-| In HARDWARIO Dashboards | Value |
+| In ThingsBoard | Value |
 |---|---|
 | **Device name** | `chester-<serial number>`, e.g. `chester-2159012345` |
 | **Label** | the serial number |
@@ -82,9 +82,9 @@ Every next message only adds new data. A device reports at its own interval, so 
 - **Renaming a device** in HARDWARIO Cloud only updates its name attribute. The device keeps its name, label and history.
 - **New devices later:** just tag them with `thingsboard`.
 - **A different group:** put the new group's ID into the connector. Devices move there with their next message.
-- **Stopping the data:** remove the `thingsboard` tag. The device and its history stay in HARDWARIO Dashboards.
-- **Deleting a device in HARDWARIO Dashboards** does not stop the data. While the device is tagged, its next message adds it again, so remove the tag first.
-- **Devices you already have in HARDWARIO Dashboards:** do not tag them, they would appear a second time. Use the [manual connection](/apps/thingsboard/manual-connection) for them.
+- **Stopping the data:** remove the `thingsboard` tag. The device and its history stay in ThingsBoard.
+- **Deleting a device in ThingsBoard** does not stop the data. While the device is tagged, its next message adds it again, so remove the tag first.
+- **Devices you already have in ThingsBoard:** do not tag them, they would appear a second time. Use the [manual connection](/apps/thingsboard/manual-connection) for them.
 
 ### Troubleshooting
 
@@ -107,5 +107,5 @@ Anything else: [ask@hardwario.com](mailto:ask@hardwario.com).
 The manual connection now has its own guide: **[Manual connection](/apps/thingsboard/manual-connection)**.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [HTTP device API](https://thingsboard.io/docs/pe/reference/http-api/getting-connected/).
+More details in the official ThingsBoard documentation: [HTTP device API](https://thingsboard.io/docs/pe/reference/http-api/getting-connected/).
 :::

@@ -146,7 +146,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'HARDWARIO Dashboards',
+          label: 'ThingsBoard',
           key: 'thingsboard',
           link: {
             type: 'doc',
@@ -239,7 +239,7 @@ const sidebars = {
           items: [
             {
               type: 'category',
-              label: 'HARDWARIO Dashboards',
+              label: 'ThingsBoard',
               key: 'videos-thingsboard',
               collapsed: true,
               items: [

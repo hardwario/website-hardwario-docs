@@ -1725,5 +1725,17 @@
   "theme.docs.table.scrollRegion": {
     "message": "Tabulka",
     "description": "The accessible name of a table scroll region"
+  },
+  "theme.editCodeBlock.copy": {
+    "message": "Zkopírovat do schránky",
+    "description": "The copy button of an editable code box"
+  },
+  "theme.editCodeBlock.copied": {
+    "message": "Zkopírováno do schránky.",
+    "description": "Shown after copying an editable code box"
+  },
+  "theme.editCodeBlock.label": {
+    "message": "Upravitelný kód",
+    "description": "The accessible name of an editable code box"
   }
 }

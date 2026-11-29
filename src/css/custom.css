@@ -121,6 +121,13 @@ table {
   outline-offset: 2px;
 }
 
+/* Dark mode: inline code inside a link (running text, tables, the table of contents) drops its chip, so the
+   link colour sits on the page ground (Sky or light Red on the chip was 3.5 to 4.3:1). */
+[data-theme='dark'] a code {
+  background: transparent;
+  border-color: transparent;
+}
+
 /* The search box's keyboard hint (Ctrl K) and placeholder: emphasis-700 reaches 4.5:1 on the
    input (the default emphasis-500 gave 1.5:1). */
 :root {

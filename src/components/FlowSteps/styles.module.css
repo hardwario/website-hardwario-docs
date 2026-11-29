@@ -23,7 +23,7 @@
   --fs-panel: #16161d;
   --fs-node: #252532;
   --fs-hairline: #3a3a48;
-  --fs-role: #f43f5e;
+  --fs-role: #d1d5db; /* the light gray of a kicker on a dark surface (D35); light Red on the node was 4.1:1 */
   --fs-title: #ffffff;
   --fs-detail: #d1d5db;
   --fs-wire: #d1d5db;

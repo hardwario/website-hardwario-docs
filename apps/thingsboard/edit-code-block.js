@@ -1,26 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { useColorMode } from '@docusaurus/theme-common';
+import { translate } from '@docusaurus/Translate';
 
+// An editable code box with a copy button. Its colours follow the site's colour mode (the visitor's
+// choice, light by default), not the operating system's: with prefers-color-scheme it showed a dark
+// box on the light site. The same file lives in apps/thingsboard, apps/chirpstack and
+// apps/chirpstack/chirpstack-configuration; keep the three identical.
 function EditCodeBlock({ initialText }) {
   const [text, setText] = useState(initialText);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
-    const handleModeChange = (e) => {
-      setIsDarkMode(e.matches);
-    };
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    setIsDarkMode(mediaQuery.matches);
-    mediaQuery.addEventListener('change', handleModeChange);
-
-    return () => mediaQuery.removeEventListener('change', handleModeChange);
-  }, []);
+  const { colorMode } = useColorMode();
+  const isDarkMode = colorMode === 'dark';
+  const copyLabel = translate({ id: 'theme.editCodeBlock.copy', message: 'Copy to clipboard', description: 'The copy button of an editable code box' });
+  const copiedMessage = translate({ id: 'theme.editCodeBlock.copied', message: 'Successfully copied to clipboard.', description: 'Shown after copying an editable code box' });
+  const fieldLabel = translate({ id: 'theme.editCodeBlock.label', message: 'Editable code', description: 'The accessible name of an editable code box' });
 
   const handleCopy = () => {
     navigator.clipboard.writeText(text);
-    alert('Successfully copied to clipboard.');
+    alert(copiedMessage);
   };
-  
+
   const containerStyle = {
     position: 'relative',
     backgroundColor: isDarkMode ? '#2d2d2d' : '#f6f7f9',
@@ -62,7 +60,9 @@ function EditCodeBlock({ initialText }) {
     <div style={containerStyle}>
       <button
         onClick={handleCopy}
-        title="Copy to clipboard"
+        type="button"
+        title={copyLabel}
+        aria-label={copyLabel}
         style={buttonStyle}
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -75,6 +75,7 @@ function EditCodeBlock({ initialText }) {
         onChange={(e) => setText(e.target.value)}
         rows="10"
         cols="50"
+        aria-label={fieldLabel}
         style={textareaStyle}
       />
     </div>

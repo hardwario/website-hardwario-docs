@@ -198,7 +198,9 @@ const CloudAndApps = [
     title: 'ThingsBoard',
     subtitle: translate({ id: 'home.thingsboard.subtitle', message: 'Data Visualization Platform' }),
     link: '/apps/thingsboard/index',
-    src: '/img/hardwario-dashboards-icon.svg',
+    src: '/img/thingsboard-icon.svg',
+    srcDark: '/img/thingsboard-icon-dark.svg',
+    icon: true,
     description: translate({
       id: 'home.thingsboard.description',
       message: 'Live dashboards, charts, shared links and alerts for the data from your HARDWARIO devices.',

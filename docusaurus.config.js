@@ -2,8 +2,22 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 
 const { themes: prismThemes } = require('prism-react-renderer');
-const lightCodeTheme = prismThemes.github;
-const darkCodeTheme = prismThemes.dracula;
+// Code colours at WCAG AA (4.5:1 on the block background): the github and dracula themes with
+// each failing token colour darkened (light) or lightened (dark) along its own hue.
+const withColours = (theme, map) => ({
+  ...theme,
+  styles: theme.styles.map((s) => (map[s.style.color] ? { ...s, style: { ...s.style, color: map[s.style.color] } } : s)),
+});
+const lightCodeTheme = withColours(prismThemes.github, {
+  '#999988': '#717161', // comment, 2.7 → 4.7
+  '#e3116c': '#da1067', // string, 4.3 → 4.6
+  '#36acaa': '#277b7a', // number, constant, property, 2.6 → 4.7
+  '#00a4db': '#0078a0', // atrule, attr-name, 2.7 → 4.7
+  '#d73a49': '#d42d3d', // function, 4.3 → 4.7
+});
+const darkCodeTheme = withColours(prismThemes.dracula, {
+  'rgb(98, 114, 164)': '#8692b9', // comment, 3.0 → 4.6
+});
 const absoluteDocsLinks = require('./src/remark/absolute-docs-links');
 // Every YouTube embed becomes a click-to-play poster (no Google request before
 // the click); see the file.

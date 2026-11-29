@@ -105,7 +105,8 @@
 
 .hint {
   font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-600);
+  /* emphasis-700: 5.7:1 on White (emphasis-600 was 3.1:1 at this small size). */
+  color: var(--ifm-color-emphasis-700);
   text-align: center;
 }
 

@@ -37,11 +37,11 @@
   },
   "link.item.label.Solutions": {
     "message": "Řešení",
-    "description": "The label of footer link with label=Solutions linking to https://www.hardwario.com/solutions/"
+    "description": "The label of footer link with label=Solutions linking to https://www.hardwario.com/applications/"
   },
   "link.item.label.Customers": {
     "message": "Zákazníci",
-    "description": "The label of footer link with label=Customers linking to https://www.hardwario.com/customers/"
+    "description": "The label of footer link with label=Customers linking to https://www.hardwario.com/cases/"
   },
   "link.item.label.Resources": {
     "message": "Materiály ke stažení",

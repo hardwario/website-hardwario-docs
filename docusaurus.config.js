@@ -501,8 +501,8 @@ const config = {
             title: 'Navigation',
             items: [
               { label: 'Products', href: 'https://www.hardwario.com/products/' },
-              { label: 'Solutions', href: 'https://www.hardwario.com/solutions/' },
-              { label: 'Customers', href: 'https://www.hardwario.com/customers/' },
+              { label: 'Solutions', href: 'https://www.hardwario.com/applications/' },
+              { label: 'Customers', href: 'https://www.hardwario.com/cases/' },
               { label: 'Resources', href: 'https://www.hardwario.com/resources/' },
               { label: 'HARDWARIO Store', href: 'https://www.hardwario.store/' },
             ],
@@ -561,7 +561,19 @@ module.exports = () => {
       footer: {
         ...footer,
         copyright: COPYRIGHT[locale],
-        links: footer.links.map((column) => (column.title === 'Legal' ? { ...column, items: legalLinks(locale) } : column)),
+        links: footer.links.map((column) => {
+          if (column.title === 'Legal') return { ...column, items: legalLinks(locale) };
+          // The Navigation and Company columns in the visitor's language: www serves Czech under /cs/ (every page
+          // linked here has a Czech version), the store under /cz/.
+          if ((column.title === 'Navigation' || column.title === 'Company') && locale === 'cs') {
+            const czech = (href) =>
+              href
+                .replace(/^https:\/\/www\.hardwario\.com\//, 'https://www.hardwario.com/cs/')
+                .replace(/^https:\/\/www\.hardwario\.store\/$/, 'https://www.hardwario.store/cz/');
+            return { ...column, items: column.items.map((item) => ({ ...item, href: czech(item.href) })) };
+          }
+          return column;
+        }),
       },
     },
   };

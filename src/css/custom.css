@@ -104,6 +104,29 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
+/* Markdown tables sit in a focusable scroll region (src/components/ScrollTable): the wrapper
+   scrolls a wide table instead of the table itself, and shows a focus ring on keyboard focus. */
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--ifm-spacing-vertical);
+}
+
+.table-scroll > table {
+  overflow: visible;
+  margin-bottom: 0;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* The search box's keyboard hint (Ctrl K) and placeholder: emphasis-700 reaches 4.5:1 on the
+   input (the default emphasis-500 gave 1.5:1). */
+:root {
+  --ifm-navbar-search-input-placeholder-color: var(--ifm-color-emphasis-700);
+}
+
 /* A highlighted code line: a light Blue tint in light mode (the old Ink bar made
    the light code theme's dark text unreadable), Ink in dark mode. */
 .docusaurus-highlight-code-line {

@@ -1,8 +1,8 @@
 ---
 slug: time-window
 title: Time window
-description: "Choose which period the charts in HARDWARIO Dashboards show: realtime or history, aggregation, a default time window saved with the dashboard and a separate time window for one widget."
-title_meta: "Time window (HARDWARIO Dashboards)"
+description: "Choose which period the charts in ThingsBoard show: realtime or history, aggregation, a default time window saved with the dashboard and a separate time window for one widget."
+title_meta: "Time window (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -81,5 +81,5 @@ This widget then keeps its own period when you change the time window of the das
 - [Charts & styling](/apps/thingsboard/charts): fine-tune your charts.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Dashboard time window](https://thingsboard.io/docs/pe/user-guide/dashboards/#dashboard-time-window).
+More details in the official ThingsBoard documentation: [Dashboard time window](https://thingsboard.io/docs/pe/user-guide/dashboards/#dashboard-time-window).
 :::

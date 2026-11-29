@@ -1,7 +1,7 @@
 ---
 slug: notifications-manager
 title: Notifikace
-description: "Upozornění e-mailem nebo SMS ve Správci pravidel notifikací v HARDWARIO Dashboards: výběr zařízení a proměnných, limit a nastavení Duration a Cooldown."
+description: "Upozornění e-mailem nebo SMS ve Správci pravidel notifikací v ThingsBoard: výběr zařízení a proměnných, limit a nastavení Duration a Cooldown."
 ---
 import Image from '@theme/IdealImage';
 
@@ -102,7 +102,7 @@ Kliknutím na klíč ho přidáte jako štítek. Už přidané klíče jsou ozna
 Napište název klíče přímo do pole a stiskněte **Enter** nebo klikněte na **+ Add**. To se hodí u zařízení, která ještě žádnou telemetrii neposlala.
 
 :::caution Důležité
-Název proměnné musí přesně odpovídat telemetrickému klíči, jak ho zařízení posílá (rozlišují se velká a malá písmena). Dostupné klíče najdete v HARDWARIO Dashboards v detailu zařízení na záložce *Latest telemetry* (viz [Správa zařízení](/apps/thingsboard/devices#check-the-device-data)).
+Název proměnné musí přesně odpovídat telemetrickému klíči, jak ho zařízení posílá (rozlišují se velká a malá písmena). Dostupné klíče najdete v ThingsBoard v detailu zařízení na záložce *Latest telemetry* (viz [Správa zařízení](/apps/thingsboard/devices#check-the-device-data)).
 :::
 
 ### Krok 3: Nastavte podmínku {#step-3-set-the-condition}
@@ -244,7 +244,7 @@ Použijte přepínač jazyka v pravém horním rohu widgetu. Volba se ukládá k
 Pravidlo se odstraní ze všech zařízení, kde bylo uložené. Tuto akci nelze vzít zpět.
 
 **Jak zjistím, které telemetrické klíče zařízení posílá?**  
-Otevřete v HARDWARIO Dashboards detail zařízení (sekce *Devices*) a klikněte na záložku *Latest Telemetry*. Jsou tam vypsané všechny klíče i jejich aktuální hodnoty.
+Otevřete v ThingsBoard detail zařízení (sekce *Devices*) a klikněte na záložku *Latest Telemetry*. Jsou tam vypsané všechny klíče i jejich aktuální hodnoty.
 
 **Mohu nastavit pravidlo pro zařízení podřízeného zákazníka?**  
 Ano. Pokud spravujete podřízené zákazníky, zvolte příslušného zákazníka filtrem v horní liště. Při vytváření pravidla se pak zobrazí jen zařízení tohoto zákazníka.
@@ -256,5 +256,5 @@ Ukazuje počet a typ příjemců daného pravidla. Najetím myší na odznak zob
 Dostanete e-mail nebo SMS podle nastavení. Notifikace obsahuje název zařízení, proměnnou, naměřenou hodnotu a podmínku, která byla splněna.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Notification center](https://thingsboard.io/docs/pe/user-guide/notifications/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Notification center](https://thingsboard.io/docs/pe/user-guide/notifications/).
 :::

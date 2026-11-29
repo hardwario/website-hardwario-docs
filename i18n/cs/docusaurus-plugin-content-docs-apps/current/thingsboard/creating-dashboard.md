@@ -1,8 +1,8 @@
 ---
 slug: creating-dashboard
 title: První dashboard
-description: "Vytvořte dashboard v HARDWARIO Dashboards, přidejte widget Value card s živou hodnotou, upravte jeho velikost a dashboard uložte."
-title_meta: "První dashboard (HARDWARIO Dashboards)"
+description: "Vytvořte dashboard v ThingsBoard, přidejte widget Value card s živou hodnotou, upravte jeho velikost a dashboard uložte."
+title_meta: "První dashboard (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -96,5 +96,5 @@ Hotový dashboard může kombinovat karty s hodnotami, grafy, mapu a tabulku:
 - [Veřejný odkaz](/apps/thingsboard/public-link): nasdílejte dashboard.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Dashboards](https://thingsboard.io/docs/pe/user-guide/dashboards/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Dashboards](https://thingsboard.io/docs/pe/user-guide/dashboards/).
 :::

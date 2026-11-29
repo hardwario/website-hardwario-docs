@@ -2,7 +2,7 @@
 slug: email-reports
 unlisted: true
 title: Reports
-description: "Set up scheduled PDF reports in HARDWARIO Dashboards: design a report template, write the email notification template and schedule delivery to recipients."
+description: "Set up scheduled PDF reports in ThingsBoard: design a report template, write the email notification template and schedule delivery to recipients."
 ---
 import Image from '@theme/IdealImage';
 
@@ -68,5 +68,5 @@ Now we need to combine the previous steps and tell the system when and to whom t
 **Done.** The system will now automatically generate the PDF based on your design every month, attach it to the prepared email and send it to the specified recipients.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Reporting](https://thingsboard.io/docs/pe/user-guide/reporting/getting-started/).
+More details in the official ThingsBoard documentation: [Reporting](https://thingsboard.io/docs/pe/user-guide/reporting/getting-started/).
 :::

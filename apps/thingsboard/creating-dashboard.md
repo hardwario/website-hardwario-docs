@@ -1,8 +1,8 @@
 ---
 slug: creating-dashboard
 title: Your first dashboard
-description: "Create a dashboard in HARDWARIO Dashboards, add a Value card with a live value, resize it and save the dashboard."
-title_meta: "Your first dashboard (HARDWARIO Dashboards)"
+description: "Create a dashboard in ThingsBoard, add a Value card with a live value, resize it and save the dashboard."
+title_meta: "Your first dashboard (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -96,5 +96,5 @@ A finished dashboard can combine value cards, charts, a map and a table:
 - [Public link](/apps/thingsboard/public-link): share the dashboard.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Dashboards](https://thingsboard.io/docs/pe/user-guide/dashboards/).
+More details in the official ThingsBoard documentation: [Dashboards](https://thingsboard.io/docs/pe/user-guide/dashboards/).
 :::

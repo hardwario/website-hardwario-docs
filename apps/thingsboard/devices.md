@@ -1,8 +1,8 @@
 ---
 slug: devices
 title: Managing devices
-description: "Give your devices readable labels, check their latest data, sort them into groups and delete them safely in HARDWARIO Dashboards."
-title_meta: "Managing devices (HARDWARIO Dashboards)"
+description: "Give your devices readable labels, check their latest data, sort them into groups and delete them safely in ThingsBoard."
+title_meta: "Managing devices (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -101,5 +101,5 @@ With the automatic connection, devices create themselves, so you rarely need to 
 - [Groups, roles & permissions](/apps/thingsboard/users-managing): decide which users see which device groups.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Devices](https://thingsboard.io/docs/pe/user-guide/devices/) · [Entity groups](https://thingsboard.io/docs/pe/user-guide/groups/).
+More details in the official ThingsBoard documentation: [Devices](https://thingsboard.io/docs/pe/user-guide/devices/) · [Entity groups](https://thingsboard.io/docs/pe/user-guide/groups/).
 :::

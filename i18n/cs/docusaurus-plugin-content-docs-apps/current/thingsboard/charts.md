@@ -1,8 +1,8 @@
 ---
 slug: charts
 title: Grafy a jejich vzhled
-description: "Přidejte do HARDWARIO Dashboards graf Time series chart: více hodnot v jednom grafu, druhou osu Y, pevný rozsah osy, limitní čáru, legendu a nadpis grafu."
-title_meta: "Grafy a jejich vzhled (HARDWARIO Dashboards)"
+description: "Přidejte do ThingsBoard graf Time series chart: více hodnot v jednom grafu, druhou osu Y, pevný rozsah osy, limitní čáru, legendu a nadpis grafu."
+title_meta: "Grafy a jejich vzhled (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -106,5 +106,5 @@ Nejčastěji je problém v období: nový dashboard ukazuje jen **poslední hodi
 - [Veřejný odkaz](/apps/thingsboard/public-link): nasdílejte dashboard.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Time series chart](https://thingsboard.io/docs/pe/reference/widgets/charts/time-series-chart/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Time series chart](https://thingsboard.io/docs/pe/reference/widgets/charts/time-series-chart/).
 :::

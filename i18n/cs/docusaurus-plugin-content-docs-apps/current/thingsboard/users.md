@@ -1,15 +1,15 @@
 ---
 slug: users
 title: Přidávání uživatelů
-description: "Nové uživatelské účty v HARDWARIO Dashboards: přiřazení zákazníka a uživatelské skupiny, aktivační odkaz e-mailem nebo ručně a změna vlastního hesla v účtu."
-title_meta: "Přidávání uživatelů (HARDWARIO Dashboards)"
+description: "Nové uživatelské účty v ThingsBoard: přiřazení zákazníka a uživatelské skupiny, aktivační odkaz e-mailem nebo ručně a změna vlastního hesla v účtu."
+title_meta: "Přidávání uživatelů (ThingsBoard)"
 ---
 
 import Image from '@theme/IdealImage';
 
 # Přidávání uživatelů {#adding-users}
 
-V tomto návodu se naučíte, jak v HARDWARIO Dashboards vytvářet nové uživatelské účty, posílat aktivační odkazy a spravovat přihlašovací údaje.
+V tomto návodu se naučíte, jak v ThingsBoard vytvářet nové uživatelské účty, posílat aktivační odkazy a spravovat přihlašovací údaje.
 
 :::tip Nejdřív skupiny
 Co uživatel uvidí, určuje jeho uživatelská skupina. Skupinu a její role proto nastavte jako první, viz [Skupiny, role a oprávnění](/apps/thingsboard/users-managing). Čtyři role máte v účtu už připravené. Jinak nový uživatel uvidí buď všechno, nebo nic.
@@ -78,5 +78,5 @@ Pokud jste dostali **dočasné heslo e-mailem**, zadejte ho do pole pro současn
 ![Záložka Security v účtu s poli Change Password pro současné a nové heslo vedle požadavků na heslo](../../../../../apps/thingsboard/images/password-change-2.webp)
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Users](https://thingsboard.io/docs/pe/user-guide/users/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Users](https://thingsboard.io/docs/pe/user-guide/users/).
 :::

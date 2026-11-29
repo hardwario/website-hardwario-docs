@@ -1,14 +1,14 @@
 ---
 slug: assets
 title: Assety
-description: "Assety v HARDWARIO Dashboards pro budovy, podlaží nebo zóny: vytvoření assetu, propojení se zařízeními přes relace a sdílení s podřízenými zákazníky."
+description: "Assety v ThingsBoard pro budovy, podlaží nebo zóny: vytvoření assetu, propojení se zařízeními přes relace a sdílení s podřízenými zákazníky."
 ---
 
 import Image from '@theme/IdealImage';
 
 # Assety {#assets}
 
-Assety jsou v HARDWARIO Dashboards logické kontejnery, které představují skutečné objekty (budovy, podlaží, zóny nebo vybavení). Na rozdíl od zařízení, která představují fyzický hardware odesílající data, slouží assety k uspořádání celé struktury projektu a určují, jak se data a přístupová práva rozdělují mezi zákazníky.
+Assety jsou v ThingsBoard logické kontejnery, které představují skutečné objekty (budovy, podlaží, zóny nebo vybavení). Na rozdíl od zařízení, která představují fyzický hardware odesílající data, slouží assety k uspořádání celé struktury projektu a určují, jak se data a přístupová práva rozdělují mezi zákazníky.
 
 ---
 
@@ -26,7 +26,7 @@ Assety jsou v HARDWARIO Dashboards logické kontejnery, které představují sku
 
 ### Krok 1: Přihlaste se {#step-1-log-in}
 
-Přihlaste se do HARDWARIO Dashboards jako *Customer Administrator*.
+Přihlaste se do ThingsBoard jako *Customer Administrator*.
 
 ### Krok 2: Přejděte na Assets {#step-2-navigate-to-assets}
 
@@ -79,5 +79,5 @@ Díky této struktuře můžete pro všechny zákazníky vytvořit **jediný uni
 - **Nadřazený zákazník nebo tenant admin**, který má přístup ke všemu, vidí ve stejném dashboardu celý strom všech zákazníků a všech assetů, což se hodí pro celkový přehled a údržbu.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Assets](https://thingsboard.io/docs/pe/user-guide/assets/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Assets](https://thingsboard.io/docs/pe/user-guide/assets/).
 :::

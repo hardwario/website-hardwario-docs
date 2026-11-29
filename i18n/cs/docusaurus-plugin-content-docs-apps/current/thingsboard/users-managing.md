@@ -1,8 +1,8 @@
 ---
 slug: users-managing
 title: Skupiny, role a oprávnění
-description: "Kdo uvidí která zařízení a dashboardy v HARDWARIO Dashboards: čtyři připravené role, uživatelské skupiny a sdílené skupiny zařízení a dashboardů."
-title_meta: "Skupiny, role a oprávnění (HARDWARIO Dashboards)"
+description: "Kdo uvidí která zařízení a dashboardy v ThingsBoard: čtyři připravené role, uživatelské skupiny a sdílené skupiny zařízení a dashboardů."
+title_meta: "Skupiny, role a oprávnění (ThingsBoard)"
 ---
 
 import Image from '@theme/IdealImage';
@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 # Skupiny, role a oprávnění {#groups-roles--permissions}
 
-V HARDWARIO Dashboards přesně určíte, **co každý uživatel vidí a co smí dělat**. Někteří kolegové vidí všechna vaše zařízení, jiní jen jednu pobočku a administrátor může spravovat všechno.
+V ThingsBoard přesně určíte, **co každý uživatel vidí a co smí dělat**. Někteří kolegové vidí všechna vaše zařízení, jiní jen jednu pobočku a administrátor může spravovat všechno.
 
 ## Jak to funguje {#how-it-works}
 
@@ -49,7 +49,7 @@ Ve vašem účtu jsou připravené čtyři role, žádnou nemusíte vytvářet. 
 - Role typu **Group** platí jen pro skupinu, kterou zvolíte při přidání role do uživatelské skupiny. Použijte ji, když má uživatel vidět jen některá zařízení.
 
 :::tip
-Nové účty HARDWARIO Dashboards dostanou tyto čtyři role automaticky.
+Nové účty v naší platformě ThingsBoard dostanou tyto čtyři role automaticky.
 :::
 
 ---
@@ -176,5 +176,5 @@ Uživatelé, kteří mají jen roli typu Group, si nemohou změnit heslo. Do jej
 - [Přidání uživatelů](/apps/thingsboard/users): založte uživatele ve skupině, kterou jste právě nastavili, a pozvěte ho.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Roles](https://thingsboard.io/docs/pe/user-guide/roles/) · [Entity groups](https://thingsboard.io/docs/pe/user-guide/groups/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Roles](https://thingsboard.io/docs/pe/user-guide/roles/) · [Entity groups](https://thingsboard.io/docs/pe/user-guide/groups/).
 :::

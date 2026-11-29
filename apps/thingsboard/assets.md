@@ -1,14 +1,14 @@
 ---
 slug: assets
 title: Assets
-description: "Create assets in HARDWARIO Dashboards for buildings, floors or zones, link devices to them through relations and share them with sub-customers."
+description: "Create assets in ThingsBoard for buildings, floors or zones, link devices to them through relations and share them with sub-customers."
 ---
 
 import Image from '@theme/IdealImage';
 
 # Assets
 
-Assets are logical containers that represent real-world objects (buildings, floors, zones or equipment) in HARDWARIO Dashboards. Unlike devices (which represent physical hardware sending data), assets are used to organize your project's overall structure and define how data and access rights are distributed across your customers.
+Assets are logical containers that represent real-world objects (buildings, floors, zones or equipment) in ThingsBoard. Unlike devices (which represent physical hardware sending data), assets are used to organize your project's overall structure and define how data and access rights are distributed across your customers.
 
 ---
 
@@ -26,7 +26,7 @@ Assets are logical containers that represent real-world objects (buildings, floo
 
 ### Step 1: Log in
 
-Log in to HARDWARIO Dashboards as a *Customer Administrator*.
+Log in to ThingsBoard as a *Customer Administrator*.
 
 ### Step 2: Navigate to assets
 
@@ -69,7 +69,7 @@ You can "insert" various devices into Assets using relations. For example, an As
 
 ### Sharing with customers
 
-If you have a sub-customer (Customer), you can share an entire Asset with them. HARDWARIO Dashboards then automatically ensures that the users under that customer can see this Asset and everything connected to it.
+If you have a sub-customer (Customer), you can share an entire Asset with them. ThingsBoard then automatically ensures that the users under that customer can see this Asset and everything connected to it.
 
 ### Dynamic dashboard views
 
@@ -79,5 +79,5 @@ Thanks to this structure, you can create **one universal dashboard** for all you
 - **Parent Customer / Tenant Admin**, who has access to everything, sees the complete tree of all customers and all assets in the same dashboard, which is ideal for a global overview and maintenance.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Assets](https://thingsboard.io/docs/pe/user-guide/assets/).
+More details in the official ThingsBoard documentation: [Assets](https://thingsboard.io/docs/pe/user-guide/assets/).
 :::

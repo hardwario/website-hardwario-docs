@@ -2,7 +2,7 @@
 slug: email-notification
 unlisted: true
 title: E-mailové notifikace
-description: "Vlastní Rule Chain v HARDWARIO Dashboards, která e-mailem hlásí překročení limitů teploty a vlhkosti s labelem zařízení a časem CET a omezuje opakované e-maily."
+description: "Vlastní Rule Chain v ThingsBoard, která e-mailem hlásí překročení limitů teploty a vlhkosti s labelem zařízení a časem CET a omezuje opakované e-maily."
 ---
 import Image from '@theme/IdealImage';
 
@@ -20,7 +20,7 @@ Takto bude výsledná notifikační Rule Chain vypadat:
 ---
 
 ## Předpoklady {#prerequisites}
-Váš tenant v HARDWARIO Dashboards musí mít nastavený odchozí server SMTP. Přejděte na **Settings** -> **Outgoing Mail** a zadejte přihlašovací údaje k SMTP. Tlačítkem „Send Test Mail“ ověříte, že nastavení funguje.
+Váš tenant v ThingsBoard musí mít nastavený odchozí server SMTP. Přejděte na **Settings** -> **Outgoing Mail** a zadejte přihlašovací údaje k SMTP. Tlačítkem „Send Test Mail“ ověříte, že nastavení funguje.
 
 ---
 
@@ -252,5 +252,5 @@ Nakonec akčním uzlem uložte nový timestamp jako serverový atribut, aby se d
 * **Spojení:** Spojte uzel „Prepare Timestamp“ s tímto uzlem linkou **Success**.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Send email node](https://thingsboard.io/docs/pe/reference/rule-engine/nodes/external/send-email/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Send email node](https://thingsboard.io/docs/pe/reference/rule-engine/nodes/external/send-email/).
 :::

@@ -1,8 +1,8 @@
 ---
 slug: charts
 title: Charts & styling
-description: "Add a Time series chart in HARDWARIO Dashboards: more values in one chart, a second Y axis, a fixed axis range, a limit line, the legend and the chart title."
-title_meta: "Charts & styling (HARDWARIO Dashboards)"
+description: "Add a Time series chart in ThingsBoard: more values in one chart, a second Y axis, a fixed axis range, a limit line, the legend and the chart title."
+title_meta: "Charts & styling (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -106,5 +106,5 @@ Usually the period is the problem: a new dashboard shows only the **last hour**.
 - [Public link](/apps/thingsboard/public-link): share the dashboard.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Time series chart](https://thingsboard.io/docs/pe/reference/widgets/charts/time-series-chart/).
+More details in the official ThingsBoard documentation: [Time series chart](https://thingsboard.io/docs/pe/reference/widgets/charts/time-series-chart/).
 :::

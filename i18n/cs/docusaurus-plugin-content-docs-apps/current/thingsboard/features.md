@@ -1,8 +1,8 @@
 ---
 slug: features
 title: Pokročilé
-description: "Pokročilé funkce HARDWARIO Dashboards: assety, Rule Engine a integrace."
-title_meta: "Pokročilé (HARDWARIO Dashboards)"
+description: "Pokročilé funkce platformy ThingsBoard: assety, Rule Engine a integrace."
+title_meta: "Pokročilé (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -18,7 +18,7 @@ Některé z těchto funkcí vyžadují technické nastavení. Pokud ho nechcete 
 
 ## [Assety](/apps/thingsboard/assets) {#assets}
 
-Assety jsou v HARDWARIO Dashboards logické kontejnery, které představují skutečné objekty (budovy, podlaží, zóny nebo vybavení). Na rozdíl od zařízení, která představují fyzický hardware, z assetů sestavíte strukturovanou hierarchii, která výrazně usnadní řízení přístupu, abstrakci dashboardů i škálování.
+Assety jsou v ThingsBoard logické kontejnery, které představují skutečné objekty (budovy, podlaží, zóny nebo vybavení). Na rozdíl od zařízení, která představují fyzický hardware, z assetů sestavíte strukturovanou hierarchii, která výrazně usnadní řízení přístupu, abstrakci dashboardů i škálování.
 
 **Assety použijte, když potřebujete:**
 - Vytvořit víceúrovňové hierarchie (například region → město → budova → podlaží)
@@ -69,8 +69,8 @@ Všechny možnosti a postup najdete na stránce [Rule Engine](/apps/thingsboard/
 
 ## [Integrace](/apps/thingsboard/integrations) {#integrations}
 
-Propojte HARDWARIO Dashboards s dalšími systémy, například se síťovým serverem LoRaWAN [ChirpStack](/apps/thingsboard/chirpstack-integration).
+Propojte ThingsBoard s dalšími systémy, například se síťovým serverem LoRaWAN [ChirpStack](/apps/thingsboard/chirpstack-integration).
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [ThingsBoard PE documentation](https://thingsboard.io/docs/pe/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [ThingsBoard PE documentation](https://thingsboard.io/docs/pe/).
 :::

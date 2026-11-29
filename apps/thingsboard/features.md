@@ -1,8 +1,8 @@
 ---
 slug: features
 title: Advanced
-description: "Advanced features of HARDWARIO Dashboards: assets, the Rule Engine and integrations."
-title_meta: "Advanced (HARDWARIO Dashboards)"
+description: "Advanced features of ThingsBoard: assets, the Rule Engine and integrations."
+title_meta: "Advanced (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -18,7 +18,7 @@ Some of these features need technical setup. If you'd rather not do it yourself,
 
 ## [Assets](/apps/thingsboard/assets)
 
-Assets are logical containers that represent real-world objects (buildings, floors, zones or equipment) in HARDWARIO Dashboards. Unlike devices (which represent physical hardware), assets let you build a structured hierarchy that makes access control, dashboard abstraction, and scaling significantly easier.
+Assets are logical containers that represent real-world objects (buildings, floors, zones or equipment) in ThingsBoard. Unlike devices (which represent physical hardware), assets let you build a structured hierarchy that makes access control, dashboard abstraction, and scaling significantly easier.
 
 **Use assets when you need to:**
 - Create multi-level hierarchies (e.g. Region → City → Building → Floor)
@@ -69,8 +69,8 @@ See [Rule Engine](/apps/thingsboard/rule-engine) for all options and how it work
 
 ## [Integrations](/apps/thingsboard/integrations)
 
-Connect HARDWARIO Dashboards to other systems, for example a [ChirpStack](/apps/thingsboard/chirpstack-integration) LoRaWAN network server.
+Connect ThingsBoard to other systems, for example a [ChirpStack](/apps/thingsboard/chirpstack-integration) LoRaWAN network server.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [ThingsBoard PE documentation](https://thingsboard.io/docs/pe/).
+More details in the official ThingsBoard documentation: [ThingsBoard PE documentation](https://thingsboard.io/docs/pe/).
 :::

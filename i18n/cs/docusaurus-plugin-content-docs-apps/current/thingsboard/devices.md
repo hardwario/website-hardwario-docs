@@ -1,8 +1,8 @@
 ---
 slug: devices
 title: Správa zařízení
-description: "Dejte zařízením srozumitelné labely, zkontrolujte jejich poslední data, roztřiďte je do skupin a bezpečně je smažte v HARDWARIO Dashboards."
-title_meta: "Správa zařízení (HARDWARIO Dashboards)"
+description: "Dejte zařízením srozumitelné labely, zkontrolujte jejich poslední data, roztřiďte je do skupin a bezpečně je smažte v ThingsBoard."
+title_meta: "Správa zařízení (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -101,5 +101,5 @@ Při automatickém připojení se zařízení vytvářejí sama, takže ručně 
 - [Skupiny, role a oprávnění](/apps/thingsboard/users-managing): určete, kteří uživatelé uvidí které skupiny zařízení.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Devices](https://thingsboard.io/docs/pe/user-guide/devices/) · [Entity groups](https://thingsboard.io/docs/pe/user-guide/groups/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Devices](https://thingsboard.io/docs/pe/user-guide/devices/) · [Entity groups](https://thingsboard.io/docs/pe/user-guide/groups/).
 :::

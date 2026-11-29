@@ -1,15 +1,15 @@
 ---
 slug: users
 title: Adding users
-description: "Create user accounts in HARDWARIO Dashboards, assign their customer and user group, send or display activation links, and change your own password under Account."
-title_meta: "Adding users (HARDWARIO Dashboards)"
+description: "Create user accounts in ThingsBoard, assign their customer and user group, send or display activation links, and change your own password under Account."
+title_meta: "Adding users (ThingsBoard)"
 ---
 
 import Image from '@theme/IdealImage';
 
 # Adding users
 
-In this guide, you will learn how to create new user accounts, send activation links, and manage login credentials in HARDWARIO Dashboards.
+In this guide, you will learn how to create new user accounts, send activation links, and manage login credentials in ThingsBoard.
 
 :::tip First the groups
 The user group decides what the user will see. Set up the group and its roles first, see [Groups, roles & permissions](/apps/thingsboard/users-managing). Your account already has four ready-made roles for this. Otherwise a new user sees either everything or nothing.
@@ -78,5 +78,5 @@ If you received a **temporary password via email**, please enter it in the curre
 ![Account Security tab with Change Password fields for current and new passwords, next to the password requirements](images/password-change-2.webp)
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Users](https://thingsboard.io/docs/pe/user-guide/users/).
+More details in the official ThingsBoard documentation: [Users](https://thingsboard.io/docs/pe/user-guide/users/).
 :::

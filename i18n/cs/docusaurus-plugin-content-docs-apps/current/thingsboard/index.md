@@ -1,19 +1,18 @@
 ---
 slug: index
-title: HARDWARIO Dashboards
-description: "HARDWARIO Dashboards promění data ze zařízení HARDWARIO v živé dashboardy, grafy, sdílené odkazy a upozornění. Co umí, přihlášení a návody krok za krokem."
-title_meta: "HARDWARIO Dashboards (ThingsBoard)"
+title: ThingsBoard
+description: "ThingsBoard promění data ze zařízení HARDWARIO v živé dashboardy, grafy, sdílené odkazy a upozornění. Co umí, přihlášení a návody krok za krokem."
 ---
 import Image from '@theme/IdealImage';
 
-# HARDWARIO Dashboards {#hardwario-dashboards}
+# ThingsBoard {#thingsboard}
 
-**HARDWARIO Dashboards** zobrazuje data z vašich zařízení HARDWARIO v živých dashboardech. Vidíte aktuální hodnoty i historii v grafech, dashboardy sdílíte se svými zákazníky, vložíte je na svůj web a dostanete upozornění, když hodnota překročí limit.
+**ThingsBoard** zobrazuje data z vašich zařízení HARDWARIO v živých dashboardech. Vidíte aktuální hodnoty i historii v grafech, dashboardy sdílíte se svými zákazníky, vložíte je na svůj web a dostanete upozornění, když hodnota překročí limit.
 
-HARDWARIO Dashboards je postavený na open-source IoT platformě [ThingsBoard](https://thingsboard.io/), proto se s tímto názvem můžete setkat v rozhraní i v dokumentaci samotné platformy.
+[ThingsBoard](https://thingsboard.io/) je open-source IoT platforma a HARDWARIO ji pro vás provozuje.
 
 :::info Přihlášení
-HARDWARIO Dashboards běží na adrese **[app.hardwario.cloud](https://app.hardwario.cloud/)**.
+Naše platforma ThingsBoard běží na adrese **[app.hardwario.cloud](https://app.hardwario.cloud/)**.
 
 Ještě nemáte účet? Napište nám na **[ask@hardwario.com](mailto:ask@hardwario.com)**. Účet vám založíme a pomůžeme s připojením zařízení.
 :::
@@ -25,7 +24,7 @@ Ještě nemáte účet? Napište nám na **[ask@hardwario.com](mailto:ask@hardwa
 ```mermaid
 flowchart LR
   Device([HARDWARIO device]) -->|data| Cloud[(HARDWARIO Cloud)]
-  Cloud -->|connector| HD[(HARDWARIO Dashboards)]
+  Cloud -->|connector| HD[(ThingsBoard)]
   HD --> Dash[Dashboards & charts]
   HD --> Share[Public link & website]
   HD --> Alert[Notifications]
@@ -35,8 +34,8 @@ flowchart LR
 ```
 
 1. Vaše zařízení posílají data do **HARDWARIO Cloud**.
-2. **Konektor** v HARDWARIO Cloud data předává do HARDWARIO Dashboards. S [automatickým připojením](/apps/thingsboard/cloud-connection#automatic-connection) se každé zařízení ve vašem účtu objeví samo.
-3. V HARDWARIO Dashboards data **zobrazíte** v dashboardech, **sdílíte** je a **hlídáte** pomocí notifikací.
+2. **Konektor** v HARDWARIO Cloud data předává do ThingsBoard. S [automatickým připojením](/apps/thingsboard/cloud-connection#automatic-connection) se každé zařízení ve vašem účtu objeví samo.
+3. V ThingsBoard data **zobrazíte** v dashboardech, **sdílíte** je a **hlídáte** pomocí notifikací.
 
 ---
 
@@ -58,7 +57,7 @@ Návody jdou v pořadí, v jakém vše nastavujete: od připojení prvního zař
 
 | # | Návod | Co uděláte |
 |---|---|---|
-| 01 | **Přehled** (tato stránka) | Zjistíte, co HARDWARIO Dashboards umí a jak se přihlásit. |
+| 01 | **Přehled** (tato stránka) | Zjistíte, co ThingsBoard umí a jak se přihlásit. |
 | 02 | [Připojení zařízení](/apps/thingsboard/cloud-connection) | Přidáte jeden konektor a zařízení se objeví sama. **Doporučeno.** |
 | 03 | [Ruční připojení](/apps/thingsboard/manual-connection) | Vlastní formát dat a názvy, pomocí access tokenu. |
 | 04 | [Správa zařízení](/apps/thingsboard/devices) | Dáte zařízením srozumitelné názvy, roztřídíte je do skupin a zkontrolujete jejich data. |
@@ -102,5 +101,5 @@ Pokud si nevíte rady nebo to nechcete nastavovat sami, napište nám na **[ask@
 :::
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [ThingsBoard PE documentation](https://thingsboard.io/docs/pe/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [ThingsBoard PE documentation](https://thingsboard.io/docs/pe/).
 :::

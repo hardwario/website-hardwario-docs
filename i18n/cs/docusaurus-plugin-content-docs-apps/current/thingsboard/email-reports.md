@@ -2,7 +2,7 @@
 slug: email-reports
 unlisted: true
 title: Reporty
-description: "Automatické reporty v PDF v HARDWARIO Dashboards: šablona reportu, šablona e-mailové notifikace a plánovač, který report pravidelně rozesílá příjemcům."
+description: "Automatické reporty v PDF v ThingsBoard: šablona reportu, šablona e-mailové notifikace a plánovač, který report pravidelně rozesílá příjemcům."
 ---
 import Image from '@theme/IdealImage';
 
@@ -68,5 +68,5 @@ Teď předchozí kroky propojíme a určíme, kdy a komu se má report posílat.
 **Hotovo.** Systém teď bude každý měsíc automaticky vytvářet PDF podle vašeho návrhu, přikládat ho k připravenému e-mailu a odesílat určeným příjemcům.
 
 :::info Dokumentace ThingsBoard
-HARDWARIO Dashboards jsou postavené na platformě ThingsBoard. Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Reporting](https://thingsboard.io/docs/pe/user-guide/reporting/getting-started/).
+Podrobnosti najdete v oficiální dokumentaci ThingsBoard (anglicky): [Reporting](https://thingsboard.io/docs/pe/user-guide/reporting/getting-started/).
 :::

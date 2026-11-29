@@ -2,7 +2,7 @@
 slug: email-notification
 unlisted: true
 title: Email notifications
-description: "Build a rule chain in HARDWARIO Dashboards that emails temperature and humidity threshold alerts with the device label and CET time, and throttles repeated emails."
+description: "Build a rule chain in ThingsBoard that emails temperature and humidity threshold alerts with the device label and CET time, and throttles repeated emails."
 ---
 import Image from '@theme/IdealImage';
 
@@ -20,7 +20,7 @@ Here is what the final notification Rule Chain will look like:
 ---
 
 ## Prerequisites
-Before you begin, ensure that your HARDWARIO Dashboards tenant has an outgoing SMTP server configured. Go to **Settings** -> **Outgoing Mail** and configure your SMTP credentials. You can use the "Send Test Mail" button to verify it works.
+Before you begin, ensure that your ThingsBoard tenant has an outgoing SMTP server configured. Go to **Settings** -> **Outgoing Mail** and configure your SMTP credentials. You can use the "Send Test Mail" button to verify it works.
 
 ---
 
@@ -252,5 +252,5 @@ Finally, use an action node to save the new timestamp as a server attribute so i
 * **Connection:** Connect the "Prepare Timestamp" node to this node using the **Success** link.
 
 :::info ThingsBoard documentation
-HARDWARIO Dashboards is built on ThingsBoard. More details in the official ThingsBoard documentation: [Send email node](https://thingsboard.io/docs/pe/reference/rule-engine/nodes/external/send-email/).
+More details in the official ThingsBoard documentation: [Send email node](https://thingsboard.io/docs/pe/reference/rule-engine/nodes/external/send-email/).
 :::

@@ -195,7 +195,7 @@ const CloudAndApps = [
     }),
   },
   {
-    title: 'HARDWARIO Dashboards',
+    title: 'ThingsBoard',
     subtitle: translate({ id: 'home.thingsboard.subtitle', message: 'Data Visualization Platform' }),
     link: '/apps/thingsboard/index',
     src: '/img/hardwario-dashboards-icon.svg',

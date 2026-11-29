@@ -1,6 +1,7 @@
 ---
 slug: device-info
 title: Informace o zařízení
+title_meta: "Informace o zařízení STICKER (HARDWARIO Manager)"
 description: "Přes NFC přečtete firmware, dobu provozu, baterii, aktivní alarmy, stavové příznaky a stav rádia zařízení STICKER."
 ---
 

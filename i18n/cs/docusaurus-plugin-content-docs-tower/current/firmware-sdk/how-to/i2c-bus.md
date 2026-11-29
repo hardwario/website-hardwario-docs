@@ -1,6 +1,7 @@
 ---
 slug: how-to-i2c-bus
 title: "Jak na: Sběrnice I²C"
+title_meta: "Jak na: Sběrnice I²C (TOWER)"
 ---
 import Image from '@theme/IdealImage';
 

@@ -1,6 +1,7 @@
 ---
 slug: how-to-i2c-bus
 title: "How to: I²C bus"
+title_meta: "How to: I²C bus (TOWER)"
 ---
 import Image from '@theme/IdealImage';
 

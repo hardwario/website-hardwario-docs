@@ -1,6 +1,7 @@
 ---
 slug: device-info
 title: Device info
+title_meta: "Device info (HARDWARIO Manager for STICKER)"
 description: "Read the STICKER firmware, uptime, battery, active alarms, health flags and radio state over NFC in HARDWARIO Manager."
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: Konfigurace
+title_meta: "Konfigurace downlinkem (HARDWARIO Cloud)"
 description: "Konfigurace zařízení CHESTER z HARDWARIO Cloud downlinkem config: příkazy app config v textu nebo JSON platí od příštího uplinku, bez config save."
 ---
 import Tabs from '@theme/Tabs';

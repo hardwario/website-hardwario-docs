@@ -37,7 +37,7 @@ AT&W
 
 …nebo ekvivalentně ze shellu Zephyr spusťte `config save` (uloží celou konfiguraci a restartuje zařízení). Hodnoty zapsané přes `<module> config` uloží kterýkoli z obou příkazů. Samotný restart (`kernel reboot cold`) je neuloží.
 
-## `app` – příkazy pro celou aplikaci {#app---application-wide-commands}
+## `app`: příkazy pro celou aplikaci {#app---application-wide-commands}
 
 | Příkaz | Popis |
 | :--- | :--- |
@@ -47,7 +47,7 @@ AT&W
 
 Konfigurovatelné klíče viz [**Konfigurace → `app`**](../configuration.md#global-app-settings).
 
-## `inputs` – digitální vstupy {#inputs---digital-inputs}
+## `inputs`: digitální vstupy {#inputs---digital-inputs}
 
 | Příkaz | Popis |
 | :--- | :--- |
@@ -57,7 +57,7 @@ Konfigurovatelné klíče viz [**Konfigurace → `app`**](../configuration.md#gl
 
 Konfigurovatelné klíče viz [**Konfigurace → Digitální vstupy**](../configuration.md#digital-inputs).
 
-## `therm` – teploměry DS18B20 (1-Wire) {#therm---ds18b20-thermometers-1-wire}
+## `therm`: teploměry DS18B20 (1-Wire) {#therm---ds18b20-thermometers-1-wire}
 
 | Příkaz | Popis |
 | :--- | :--- |
@@ -71,7 +71,7 @@ Konfigurovatelné klíče viz [**Konfigurace → Digitální vstupy**](../config
 
 Postup krok za krokem popisuje stránka [**Externí teplotní senzory**](../external-sensors/temperature.md).
 
-## `alarm` – teplotní alarmy {#alarm---temperature-alarms}
+## `alarm`: teplotní alarmy {#alarm---temperature-alarms}
 
 | Příkaz | Popis |
 | :--- | :--- |
@@ -81,7 +81,7 @@ Postup krok za krokem popisuje stránka [**Externí teplotní senzory**](../exte
 
 Konfigurovatelné klíče viz [**Konfigurace → Alarmy**](../configuration.md#alarms).
 
-#### Příklad – alarm při vysoké teplotě na slotu 1 {#example---set-up-a-high-temperature-alarm-on-slot-1}
+#### Příklad: alarm při vysoké teplotě na slotu 1 {#example---set-up-a-high-temperature-alarm-on-slot-1}
 
 ```text
 alarm config 1-enabled true
@@ -93,7 +93,7 @@ AT&W
 
 Alarm se aktivuje při teplotě **≥ 30 °C** a deaktivuje při **≤ 25 °C** (30 − 5).
 
-## `modbus` – klient RS-485 Modbus RTU {#modbus---rs-485-modbus-rtu-client}
+## `modbus`: klient RS-485 Modbus RTU {#modbus---rs-485-modbus-rtu-client}
 
 | Příkaz | Popis |
 | :--- | :--- |
@@ -103,7 +103,7 @@ Alarm se aktivuje při teplotě **≥ 30 °C** a deaktivuje při **≤ 25 °C** 
 
 Linka má pevně nastavenou rychlost **19 200 baud, 8E1** (režim RTU), časový limit odpovědi je **500 ms**.
 
-#### Příklad – načtení 4 vstupních registrů od adresy 0 ze zařízení 1 {#example---read-4-input-registers-starting-at-address-0-from-slave-1}
+#### Příklad: načtení 4 vstupních registrů od adresy 0 ze zařízení 1 {#example---read-4-input-registers-starting-at-address-0-from-slave-1}
 
 ```text
 modbus enable
@@ -111,7 +111,7 @@ modbus read 1 0 4
 modbus disable
 ```
 
-## `led` – stavové LED {#led---status-leds}
+## `led`: stavové LED {#led---status-leds}
 
 GLIDER má na desce tři signalizační LED: červenou (**r**), zelenou (**g**) a žlutou (**y**).
 

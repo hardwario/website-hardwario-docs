@@ -19,7 +19,7 @@ Tato stránka popisuje důležité chování firmwaru zařízení STICKER: jak z
 
 ## Uchování dat {#data-retention}
 
-### Žebříček resetů – identita zachovaná podle úrovně {#the-reset-ladder--identity-preserved-by-tier}
+### Žebříček resetů: identita zachovaná podle úrovně {#the-reset-ladder--identity-preserved-by-tier}
 
 Reset ani aktualizace firmwaru nesmí nasazenému zařízení smazat zprovoznění nad rámec úrovně, kterou výslovně zvolíte. Resety zařízení STICKER tvoří **žebříček podle závažnosti**; každá úroveň zachovává jen část toho, co zachovává úroveň nad ní:
 

@@ -353,7 +353,7 @@ Kterákoli hodnota může být `null`, pokud se čtení příslušného senzoru 
 
 ## Seznam změn {#changelog}
 
-### v1.0.0 – 2026-02-11 {#v100--2026-02-11}
+### v1.0.0: 2026-02-11 {#v100--2026-02-11}
 
 - **Přidáno**: První vydání aplikace: detekce pohybu dvěma senzory PIR na modulu CHESTER-S3
 - **Přidáno**: Sledování směru pohybu: rozlišuje průchod zleva doprava (`motion_right`) a zprava doleva (`motion_left`)

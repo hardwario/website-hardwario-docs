@@ -173,15 +173,15 @@ LED lze ovládat přímo z vývojářské konzole příkazy `ats led`, což se h
 
 ## Přehled {#overview}
 
-#### STICKER Clime - krabička, základní deska a držák baterií {#sticker-clime---enclosure-mainboard-and-battery-holder}
+#### STICKER Clime: krabička, základní deska a držák baterií {#sticker-clime---enclosure-mainboard-and-battery-holder}
 
 ![STICKER Clime](../../../../sticker/images/sticker-clime-overview.png)
 
-#### STICKER Input - krabička, základní deska a držák baterií {#sticker-input---enclosure-mainboard-and-battery-holder}
+#### STICKER Input: krabička, základní deska a držák baterií {#sticker-input---enclosure-mainboard-and-battery-holder}
 
 ![STICKER Input](../../../../sticker/images/sticker-input-overview.png)
 
-#### STICKER Motion - krabička, základní deska a držák baterií {#sticker-motion---enclosure-mainboard-and-battery-holder}
+#### STICKER Motion: krabička, základní deska a držák baterií {#sticker-motion---enclosure-mainboard-and-battery-holder}
 
 ![STICKER Motion](../../../../sticker/images/sticker-motion-overview.png)
 

@@ -102,7 +102,7 @@ Pro testovací účely můžete použít [**online generátory klíčů**](https
 
 :::
 
-## OTAA – Over-the-Air Activation {#otaa---over-the-air-activation}
+## OTAA: Over-the-Air Activation {#otaa---over-the-air-activation}
 
 OTAA znamená, že relační klíče (ty s **S** v názvu) se generují v síti LoRa během operace **JOIN**. Klíče se pak automaticky přenesou do modulu LoRa.
 
@@ -158,7 +158,7 @@ Pozor: odpověď **OK** na příkaz **JOIN** ještě neznamená, že se připoje
 
 :::
 
-## ABP – Activation by Personalization {#abp---activation-by-personalization}
+## ABP: Activation by Personalization {#abp---activation-by-personalization}
 
 **ABP** znamená, že relační klíče nastavujete ručně. `AT$MODE` musí být **nastaveno na 0 (ABP)**, což je výchozí nastavení po resetu napájení modulu LoRa.
 

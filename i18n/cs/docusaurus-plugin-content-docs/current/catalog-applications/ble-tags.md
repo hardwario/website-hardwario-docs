@@ -154,7 +154,7 @@ Konfigurace je chráněná PIN kódem.
 PIN můžete později změnit v nastavení zařízení. 
 :::
 
-#### Aplikace Teltonika EYE – přehled zařízení {#teltonika-eye-app--device-overview}
+#### Aplikace Teltonika EYE: přehled zařízení {#teltonika-eye-app--device-overview}
 
 <div class="container">
   <div class="row">
@@ -172,7 +172,7 @@ PIN můžete později změnit v nastavení zařízení.
 Pro senzory Teltonika EYE používané se subsystémem BLE Tag zařízení CHESTER doporučujeme následující konfiguraci, se kterou senzory komunikují optimálně a úsporně.
 Data se s ní přenášejí stabilně, senzor vysílá dost často na to, aby ho zařízení spolehlivě našlo, a spotřeba energie zůstává vyvážená.
 
-#### Aplikace Teltonika EYE – konfigurace zařízení {#teltonika-eye-app--device-configuration}
+#### Aplikace Teltonika EYE: konfigurace zařízení {#teltonika-eye-app--device-configuration}
 
 <div class="container">
   <div class="row">

@@ -76,7 +76,7 @@ Klíč CBOR: `9`.
 | :--- | :--- | :--- |
 | `events` | TSO list | Události aktivace / deaktivace alarmů nasbírané od posledního úspěšného uplinku. Buffer se po odeslání vymaže. |
 
-#### `events` – formát Time-Series Object (TSO) {#events---time-series-object-tso-format}
+#### `events`: formát Time-Series Object (TSO) {#events---time-series-object-tso-format}
 
 Hodnota `events` je **plochý seznam** v tomto pořadí:
 
@@ -118,7 +118,7 @@ Klíč CBOR: `11`.
 | `counter_falling` | uint64 | Celkový počet sestupných hran od startu. |
 | `events` | TSO list | Časová osa hran (plní se pouze tehdy, je-li kanál v režimu **event**). Po každém odeslání se vymaže. |
 
-#### `events` – formát TSO {#events---tso-format}
+#### `events`: formát TSO {#events---tso-format}
 
 ```text
 [timestamp_abs, offset_1, active_1, offset_2, active_2, …]

@@ -6,7 +6,7 @@ description: "Videonávod k vytvoření nového zařízení v ThingsBoard, vypln
 
 import Image from '@theme/IdealImage';
 
-# ThingsBoard – jak vytvořit nové zařízení {#thingsboard--how-to-create-a-new-device}
+# ThingsBoard: jak vytvořit nové zařízení {#thingsboard--how-to-create-a-new-device}
 
 ## Přehled návodu {#tutorial-overview}
 

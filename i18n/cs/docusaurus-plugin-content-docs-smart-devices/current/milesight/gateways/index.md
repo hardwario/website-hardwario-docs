@@ -1,6 +1,6 @@
 ---
 slug: index
-title: Milesight – Brány
+title: "Milesight: Brány"
 description: "Brány LoRaWAN od Milesight otestované v HARDWARIO, s odkazy na podklady a přehledem podporovaných síťových serverů."
 ---
 

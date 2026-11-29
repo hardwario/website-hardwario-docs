@@ -6,7 +6,7 @@ description: "Videonávod k propojení HARDWARIO Cloud s platformou ThingsBoard:
 
 import Image from '@theme/IdealImage';
 
-# ThingsBoard – jak se připojit k HARDWARIO Cloud {#thingsboard--how-to-connect-to-the-hardwario-cloud}
+# ThingsBoard: jak se připojit k HARDWARIO Cloud {#thingsboard--how-to-connect-to-the-hardwario-cloud}
 
 ## Přehled návodu {#tutorial-overview}
 

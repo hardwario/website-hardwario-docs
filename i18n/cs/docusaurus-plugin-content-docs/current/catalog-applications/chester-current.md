@@ -603,14 +603,14 @@ Pro zařízení **CHESTER Current** máme v **HARDWARIO** kalibrační sadu z n�
 
 ## Seznam změn {#changelog}
 
-### v3.5.1 – 2025-12-08 {#v351--2025-12-08}
+### v3.5.1: 2025-12-08 {#v351--2025-12-08}
 
 - **Přidáno**: Příkazy shellu pro kalibraci jednotlivých kanálů v reálném čase: interaktivní nastavení nulového bodu a rozsahu
 - **Přidáno**: Downlink watchdog: detekuje ztrátu komunikace s cloudem
 - **Vylepšeno**: Spolehlivost a kódování LoRaWAN
 - **Opraveno**: Kontrola kalibračního rozsahu
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Přidáno**: Nové varianty: **CHESTER Current Z** (se záložním modulem CHESTER-Z1) a **CHESTER Current 1W** (s externími teplotními senzory DS18B20 na sběrnici 1-Wire)
 - **Přidáno**: Podpora LoRaWAN: jediný binární soubor firmwaru pro LTE i LoRaWAN; režim se volí příkazem `app config mode lte` / `app config mode lrw`

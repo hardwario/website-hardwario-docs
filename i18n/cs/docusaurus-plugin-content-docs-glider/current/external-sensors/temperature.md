@@ -36,7 +36,7 @@ Standardní kabelové sondy DS18B20 od HARDWARIO mají tři vodiče:
 Oba porty sdílejí uvnitř zařízení GLIDER stejnou logickou sběrnici 1-Wire. Osm logických „slotů“, které firmware spravuje, nezávisí na tom, do kterého fyzického portu sondu zapojíte. Sondy se ke slotům přiřazují podle kódu ROM, ne podle portu.
 :::
 
-## Krok 1 – Zapojení sond {#step-1---wire-the-probes}
+## Krok 1: Zapojení sond {#step-1---wire-the-probes}
 
 1. Před zapojováním zařízení GLIDER **vypněte**.
 2. Odizolujte tři vodiče každého kabelu DS18B20 a připojte je k `W1` nebo `W2` podle tabulky výše.
@@ -44,7 +44,7 @@ Oba porty sdílejí uvnitř zařízení GLIDER stejnou logickou sběrnici 1-Wire
 
 Sondy můžete mezi `W1` a `W2` libovolně rozdělit, protože oba porty obsluhují stejnou sběrnici. Osm slotů je čistě softwarových a každý se váže na **sériové číslo ROM** jednoho senzoru DS18B20.
 
-## Krok 2 – Prohledání sběrnice {#step-2---scan-the-bus}
+## Krok 2: Prohledání sběrnice {#step-2---scan-the-bus}
 
 Po zapnutí nechte firmware vyhledat připojené senzory.
 
@@ -92,7 +92,7 @@ Pokud chcete zároveň **smazat** sloty, jejichž kódy ROM už na sběrnici nej
 therm scan --clear-missing
 ```
 
-## Krok 3 – Čtení teploty {#step-3---read-a-temperature}
+## Krok 3: Čtení teploty {#step-3---read-a-temperature}
 
 Teplotu senzoru přiřazeného ke slotu přečtete příkazem:
 
@@ -115,7 +115,7 @@ Slot 2: 24.62 °C
 
 Teplota se udává ve **°C s rozlišením 0,01 °C**. Neúspěšné čtení (odpojená sonda, chyba CRC, …) vrátí `NaN` a do payloadu pro cloud se odešle jako `null`.
 
-## Krok 4 – Kontrola stavu slotů {#step-4---inspect-slot-state}
+## Krok 4: Kontrola stavu slotů {#step-4---inspect-slot-state}
 
 ```text
 therm state

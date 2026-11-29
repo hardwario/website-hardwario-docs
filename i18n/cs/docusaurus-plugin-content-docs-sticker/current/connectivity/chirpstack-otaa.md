@@ -1,11 +1,11 @@
 ---
 slug: chirpstack-otaa
-title: ChirpStack v4 – OTAA
+title: "ChirpStack v4: OTAA"
 description: "Registrace zařízení STICKER v ChirpStack v4 přes OTAA: DevEUI, JoinEUI a AppKey, profil zařízení a aplikace, přidání dekodéru a kontrola uplinků."
 ---
 import Image from '@theme/IdealImage';
 
-# ChirpStack v4 – OTAA {#chirpstack-v4--otaa}
+# ChirpStack v4: OTAA {#chirpstack-v4--otaa}
 
 Tato stránka popisuje, jak **HARDWARIO STICKER** zaregistrovat jako koncové zařízení LoRaWAN v **ChirpStack v4** pomocí **OTAA (bezdrátová aktivace)**, včetně doporučeného nastavení profilu zařízení a přidání dekodéru payloadu.
 

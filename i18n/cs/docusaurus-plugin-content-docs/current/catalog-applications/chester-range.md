@@ -267,7 +267,7 @@ Zařízení **CHESTER Range** kóduje zprávy pro LoRaWAN ve formátu CBOR. Dek�
 
 ## Seznam změn {#changelog}
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Přidáno**: Podpora LoRaWAN: jediný binární soubor firmwaru pro LTE i LoRaWAN; režim se volí příkazem `app config mode lte` / `app config mode lrw`
 - **Přidáno**: Nová varianta: **CHESTER Range Z** s podporou záložního modulu CHESTER-Z1

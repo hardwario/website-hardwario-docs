@@ -378,11 +378,11 @@ Jak tuto funkci zapnout a nastavit, popisuje stránka [**Bluetooth tagy**](ble-t
 
 ## Seznam změn {#changelog}
 
-### v3.5.5 – 2026-06-22 {#v355--2026-06-22}
+### v3.5.5: 2026-06-22 {#v355--2026-06-22}
 
 - **Přidáno**: Detekce modulu CHESTER-X3 ve slotu B za běhu
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Přidáno**: Nová varianta: **CHESTER Scale Z** s podporou záložního modulu CHESTER-Z1
 - **Přidáno**: Integrace subsystému BLE tagů: bezdrátové měření teploty a vlhkosti tagy Teltonika EYE Sensor

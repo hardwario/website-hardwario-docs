@@ -73,7 +73,7 @@ Zařízení občas vysílá nevyžádané zprávy, například po startu:
 | `AT&W` | akce | Uloží konfiguraci do flash paměti a restartuje zařízení. |
 | `AT&F` | akce | Vrátí celou konfiguraci na tovární nastavení a restartuje zařízení. |
 
-#### Příklad – změna intervalu odesílání {#example---change-the-send-interval}
+#### Příklad: změna intervalu odesílání {#example---change-the-send-interval}
 
 ```text
 AT$CONFIG="app","interval-send",60

@@ -16,7 +16,7 @@ sdílené relaci**.
 
 ---
 
-## Naskenování QR kódu zařízení – běžný postup {#scan-the-device-qr--the-usual-path}
+## Naskenování QR kódu zařízení: běžný postup {#scan-the-device-qr--the-usual-path}
 
 QR kód na štítku zařízení CHESTER zařízení identifikuje **a** aplikace podle něj
 dohledá jeho passkey pro Bluetooth, takže při párování nemusíte nic psát.

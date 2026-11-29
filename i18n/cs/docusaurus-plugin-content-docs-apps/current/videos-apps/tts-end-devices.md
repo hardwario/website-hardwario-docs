@@ -6,7 +6,7 @@ title_meta: "The Things Stack: koncová zařízení (video)"
 
 import Image from '@theme/IdealImage';
 
-# The Things Stack – jak přidat koncová zařízení do sítě LoRaWAN {#the-things-stack--how-to-add-end-devices-to-a-lorawan-network}
+# The Things Stack: jak přidat koncová zařízení do sítě LoRaWAN {#the-things-stack--how-to-add-end-devices-to-a-lorawan-network}
 
 ## Přehled návodu {#tutorial-overview}
 

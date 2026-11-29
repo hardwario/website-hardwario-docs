@@ -77,7 +77,7 @@ Oba kanály mají stejné klíče s předponou `1-` (CH1) nebo `2-` (CH2):
 | `<n>-counter-edge` | enum | `rising` / `falling` / `both` | `both` | Které hrany zvyšují čítač (použije se jen v režimu `counter`). |
 | `<n>-event-type` | enum | `activation` / `deactivation` / `both` | `both` | Které přechody vytvářejí události (použije se jen v režimu `event`). |
 
-#### Příklad – čítání impulzů na CH1 {#example---count-pulses-on-ch1}
+#### Příklad: čítání impulzů na CH1 {#example---count-pulses-on-ch1}
 
 ```text
 inputs config 1-mode counter
@@ -119,7 +119,7 @@ Každé pravidlo má stejné čtyři klíče s předponou `<n>-` (1-32):
 | `<n>-threshold` | float (°C) | −55–125 | **50** | Prahová hodnota aktivace. |
 | `<n>-hysteresis` | float (°C) | 0–50 | **5** | O kolik musí teplota klesnout pod prahovou hodnotu, aby se pravidlo deaktivovalo. |
 
-#### Příklad – alarm na slotu 1 při překročení 30 °C {#example---alarm-on-slot-1-if-it-exceeds-30-c}
+#### Příklad: alarm na slotu 1 při překročení 30 °C {#example---alarm-on-slot-1-if-it-exceeds-30-c}
 
 ```text
 alarm config 1-enabled true

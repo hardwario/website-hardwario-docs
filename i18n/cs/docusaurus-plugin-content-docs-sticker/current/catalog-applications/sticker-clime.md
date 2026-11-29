@@ -64,14 +64,14 @@ Clime měří hodnoty prostředí, ne diskrétní vstupy, takže obvykle nemá n
 
 ## Seznam změn {#changelog}
 
-### 2026-10-19 – v2.0.0 {#2026-10-19--v200}
+### 2026-10-19: v2.0.0 {#2026-10-19--v200}
 
 - Parametr `cap-sht` vypíná vestavěný senzor teploty a vlhkosti stejně jako ostatní senzory
 - Vlastní teplota barometru je nový kanál (`temperature-baro`)
 - Teplotu, vlhkost, tlak, osvětlenost i teplotu barometru lze použít v pravidlech alarmů a ukládat do historie (`history-channels`)
 - U prahových pravidel je `dwell` nově pásmo hystereze v jednotkách daného kanálu, ne v sekundách
 
-### 2025-11-23 – v1.0.0 {#2025-11-23--v100}
+### 2025-11-23: v1.0.0 {#2025-11-23--v100}
 
 - První vydání: měření teploty, vlhkosti, osvětlenosti a tlaku přes LoRaWAN
 

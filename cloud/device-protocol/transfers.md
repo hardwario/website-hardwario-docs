@@ -131,7 +131,7 @@ sequenceDiagram
   participant Cloud
   Device->>Cloud: n [FLxx] + data
   Cloud-->>Device: n+1 [xxAx]
-  Note over Device,Cloud: The next packet from the device carries n+2
+  Note over Device,Cloud:wrap: The next packet from the device carries n+2
 ```
 
 ### Scenario B: Multi-fragment uplink, no downlink
@@ -213,7 +213,7 @@ sequenceDiagram
   Device->>Cloud: n+2 [xxAP]
   Cloud-->>Device: n+3 [FLxx] + data (second downlink)
   Device->>Cloud: n+4 [xxAx]
-  Note over Device,Cloud: No response, both downlinks are delivered
+  Note over Device,Cloud:wrap: No response, both downlinks are delivered
 ```
 
 The session start in [**Message Types**](messages.md#session-start) is a real example of scenario C.

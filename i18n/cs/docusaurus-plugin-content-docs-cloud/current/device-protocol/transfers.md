@@ -131,7 +131,7 @@ sequenceDiagram
   participant Cloud
   Device->>Cloud: n [FLxx] + data
   Cloud-->>Device: n+1 [xxAx]
-  Note over Device,Cloud: The next packet from the device carries n+2
+  Note over Device,Cloud:wrap: The next packet from the device carries n+2
 ```
 
 ### Scénář B: uplink z více fragmentů, žádný downlink {#scenario-b-multi-fragment-uplink-no-downlink}
@@ -213,7 +213,7 @@ sequenceDiagram
   Device->>Cloud: n+2 [xxAP]
   Cloud-->>Device: n+3 [FLxx] + data (second downlink)
   Device->>Cloud: n+4 [xxAx]
-  Note over Device,Cloud: No response, both downlinks are delivered
+  Note over Device,Cloud:wrap: No response, both downlinks are delivered
 ```
 
 Zahájení relace na stránce [**Typy zpráv**](messages.md#session-start) je skutečným příkladem scénáře C.

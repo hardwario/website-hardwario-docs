@@ -11,3 +11,23 @@
   stroke: url(#hw-key-frame) !important;
   stroke-width: 1.5px !important;
 }
+
+/* A part HARDWARIO does not make (third party): a dashed Gray frame and Gray text, `class X ext`
+   (HBG.261028.01 chapter 06; company/docs templates/mermaid.json `hw-ext`). */
+.container :global(.node.ext) :is(rect, polygon, path, circle, ellipse) {
+  stroke: #6b6a6a !important;
+  stroke-dasharray: 4 3;
+}
+.container :global(.node.ext) :is(text, tspan, .nodeLabel, p, span) {
+  fill: #6b6a6a !important;
+  color: #6b6a6a !important;
+}
+/* Edge labels: Gray and Bold, as in the guidelines' block diagrams (kept at the page's diagram size). */
+.container :global(.edgeLabel) :is(text, tspan, .edgeLabel, p, span) {
+  fill: #6b6a6a !important;
+  color: #6b6a6a !important;
+  font-weight: 700;
+}
+:global(html[data-theme='dark']) .container :global(.node.ext) :is(rect, polygon, path, circle, ellipse) { stroke: #d1d5db !important; }
+:global(html[data-theme='dark']) .container :global(.node.ext) :is(text, tspan, .nodeLabel, p, span),
+:global(html[data-theme='dark']) .container :global(.edgeLabel) :is(text, tspan, .edgeLabel, p, span) { fill: #d1d5db !important; color: #d1d5db !important; }

@@ -11,7 +11,7 @@ Open **HARDWARIO Manager → CHESTER**. If nothing is connected, the app shows
 three buttons at the bottom offer the ways to reach a new one: **Scan device
 QR**, **Scan for nearby devices** and **Join a shared session**.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-connect.png" alt="The Connect to CHESTER screen with one device under Recent devices and the Scan device QR, Scan for nearby devices and Join a shared session buttons at the bottom" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-connect.webp" alt="The Connect to CHESTER screen with one device under Recent devices and the Scan device QR, Scan for nearby devices and Join a shared session buttons at the bottom" width="320" height="632" />
 
 ---
 
@@ -56,7 +56,7 @@ If you do not have the label to hand, choose **Scan for nearby devices**. The
 **Scan for CHESTER** screen starts scanning at once and lists what it finds,
 with each device's name and its signal strength in dBm.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-scan.png" alt="Scan for CHESTER listing several nearby CHESTER devices by serial number, each with its signal strength in dBm" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-scan.webp" alt="Scan for CHESTER listing several nearby CHESTER devices by serial number, each with its signal strength in dBm" width="320" height="632" loading="lazy" />
 
 The strongest signal is at the top. The order stays put while you look at it and
 changes only when a device's signal changes noticeably, for example as you walk

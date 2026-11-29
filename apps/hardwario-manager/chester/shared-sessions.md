@@ -29,7 +29,7 @@ people you trust, and stop sharing as soon as you are done.
    **Waiting for viewers**, or the number of viewers, for example **1 viewer**.
 4. Send the link with **Copy link** or **Share**, or read out the Session ID.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-share-session.png" alt="The share sheet over the Terminal: the warning that anyone with the link can view and control the CHESTER, the Session ID with Waiting for viewers, the link, and the Copy link and Share buttons" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-share-session.webp" alt="The share sheet over the Terminal: the warning that anyone with the link can view and control the CHESTER, the Session ID with Waiting for viewers, the link, and the Copy link and Share buttons" width="320" height="632" />
 
 While the session is live, the top-bar button shows a different icon and its
 label changes to **Session shared. Tap for the link**, which opens the sheet
@@ -49,7 +49,7 @@ You do not need a device of your own to join.
 2. On **Connect to CHESTER**, choose **Join a shared session**.
 3. Enter the numeric **Session ID** the host gave you and choose **Join**.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-join-session.png" alt="The Join session screen with its instructions, a Session ID field, the Join button and the relay address beneath" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-join-session.webp" alt="The Join session screen with its instructions, a Session ID field, the Join button and the relay address beneath" width="320" height="632" loading="lazy" />
 
 The screen names the relay the session runs through, **Relay:**
 `https://terminal.hardwario.com`, so you can see where the console
@@ -62,7 +62,7 @@ line tells you what the host is doing: **Host connected**, **Host is connecting
 a device…** or **Waiting for the host to connect a device…**, with the Session
 ID beside it.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-session-viewer.png" alt="A joined session: Host connected with the Session ID, the host's console output and the Run a command on the host input at the bottom, with Leave in the top bar" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-session-viewer.webp" alt="A joined session: Host connected with the Session ID, the host's console output and the Run a command on the host input at the bottom, with Leave in the top bar" width="320" height="632" loading="lazy" />
 
 **Leave** in the top bar ends your side. If the host stops sharing, the status
 line changes to **Session ended**, a notice says **The host stopped sharing this

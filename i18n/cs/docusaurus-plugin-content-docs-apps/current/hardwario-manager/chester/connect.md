@@ -12,7 +12,7 @@ se už připojili, a tři tlačítka dole nabízejí cesty k novému zařízení
 **Naskenovat QR kód zařízení**, **Vyhledat zařízení v okolí** a **Připojit se ke
 sdílené relaci**.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-connect.png" alt="Obrazovka Připojit k CHESTER s jedním zařízením v seznamu Nedávná zařízení a tlačítky Naskenovat QR kód zařízení, Vyhledat zařízení v okolí a Připojit se ke sdílené relaci dole" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-connect.webp" alt="Obrazovka Připojit k CHESTER s jedním zařízením v seznamu Nedávná zařízení a tlačítky Naskenovat QR kód zařízení, Vyhledat zařízení v okolí a Připojit se ke sdílené relaci dole" width="320" height="632" />
 
 ---
 
@@ -58,7 +58,7 @@ Pokud štítek nemáte po ruce, zvolte **Vyhledat zařízení v okolí**. Obrazo
 **Vyhledat CHESTER** začne hned hledat a vypisuje nalezená zařízení, u každého
 název a sílu signálu v dBm.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-scan.png" alt="Vyhledat CHESTER se seznamem několika zařízení CHESTER v okolí podle sériového čísla, u každého síla signálu v dBm" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-scan.webp" alt="Vyhledat CHESTER se seznamem několika zařízení CHESTER v okolí podle sériového čísla, u každého síla signálu v dBm" width="320" height="632" loading="lazy" />
 
 Nahoře je zařízení s nejsilnějším signálem. Pořadí se při prohlížení nehýbe
 a změní se, jen když se signál některého zařízení znatelně změní, třeba když

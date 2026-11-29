@@ -11,7 +11,7 @@ import FlowSteps from '@site/src/components/FlowSteps';
 The app flashes a firmware image to the connected CHESTER over Bluetooth. Open
 **CHESTER → Tools → Firmware update**.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-firmware-update.png" alt="The Firmware update screen with its instructions and the Scan firmware QR, Enter firmware ID and Open a firmware file buttons" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-firmware-update.webp" alt="The Firmware update screen with its instructions and the Scan firmware QR, Enter firmware ID and Open a firmware file buttons" width="320" height="632" />
 
 ---
 
@@ -46,7 +46,7 @@ refuses a `.hex` file, an archive or anything else that is not a firmware image.
    **Choose a different firmware** if it is not what you expected.
 3. Choose **Start update**.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-firmware-ready.png" alt="The firmware summary card with the name, version, size, Firmware ID and SHA-256, above the Start update and Choose a different firmware buttons" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-firmware-ready.webp" alt="The firmware summary card with the name, version, size, Firmware ID and SHA-256, above the Start update and Choose a different firmware buttons" width="320" height="632" loading="lazy" />
 
 The update then runs through its stages, with a progress bar:
 
@@ -62,7 +62,7 @@ The update then runs through its stages, with a progress bar:
 While the device applies the new firmware, the app adds: *This can take up to 2
 minutes. Do not power the device off.*
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-firmware-progress.png" alt="An update in progress: the stage name and progress bar, the reminder to keep the app open and the device powered, and the Cancel button" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-firmware-progress.webp" alt="An update in progress: the stage name and progress bar, the reminder to keep the app open and the device powered, and the Cancel button" width="320" height="632" loading="lazy" />
 
 :::caution Keep the app open and the device powered
 The screen asks you to *Keep the app open and the device powered until the
@@ -80,7 +80,7 @@ restarted, runs the new firmware, and the update is confirmed, so it will not
 roll back. The restart drops the Bluetooth connection, so choose **Reconnect**.
 The app finds the device again and returns to the CHESTER menu.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-firmware-done.png" alt="The Update complete screen with the Reconnect button" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-firmware-done.webp" alt="The Update complete screen with the Reconnect button" width="320" height="632" loading="lazy" />
 
 ---
 

@@ -10,7 +10,7 @@ Jakmile je zařízení připojené, otevřete **CHESTER → Informace o zaříze
 Obrazovka se stejným názvem ukazuje, za co se zařízení vydává a jak dlouho
 je v provozu.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-device-info.png" alt="Obrazovka Informace o zařízení: nahoře název produktu a sériové číslo, pod nimi Firmware, Název firmwaru, Doba provozu, Výrobce, Adresa Bluetooth, skrytý Passkey Bluetooth, Hardware, Revize a skrytý Token pro nárokování, dole tlačítko Sdílet" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-device-info.webp" alt="Obrazovka Informace o zařízení: nahoře název produktu a sériové číslo, pod nimi Firmware, Název firmwaru, Doba provozu, Výrobce, Adresa Bluetooth, skrytý Passkey Bluetooth, Hardware, Revize a skrytý Token pro nárokování, dole tlačítko Sdílet" width="320" height="632" />
 
 ---
 

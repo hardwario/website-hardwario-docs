@@ -10,7 +10,7 @@ title_meta: "Nástroje (HARDWARIO Manager pro CHESTER)"
 **CHESTER → Nástroje** obsahuje tři akce, které pracují přímo se zařízením,
 nikoli s jeho konfigurací.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-tools.png" alt="Menu Nástroje zařízení CHESTER s položkami Aktualizace firmwaru, Restartovat zařízení a Tovární nastavení, každá s popisem" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-tools.webp" alt="Menu Nástroje zařízení CHESTER s položkami Aktualizace firmwaru, Restartovat zařízení a Tovární nastavení, každá s popisem" width="320" height="632" />
 
 | Nástroj | Co dělá |
 |---|---|
@@ -27,7 +27,7 @@ příkaz.
 
 Restartuje zařízení. Aplikace se nejdřív zeptá:
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-reboot.png" alt="Dialog Restartovat zařízení? s textem, že se CHESTER restartuje a přeruší připojení, s tlačítky Zrušit a Restartovat" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-reboot.webp" alt="Dialog Restartovat zařízení? s textem, že se CHESTER restartuje a přeruší připojení, s tlačítky Zrušit a Restartovat" width="320" height="632" loading="lazy" />
 
 Zvolte **Restartovat**. Aplikace to potvrdí hlášením **Příkaz k restartu
 odeslán**. CHESTER při restartu přeruší spojení Bluetooth a aplikace na něj

@@ -31,7 +31,7 @@ Sdílejte ho jen s lidmi, kterým důvěřujete.
 Formulář nese v záhlaví zařízení, se kterým pracuje, například **CHESTER
 2159019023**. Sekce se zobrazí, jen pokud je zařízení opravdu má.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-configuration.png" alt="Rychlé nastavení se sekcí Intervaly, Interval vzorkování 1 min a Interval hlášení 10 min, a se sekcí Komunikace s režimem LTE, nad tlačítky Pokročilá konfigurace a Uložit do CHESTER" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-configuration.webp" alt="Rychlé nastavení se sekcí Intervaly, Interval vzorkování 1 min a Interval hlášení 10 min, a se sekcí Komunikace s režimem LTE, nad tlačítky Pokročilá konfigurace a Uložit do CHESTER" width="320" height="632" />
 
 Nastavení, které má popis, má vedle sebe tlačítko **?**. Klepnutím si přečtete,
 co nastavení dělá.
@@ -50,7 +50,7 @@ pod ním ve stejné sekci.
 
 ### LTE {#lte}
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-configuration-lte.png" alt="Sekce Komunikace s režimem LTE: SIM nastavená na Jiná, Režim rádia, APN, IP adresa a Anténa" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-configuration-lte.webp" alt="Sekce Komunikace s režimem LTE: SIM nastavená na Jiná, Režim rádia, APN, IP adresa a Anténa" width="320" height="632" loading="lazy" />
 
 | Nastavení | Možnosti |
 |---|---|
@@ -72,7 +72,7 @@ v **Pokročilá konfigurace → LTE**.
 
 ### LoRaWAN {#lorawan}
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-configuration-lorawan.png" alt="Sekce Komunikace s režimem LoRaWAN, aktivací OTAA, pásmem EU868, prázdnou třídou a začátkem klíčů s nenastaveným DevEUI, nad tlačítky Pokročilá konfigurace a Uložit do CHESTER" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-configuration-lorawan.webp" alt="Sekce Komunikace s režimem LoRaWAN, aktivací OTAA, pásmem EU868, prázdnou třídou a začátkem klíčů s nenastaveným DevEUI, nad tlačítky Pokročilá konfigurace a Uložit do CHESTER" width="320" height="632" loading="lazy" />
 
 | Nastavení | Možnosti |
 |---|---|
@@ -105,14 +105,14 @@ se objeví, záleží na firmwaru: **Aplikace**, **LTE**, **LoRaWAN**,
 počet nastavení, například **12 nastavení**, k tomu kolik jste jich změnili
 a kolik hodnot je mimo rozsah.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-advanced.png" alt="Pokročilá konfigurace s názvem zařízení nahoře a sbalenými skupinami Aplikace, Bluetooth, BLE tagy a CLOUD, u každé počet nastavení, nad tlačítky Přejít na rychlé nastavení a Uložit do zařízení" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-advanced.webp" alt="Pokročilá konfigurace s názvem zařízení nahoře a sbalenými skupinami Aplikace, Bluetooth, BLE tagy a CLOUD, u každé počet nastavení, nad tlačítky Přejít na rychlé nastavení a Uložit do zařízení" width="320" height="632" loading="lazy" />
 
 Po rozbalení skupiny se každé nastavení zobrazí podle svého typu: přepínač pro
 logickou hodnotu, rozbalovací seznam pro pevnou sadu možností, číselné pole
 s rozsahem, interval s jednotkou, šestnáctkové pole pro klíč. Tlačítko **?**
 vedle nastavení ho vysvětlí.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-advanced-application.png" alt="Rozbalená skupina Aplikace s poli intervalů, u každého hodnota, jednotka a tlačítko nápovědy s otazníkem" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-advanced-application.webp" alt="Rozbalená skupina Aplikace s poli intervalů, u každého hodnota, jednotka a tlačítko nápovědy s otazníkem" width="320" height="632" loading="lazy" />
 
 Nastavení, která se neuplatní, jsou skrytá: práh a hystereze alarmu, dokud je
 alarm vypnutý, a klíče LoRaWAN té aktivace, kterou nepoužíváte. Skryté
@@ -148,7 +148,7 @@ paměti zařízení. **Zařízení se potom restartuje, aby změny použilo**, a
 Bluetooth spojení přeruší. Aplikace na zařízení počká a sama se k němu znovu
 připojí:
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-reconnect.png" alt="Pruh Připojování k CHESTER se sériovým číslem, číslem pokusu a odpočtem do dalšího pokusu a s tlačítkem Zrušit" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-reconnect.webp" alt="Pruh Připojování k CHESTER se sériovým číslem, číslem pokusu a odpočtem do dalšího pokusu a s tlačítkem Zrušit" width="320" height="632" loading="lazy" />
 
 **Připojování k CHESTER** se sériovým číslem, s textem **Pokus 1 z 5** a odpočtem
 do dalšího pokusu. První pokus přijde po 30 sekundách; všech pět pokusů

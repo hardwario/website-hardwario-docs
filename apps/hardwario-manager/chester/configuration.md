@@ -30,7 +30,7 @@ Share it only with people you trust.
 The form is headed with the device it is working on, for example **CHESTER
 2159019023**. Sections appear only if the device actually has them.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-configuration.png" alt="Quick setup with the Intervals section, Sample interval 1 min and Report interval 10 min, and the Communication section with Mode set to LTE, above the Advanced configuration and Save to CHESTER buttons" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-configuration.webp" alt="Quick setup with the Intervals section, Sample interval 1 min and Report interval 10 min, and the Communication section with Mode set to LTE, above the Advanced configuration and Save to CHESTER buttons" width="320" height="632" />
 
 A setting with a description has a **?** button beside it. Tap it to read what
 the setting does.
@@ -49,7 +49,7 @@ appear below it in the same section.
 
 ### LTE
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-configuration-lte.png" alt="The Communication section with Mode LTE: SIM set to Other, Radio mode, APN, IP address and Antenna" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-configuration-lte.webp" alt="The Communication section with Mode LTE: SIM set to Other, Radio mode, APN, IP address and Antenna" width="320" height="632" loading="lazy" />
 
 | Setting | Options |
 |---|---|
@@ -71,7 +71,7 @@ authentication and the LTE bands, are under **Advanced configuration → LTE**.
 
 ### LoRaWAN
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-configuration-lorawan.png" alt="The Communication section with Mode LoRaWAN, Activation OTAA, Band EU868, an empty Class and the start of the Keys with DevEUI not set, above the Advanced configuration and Save to CHESTER buttons" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-configuration-lorawan.webp" alt="The Communication section with Mode LoRaWAN, Activation OTAA, Band EU868, an empty Class and the start of the Keys with DevEUI not set, above the Advanced configuration and Save to CHESTER buttons" width="320" height="632" loading="lazy" />
 
 | Setting | Options |
 |---|---|
@@ -104,14 +104,14 @@ groups appear depends on the firmware: **Application**, **LTE**, **LoRaWAN**,
 its settings, for example **12 settings**, adds how many you changed, and says
 how many values are out of range.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-advanced.png" alt="Advanced configuration with the device name at the top and the collapsed groups Application, Bluetooth, BLE tags and CLOUD, each with its settings count, above the Go to Quick Set-up and Save to device buttons" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-advanced.webp" alt="Advanced configuration with the device name at the top and the collapsed groups Application, Bluetooth, BLE tags and CLOUD, each with its settings count, above the Go to Quick Set-up and Save to device buttons" width="320" height="632" loading="lazy" />
 
 Expand a group and each setting is shown to match its type: a switch for a
 boolean, a dropdown for a fixed set of choices, a number field with its range,
 an interval with a unit, a hex field for a key. A **?** button beside a setting
 explains it.
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-advanced-application.png" alt="The Application group expanded, showing its interval fields, each with a value, a unit and a question-mark help button" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-advanced-application.webp" alt="The Application group expanded, showing its interval fields, each with a value, a unit and a question-mark help button" width="320" height="632" loading="lazy" />
 
 Settings that do not apply are hidden: an alarm's threshold and hysteresis
 while that alarm is off, and the LoRaWAN keys of the activation you are not
@@ -143,7 +143,7 @@ Saving writes each changed setting and then stores them in the device's memory
 with `config save`. **The device then restarts to apply them**, which drops the
 Bluetooth connection. The app waits for the device and reconnects on its own:
 
-<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-reconnect.png" alt="The Reconnecting to CHESTER banner with the serial number, the attempt count and a countdown to the next attempt, and a Cancel button" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/hw-manager-chester-reconnect.webp" alt="The Reconnecting to CHESTER banner with the serial number, the attempt count and a countdown to the next attempt, and a Cancel button" width="320" height="632" loading="lazy" />
 
 **Reconnecting to CHESTER** and the serial number, with **Attempt 1 of 5** and a
 countdown to the next attempt. The first attempt comes after 30 seconds; the

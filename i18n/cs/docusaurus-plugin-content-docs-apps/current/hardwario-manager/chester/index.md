@@ -23,7 +23,7 @@ připojené, ukazuje aplikace obrazovku **Připojit k CHESTER**, viz
 Jakmile je zařízení připojené, nese obrazovka v nadpisu jeho název, například
 **CHESTER 2159019023**, a nabízí, co s ním můžete dělat.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-menu.png" alt="Menu CHESTER s nadpisem CHESTER a sériovým číslem, s položkami Informace o zařízení, Konfigurace, Terminál, Nástroje a BLE tagy a s tlačítkem Odpojit dole" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-menu.webp" alt="Menu CHESTER s nadpisem CHESTER a sériovým číslem, s položkami Informace o zařízení, Konfigurace, Terminál, Nástroje a BLE tagy a s tlačítkem Odpojit dole" width="320" height="632" />
 
 | Položka | Co dělá |
 |---|---|

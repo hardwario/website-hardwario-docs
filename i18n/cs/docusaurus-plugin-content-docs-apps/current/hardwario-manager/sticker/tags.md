@@ -20,7 +20,7 @@ lokality, zákazníka, patra nebo fáze nasazení. Zařízení může mít libov
 3. Vyberte existující štítky nebo napište nový a zvolte **Vytvořit „…“**, pak
    potvrďte tlačítkem **Hotovo**.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-sticker-tags.png" alt="Úprava štítků jednoho uloženého zařízení s vybranými štítky jako barevnými čipy a polem Přidat štítek" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-sticker-tags.webp" alt="Úprava štítků jednoho uloženého zařízení s vybranými štítky jako barevnými čipy a polem Přidat štítek" width="320" height="632" />
 
 ---
 
@@ -28,14 +28,14 @@ lokality, zákazníka, patra nebo fáze nasazení. Zařízení může mít libov
 
 V **nabídce ⋮** seznamu Uložená zařízení STICKER zvolte **Štítky**.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-tags.png" alt="Registr Štítky s barvou každého štítku a počtem zařízení, která ho nesou, a tlačítkem Přidat štítek" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-tags.webp" alt="Registr Štítky s barvou každého štítku a počtem zařízení, která ho nesou, a tlačítkem Přidat štítek" width="320" height="632" loading="lazy" />
 
 Registr platí pro celý seznam: štítky můžete **přidávat**, **přejmenovávat**,
 **přebarvovat** a **mazat** a u každého vidíte, kolik zařízení ho používá.
 Přejmenování nebo nová barva se projeví na všech zařízeních najednou. Smazaný
 štítek zmizí ze zařízení, jinak se zařízení nezmění.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-tags-color.png" alt="Volba nové barvy štítku v registru štítků" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-tags-color.webp" alt="Volba nové barvy štítku v registru štítků" width="320" height="632" loading="lazy" />
 
 ---
 
@@ -46,7 +46,7 @@ Zpět v seznamu **Uložená zařízení STICKER** klepněte na **ikonu štítku*
 odpovídající zařízení. Odznak na ikoně ukazuje počet aktivních filtrů a volba
 **Vymazat** je všechny zruší.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-tag-filter.png" alt="Filtrování seznamu Uložená zařízení STICKER podle štítku s jedním aktivním filtrem a volbou Vymazat" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-tag-filter.webp" alt="Filtrování seznamu Uložená zařízení STICKER podle štítku s jedním aktivním filtrem a volbou Vymazat" width="320" height="632" loading="lazy" />
 
 Filtr funguje společně s vyhledávacím polem **Sériové číslo nebo název**, takže
 můžete zúžit seznam podle štítku a pak hledat ve výsledku.

@@ -20,7 +20,7 @@ Napište příkaz do pole **Zadejte příkaz shellu** a odešlete ho. Příkaz s
 logu vypíše jako `$ command` a pod ním se v bloku s neproporcionálním písmem
 zobrazí nezměněný výstup zařízení. Výstup lze označit a zkopírovat.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-terminal.png" alt="Terminál zařízení CHESTER s příkazem a výstupem zařízení a se vstupním polem Zadejte příkaz shellu dole" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-terminal.webp" alt="Terminál zařízení CHESTER s příkazem a výstupem zařízení a se vstupním polem Zadejte příkaz shellu dole" width="320" height="632" />
 
 Pokud se příkaz nepodaří odeslat, zapíše se chyba přímo do logu: řádek
 `[error]` s popisem, co se stalo, a za ním řádek `[detail]` s původním chybovým
@@ -39,7 +39,7 @@ Ani jeden z těchto dotazů se v logu neobjeví. Odpovídající návrhy se zobr
 jako tlačítka nad vstupním polem. Klepnutím na návrh se **vyplní vstupní pole**.
 Příkaz se tím nikdy nespustí, odesíláte ho vždy sami.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-terminal-help.png" alt="Terminál s rozepsaným příkazem a tlačítky s návrhy nad vstupním polem" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-terminal-help.webp" alt="Terminál s rozepsaným příkazem a tlačítky s návrhy nad vstupním polem" width="320" height="632" loading="lazy" />
 
 Když spustíte `help` sami, vypíše se tentýž seznam, ze kterého návrhy čerpají:
 skupiny příkazů, které tento firmware nabízí, každá s jednořádkovým popisem.

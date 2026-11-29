@@ -15,7 +15,7 @@ slotu změní i označení jeho hodnot.
 Otevřete **CHESTER → BLE tagy**. Aplikace načte sloty (**Načítání BLE
 tagů…**).
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-ble-tags.png" alt="Obrazovka BLE tagy s názvem zařízení, nadpisem Sloty s obsazením 2 z 8, jednou kartou slotu, který se nehlásí, a jednou s hodnotami, počtem volných slotů s tlačítkem Zobrazit a sekcí V okolí, mimo sloty s tlačítkem Vyhledat" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-ble-tags.webp" alt="Obrazovka BLE tagy s názvem zařízení, nadpisem Sloty s obsazením 2 z 8, jednou kartou slotu, který se nehlásí, a jednou s hodnotami, počtem volných slotů s tlačítkem Zobrazit a sekcí V okolí, mimo sloty s tlačítkem Vyhledat" width="320" height="632" />
 
 :::info Otevření obrazovky může zapnout skener tagů
 Ke čtení tagů je potřeba skener tagů v zařízení. Pokud je vypnutý, aplikace ho
@@ -56,7 +56,7 @@ hodnoty ze všech přiřazených tagů a pak oznámí, kolik jich načetlo.
 
 ## Přiřazení tagu {#bind-a-tag}
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-ble-tags-nearby.png" alt="Sekce V okolí, mimo sloty se seznamem tagů nalezených vyhledáváním, u každého adresa Bluetooth, síla signálu, hodnoty a tlačítko Přiřadit" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-ble-tags-nearby.webp" alt="Sekce V okolí, mimo sloty se seznamem tagů nalezených vyhledáváním, u každého adresa Bluetooth, síla signálu, hodnoty a tlačítko Přiřadit" width="320" height="632" loading="lazy" />
 
 1. V sekci **V okolí, mimo sloty** klepněte na **Vyhledat**. Vyhledávání trvá
    asi 20 sekund, za každý nově nalezený tag o něco déle, nejvýš 30 sekund,

@@ -11,7 +11,7 @@ import FlowSteps from '@site/src/components/FlowSteps';
 Aplikace nahraje image firmwaru do připojeného zařízení CHESTER přes Bluetooth.
 Otevřete **CHESTER → Nástroje → Aktualizace firmwaru**.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-firmware-update.png" alt="Obrazovka Aktualizace firmwaru s pokyny a tlačítky Naskenovat QR firmwaru, Zadat ID firmwaru a Otevřít soubor s firmwarem" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-firmware-update.webp" alt="Obrazovka Aktualizace firmwaru s pokyny a tlačítky Naskenovat QR firmwaru, Zadat ID firmwaru a Otevřít soubor s firmwarem" width="320" height="632" />
 
 ---
 
@@ -46,7 +46,7 @@ Soubor `.hex`, archiv ani nic jiného, co není image firmwaru, aplikace nepřij
    není to, co jste čekali, zvolte **Vybrat jiný firmware**.
 3. Zvolte **Spustit aktualizaci**.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-firmware-ready.png" alt="Karta se souhrnem firmwaru s názvem, verzí, velikostí, ID firmwaru a SHA-256, nad tlačítky Spustit aktualizaci a Vybrat jiný firmware" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-firmware-ready.webp" alt="Karta se souhrnem firmwaru s názvem, verzí, velikostí, ID firmwaru a SHA-256, nad tlačítky Spustit aktualizaci a Vybrat jiný firmware" width="320" height="632" loading="lazy" />
 
 Aktualizace pak prochází jednotlivými fázemi a ukazatel průběhu ukazuje postup:
 
@@ -62,7 +62,7 @@ Aktualizace pak prochází jednotlivými fázemi a ukazatel průběhu ukazuje po
 Během aplikování nového firmwaru aplikace doplní: *Může to trvat až 2 minuty.
 Zařízení nevypínejte.*
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-firmware-progress.png" alt="Probíhající aktualizace: název fáze a ukazatel průběhu, připomínka nechat aplikaci otevřenou a zařízení zapnuté a tlačítko Zrušit" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-firmware-progress.webp" alt="Probíhající aktualizace: název fáze a ukazatel průběhu, připomínka nechat aplikaci otevřenou a zařízení zapnuté a tlačítko Zrušit" width="320" height="632" loading="lazy" />
 
 :::caution Nechte aplikaci otevřenou a zařízení zapnuté
 Obrazovka vás vyzve: *Nechte aplikaci otevřenou a zařízení zapnuté, dokud se
@@ -80,7 +80,7 @@ běží na novém firmwaru a aktualizace je potvrzená, takže se nevrátí zpě
 přeruší spojení Bluetooth, proto zvolte **Připojit znovu**. Aplikace zařízení
 znovu najde a vrátí se do menu CHESTER.
 
-<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-firmware-done.png" alt="Obrazovka Aktualizace dokončena s tlačítkem Připojit znovu" width="320" />
+<img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-chester-firmware-done.webp" alt="Obrazovka Aktualizace dokončena s tlačítkem Připojit znovu" width="320" height="632" loading="lazy" />
 
 ---
 

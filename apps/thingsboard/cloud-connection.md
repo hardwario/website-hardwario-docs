@@ -40,7 +40,7 @@ The device group tells HARDWARIO Dashboards where your devices belong.
 2. Click the group you want the devices in to open it. Choose **All** if you do not use groups, or [create a new group](/apps/thingsboard/devices#device-groups) first.
 3. Click the **pencil icon** (Entity group details) next to the group name (1), then **Copy entity group Id** (2).
 
-   ![Warehouse device group with the Entity group details icon (1) and the Copy entity group Id button (2) highlighted](images/thingsboard-copy-group-id.jpg)
+   ![Warehouse device group with the Entity group details icon (1) and the Copy entity group Id button (2) highlighted](images/thingsboard-copy-group-id.webp)
 
 :::tip Keep your devices sorted
 The group ID decides where your devices are created. Create a group for each building, site or project, and add one connector per group. Give each connector its own group ID and its own tag (e.g. `thingsboard-warehouse`, `thingsboard-office`). Every device then lands in the right group by itself.

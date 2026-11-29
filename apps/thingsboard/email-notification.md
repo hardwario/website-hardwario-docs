@@ -15,7 +15,7 @@ We will also extract the device's assigned "Label" to use in the email text, and
 
 Here is what the final notification Rule Chain will look like:
 
-![Start of the example rule chain: Input, Adding Labels, Device Filter and the Temperature & Humidity script that feeds the threshold filters](images/email-notification-1.jpg)
+![Start of the example rule chain: Input, Adding Labels, Device Filter and the Temperature & Humidity script that feeds the threshold filters](images/email-notification-1.webp)
 
 ---
 
@@ -183,7 +183,7 @@ Your custom notification Rule Chain is now fully built, but the platform doesn't
 Here is how the connection in the Root Rule Chain should look:
 *(The data will now successfully flow from the device, save to the database and proceed to your custom email notification chain.)*
 
-![Root Rule Chain detail: the Save Timeseries node linked with a Success connection to the email notifications rule chain node](images/email-notification-2.jpg)
+![Root Rule Chain detail: the Save Timeseries node linked with a Success connection to the email notifications rule chain node](images/email-notification-2.webp)
 
 ## Limiting email frequency
 
@@ -193,7 +193,7 @@ This involves modifying the Rule Chain to read a server attribute (`lastEmailTim
 
 Here is the modified flow:
 
-![Modified rule chain: Get Last Email Time feeds the threshold filters; each True branch also saves the last email timestamp attribute](images/email-notification-3.jpg)
+![Modified rule chain: Get Last Email Time feeds the threshold filters; each True branch also saves the last email timestamp attribute](images/email-notification-3.webp)
 
 ### Step 1: Read the last email time
 Add a node at the very beginning of the flow (before your threshold filters) to retrieve the timestamp of the last sent email.

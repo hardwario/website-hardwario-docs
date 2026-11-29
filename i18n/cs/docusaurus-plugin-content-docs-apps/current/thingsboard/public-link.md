@@ -59,14 +59,14 @@ Pokud ještě žádnou konkrétní skupinu nemáte, můžete si ji vytvořit:
 **Zveřejnění skupiny zařízení:**
 1. **Přejděte** v levém menu na **Devices -> Groups**.
 
-![Seznam zařízení se zvýrazněnou záložkou Groups v horní liště](../../../../../apps/thingsboard/images/public-link-3.jpg)
+![Seznam zařízení se zvýrazněnou záložkou Groups v horní liště](../../../../../apps/thingsboard/images/public-link-3.webp)
 
 2. **Najděte** skupinu se zařízeními, která chcete na dashboardu zobrazit.
    > **Tip:** Můžete použít vlastní skupinu, nebo výchozí skupinu **„All“**. Když zveřejníte skupinu „All“, budou přes veřejný odkaz automaticky vidět i všechna zařízení, která tomuto zákazníkovi v budoucnu přidáte, bez dalšího nastavování.
 3. **Klikněte** na **ikonu sdílení** (ikona se třemi spojenými body) na pravé straně řádku skupiny. **Případně** skupinu otevřete, klikněte na **ikonu tužky** vedle jejího názvu a zvolte **Make entity group public**.
 4. **Výsledek:** Skupina je teď veřejná a jen pro čtení. Má zaškrtnuté políčko **Public**.
 
-![Seznam skupin zařízení se zakroužkovanou ikonou sdílení u skupiny All a zobrazeným popiskem Make public](../../../../../apps/thingsboard/images/public-link-4.jpg)
+![Seznam skupin zařízení se zakroužkovanou ikonou sdílení u skupiny All a zobrazeným popiskem Make public](../../../../../apps/thingsboard/images/public-link-4.webp)
 
 ---
 
@@ -83,12 +83,12 @@ Pokud pro své dashboardy ještě žádnou konkrétní skupinu nemáte:
 **Zveřejnění skupiny dashboardů:**
 1. **Přejděte** v levém menu na **Dashboards -> Groups**.
 
-![Seznam dashboardů se zvýrazněnou záložkou Groups v horní liště](../../../../../apps/thingsboard/images/public-link-1.jpg)
+![Seznam dashboardů se zvýrazněnou záložkou Groups v horní liště](../../../../../apps/thingsboard/images/public-link-1.webp)
 
 2. **Najděte** skupinu dashboardů, která obsahuje dashboard, který chcete sdílet.
 3. **Klikněte** na **ikonu sdílení** (ikona se třemi spojenými body) na pravé straně řádku skupiny. **Případně** skupinu otevřete, klikněte na **ikonu tužky** vedle jejího názvu a zvolte **Make entity group public**.
 
-![Seznam skupin dashboardů se zakroužkovanou ikonou sdílení u skupiny All a zobrazeným popiskem Make public](../../../../../apps/thingsboard/images/public-link-2.jpg)
+![Seznam skupin dashboardů se zakroužkovanou ikonou sdílení u skupiny All a zobrazeným popiskem Make public](../../../../../apps/thingsboard/images/public-link-2.webp)
 
 ---
 
@@ -104,14 +104,14 @@ Teď, když jsou zařízení i dashboard veřejné, můžete vygenerovat a sdíl
 
 Tento odkaz můžete poslat zákazníkům nebo uživatelům. Kdokoli s tímto odkazem si může dashboard a jeho data v reálném čase zobrazit přímo v prohlížeči, bez přihlašování.
 
-![Obsah skupiny dashboardů se zakroužkovanou ikonou řetězu; popisek Public dashboard link zkopíruje URL](../../../../../apps/thingsboard/images/public-link-5.jpg)
+![Obsah skupiny dashboardů se zakroužkovanou ikonou řetězu; popisek Public dashboard link zkopíruje URL](../../../../../apps/thingsboard/images/public-link-5.webp)
 
 
 ## Zrušení sdílení {#stop-sharing}
 
 Sdílení zrušíte tak, že skupiny znovu nastavíte jako soukromé: na záložce **Groups** klikněte v řádku skupiny dashboardů na ikonu **Make private** (zahnutá šipka) a totéž udělejte u skupiny zařízení. Veřejný odkaz přestane fungovat.
 
-![Seznam skupin dashboardů s tooltipem Make private u veřejné skupiny Warehouse dashboards](../../../../../apps/thingsboard/images/public-link-make-private.jpg)
+![Seznam skupin dashboardů s tooltipem Make private u veřejné skupiny Warehouse dashboards](../../../../../apps/thingsboard/images/public-link-make-private.webp)
 
 :::tip
 Skupina může obsahovat víc dashboardů nebo zařízení než jen ty, které chcete sdílet. Zveřejněte jen skupinu, ve které není nic, co byste neukázali. Pokud je potřeba, vytvořte si samostatnou skupinu jen pro sdílení, například *Public*.
@@ -128,11 +128,11 @@ Pokud pracujete na úrovni nadřazeného zákazníka (Tenant Administrator) a ch
 3. **Najděte** na řádku tohoto dashboardu sloupec **Groups**.
 4. **Klikněte** přímo na název skupiny v tomto sloupci.
 
-![Hlavní seznam dashboardů se šipkou na název skupiny Public ve sloupci Groups u dashboardu podřízeného zákazníka](../../../../../apps/thingsboard/images/public-link-6.jpg)
+![Hlavní seznam dashboardů se šipkou na název skupiny Public ve sloupci Groups u dashboardu podřízeného zákazníka](../../../../../apps/thingsboard/images/public-link-6.webp)
 
 5. **Výsledek:** Otevře se přímo stránka s obsahem skupiny. Odtud už snadno kliknete na **ikonu řetězu (🔗)** a veřejný odkaz zkopírujete, přesně jak popisuje [**krok 3**](#step-3-obtain-the-public-link) výše. 
 
-![Obsah skupiny dashboardů se zakroužkovanou ikonou řetězu; popisek Public dashboard link zkopíruje URL](../../../../../apps/thingsboard/images/public-link-5.jpg)
+![Obsah skupiny dashboardů se zakroužkovanou ikonou řetězu; popisek Public dashboard link zkopíruje URL](../../../../../apps/thingsboard/images/public-link-5.webp)
 
 ---
 

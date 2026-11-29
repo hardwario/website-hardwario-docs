@@ -15,7 +15,7 @@ Do textu e-mailu také doplníme „Label“ přiřazený zařízení a skriptem
 
 Takto bude výsledná notifikační Rule Chain vypadat:
 
-![Začátek ukázkového Rule Chainu: Input, Adding Labels, Device Filter a skript Temperature & Humidity, který vede do prahových filtrů](../../../../../apps/thingsboard/images/email-notification-1.jpg)
+![Začátek ukázkového Rule Chainu: Input, Adding Labels, Device Filter a skript Temperature & Humidity, který vede do prahových filtrů](../../../../../apps/thingsboard/images/email-notification-1.webp)
 
 ---
 
@@ -183,7 +183,7 @@ Vlastní notifikační Rule Chain je hotová, platforma ale zatím neví, že do
 Takto má spojení v Root Rule Chain vypadat:
 *(Data teď ze zařízení potečou do databáze a odtud dál do vlastního řetězce e-mailových notifikací.)*
 
-![Detail Root Rule Chain: uzel Save Timeseries spojený linkou Success s uzlem rule chain pro e-mailové notifikace](../../../../../apps/thingsboard/images/email-notification-2.jpg)
+![Detail Root Rule Chain: uzel Save Timeseries spojený linkou Success s uzlem rule chain pro e-mailové notifikace](../../../../../apps/thingsboard/images/email-notification-2.webp)
 
 ## Omezení četnosti e-mailů {#limiting-email-frequency}
 
@@ -193,7 +193,7 @@ Rule Chain proto upravíme tak, aby načítala serverový atribut (`lastEmailTim
 
 Takto vypadá upravený tok:
 
-![Upravený Rule Chain: Get Last Email Time vede do prahových filtrů; každá větev True navíc ukládá atribut s časem posledního e-mailu](../../../../../apps/thingsboard/images/email-notification-3.jpg)
+![Upravený Rule Chain: Get Last Email Time vede do prahových filtrů; každá větev True navíc ukládá atribut s časem posledního e-mailu](../../../../../apps/thingsboard/images/email-notification-3.webp)
 
 ### Krok 1: Přečtěte čas posledního e-mailu {#step-1-read-the-last-email-time}
 Na úplný začátek toku (před prahové filtry) přidejte uzel, který načte timestamp posledního odeslaného e-mailu.

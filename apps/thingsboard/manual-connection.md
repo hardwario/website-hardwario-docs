@@ -32,11 +32,11 @@ Skip this step if the device already exists in HARDWARIO Dashboards.
 
 1. Open **Devices** (**Entities → Devices** for tenant administrators), click **Add device** in the top-right corner and choose **Add new device**.
 
-   ![Devices list with the Add device menu open and Add new device highlighted](images/devices-add-menu.jpg)
+   ![Devices list with the Add device menu open and Add new device highlighted](images/devices-add-menu.webp)
 
 2. Enter a **Name** (1), for example the serial number, and a **Label** (2), a readable name such as *Cold room A*. You can also pick its **Groups**. Click **Add** (3).
 
-   ![Add new device dialog with the Name, Label and Add button highlighted](images/devices-add-dialog.jpg)
+   ![Add new device dialog with the Name, Label and Add button highlighted](images/devices-add-dialog.webp)
 
 The device now appears in the list.
 
@@ -69,14 +69,14 @@ Open the device in [HARDWARIO Cloud](https://hardwario.cloud/):
 
 1. In HARDWARIO Cloud, open **Connectors** in the left menu, click **New connector** and choose **Webhook**.
 
-   ![Choose the connector type page with Webhook highlighted](images/thingsboard-cloud-1.jpg)
+   ![Choose the connector type page with Webhook highlighted](images/thingsboard-cloud-1.webp)
 
 2. Fill in the settings:
    - **Name** (1): for example `dashboards-manual`,
    - **Flows** (2): keep only **Uplink data**, the data the device sends,
    - **Tags** (3): the tag from Step 3.
 
-   ![New webhook connector settings with the Name (1), the Uplink data flow (2) and Tags (3) highlighted](images/thingsboard-cloud-2.jpg)
+   ![New webhook connector settings with the Name (1), the Uplink data flow (2) and Tags (3) highlighted](images/thingsboard-cloud-2.webp)
 
 3. Click **Create**.
 
@@ -88,11 +88,11 @@ HARDWARIO Dashboards expects its own data format. The transformation code conver
 
 1. On the connector page, open the **Transformation** tab.
 
-   ![Connector page with the Transformation tab highlighted](images/thingsboard-cloud-4.jpg)
+   ![Connector page with the Transformation tab highlighted](images/thingsboard-cloud-4.webp)
 
 2. Paste the code below into the **Transformation** editor in the middle and click **Save**.
 
-   ![Transformation editor with the transformation function](images/thingsboard-cloud-6.jpg)
+   ![Transformation editor with the transformation function](images/thingsboard-cloud-6.webp)
 
 The code covers the common CHESTER measurements and BLE tags. You can edit it right here before copying:
 
@@ -254,7 +254,7 @@ The code covers the common CHESTER measurements and BLE tags. You can edit it ri
 
 On the **Transformation** tab, pick your device in **Select device** (1). On the left (**Input**, 2) you see the last message from the device, on the right (**Output**, 3) the transformed data sent to HARDWARIO Dashboards. If the device is not in the list yet, turn on **Allow devices without connector tags**.
 
-![Transformation tab with a selected device (1), its input message (2) and the transformed output (3)](images/thingsboard-cloud-7.jpg)
+![Transformation tab with a selected device (1), its input message (2) and the transformed output (3)](images/thingsboard-cloud-7.webp)
 
 With the next message of the device, open it in HARDWARIO Dashboards and switch to **Latest telemetry**. The values should appear and update with each new message.
 

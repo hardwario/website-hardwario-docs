@@ -19,15 +19,15 @@ Než začnete, zařízení by mělo být [připojené](/apps/thingsboard/cloud-c
 1. V levém menu otevřete **Dashboards**.
 2. Vpravo nahoře klikněte na **Add dashboard** a zvolte **Create new dashboard**.
 
-   ![Seznam dashboardů s otevřenou nabídkou Add dashboard s volbami Create new dashboard a Import dashboard](../../../../../apps/thingsboard/images/dashboard-add-menu.jpg)
+   ![Seznam dashboardů s otevřenou nabídkou Add dashboard s volbami Create new dashboard a Import dashboard](../../../../../apps/thingsboard/images/dashboard-add-menu.webp)
 
 3. Zadejte **Title**, například *Warehouse*. Ostatní pole jsou nepovinná. Klikněte na **Add**.
 
-   ![Dialog Add dashboard s vyplněným názvem Warehouse](../../../../../apps/thingsboard/images/dashboard-add-dialog.jpg)
+   ![Dialog Add dashboard s vyplněným názvem Warehouse](../../../../../apps/thingsboard/images/dashboard-add-dialog.webp)
 
 Nový dashboard se otevře v **režimu úprav**, připravený na první widget.
 
-![Prázdný dashboard v režimu úprav s tlačítkem Add new widget uprostřed a lištou úprav nahoře](../../../../../apps/thingsboard/images/dashboard-edit-empty.jpg)
+![Prázdný dashboard v režimu úprav s tlačítkem Add new widget uprostřed a lištou úprav nahoře](../../../../../apps/thingsboard/images/dashboard-edit-empty.webp)
 
 ---
 
@@ -36,11 +36,11 @@ Nový dashboard se otevře v **režimu úprav**, připravený na první widget.
 1. Klikněte na **Add new widget** uprostřed (nebo na **Add widget** v horní liště).
 2. Otevře se seznam balíčků widgetů. Zvolte **Cards**.
 
-   ![Panel Select widgets bundle s balíčky Charts, Cards, Maps, Analogue gauges a dalšími](../../../../../apps/thingsboard/images/dashboard-widget-bundles.jpg)
+   ![Panel Select widgets bundle s balíčky Charts, Cards, Maps, Analogue gauges a dalšími](../../../../../apps/thingsboard/images/dashboard-widget-bundles.webp)
 
 3. Zvolte **Value card**. Ukazuje jednu hodnotu, která se aktualizuje v reálném čase.
 
-   ![Balíček Cards s widgety Value card, Horizontal value card, Label & value card a dalšími](../../../../../apps/thingsboard/images/dashboard-cards-bundle.jpg)
+   ![Balíček Cards s widgety Value card, Horizontal value card, Label & value card a dalšími](../../../../../apps/thingsboard/images/dashboard-cards-bundle.webp)
 
 4. V sekci **Datasource** napište do pole **Device** název zařízení a vyberte ho.
 5. V poli **Data key** odeberte výchozí klíč `temperature`, klikněte do pole a vyberte hodnotu, kterou chcete zobrazit, například `hygrometer.temperature.measurements.avg`. Můžete napsat část názvu a vyhledat ji.
@@ -50,11 +50,11 @@ Nový dashboard se otevře v **režimu úprav**, připravený na první widget.
    - případně **Icon** a barvy.
 7. Klikněte na **Add**.
 
-![Nastavení widgetu Value card: zařízení (1), datový klíč (2), label Cold room A (3) a jednotka s jedním desetinným místem (4)](../../../../../apps/thingsboard/images/dashboard-value-card-config.jpg)
+![Nastavení widgetu Value card: zařízení (1), datový klíč (2), label Cold room A (3) a jednotka s jedním desetinným místem (4)](../../../../../apps/thingsboard/images/dashboard-value-card-config.webp)
 
 Karta se objeví na dashboardu a ukazuje poslední hodnotu s časem poslední aktualizace.
 
-![Dashboard v režimu úprav s kartou Cold room A, která ukazuje 4.1 °C](../../../../../apps/thingsboard/images/dashboard-value-card-result.jpg)
+![Dashboard v režimu úprav s kartou Cold room A, která ukazuje 4.1 °C](../../../../../apps/thingsboard/images/dashboard-value-card-result.webp)
 
 ---
 
@@ -73,7 +73,7 @@ Vpravo nahoře klikněte na **Save**. Dashboard opustí režim úprav. Karta se 
 
 Pokud budete chtít dashboard později upravit, otevřete ho a v horní liště klikněte na **Edit mode**.
 
-![Uložený dashboard s tlačítkem Edit mode v horní liště vedle časového okna](../../../../../apps/thingsboard/images/dashboard-view-mode.jpg)
+![Uložený dashboard s tlačítkem Edit mode v horní liště vedle časového okna](../../../../../apps/thingsboard/images/dashboard-view-mode.webp)
 
 :::tip Hodnota je prázdná?
 Zkontrolujte, že jste vybrali správné zařízení a klíč: otevřete zařízení a porovnejte to s jeho **Latest telemetry**. Grafy navíc závisí na [časovém okně](/apps/thingsboard/time-window).
@@ -85,7 +85,7 @@ Zkontrolujte, že jste vybrali správné zařízení a klíč: otevřete zaříz
 
 Hotový dashboard může kombinovat karty s hodnotami, grafy, mapu a tabulku:
 
-![Dashboard Warehouse overview se čtyřmi kartami s hodnotami, mapou lokalit a grafem teplot dvou chladíren](../../../../../apps/thingsboard/images/dashboard-example-overview.jpg)
+![Dashboard Warehouse overview se čtyřmi kartami s hodnotami, mapou lokalit a grafem teplot dvou chladíren](../../../../../apps/thingsboard/images/dashboard-example-overview.webp)
 
 ---
 

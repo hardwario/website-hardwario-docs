@@ -12,7 +12,7 @@ A chart shows how values change over time. In this guide, you'll add a **Time se
 
 The result looks like this:
 
-![Time series chart Cold room A with temperature and humidity, a dashed red limit line at 8 °C, a legend with min, max and average and a tooltip](images/charts-result.jpg)
+![Time series chart Cold room A with temperature and humidity, a dashed red limit line at 8 °C, a legend with min, max and average and a tooltip](images/charts-result.webp)
 
 You need a dashboard to put the chart on. See [Your first dashboard](/apps/thingsboard/creating-dashboard) if you don't have one yet.
 
@@ -24,7 +24,7 @@ You need a dashboard to put the chart on. See [Your first dashboard](/apps/thing
 2. Click **Add widget** and choose the **Charts** bundle.
 3. Choose **Time series chart**.
 
-![Charts bundle with Time series chart, Line chart, Bar chart, Point chart, State chart and other charts](images/charts-bundle.jpg)
+![Charts bundle with Time series chart, Line chart, Bar chart, Point chart, State chart and other charts](images/charts-bundle.webp)
 
 :::tip Which chart?
 **Time series chart** is the most flexible: it can show lines, bars and points, several axes and limit lines. **Line chart**, **Bar chart** and **Point chart** are simpler variants with a preset look.
@@ -54,7 +54,7 @@ Temperature is in degrees, humidity in percent. On a single axis, one of them wo
 
 **Min** and **Max** fix the range of an axis. With a fixed range, the chart doesn't jump up and down with every new value, and a limit line always stays in view.
 
-![Series and Y axes sections: temperature on the default axis, humidity on axis1 positioned on the right](images/charts-series-axes.jpg)
+![Series and Y axes sections: temperature on the default axis, humidity on axis1 positioned on the right](images/charts-series-axes.webp)
 
 ---
 
@@ -66,7 +66,7 @@ A threshold is a horizontal line that marks a limit, so anyone sees at a glance 
 2. Keep **Source** on **Constant** and enter the **Value**, for example `8`.
 3. Choose the **Y axis** the value belongs to and a **Color**, for example red. The **gear icon** sets a dashed line and its width.
 
-![Thresholds section with a constant threshold of 8 on the default axis, and the Appearance section with the chart title](images/charts-thresholds-title.jpg)
+![Thresholds section with a constant threshold of 8 on the default axis, and the Appearance section with the chart title](images/charts-thresholds-title.webp)
 
 ---
 
@@ -77,7 +77,7 @@ A threshold is a horizontal line that marks a limit, so anyone sees at a glance 
 - **Tooltip**: what appears when you point at the chart. **Axis** shows all series at that moment, **Point** only the one under the mouse.
 - **Chart → Data zoom** adds the slider under the chart for zooming in.
 
-![Legend settings with Position Top and Min, Max and Average selected, and the Tooltip settings below](images/charts-legend.jpg)
+![Legend settings with Position Top and Min, Max and Average selected, and the Tooltip settings below](images/charts-legend.webp)
 
 Click **Add**, then **Save** the dashboard.
 
@@ -92,7 +92,7 @@ Click **Add**, then **Save** the dashboard.
 
 To change the chart later, switch to **Edit mode**, point at the chart and click its **pencil icon**. All settings are in one panel:
 
-![Widget edit panel of the Cold room A chart with the time window, datasource, series, Y axes and thresholds](images/charts-edit-panel.jpg)
+![Widget edit panel of the Cold room A chart with the time window, datasource, series, Y axes and thresholds](images/charts-edit-panel.webp)
 
 :::tip The chart is empty?
 Usually the period is the problem: a new dashboard shows only the **last hour**. See [Time window](/apps/thingsboard/time-window).

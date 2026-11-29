@@ -36,7 +36,7 @@ In the left menu, open **Assets** (**Entities → Assets** for tenant administra
 
 Click **Add asset** in the top-right corner and choose **Add new asset**.
 
-![Empty Assets list with the Add asset button highlighted](images/assets-1.jpg)
+![Empty Assets list with the Add asset button highlighted](images/assets-1.webp)
 
 ### Step 4: Fill in the details
 
@@ -45,7 +45,7 @@ Enter the asset information:
 - **Asset Profile:** Select a profile (the default is *default*). Profiles determine the rules for data processing.
 - **Label** (2): An optional label for better organization and filtering.
 
-![Add asset dialog with the Name (1), Label (2) and Add (3) highlighted](images/assets-2.jpg)
+![Add asset dialog with the Name (1), Label (2) and Add (3) highlighted](images/assets-2.webp)
 
 ### Step 5: Save
 
@@ -55,7 +55,7 @@ Click **Add** (3). The asset is now created.
 
 In the **Relations** tab, you can create relations to other devices or parent Assets (e.g., creating a "Contains" relation pointing down to your sensors).
 
-![Add relation dialog with the Contains relation type (1) and a device selected as the target entity (2)](images/assets-3.jpg)
+![Add relation dialog with the Contains relation type (1) and a device selected as the target entity (2)](images/assets-3.webp)
 
 ---
 

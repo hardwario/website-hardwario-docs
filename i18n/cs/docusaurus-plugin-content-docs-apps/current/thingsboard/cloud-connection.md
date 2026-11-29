@@ -40,7 +40,7 @@ Skupina zařízení říká HARDWARIO Dashboards, kam vaše zařízení patří.
 2. Kliknutím otevřete skupinu, do které chcete zařízení přidávat. Pokud skupiny nepoužíváte, zvolte **All**, nebo si nejdřív [vytvořte novou skupinu](/apps/thingsboard/devices#device-groups).
 3. Klikněte na **ikonu tužky** (Entity group details) vedle názvu skupiny (1) a potom na **Copy entity group Id** (2).
 
-   ![Skupina zařízení Warehouse se zvýrazněnou ikonou Entity group details (1) a tlačítkem Copy entity group Id (2)](../../../../../apps/thingsboard/images/thingsboard-copy-group-id.jpg)
+   ![Skupina zařízení Warehouse se zvýrazněnou ikonou Entity group details (1) a tlačítkem Copy entity group Id (2)](../../../../../apps/thingsboard/images/thingsboard-copy-group-id.webp)
 
 :::tip Mějte zařízení roztříděná
 ID skupiny určuje, kde se vaše zařízení vytvoří. Vytvořte si skupinu pro každou budovu, lokalitu nebo projekt a pro každou skupinu přidejte jeden konektor. Každému konektoru dejte vlastní ID skupiny a vlastní tag (např. `thingsboard-sklad`, `thingsboard-kancelar`). Každé zařízení pak skončí ve správné skupině samo.

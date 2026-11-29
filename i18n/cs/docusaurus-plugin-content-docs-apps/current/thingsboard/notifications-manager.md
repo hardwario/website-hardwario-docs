@@ -22,7 +22,7 @@ Zákazník provozující sklady chce dostat upozornění, když teplota v někte
 3. Otevře se stránka **Notifications**. Ukazuje notifikace odeslané za posledních 24 hodin, 7 dní nebo 30 dní; tlačítkem **Notification Filter** seznam zúžíte.
 4. Kliknutím na **Manage rules** otevřete svá pravidla. Tlačítko **Notifications** na stejném místě vás vrátí zpět.
 
-![Stránka Notifications se seznamem odeslaných notifikací a zvýrazněným tlačítkem Manage rules](../../../../../apps/thingsboard/images/notifications-manager-0.jpg)
+![Stránka Notifications se seznamem odeslaných notifikací a zvýrazněným tlačítkem Manage rules](../../../../../apps/thingsboard/images/notifications-manager-0.webp)
 
 :::caution Poznámka
 Položka menu **Notifications** je vidět jen zákazníkům, kterým byl k tomuto dashboardu udělen přístup. Pokud ji nevidíte, obraťte se na administrátora platformy.
@@ -45,7 +45,7 @@ Pokud jste Customer User a potřebujete pravidlo změnit, obraťte se na svého 
 
 ## Přehled rozhraní {#interface-overview}
 
-![Prázdný přehled pravidel se zvýrazněnou ikonou Add Rule (+) vpravo nahoře](../../../../../apps/thingsboard/images/notifications-manager-1.jpg)
+![Prázdný přehled pravidel se zvýrazněnou ikonou Add Rule (+) vpravo nahoře](../../../../../apps/thingsboard/images/notifications-manager-1.webp)
 
 ### Vysvětlení sloupců tabulky {#table-columns-explained}
 
@@ -155,7 +155,7 @@ Jakmile jsou vyplněná všechna povinná pole, klikněte na **Save Rule**. Prav
 - Alespoň jeden příjemce (e-mail nebo SMS)
 :::
 
-![Formulář New Rule s vyplněnými sekcemi zařízení (1), proměnných (2), podmínky (3) a časování (4)](../../../../../apps/thingsboard/images/notifications-manager-2.jpg)
+![Formulář New Rule s vyplněnými sekcemi zařízení (1), proměnných (2), podmínky (3) a časování (4)](../../../../../apps/thingsboard/images/notifications-manager-2.webp)
 
 ---
 
@@ -185,7 +185,7 @@ Smazání je trvalé a nelze ho vzít zpět. Pokud chcete notifikace jen dočasn
 
 Každé pravidlo má ve sloupci **Enabled** přepínač. Jeho vypnutím pravidlo deaktivujete: žádné notifikace se nebudou posílat, ale pravidlo zůstane uložené a lze ho kdykoli znovu zapnout.
 
-![Tabulka pravidel s pravidlem Cold room temperature (1), jeho přepínačem Enabled a ikonami Edit, Copy a Delete (2)](../../../../../apps/thingsboard/images/notifications-manager-3.jpg)
+![Tabulka pravidel s pravidlem Cold room temperature (1), jeho přepínačem Enabled a ikonami Edit, Copy a Delete (2)](../../../../../apps/thingsboard/images/notifications-manager-3.webp)
 
 ---
 

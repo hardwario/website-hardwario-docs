@@ -1,7 +1,7 @@
 ---
 slug: time-window
 title: Time window
-description: "Choose which period the charts in ThingsBoard show: realtime or history, aggregation, a default time window saved with the dashboard and a separate time window for one widget."
+description: "Choose the period ThingsBoard charts show: realtime or history, aggregation, a default time window saved with the dashboard and a separate one for one widget."
 title_meta: "Time window (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';

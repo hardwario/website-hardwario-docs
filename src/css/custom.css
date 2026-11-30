@@ -175,21 +175,6 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   background: rgb(35, 35, 50); /* Slightly darker */
 }
 
-/* Change hero banner text color in dark mode */
-[data-theme='dark'] .hero__title {
-  color: white; /* Changes color of text */
-}
-
-/* The hero stays brand Red in dark mode too: White on Red is 4.9:1, while the dark primary
-   (#f43f5e) behind a light grey subtitle gave 2.7:1. */
-[data-theme='dark'] .hero--primary {
-  --ifm-hero-background-color: #e30427;
-}
-
-[data-theme='dark'] .hero__subtitle {
-  color: #ffffff;
-}
-
 /* --- Top navbar ---
    Every top-level item (plain link or dropdown) is drawn the same way: a
    rounded pill that tints on hover. The item of the section the reader is in

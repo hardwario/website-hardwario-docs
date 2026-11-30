@@ -46,7 +46,7 @@
     "@hubpav/hwio-web-worker": "0.10.10",
     "@types/mdast": "^4.0.4",
     "github-slugger": "^2.0.0",
-    "wrangler": "^4.159.0"
+    "wrangler": "^4.169.1"
   },
   "browserslist": {
     "production": [

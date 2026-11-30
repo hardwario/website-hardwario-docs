@@ -22,7 +22,8 @@
   fill: #6b6a6a !important;
   color: #6b6a6a !important;
 }
-/* Edge labels: Gray and Bold, as in the guidelines' block diagrams (kept at the page's diagram size). */
+/* Edge labels: Gray, as in the guidelines' block diagrams. Their Bold is set in the Mermaid config (themeCSS in
+   docusaurus.config.js), so Mermaid measures the labels in Bold; repeated here for labels outside the SVG style. */
 .container :global(.edgeLabel) :is(text, tspan, .edgeLabel, p, span) {
   fill: #6b6a6a !important;
   color: #6b6a6a !important;

@@ -75,8 +75,10 @@
 }
 
 /* Dark mode (brand proposal): near-black ground, Ink surfaces, the light red
-   for accents and Sky for links. */
-[data-theme='dark'] {
+   for accents and Sky for links. `html[...]`, as Infima writes its own dark values: with the bare attribute
+   selector Infima won, and the page stayed on its #1b1b1d ground and #242526 surface (the diagram palette in
+   src/theme/Mermaid assumes #16161d, so edge labels showed as dark chips). */
+html[data-theme='dark'] {
   --ifm-background-color: #16161d;
   --ifm-background-surface-color: #252532;
   --ifm-navbar-background-color: #16161d;
@@ -477,7 +479,7 @@ button.theme-back-to-top-button::after {
   --ifm-menu-color-background-active: transparent;
 }
 
-[data-theme='dark'] {
+html[data-theme='dark'] {
   --ifm-menu-color: #ffffff;
   --ifm-menu-color-active: #f43f5e;
 }

@@ -109,3 +109,26 @@ Příklad kódu: více připojených senzorů
   ```
 
 </details>
+
+## Vlhkost v procentech {#moisture-in-percent}
+
+`twr_soil_sensor_get_moisture()` převádí hodnotu RAW na procenta podle 11 kalibračních bodů (0, 10, …, 100 %) uložených v paměti EEPROM senzoru, mezi nimi lineárně. Ve výrobě se každý senzor kalibruje ve dvou bodech, na suchu a ve vodě; 11 bodů je připraveno pro jemnější kalibraci. Testy v terénu ukázaly, že rozsah 0 až 100 % často není praktický, proto pro většinu aplikací čtěte hodnotu RAW funkcí `twr_soil_sensor_get_cap_raw()` a převádějte ji ve své aplikaci.
+
+Senzor zkalibrujete tak, že si zapíšete jeho hodnotu RAW na suchu (na vzduchu) a ve vodě (ponořený po začátek smršťovací bužírky), mezi ně rozložíte 11 bodů a uložíte je do senzoru:
+
+```c
+void soil_sensor_calibrate(uint64_t device_address, uint16_t dry, uint16_t wet)
+{
+    for (int point = 0; point <= 100; point += 10)
+    {
+        uint16_t value = dry + (uint32_t) (wet - dry) * point / 100;
+        twr_soil_sensor_calibration_set_point(&soil_sensor, device_address, point, value);
+    }
+
+    twr_soil_sensor_eeprom_save(&soil_sensor, device_address);
+}
+```
+
+## Adresa senzoru {#sensor-address}
+
+Každý senzor má 64bitovou adresu: obsluha událostí ji dostane jako `device_address`. Mimo obsluhu inicializujte ovladač funkcí `twr_soil_sensor_init_multiple()` (stačí pole pro jeden senzor) a zavolejte `twr_soil_sensor_get_device_address_by_index()`. SDK prohledá sběrnici až po spuštění aplikace, takže adresa je k dispozici od prvního měření. Vypíšete ji formátem `PRIx64`.

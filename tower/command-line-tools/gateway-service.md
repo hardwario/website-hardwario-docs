@@ -7,7 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 This **multi-platform** Python tool connects the **radio gateway** to the MQTT.
-The radio gateway is communicating over a virtual USB serial port with the use of JSON files.
+The radio gateway communicates over a virtual USB serial port with JSON messages.
 
 :::caution
 
@@ -106,5 +106,41 @@ bcg --help output
 
 :::
 
-## Usage example
+## Usage
 
+Connect the gateway (Radio Dongle) and start the service with its serial port. `bcg devices` lists the available ports:
+
+```bash
+bcg devices
+bcg --device /dev/ttyUSB0
+```
+
+On Windows, the port is a `COM` port, e.g. `bcg --device COM3`.
+
+## Configuration file
+
+Instead of the options, you can pass a configuration file in YAML format with `bcg -c <file>`:
+
+```yaml
+device: /dev/ttyUSB0
+name: usb-dongle
+mqtt:
+  host: 127.0.0.1
+  port: 1883
+```
+
+| Key | Default | Description |
+| :-- | :------ | :---------- |
+| `device` | | Serial port of the gateway, e.g. `/dev/ttyUSB0` or `COM3` |
+| `name` | from the firmware (`usb-dongle` for the Radio Dongle) | Gateway name in the `gateway/{name}/...` topics. `{ip}` is replaced by the IP address of the computer and `{id}` by the ID of the gateway, e.g. `"{ip}-ttyUSB0"` |
+| `mqtt.host` | `127.0.0.1` | MQTT broker |
+| `mqtt.port` | `1883` | |
+| `mqtt.username`, `mqtt.password` | | Login to the broker |
+| `mqtt.cafile`, `mqtt.certfile`, `mqtt.keyfile` | | TLS; `cafile` turns TLS on. The files must exist. |
+| `retain_node_messages` | `false` | Publish the node messages as retained |
+| `qos_node_messages` | `1` | QoS of the node messages (0 to 2) |
+| `base_topic_prefix` | | Prefix of all topics, e.g. `home-` gives `home-node/...` |
+| `automatic_rename_nodes`, `automatic_rename_kit_nodes`, `automatic_rename_generic_nodes` | `true` | Automatic [aliases](../mqtt-protocol/topics-reference.md#aliases) for new nodes |
+| `automatic_remove_kit_from_names` | `true` | Drop the leading `kit-` from the aliases |
+
+The MQTT topics of the gateway are listed in the [topics reference](../mqtt-protocol/topics-reference.md#gateway-topics).

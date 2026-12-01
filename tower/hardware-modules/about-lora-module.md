@@ -31,6 +31,10 @@ import Image from '@theme/IdealImage';
 - Operating temperature range: -20 to 70 °C
 - Dimensions: 33 x 55 mm
 
+## Modem firmware
+
+The modem of the LoRa Module comes with the firmware from Murata. The open-source [**LoRa modem firmware**](https://github.com/hardwario/lora-modem) is an alternative with a compatible AT command interface and support for LoRaWAN 1.0.4 and 1.1; how to flash it into the LoRa Module is described in its [**wiki**](https://github.com/hardwario/lora-modem/wiki/LoRa-Module-Firmware-Update).
+
 ## References
 - [**Store**](https://www.hardwario.store/p/lora-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-lora)

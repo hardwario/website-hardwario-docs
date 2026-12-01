@@ -18,3 +18,6 @@ The most used community LoRa backends are [**The Things Network**](https://www.t
 - LoRa gateway receives the message which is processed by the backend
 - Backend resends the message to your server
 
+## Decoding the payload
+
+The network server passes the data of the node on, usually encoded in base64. Every `twr-lora-*` firmware has a decoder of its data in its repository, for example `decode.py` in [**twr-lora-push-button**](https://github.com/hardwario/twr-lora-push-button).

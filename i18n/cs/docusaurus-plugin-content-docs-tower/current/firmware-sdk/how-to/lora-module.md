@@ -17,3 +17,7 @@ Nejpoužívanější komunitní backendy LoRa jsou [**The Things Network**](http
 - Zařízení odešle zprávu
 - Brána LoRa zprávu přijme a předá ji ke zpracování backendu
 - Backend zprávu přepošle na váš server
+
+## Dekódování dat {#decoding-the-payload}
+
+Síťový server data uzlu předává dál, obvykle zakódovaná v base64. Každý firmware `twr-lora-*` má ve svém repozitáři dekodér svých dat, například `decode.py` v [**twr-lora-push-button**](https://github.com/hardwario/twr-lora-push-button).

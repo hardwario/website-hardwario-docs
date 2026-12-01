@@ -188,3 +188,18 @@ AT$DEVADDR?
 $DEVADDR: 26012C39
 OK
 ```
+
+## Řešení potíží s JOIN {#troubleshooting-join}
+
+:::tip
+
+Nejčastější příčinou neúspěšného JOIN je typ sítě, který neodpovídá: `AT$NWK` musí být nastavené stejně jako vaše síť, pro The Things Network `1` (public).
+
+:::
+
+- **Typ sítě:** nejdřív zkontrolujte `AT$NWK`, viz výše.
+- **Pokrytí:** ověřte, že je v dosahu brána vaší sítě; u The Things Network viz [**TTN Mapper**](https://ttnmapper.org).
+- **Klíče:** zkopírujte je z konzole vaší sítě tak, jak jsou, bez změny pořadí bajtů. Když konzole ukazuje požadavek modulu na JOIN, rádiová část funguje a dál je potřeba zkontrolovat klíče.
+- **Nejdřív ABP:** abyste ověřili, že síť zprávy modulu přijímá, zkuste nejdřív ABP a pak OTAA.
+- **Log modemu:** `AT$DEBUG=1` vypisuje komunikaci s modemem (ve vašem firmwaru `twr_cmwx1zzabz_set_debug(&lora, true)`). `+EVENT=1,1` znamená, že síť JOIN přijala, `+EVENT=1,0`, že se nezdařil.
+- **Relační klíče:** po úspěšném JOIN v režimu OTAA ukážou `AT$NWKSKEY?` a `AT$APPSKEY?` nové relační klíče po restartu Core Module.

@@ -189,3 +189,17 @@ $DEVADDR: 26012C39
 OK
 ```
 
+## Troubleshooting JOIN
+
+:::tip
+
+The most common cause of a failed join is a network type that does not match: `AT$NWK` must be set the same as your network, `1` (public) for The Things Network.
+
+:::
+
+- **Network type:** check `AT$NWK` first, see above.
+- **Coverage:** check that a gateway of your network is in range; for The Things Network, see [**TTN Mapper**](https://ttnmapper.org).
+- **Keys:** copy them from the console of your network as they are, without changing the byte order. When the console shows the join request of the module, the radio part works and the keys are the next thing to check.
+- **ABP first:** to check that the network receives the messages of the module, try ABP first and then OTAA.
+- **Modem log:** `AT$DEBUG=1` shows the communication with the modem (in your firmware, `twr_cmwx1zzabz_set_debug(&lora, true)`). `+EVENT=1,1` means that the join was accepted, `+EVENT=1,0` that it failed.
+- **Session keys:** after a successful OTAA join, `AT$NWKSKEY?` and `AT$APPSKEY?` show the new session keys after a restart of the Core Module.

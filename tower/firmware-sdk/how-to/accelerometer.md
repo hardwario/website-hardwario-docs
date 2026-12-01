@@ -75,7 +75,7 @@ The module uses interrupts to inform the microcontroller. This means that it can
 
 You can set conditions for the alarm in structure `twr_lis2dh12_alarm_t`.
 
-When the accelerometer checks these settings it uses **logical AND operation** meaning that every set condition needs to occur for the alarm to be triggered.
+When the accelerometer checks these settings it uses **logical OR operation**, meaning that the alarm is triggered as soon as any one of the set conditions occurs.
 
 :::info
 

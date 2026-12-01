@@ -10,7 +10,7 @@ Modul [**LoRa Module**](../../hardware-modules/about-lora-module.md) jednoduše 
 Nejpoužívanější komunitní backendy LoRa jsou [**The Things Network**](https://www.thethingsnetwork.org) a [**LorIoT**](https://www.loriot.io).
 
 ## Odkazy {#references}
-- [**Modul SDK pro LoRa Module**](https://sdk.hardwario.com/group__twr__module__gps.html)
+- [**Modul SDK pro LoRa Module**](https://sdk.hardwario.com/group__twr__cmwx1zzabz.html)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-lora-push-button/blob/main/src/application.c)
 
 ## Jak to funguje? {#how-does-it-work}

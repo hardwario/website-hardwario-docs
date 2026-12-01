@@ -1,11 +1,11 @@
 ---
 slug: how-to-analog-digital-converter
 title: "Jak na: Analogově-digitální převodník"
-description: "Měření napětí na vstupech A0 až A5 analogově-digitálním převodníkem v SDK pro TOWER: 16bitová hodnota nebo volty, synchronní a asynchronní vzorkování."
+description: "Měření napětí na vstupech A0 až A6 analogově-digitálním převodníkem v SDK pro TOWER: 16bitová hodnota nebo volty, synchronní a asynchronní vzorkování."
 ---
 import Image from '@theme/IdealImage';
 
-Analogově-digitální převodník měří napětí na jednom ze šesti vstupů **`A0`** až **`A5`** a vrací naměřenou hodnotu. Výsledkem může být hodnota **`16-bit`** nebo číslo typu **`float`** ve voltech.
+Analogově-digitální převodník měří napětí na jednom ze sedmi vstupů **`A0`** až **`A6`** a vrací naměřenou hodnotu. Výsledkem může být hodnota **`16-bit`** nebo číslo typu **`float`** ve voltech.
 
 ## Odkazy {#references}
 - [**Modul SDK pro ADC**](https://sdk.hardwario.com/group__twr__adc.html)
@@ -90,7 +90,7 @@ Příklad kódu: asynchronní vzorkování
           twr_log_debug("%d", adc);
 
           float voltage;
-          twr_adc_get_result_voltage(TWR_ADC_CHANNEL_A2, &voltage);
+          twr_adc_async_get_voltage(TWR_ADC_CHANNEL_A2, &voltage);
           twr_log_debug("%f", voltage);
       }
   }

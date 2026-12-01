@@ -4,7 +4,7 @@ title: "Jak na: Relay Module"
 ---
 import Image from '@theme/IdealImage';
 
-Modulem [**Relay Module**](../../hardware-modules/about-relay-module.md) snadno ovládáte **obvody s vysokým napětím nebo proudem**. Modul je navržený speciálně pro nízkou spotřebu energie.
+Modulem [**Relay Module**](../../hardware-modules/about-relay-module.md) snadno spínáte **menší stejnosměrné zátěže** (až 60 W: 12 V DC / 5 A nebo 24 V DC / 2,5 A). Modul je navržený speciálně pro nízkou spotřebu energie.
 
 :::info
 

@@ -39,7 +39,7 @@ The VCC middle pin is possible to control by software. You can enable 3 V on thi
   - Control of digital 1-Wire relay block
   - Button or any type of switch
   - Voltage measurement
-- Plug-in 4-pin screw terminal block
+- Plug-in screw terminal block: 5-pin on R1.1, 4-pin on R1.0
 - Operating voltage range: 1.65 V to 5.5 V
 - Operating temperature range: -20 to 70 °C
 - Dimensions: 33 x 55 mm

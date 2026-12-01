@@ -1,11 +1,11 @@
 ---
 slug: how-to-analog-digital-converter
 title: "How to: Analog/digital converter"
-description: "Read voltage on inputs A0 to A5 with the TOWER SDK analog-to-digital converter, as a 16-bit value or volts, with synchronous or asynchronous sampling."
+description: "Read voltage on inputs A0 to A6 with the TOWER SDK analog-to-digital converter, as a 16-bit value or volts, with synchronous or asynchronous sampling."
 ---
 import Image from '@theme/IdealImage';
 
-Analog to digital converter can measure the voltage on one of the six inputs **`A0`** to **`A5`** and return the measured value. The result can be a **`16-bit`** value or **`float`** number in volts.
+Analog to digital converter can measure the voltage on one of the seven inputs **`A0`** to **`A6`** and return the measured value. The result can be a **`16-bit`** value or **`float`** number in volts.
 
 ## References
 - [**ADC SDK Module**](https://sdk.hardwario.com/group__twr__adc.html)
@@ -90,7 +90,7 @@ Asynchronous Sampling Code Example
           twr_log_debug("%d", adc);
 
           float voltage;
-          twr_adc_get_result_voltage(TWR_ADC_CHANNEL_A2, &voltage);
+          twr_adc_async_get_voltage(TWR_ADC_CHANNEL_A2, &voltage);
           twr_log_debug("%f", voltage);
       }
   }

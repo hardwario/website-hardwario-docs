@@ -75,7 +75,7 @@ Modul dává mikrokontroléru vědět přerušením. Mikrokontrolér tak může 
 
 Podmínky alarmu nastavíte ve struktuře `twr_lis2dh12_alarm_t`.
 
-Akcelerometr nastavení vyhodnocuje **logickou operací AND**: alarm se spustí, jen když nastanou všechny nastavené podmínky.
+Akcelerometr nastavení vyhodnocuje **logickou operací OR**: alarm se spustí, jakmile nastane kterákoli z nastavených podmínek.
 
 :::info
 

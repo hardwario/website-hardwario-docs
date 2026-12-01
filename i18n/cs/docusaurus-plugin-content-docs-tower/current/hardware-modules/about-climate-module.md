@@ -36,8 +36,9 @@ import Image from '@theme/IdealImage';
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/climate-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-climate)
-- [**SDK – teplota (TMP112)**](https://sdk.hardwario.com/group__twr__tmp112)
-- [**SDK – vlhkost a teplota (HDC2080)**](https://sdk.hardwario.com/group__twr__hdc2080)
+- [**SDK – teplota, R1.x (TMP112)**](https://sdk.hardwario.com/group__twr__tmp112)
+- [**SDK – vlhkost a teplota, R1.x (SHT20)**](https://sdk.hardwario.com/group__twr__sht20)
+- [**SDK – vlhkost a teplota, R2.x (SHT30)**](https://sdk.hardwario.com/group__twr__sht30)
 - [**SDK – osvětlenost (OPT3001)**](https://sdk.hardwario.com/group__twr__opt3001)
 - [**SDK – tlak (MPL3115A2)**](https://sdk.hardwario.com/group__twr__mpl3115a2)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73735)

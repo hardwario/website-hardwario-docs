@@ -91,7 +91,7 @@ Přiřazení signálů na konektoru modulu ukazuje tato tabulka:
 | 4    | P3<br/>A3<br/>RXD1                                 | Kanál GPIO 3<br/>Kanál ADC 3<br/>Kanál UART 1 (signál RXD)                             | PA3        |
 | 5    | P4<br/>A4<br/>DAC0<br/>A                           | Kanál GPIO 4<br/>Kanál ADC 4<br/>Kanál DAC 0<br/>Kanál A modulu Sensor Module               | PA4        |
 | 6    | P5<br/>A5<br/>DAC1<br/>B                           | Kanál GPIO 5<br/>Kanál ADC 5<br/>Kanál DAC 1<br/>Kanál B modulu Sensor Module               | PA5        |
-| 7    | P6<br/>RST1                                        | Kanál GPIO 6<br/>Kanál UART 1 (signál RTS)                                               | PB1        |
+| 7    | P6<br/>RTS1                                        | Kanál GPIO 6<br/>Kanál UART 1 (signál RTS)                                               | PB1        |
 | 8    | P7<br/>A6<br/>CTS1<br/>C                           | Kanál GPIO 7<br/>Kanál ADC 6<br/>Kanál UART 1 (signál CTS)<br/>Kanál C modulu Sensor Module | PA6        |
 | 9    | P8                                                 | Kanál GPIO 8                                                                               | PB0        |
 | 10   | P9                                                 | Kanál GPIO 9                                                                               | PB2        |

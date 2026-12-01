@@ -117,7 +117,7 @@ Voltage Periodically Over Radio Code Example
       }
       if(event == TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL)
       {
-          twr_radio_pub_string("battery/level", "CRITICAL")
+          twr_radio_pub_string("battery/level", "CRITICAL");
       }
   }
 

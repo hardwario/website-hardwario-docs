@@ -74,6 +74,10 @@ Multiple Connected Sensors Code Example
   #include <application.h>
 
   #define MAX_SOIL_SENSORS                    5
+  #define SENSOR_UPDATE_SERVICE_INTERVAL      (15 * 60 * 1000)
+
+  // Soil sensor instance
+  twr_soil_sensor_t soil_sensor;
 
   // Sensors array
   twr_soil_sensor_sensor_t sensors[MAX_SOIL_SENSORS];
@@ -83,11 +87,19 @@ Multiple Connected Sensors Code Example
       if (event == TWR_SOIL_SENSOR_EVENT_UPDATE)
       {
           int index = twr_soil_sensor_get_index_by_device_address(self, device_address);
-    }
+          uint16_t moisture;
+
+          if (twr_soil_sensor_get_cap_raw(self, device_address, &moisture))
+          {
+              twr_log_debug("Sensor %d: moisture %d", index, moisture);
+          }
+      }
   }
 
   void application_init(void)
   {
+      twr_log_init(TWR_LOG_LEVEL_DUMP, TWR_LOG_TIMESTAMP_ABS);
+
       // Initialize soil sensors
       twr_soil_sensor_init_multiple(&soil_sensor, sensors, MAX_SOIL_SENSORS);
       twr_soil_sensor_set_event_handler(&soil_sensor, soil_sensor_event_handler, NULL);

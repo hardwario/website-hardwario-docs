@@ -15,7 +15,7 @@ You can save **date** and **time** into its hardware registers and the clock is 
 :::
 
 ## References
-- [**RTC SDK Module**](https://sdk.hardwario.com/group__twr__onewire__relay.html)
+- [**RTC SDK Module**](https://sdk.hardwario.com/group__twr__rtc.html)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-lcd-clock-with-stopwatch/blob/main/src/application.c)
 
 ## RTC structure
@@ -28,7 +28,7 @@ It contains **seconds**, **minutes**, **hours**, **day**, **month**, **year**. I
 
 :::info
 
-This example sets up the RTC to **10.5.2020 18:26:10**.
+This example sets up the RTC to **5 October 2020, 18:26:10**.
 
 :::
 
@@ -46,9 +46,9 @@ RTC Structure Setup Code Example
   datetime.tm_min = 26;
   datetime.tm_sec = 10;
 
-  datetime.tm_mon = 10;
+  datetime.tm_mon = 9;      // October (months count from 0)
   datetime.tm_mday = 5;
-  datetime.tm_year = 120;
+  datetime.tm_year = 120;   // 2020 (years count from 1900)
 
   twr_rtc_set_datetime(&datetime, 0);
   ```
@@ -57,9 +57,9 @@ RTC Structure Setup Code Example
 
 :::tip
 
-The year register counts from the year **1900** so if you want to set the year **2020** you should write the value **120** to the `tm_year` variable.
+`tm_year` counts from the year **1900**, so for the year **2020** you write the value **120**. `tm_mon` counts from **0** (January), so October is **9**.
 
-Year register value 0 stands for 1900 and value 199 stands for 2099.
+The RTC holds only the years **2000 to 2099** (`tm_year` 100 to 199). For any other year `twr_rtc_set_datetime()` returns **-1** and leaves the clock unchanged.
 
 :::
 
@@ -75,13 +75,13 @@ RTC Get Datetime Code Example
   ```c showLineNumbers
   struct tm datetime;
   twr_rtc_get_datetime(&datetime);
-  twr_log_debug("$DATE: \"%d-%02d-%02dT%02d:%02d:%02dZ\"", datetime.tm_year, datetime.tm_mon, datetime.tm_mday, datetime.tm_hour, datetime.tm_min, datetime.tm_sec);
+  twr_log_debug("$DATE: \"%d-%02d-%02dT%02d:%02d:%02dZ\"", datetime.tm_year + 1900, datetime.tm_mon + 1, datetime.tm_mday, datetime.tm_hour, datetime.tm_min, datetime.tm_sec);
   ```
 
 </details>
 
 :::tip
 
-To get the exact **year** in the normal format you can just add **1900** to the value in `datetime.tm_year`.
+To get the **year** in the normal format, add **1900** to `datetime.tm_year`; for the month number, add **1** to `datetime.tm_mon`, as the example above does.
 
 :::

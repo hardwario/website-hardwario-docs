@@ -108,14 +108,16 @@ Sleeping Node Listening Code Example
  * and allow the Core Module to switch to Listening mode for 400ms            */
 void tmp112_event_handler(twr_tmp112_t *self, twr_tmp112_event_t event, void *event_param)
 {
-    float value;
-    event_param_t *param = (event_param_t *)event_param;
+    (void) event_param;
 
     if (event == TWR_TMP112_EVENT_UPDATE)
     {
-        twr_radio_pub_temperature(param->channel, &value);
-        param->value = value;
-        values.temperature = value;
+        float value;
+
+        if (twr_tmp112_get_temperature_celsius(self, &value))
+        {
+            twr_radio_pub_temperature(TWR_RADIO_PUB_CHANNEL_R1_I2C0_ADDRESS_ALTERNATE, &value);
+        }
     }
 }
 
@@ -125,7 +127,7 @@ void application_init(void)
     static twr_tmp112_t temperature;
     twr_tmp112_init(&temperature, TWR_I2C_I2C0, 0x49);
     twr_tmp112_set_event_handler(&temperature, tmp112_event_handler, NULL);
-    twr_tmp112_set_update_interval(&temperature, 60 * 1000);               // Update every 10 minutes
+    twr_tmp112_set_update_interval(&temperature, 10 * 60 * 1000);          // Update every 10 minutes
 
     twr_radio_init(TWR_RADIO_MODE_NODE_SLEEPING);
     twr_radio_pairing_request("relay", VERSION);

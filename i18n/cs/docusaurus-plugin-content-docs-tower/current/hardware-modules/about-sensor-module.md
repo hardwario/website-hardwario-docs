@@ -39,7 +39,7 @@ Prostřední pin VCC lze ovládat softwarově. Na tomto pinu můžete zapnout 3 
   - Ovládání digitálního reléového bloku 1-Wire
   - Tlačítko nebo jakýkoli typ spínače
   - Měření napětí
-- Odnímatelná 4pinová šroubovací svorkovnice
+- Odnímatelná šroubovací svorkovnice: 5pinová u R1.1, 4pinová u R1.0
 - Rozsah provozního napětí: 1,65 V až 5,5 V
 - Rozsah provozních teplot: -20 až 70 °C
 - Rozměry: 33 x 55 mm

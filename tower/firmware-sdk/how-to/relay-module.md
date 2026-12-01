@@ -4,7 +4,7 @@ title: "How to: Relay Module"
 ---
 import Image from '@theme/IdealImage';
 
-With our [**Relay Module**](../../hardware-modules/about-relay-module.md) you can easily control **high voltage/current circuits**. This module is specially designed to consume low levels of power.
+With our [**Relay Module**](../../hardware-modules/about-relay-module.md) you can easily switch **small DC loads** (up to 60 W: 12 V DC / 5 A or 24 V DC / 2.5 A). This module is specially designed to consume low levels of power.
 
 :::info
 
@@ -35,7 +35,7 @@ In the example below, the relay on the **Relay Module** will turn **On/Off** eve
 <details>
 <summary>
 <b>
-Relay Module Pulse Code Example
+Relay Module Toggle Code Example
 </b>
 </summary>
 

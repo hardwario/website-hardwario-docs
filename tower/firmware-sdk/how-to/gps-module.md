@@ -122,3 +122,14 @@ GPS function Code Example
   ```
 
 </details>
+
+## Low-power tracking
+
+While it tracks, the GPS Module draws about 26 mA; `twr_module_gps_stop()` switches its power off. To save the battery:
+
+- Call `twr_module_gps_start()` at the beginning of tracking and `twr_module_gps_stop()` at its end, not around every single position.
+- Start the tracking with an alarm of the [**accelerometer**](./accelerometer.md) on the Core Module, and stop it automatically after some time without movement, for example 5 minutes.
+
+## Troubleshooting
+
+An initialization error almost always means that the Core Module cannot reach the I/O expander of the GPS Module on I2C0 (address 0x21). Check that the modules are properly connected, and test the I²C bus with another sensor, for example the thermometer of the Core Module.

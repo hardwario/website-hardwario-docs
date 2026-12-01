@@ -20,6 +20,16 @@ import Image from '@theme/IdealImage';
   </div>
 </div>
 
+:::info
+
+The tag measures **absolute pressure**. Weather services publish pressure reduced to sea level, which is higher: at 442 m and 20 °C, for example, 968 hPa absolute corresponds to about 1019 hPa at sea level. To compare, convert the reading with the altitude of the place *h* (m) and the temperature *T* (°C):
+
+*P*₀ = *P* × (1 − 0.0065 *h* / (*T* + 0.0065 *h* + 273.15))<sup>−5.257</sup>
+
+The **altitude** reported by the sensor is calculated from the pressure for a standard atmosphere, so it changes with the weather; it is not a measurement of height. Over MQTT, the pressure comes in pascals and the altitude in meters.
+
+:::
+
 ## Features
 - Absolute pressure sensor **MPL3115A2 (NXP)**
 - The sensor only needs an I²C bus

@@ -26,6 +26,12 @@ import Image from '@theme/IdealImage';
 
 :::
 
+:::note
+
+The pressure is absolute; how to convert it to sea level is described in [**About Barometer Tag**](./about-barometer-tag.md).
+
+:::
+
 ## Features
 - Integrated **4 environmental sensors**: temperature, humidity, light intensity, and atmospheric pressure
 - All sensors are **digital** and connected via **I²C bus**
@@ -36,9 +42,9 @@ import Image from '@theme/IdealImage';
 ## References
 - [**Store**](https://www.hardwario.store/p/climate-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-climate)
-- [**SDK – Temperature, R1.x (TMP112)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tmp112.h)
-- [**SDK – Humidity & Temperature, R1.x (SHT20)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht20.h)
 - [**SDK – Humidity & Temperature, R2.x (SHT30)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht30.h)
+- [**SDK – Humidity & Temperature, R1.x (SHT20)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht20.h)
+- [**SDK – Temperature, R1.x (TMP112)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tmp112.h)
 - [**SDK – Light (OPT3001)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_opt3001.h)
 - [**SDK – Pressure (MPL3115A2)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_mpl3115a2.h)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73735)

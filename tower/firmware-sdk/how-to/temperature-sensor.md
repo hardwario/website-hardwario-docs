@@ -12,6 +12,12 @@ The [**Core Module**](../../hardware-modules/about-core-module.md) comes with an
 
 :::
 
+:::caution
+
+The TMP112 sits close to the MCU. When the MCU does not sleep (USB communication keeps it awake, and so does a busy loop in the application), its heat raises the reading by about 2 °C. For an exact temperature, use a [**Temperature Tag**](../../hardware-modules/about-temperature-tag.md) or [**Humidity Tag**](../../hardware-modules/about-humidity-tag.md) away from the MCU, subtract a constant offset, or run the node from batteries, where the MCU sleeps most of the time.
+
+:::
+
 ## References
 - [**TMP112 SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tmp112.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-radio-air-quality-monitor/blob/7e8b21a8becbf9e9834c08a17c04bcb95d62233c/src/application.c)

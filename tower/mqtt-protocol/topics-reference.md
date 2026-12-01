@@ -30,19 +30,19 @@ The [gateway service](../command-line-tools/gateway-service.md) (`bcg`) translat
 
 |            Explanation            |                  MQTT Topic                  |
 | :-------------------------------: | :------------------------------------------: |
-|            Illuminance            |    `node/{id}/lux-meter/0:0/illuminance`     |
-|         Relative Humidity         | `node/{id}/hygrometer/0:2/relative-humidity` |
-|             Pressure              |      `node/{id}/barometer/0:0/pressure`      |
-|             Altitude              |      `node/{id}/barometer/0:0/altitude`      |
-|     Temperature (Core Module)     |   `node/{id}/thermometer/0:1/temperature`    |
-| Temperature (Climate Module, Tag) |   `node/{id}/thermometer/0:0/temperature`    |
-|             CO2 Meter             |    `node/{id}/co2-meter/-/concentration`     |
+| Illuminance (lx) |    `node/{id}/lux-meter/0:0/illuminance`     |
+| Relative Humidity (%) | `node/{id}/hygrometer/0:4/relative-humidity` |
+| Pressure (Pa) |      `node/{id}/barometer/0:0/pressure`      |
+| Altitude (m) |      `node/{id}/barometer/0:0/altitude`      |
+| Temperature (Core Module, °C) |   `node/{id}/thermometer/0:1/temperature`    |
+| Temperature (Climate Module, Tag, °C) |   `node/{id}/thermometer/0:0/temperature`    |
+| CO2 Meter (ppm) |    `node/{id}/co2-meter/-/concentration`     |
 
 :::info
 
 Values like `0:0` or `0:2` in the topics above describe which **I2C** bus the sensor is using and which revision the sensor is. The first value before `:` describes **I2C0** (default) or **I2C1** bus.
 
-The second number after `:` describes the **revision of the sensor**. These numbers are fixed and never change. This corresponds with [**firmware SDK values**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h#L10-L52).
+The second number after `:` describes the **revision of the sensor** and its I²C address: 2 × (revision − 1), plus 1 for the alternate address. For example, `hygrometer/0:4` is Humidity Tag R3 and `thermometer/0:1` is the TMP112 of the Core Module, which uses the alternate address. These numbers are fixed and never change. This corresponds with [**firmware SDK values**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h#L10-L52).
 
 :::
 

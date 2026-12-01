@@ -76,6 +76,12 @@ Maximální proud pro **všechny GPIO dohromady je 90 mA**.
 - Rozsah provozních teplot: -20 až 70 °C
 - Mechanické rozměry: 33 x 55 mm
 
+:::note
+
+Při připojeném USB ukazuje teplotní senzor kvůli teplu mikrokontroléru asi o 2 °C víc; viz [**Jak na: teplotní senzor**](../firmware-sdk/how-to/temperature-sensor.md).
+
+:::
+
 ## Core Module R1.x {#core-module-r1x}
 
 První série modulu Core Module (R1.x) nemá čip FTDI. USB zařízením je přímo mikrokontrolér (USB CDC, v Linuxu `/dev/ttyACM*`) a firmware se do něj nahrává přes zavaděč DFU mikrokontroléru STM32:

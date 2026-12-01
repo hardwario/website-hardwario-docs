@@ -76,6 +76,12 @@ The maximum current for all **GPIOs combined is 90 mA**.
 - Operating temperature range: -20 to 70 °C
 - Mechanical dimensions: 33 x 55 mm
 
+:::note
+
+With USB connected, the temperature sensor reads about 2 °C more because of the heat of the MCU; see [**How to: Temperature Sensor**](../firmware-sdk/how-to/temperature-sensor.md).
+
+:::
+
 ## Core Module R1.x
 
 The first series of the Core Module (R1.x) has no FTDI chip. The MCU itself is the USB device (USB CDC, `/dev/ttyACM*` on Linux), and its firmware is flashed through the DFU bootloader of the STM32:

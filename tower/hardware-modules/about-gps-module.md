@@ -29,6 +29,8 @@ import Image from '@theme/IdealImage';
 - Operating voltage range: 2.7 V to 3.6 V
 - Operating temperature range: -40 to 85 °C
 
+The module needs no backup battery: the SDK keeps the backup supply of the receiver on through the I/O expander of the module, so the receiver keeps its data between `twr_module_gps_stop()` and the next start.
+
 ## References
 - [**Store**](https://www.hardwario.store/p/gps-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-gps)

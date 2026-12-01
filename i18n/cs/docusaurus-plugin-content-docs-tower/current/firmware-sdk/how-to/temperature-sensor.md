@@ -12,6 +12,12 @@ Modul [**Core Module**](../../hardware-modules/about-core-module.md) má integro
 
 :::
 
+:::caution
+
+TMP112 je blízko mikrokontroléru. Když mikrokontrolér nespí (vzhůru ho drží komunikace přes USB i rušná smyčka v aplikaci), jeho teplo zvýší údaj asi o 2 °C. Pro přesnou teplotu použijte [**Temperature Tag**](../../hardware-modules/about-temperature-tag.md) nebo [**Humidity Tag**](../../hardware-modules/about-humidity-tag.md) dál od mikrokontroléru, odečtěte stálý posun, nebo uzel napájejte z baterií, kdy mikrokontrolér většinu času spí.
+
+:::
+
 ## Odkazy {#references}
 - [**Modul SDK pro TMP112**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tmp112.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-air-quality-monitor/blob/7e8b21a8becbf9e9834c08a17c04bcb95d62233c/src/application.c)

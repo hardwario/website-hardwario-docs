@@ -30,19 +30,19 @@ import Image from '@theme/IdealImage';
 
 |            Vysvětlení            |                  Topic MQTT                  |
 | :-------------------------------: | :------------------------------------------: |
-|           Osvětlenost           |    `node/{id}/lux-meter/0:0/illuminance`     |
-|         Relativní vlhkost         | `node/{id}/hygrometer/0:2/relative-humidity` |
-|             Tlak              |      `node/{id}/barometer/0:0/pressure`      |
-|             Nadmořská výška              |      `node/{id}/barometer/0:0/altitude`      |
-|     Teplota (Core Module)     |   `node/{id}/thermometer/0:1/temperature`    |
-| Teplota (Climate Module, Tag) |   `node/{id}/thermometer/0:0/temperature`    |
-|             Měřič CO2             |    `node/{id}/co2-meter/-/concentration`     |
+| Osvětlenost (lx) |    `node/{id}/lux-meter/0:0/illuminance`     |
+| Relativní vlhkost (%) | `node/{id}/hygrometer/0:4/relative-humidity` |
+| Tlak (Pa) |      `node/{id}/barometer/0:0/pressure`      |
+| Nadmořská výška (m) |      `node/{id}/barometer/0:0/altitude`      |
+| Teplota (Core Module, °C) |   `node/{id}/thermometer/0:1/temperature`    |
+| Teplota (Climate Module, Tag, °C) |   `node/{id}/thermometer/0:0/temperature`    |
+| Měřič CO2 (ppm) |    `node/{id}/co2-meter/-/concentration`     |
 
 :::info
 
 Hodnoty jako `0:0` nebo `0:2` ve výše uvedených topicích popisují, kterou sběrnici **I2C** senzor používá a jaká je jeho revize. První hodnota před `:` označuje sběrnici **I2C0** (výchozí) nebo **I2C1**.
 
-Druhé číslo za `:` označuje **revizi senzoru**. Tato čísla jsou fixní a nikdy se nemění. Odpovídá to [**hodnotám ve firmware SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h#L10-L52).
+Druhé číslo za `:` označuje **revizi senzoru** a jeho adresu I²C: 2 × (revize − 1), plus 1 pro alternativní adresu. Například `hygrometer/0:4` je Humidity Tag R3 a `thermometer/0:1` je TMP112 v Core Module, který používá alternativní adresu. Tato čísla jsou fixní a nikdy se nemění. Odpovídá to [**hodnotám ve firmware SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h#L10-L52).
 
 :::
 

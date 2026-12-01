@@ -58,6 +58,8 @@ a červeně. Potom se zařízení CHESTER s novým firmwarem znovu připojí k H
 firmware se ověří jako _healthy_ a zařízení cloudu potvrdí úspěšnou aktualizaci.
 
 :::info Automatický návrat k předchozí verzi
-Bootloader MCUboot je chráněný: pokud nový firmware neběží správně, zařízení se
-vrátí k předchozí verzi a znovu se připojí se starým firmwarem.
+Nový firmware se potvrdí, když poprvé naváže session s HARDWARIO Cloud. Do té doby
+každý restart způsobí, že se bootloader MCUboot vrátí k předchozí verzi, která se pak
+znovu připojí ke cloudu. Nový firmware, který běží, ale do cloudu se nedostane, se tak
+vrátí při příštím restartu zařízení.
 :::

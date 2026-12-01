@@ -59,6 +59,8 @@ the new firmware, which is validated as _healthy_ and confirmed to the Cloud as 
 successful update.
 
 :::info Automatic rollback
-The MCUboot bootloader is protected: if the new firmware doesn't run correctly, the
-device swaps back to the previous version and reconnects with the old firmware.
+The new firmware is confirmed when it first opens a session with the HARDWARIO Cloud.
+Until then, every restart makes the MCUboot bootloader swap back to the previous
+version, which then reconnects to the Cloud. A new firmware that runs but cannot reach
+the Cloud is therefore reverted at the next restart of the device.
 :::

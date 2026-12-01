@@ -138,7 +138,7 @@ Voltage Periodically Over Radio Code Example
 
       // Initialize radio
       twr_radio_init(TWR_RADIO_MODE_NODE_SLEEPING);
-      twr_radio_pairing_request("battery-example", VERSION);
+      twr_radio_pairing_request("battery-example", FW_VERSION);
   }
 
   ```

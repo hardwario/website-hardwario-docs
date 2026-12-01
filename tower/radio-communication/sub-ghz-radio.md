@@ -138,7 +138,7 @@ void application_init(void)
     twr_tmp112_set_update_interval(&temperature, 10 * 60 * 1000);          // Update every 10 minutes
 
     twr_radio_init(TWR_RADIO_MODE_NODE_SLEEPING);
-    twr_radio_pairing_request("relay", VERSION);
+    twr_radio_pairing_request("relay", FW_VERSION);
     twr_radio_set_rx_timeout_for_sleeping_node(400);
 }
 ```

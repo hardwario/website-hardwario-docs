@@ -52,10 +52,6 @@ Příklad kódu: vlastní topicy
 ```c showLineNumbers
 #include <application.h>
 
-#ifndef FW_VERSION
-#define FW_VERSION "vdev"
-#endif
-
 static int report_interval = 60;
 
 static void interval_set(uint64_t *id, const char *topic, void *value, void *param)

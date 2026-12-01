@@ -99,3 +99,15 @@ All of these have to be in **PATH**.
   ninja -t clean
   ```
 - **Repeat these steps until you have the final firmware that you want**
+
+## Release build
+
+The final firmware is built as release: it leaves out the logs, and on an error it restarts the Core Module instead of [**blinking SOS**](./firmware-debugging.md#sos-blinking). The version is taken from the environment variable `FW_VERSION` (`vdev` when it is not set):
+
+```
+export FW_VERSION=v1.0.0
+cmake -B obj/release . -G Ninja -DTYPE=release -DCMAKE_TOOLCHAIN_FILE=sdk/toolchain/toolchain.cmake
+ninja -C obj/release
+```
+
+The firmware is in `out/release/firmware.bin`; flash it with `bcf flash out/release/firmware.bin`.

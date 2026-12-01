@@ -99,3 +99,15 @@ Všechny musí být v proměnné **PATH**.
   ninja -t clean
   ```
 - **Tyto kroky opakujte, dokud nezískáte výsledný firmware, který chcete**
+
+## Sestavení release {#release-build}
+
+Výsledný firmware se sestavuje jako release: vynechá logy a při chybě Core Module restartuje místo [**blikání SOS**](./firmware-debugging.md#sos-blinking). Verze se bere z proměnné prostředí `FW_VERSION` (`vdev`, když není nastavená):
+
+```
+export FW_VERSION=v1.0.0
+cmake -B obj/release . -G Ninja -DTYPE=release -DCMAKE_TOOLCHAIN_FILE=sdk/toolchain/toolchain.cmake
+ninja -C obj/release
+```
+
+Firmware najdete v `out/release/firmware.bin`; nahrajete ho příkazem `bcf flash out/release/firmware.bin`.

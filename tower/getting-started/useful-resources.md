@@ -23,9 +23,9 @@ If you need to start your project and don't want to start from scratch you can f
 
 You can read more about how to develop your own firmware in [**Firmware Development chapter**](../firmware-development/index.md).
 
-### [Discussion Forum](https://forum.hardwario.com)
+### [Support](https://www.hardwario.com/support/)
 
-If you get stuck while developing or using TOWER, you can go to the forum to check if anyone had a similar issue before or just ask; someone from the development team or community will try to help you as soon as possible.
+If you get stuck while developing or using TOWER, contact our support. Bugs and feature requests for our open-source firmware and tools are welcome as issues in the corresponding [**GitHub repository**](https://github.com/hardwario).
 
 ### [Firmware SDK](https://sdk.hardwario.com)
 

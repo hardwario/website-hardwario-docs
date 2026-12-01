@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 :::caution
 
-Pokud narazíte na potíže s rozšířením nebo přenosnou verzí, dejte nám prosím vědět na [**našem fóru**](https://forum.hardwario.com/) nebo přímo na [**GitHubu**](https://github.com/hardwario/hardwario-tower-vscode-extension/issues).
+Pokud narazíte na potíže s rozšířením nebo přenosnou verzí, dejte nám prosím vědět na [**GitHubu**](https://github.com/hardwario/hardwario-tower-vscode-extension/issues).
 
 :::
 

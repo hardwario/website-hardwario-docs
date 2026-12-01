@@ -23,9 +23,9 @@ Pokud chcete rozjet projekt a nezačínat od nuly, najděte si hotový firmware,
 
 Jak vyvíjet vlastní firmware, popisuje kapitola [**Vývoj firmwaru**](../firmware-development/index.md).
 
-### [Diskuzní fórum](https://forum.hardwario.com) {#discussion-forum}
+### [Podpora](https://www.hardwario.com/cs/support/) {#support}
 
-Pokud se při vývoji nebo používání platformy TOWER zaseknete, podívejte se na fórum, jestli podobný problém už někdo neřešil, nebo se rovnou zeptejte. Někdo z vývojového týmu nebo z komunity se vám pokusí co nejdříve pomoci.
+Pokud se při vývoji nebo používání platformy TOWER zaseknete, obraťte se na naši podporu. Chyby a návrhy na vylepšení našeho open-source firmwaru a nástrojů nám můžete hlásit jako issue v příslušném [**repozitáři na GitHubu**](https://github.com/hardwario).
 
 ### [Firmware SDK](https://sdk.hardwario.com) {#firmware-sdk}
 

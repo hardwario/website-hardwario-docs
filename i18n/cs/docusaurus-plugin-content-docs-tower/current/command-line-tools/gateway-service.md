@@ -9,6 +9,54 @@ import TabItem from '@theme/TabItem';
 Tento **multiplatformní** nástroj v Pythonu propojuje **rádiovou bránu** s MQTT.
 Rádiová brána komunikuje přes virtuální sériový port USB zprávami JSON.
 
+## Instalace {#installation}
+
+### Přes uv (doporučeno) {#with-uv-recommended}
+
+[**uv**](https://docs.astral.sh/uv/) nainstaluje nástroj do vlastního prostředí i s Pythonem, který potřebuje, takže nemusíte řešit verze Pythonu ani virtuální prostředí.
+
+Nejdřív nainstalujte uv:
+
+<Tabs groupId="operating-system">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+<TabItem value="macOS" label="macOS">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+</Tabs>
+
+Potom nainstalujte nástroj:
+
+```bash
+uv tool install --python 3.11 bcg
+```
+
+:::note
+
+Vydaná verze `bcg` (1.17.0) běží na Pythonu 3.11 nebo starším. S volbou `--python 3.11` si ho uv stáhne sám.
+
+:::
+
+Na nejnovější verzi ho aktualizujete příkazem `uv tool upgrade bcg`. Pokud terminál po instalaci příkaz `bcg` nenajde, spusťte `uv tool update-shell` a otevřete nový terminál.
+
+### Přes pip {#with-pip}
+
 :::caution
 
 <Tabs groupId="operating-system">
@@ -31,7 +79,11 @@ Abyste mohli službu **Gateway Service** nainstalovat, musíte mít v počítač
 
 :::
 
-## Instalace {#installation}
+:::note
+
+`bcg` 1.17.0 potřebuje Python 3.11 nebo starší: na novějším Pythonu skončí hned po spuštění chybou `No module named 'distutils'`.
+
+:::
 
 Službu **Gateway Service** nainstalujete tak, že otevřete příkazovou řádku (**CLI**) a spustíte tento příkaz:
 

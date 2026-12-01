@@ -9,6 +9,48 @@ import TabItem from '@theme/TabItem';
 
 Tento **multiplatformní** nástroj v Pythonu nahraje do zařízení [**Radio Dongle**](../hardware-modules/about-radio-dongle.md) a [**Core Module**](../hardware-modules/about-core-module.md) firmware z lokálního binárního souboru, nebo nejnovější vydaný firmware z [**našeho GitHubu**](https://github.com/orgs/hardwario/repositories?q=twr-&type=all&language=&sort=).
 
+## Instalace {#installation}
+
+### Přes uv (doporučeno) {#with-uv-recommended}
+
+[**uv**](https://docs.astral.sh/uv/) nainstaluje nástroj do vlastního prostředí i s Pythonem, který potřebuje, takže nemusíte řešit verze Pythonu ani virtuální prostředí.
+
+Nejdřív nainstalujte uv:
+
+<Tabs groupId="operating-system">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+<TabItem value="macOS" label="macOS">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+</Tabs>
+
+Potom nainstalujte nástroj:
+
+```bash
+uv tool install bcf
+```
+
+Na nejnovější verzi ho aktualizujete příkazem `uv tool upgrade bcf`. Pokud terminál po instalaci příkaz `bcf` nenajde, spusťte `uv tool update-shell` a otevřete nový terminál.
+
+### Přes pip {#with-pip}
+
 :::caution
 
 <Tabs groupId="operating-system">
@@ -30,8 +72,6 @@ Abyste mohli **nástroj pro nahrávání firmwaru** nainstalovat, musíte mít v
 </Tabs>
 
 :::
-
-## Instalace {#installation}
 
 **Nástroj pro nahrávání firmwaru** nainstalujete tak, že otevřete příkazovou řádku (**CLI**) a spustíte tento příkaz:
 

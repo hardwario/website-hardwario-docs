@@ -9,6 +9,48 @@ import TabItem from '@theme/TabItem';
 
 This **multi-platform** Python tool can flash [**Radio Dongle**](../hardware-modules/about-radio-dongle.md) and [**Core Module**](../hardware-modules/about-core-module.md) with local binary or the latest released firmware from [**our GitHub**](https://github.com/orgs/hardwario/repositories?q=twr-&type=all&language=&sort=).
 
+## Installation
+
+### With uv (recommended)
+
+[**uv**](https://docs.astral.sh/uv/) installs the tool into its own environment together with the Python it needs, so you don't have to deal with Python versions or virtual environments.
+
+First install uv:
+
+<Tabs groupId="operating-system">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+<TabItem value="macOS" label="macOS">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+</Tabs>
+
+Then install the tool:
+
+```bash
+uv tool install bcf
+```
+
+To upgrade to the latest version, run `uv tool upgrade bcf`. If your terminal does not find the `bcf` command after installation, run `uv tool update-shell` and open a new terminal.
+
+### With pip
+
 :::caution
 
 <Tabs groupId="operating-system">
@@ -30,8 +72,6 @@ You need [**Python**](https://www.python.org/downloads/) and [**pip**](https://w
 </Tabs>
 
 :::
-
-## Installation
 
 To install the **Firmware Flashing Tool** you just need to open your systems **CLI** and run the following command:
 

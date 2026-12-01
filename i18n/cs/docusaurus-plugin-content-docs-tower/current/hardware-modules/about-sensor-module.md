@@ -22,7 +22,7 @@ import Image from '@theme/IdealImage';
 
 :::tip
 
-Prostřední pin VCC lze ovládat softwarově. Na tomto pinu můžete zapnout 3 V.
+U modulu Sensor Module R1.1 se prostřední pin VDD svorkovnice ovládá softwarově: může napájet připojená čidla napětím 3 V.
 
 :::
 
@@ -43,6 +43,13 @@ Prostřední pin VCC lze ovládat softwarově. Na tomto pinu můžete zapnout 3 
 - Rozsah provozního napětí: 1,65 V až 5,5 V
 - Rozsah provozních teplot: -20 až 70 °C
 - Rozměry: 33 x 55 mm
+
+## Revize {#revisions}
+
+- **R1.1** má 5pinovou svorkovnici: A, GND, VDD, C, B. Svorka VDD napájí připojená čidla a na sběrnici může být mnoho čidel 1-Wire.
+- **R1.0** má 4pinovou svorkovnici bez svorky VDD. Zařízení 1-Wire se napájí z kanálu A přes pull-up 56 Ω, který spolehlivě napájí jen dvě čidla.
+
+SDK revizi rozpozná samo (`twr_module_sensor_get_revision()`). Zapojení 1-Wire pro obě revize najdete v [**Jak na: teploměr DS18B20**](../firmware-sdk/how-to/ds18b20.md#wiring).
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/sensor-module)

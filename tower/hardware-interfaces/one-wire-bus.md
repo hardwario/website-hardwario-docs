@@ -1,11 +1,11 @@
 ---
 slug: one-wire-bus
 title: "1-Wire bus"
-description: 1-Wire is a serial bus that uses only two wires for half-duplex bidirectional communication with multiple 1-Wire slave devices.
+description: "1-Wire is a serial bus for half-duplex communication with many devices over one data line; in TOWER the devices connect with three wires."
 ---
 import Image from '@theme/IdealImage';
 
-1-Wire is a serial bus that uses only **two wires** (data line and ground) for a **half-duplex bidirectional communication** of a 1-Wire master with one or multiple 1-Wire slaves.
+1-Wire is a serial bus for a **half-duplex bidirectional communication** of a 1-Wire master with one or multiple 1-Wire slaves over a single data line and ground. In TOWER, connect 1-Wire devices with **three wires** (VDD, GND and DATA): parasitic power from the data line is not supported.
 
 :::info
 
@@ -22,4 +22,13 @@ We made it easy for our users to connect 1-Wire devices to the TOWER device. For
 - [**Soil Sensor**](https://www.hardwario.store/p/soil-sensor)
 - [**Machine Probe**](https://www.hardwario.store/p/machine-probe)
 - [**Temperature sensor DS18B20**](https://www.hardwario.store/p/temperature-sensor-ds18b20-10m)
+
+How to read DS18B20 thermometers in the firmware is described in [**How to: DS18B20 Thermometer**](../firmware-sdk/how-to/ds18b20.md).
+
+## Wiring recommendations
+
+- For long runs, chain the devices one after another on one line; use a star only for short branches.
+- Cables of around 5 m to a sensor work reliably in practice.
+- Sensor Module R1.0 reliably powers only two sensors; R1.1, with its VDD terminal, many more.
+- When some devices on a larger bus are not read, add a capacitor of 1 to 10 µF between VDD and GND at some of the sensors, keep the sensors powered all the time, and follow [**Guidelines for Reliable Long Line 1-Wire Networks**](https://www.analog.com/en/technical-articles/guidelines-for-reliable-long-line-1wire-networks.html).
 

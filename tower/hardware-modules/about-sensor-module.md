@@ -22,7 +22,7 @@ import Image from '@theme/IdealImage';
 
 :::tip
 
-The VCC middle pin is possible to control by software. You can enable 3 V on this pin.
+On Sensor Module R1.1, the VDD pin in the middle of the terminal block is controlled by software: it can supply 3 V to the connected sensors.
 
 :::
 
@@ -43,6 +43,13 @@ The VCC middle pin is possible to control by software. You can enable 3 V on thi
 - Operating voltage range: 1.65 V to 5.5 V
 - Operating temperature range: -20 to 70 °C
 - Dimensions: 33 x 55 mm
+
+## Revisions
+
+- **R1.1** has a 5-pin terminal block: A, GND, VDD, C, B. The VDD terminal powers the connected sensors, and many 1-Wire sensors can share the bus.
+- **R1.0** has a 4-pin terminal block without the VDD terminal. A 1-Wire device takes its power from channel A through the 56 Ω pull-up, which reliably powers only two sensors.
+
+The SDK detects the revision itself (`twr_module_sensor_get_revision()`). The 1-Wire wiring for both revisions is in [**How to: DS18B20 Thermometer**](../firmware-sdk/how-to/ds18b20.md#wiring).
 
 ## References
 - [**Store**](https://www.hardwario.store/p/sensor-module)

@@ -41,6 +41,12 @@ Carbon dioxide (or CO₂) is a colorless and odorless gas that is vital to life 
 - Operating temperature range: 0 to 50 °C
 - Mechanical dimensions: 88 x 55 mm
 
+## Good to know
+
+- The first value comes only after several minutes: the module first charges its supercapacitor.
+- 10 000 ppm is the upper end of the range; breathing at the sensor reaches it. A module that reads 10 000 ppm all the time, also outdoors and after a [**calibration**](../firmware-sdk/how-to/co2-module.md#calibration), is faulty: contact the support.
+- The supercapacitor keeps the Core Module running for a while after you remove the batteries. To restart the device, disconnect the modules from each other.
+
 ## References
 - [**Store**](https://www.hardwario.store/p/co2-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-co2)

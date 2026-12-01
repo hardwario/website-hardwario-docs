@@ -55,3 +55,26 @@ Ukázka kódu: CO₂ přes rádio
   ```
 
 </details>
+
+## Kalibrace {#calibration}
+
+### Automatická kalibrace {#automatic-calibration}
+
+SDK si od senzoru každých 8 dní provozu vyžádá kalibraci ABC (automatic baseline correction). ABC počítá s tím, že senzor čas od času uvidí čerstvý vzduch (asi 400 ppm), a proto se hodnoty ustálí až po několika dnech.
+
+### Kalibrace na čerstvém vzduchu {#calibration-in-fresh-air}
+
+Pro kalibraci na vyžádání dejte zařízení na čerstvý venkovní vzduch (asi 400 ppm) a zavolejte:
+
+```c
+twr_module_co2_calibration(TWR_LP8_CALIBRATION_BACKGROUND_FILTERED);
+```
+
+[**Firmware CO₂ Monitor**](https://github.com/hardwario/twr-radio-co2-monitor/blob/main/src/application.c) ji po 4 minutách náběhu volá 32krát, jednou za minutu. S tímto firmwarem:
+
+1. Vyneste zařízení ven, ideálně bez krabičky, aby vzduch proudil kolem senzoru.
+2. Držte tlačítko na Core Module, dokud LED nezačne rychle blikat. Uzel publikuje `node/{id}/co2-meter/-/calibration` `"start"`.
+3. Po 4 minutách LED bliká pomalu a uzel jednou za minutu publikuje odpočet od `32` do `1`. CO₂ se mezitím měří a publikuje každou minutu.
+4. Asi po 36 minutách uzel publikuje `"end"` a LED zhasne.
+
+Dalším podržením tlačítka během kalibrace ji zrušíte.

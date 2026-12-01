@@ -46,10 +46,19 @@ U modulu Sensor Module R1.1 se prostřední pin VDD svorkovnice ovládá softwar
 
 ## Revize {#revisions}
 
-- **R1.1** má 5pinovou svorkovnici: A, GND, VDD, C, B. Svorka VDD napájí připojená čidla a na sběrnici může být mnoho čidel 1-Wire.
+- **R1.1** má 5pinovou svorkovnici: A, GND, VDD, C, B. Svorka VDD napájí připojená čidla a na sběrnici může být mnoho čidel 1-Wire. Z výroby je svorka C spojená s GND (R20 = 0 Ω, R21 neosazený); kanál C (P7/A6) na ni dostanete přesunutím nulového rezistoru z R20 na R21.
 - **R1.0** má 4pinovou svorkovnici bez svorky VDD. Zařízení 1-Wire se napájí z kanálu A přes pull-up 56 Ω, který spolehlivě napájí jen dvě čidla.
 
 SDK revizi rozpozná samo (`twr_module_sensor_get_revision()`). Zapojení 1-Wire pro obě revize najdete v [**Jak na: teploměr DS18B20**](../firmware-sdk/how-to/ds18b20.md#wiring).
+
+## Dělič napětí {#voltage-divider}
+
+Vstupy Sensor Module měří asi do 3 V. Pro vyšší napětí osaďte dělič přímo na desce Sensor Module R1.1 (viz [**schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)):
+
+- **Kanál A:** nulový rezistor R15 nahraďte horním rezistorem děliče a jako dolní osaďte R4 (z výroby neosazený).
+- **Kanál B:** stejně R16 a R11.
+
+Jak rezistory zvolit, popisuje [**Jak na: Analogově-digitální převodník**](../firmware-sdk/how-to/analog-digital-converter.md#input-range-and-protection).
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/sensor-module)

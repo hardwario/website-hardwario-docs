@@ -46,10 +46,19 @@ On Sensor Module R1.1, the VDD pin in the middle of the terminal block is contro
 
 ## Revisions
 
-- **R1.1** has a 5-pin terminal block: A, GND, VDD, C, B. The VDD terminal powers the connected sensors, and many 1-Wire sensors can share the bus.
+- **R1.1** has a 5-pin terminal block: A, GND, VDD, C, B. The VDD terminal powers the connected sensors, and many 1-Wire sensors can share the bus. From the factory, the C terminal is connected to GND (R20 = 0 Ω, R21 not fitted); to get channel C (P7/A6) on it, move the 0 Ω resistor from R20 to R21.
 - **R1.0** has a 4-pin terminal block without the VDD terminal. A 1-Wire device takes its power from channel A through the 56 Ω pull-up, which reliably powers only two sensors.
 
 The SDK detects the revision itself (`twr_module_sensor_get_revision()`). The 1-Wire wiring for both revisions is in [**How to: DS18B20 Thermometer**](../firmware-sdk/how-to/ds18b20.md#wiring).
+
+## Voltage divider
+
+The inputs of the Sensor Module measure up to about 3 V. For a higher voltage, fit a divider on the board of Sensor Module R1.1 (see the [**schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)):
+
+- **Channel A:** replace the 0 Ω resistor R15 with the upper resistor of the divider and fit R4 (not fitted from the factory) as the lower one.
+- **Channel B:** R16 and R11 in the same way.
+
+How to choose the resistors is described in [**How to: Analog/digital converter**](../firmware-sdk/how-to/analog-digital-converter.md#input-range-and-protection).
 
 ## References
 - [**Store**](https://www.hardwario.store/p/sensor-module)

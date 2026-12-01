@@ -9,7 +9,7 @@ Analogově-digitální převodník měří napětí na jednom ze sedmi vstupů *
 
 ## Odkazy {#references}
 - [**Modul SDK pro ADC**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_adc.h)
-- Příklad v repozitáři na GitHubu
+- [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-sensor-module-analog-inputs/blob/main/src/application.c)
 
 ## Typy vzorkování {#sampling-types}
 
@@ -114,3 +114,32 @@ Příklad kódu: asynchronní vzorkování
   ```
 
 </details>
+
+## Vstupní rozsah a ochrana {#input-range-and-protection}
+
+:::caution
+
+Analogový vstup měří od 0 V do napájecího napětí modulu Core Module, tedy asi **3 V**. Vyšší napětí může pin poškodit: tolerance 5 V v [**zapojení pinů Core Module**](../../hardware-modules/about-core-module.md) platí jen pro digitální vstupy.
+
+:::
+
+- Vyšší napětí měřte přes dělič napětí. Jeho rezistory volte v řádu kiloohmů: STM32L083 potřebuje pro přesný vzorek nízkou impedanci zdroje (R<sub>AIN</sub> v jeho datasheetu, podle doby vzorkování až asi 50 kΩ). U uzlu na baterie připojujte dělič jen po dobu měření.
+- Sériový rezistor asi 100 Ω před vstupem pomůže ochranným diodám pinu, když napětí omylem překročí 3 V.
+- [**Sensor Module**](../../hardware-modules/about-sensor-module.md#voltage-divider) má na desce místa pro dělič.
+
+## Kanály Sensor Module {#sensor-module-channels}
+
+| Kanál Sensor Module | Kanál ADC            |
+| :------------------ | :------------------- |
+| A                   | `TWR_ADC_CHANNEL_A4` |
+| B                   | `TWR_ADC_CHANNEL_A5` |
+| C                   | `TWR_ADC_CHANNEL_A6` |
+
+[**Firmware pro analogové vstupy Sensor Module**](https://github.com/hardwario/twr-radio-sensor-module-analog-inputs/blob/main/src/application.c) měří všechny tři kanály a napětí posílá přes rádio jako `node/{id}/sensormodule/a/voltage`, `.../b/voltage` a `.../c/voltage`.
+
+## Měření 4–20 mA {#measuring-420-ma}
+
+Senzor 4–20 mA potřebuje vlastní napájení smyčky (12 nebo 24 V); uzel TOWER může dál běžet na baterie. Proud převeďte na napětí rezistorem mezi vstupem a GND:
+
+- Při 20 mA nesmí napětí na rezistoru překročit 3 V, použijte tedy **nejvýš 150 Ω** (150 Ω × 0,02 A = 3 V). Se 150 Ω dá 4 mA napětí 0,6 V a 20 mA 3,0 V; proud je naměřené napětí dělené odporem.
+- Zenerova nebo transilová dioda spolu se sériovým rezistorem chrání pin, když se k němu dostane napětí smyčky, třeba při odpojení země.

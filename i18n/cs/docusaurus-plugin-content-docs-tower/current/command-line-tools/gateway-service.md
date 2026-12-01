@@ -196,3 +196,12 @@ mqtt:
 | `automatic_remove_kit_from_names` | `true` | Vynechat z aliasů úvodní `kit-` |
 
 Topicy MQTT brány najdete v [přehledu topiců](../mqtt-protocol/topics-reference.md#gateway-topics).
+
+## Více zařízení Radio Dongle {#multiple-radio-dongles}
+
+S jedním brokerem MQTT můžete provozovat více zařízení Radio Dongle, každé s vlastní službou brány. Každé bráně dejte vlastní `name`. Uzly brány spravujete přes MQTT nebo [**nástrojem pro správu hostitele**](./host-management.md):
+
+```bash
+bch gw list
+bch --gateway <name> node list
+```

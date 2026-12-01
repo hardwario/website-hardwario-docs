@@ -33,7 +33,15 @@ import Image from '@theme/IdealImage';
 - Rozsah provozních teplot: -20 až 70 °C
 - Mechanické rozměry: 25 x 60 mm
 
+## Párování a výměna {#pairing-and-replacement}
+
+- Seznam spárovaných uzlů a jejich aliasy se ukládají do paměti EEPROM zařízení Radio Dongle. Přežijí aktualizaci firmwaru i přenesení Radio Dongle k jinému počítači.
+- Zálohu nebo kopii do jiného Radio Dongle uděláte [**nástrojem pro nahrávání firmwaru**](../command-line-tools/firmware-tool.md): `bcf eeprom --read dongle.bin` a `bcf eeprom --write dongle.bin`.
+- Po výměně Radio Dongle spárujte znovu uzly, které přijímají příkazy (relé, LCD, LED pásky, vlastní topicy).
+- Varianta **Radio Dongle EA** má konektor pro externí anténu; viz [**jak zlepšit dosah**](../radio-communication/sub-ghz-radio.md#improving-the-range).
+
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/radio-dongle)
+- [**E-shop: Radio Dongle EA**](https://www.hardwario.store/p/radio-dongle-ea)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-usb-dongle)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73696)

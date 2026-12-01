@@ -196,3 +196,12 @@ mqtt:
 | `automatic_remove_kit_from_names` | `true` | Drop the leading `kit-` from the aliases |
 
 The MQTT topics of the gateway are listed in the [topics reference](../mqtt-protocol/topics-reference.md#gateway-topics).
+
+## Multiple Radio Dongles
+
+You can run more Radio Dongles with one MQTT broker, each with its own gateway service. Give each gateway its own `name`. Manage the nodes of a gateway over MQTT or with the [**host management tool**](./host-management.md):
+
+```bash
+bch gw list
+bch --gateway <name> node list
+```

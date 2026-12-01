@@ -33,7 +33,15 @@ import Image from '@theme/IdealImage';
 - Operating temperature range: -20 to 70 °C
 - Mechanical dimensions: 25 x 60 mm
 
+## Pairing and replacement
+
+- The list of paired nodes and their aliases are stored in the EEPROM of the Radio Dongle. They survive a firmware update and moving the Radio Dongle to another computer.
+- To back them up or copy them to another Radio Dongle, use the [**firmware tool**](../command-line-tools/firmware-tool.md): `bcf eeprom --read dongle.bin` and `bcf eeprom --write dongle.bin`.
+- After replacing the Radio Dongle, pair again the nodes that receive commands (relays, LCD, LED strips, own topics).
+- The **Radio Dongle EA** variant has a connector for an external antenna; see [**improving the range**](../radio-communication/sub-ghz-radio.md#improving-the-range).
+
 ## References
 - [**Store**](https://www.hardwario.store/p/radio-dongle)
+- [**Store: Radio Dongle EA**](https://www.hardwario.store/p/radio-dongle-ea)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-usb-dongle)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73696)

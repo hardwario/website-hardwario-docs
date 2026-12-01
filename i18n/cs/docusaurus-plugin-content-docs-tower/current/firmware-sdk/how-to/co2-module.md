@@ -11,7 +11,7 @@ Jde o modul s nízkou spotřebou, který může dlouho běžet na baterie. Poč�
 Modul měří pomocí [**infračerveného světla**](https://en.wikipedia.org/wiki/Carbon_dioxide_sensor).
 
 ## Odkazy {#references}
-- [**Modul SDK pro CO₂ Module**](https://sdk.hardwario.com/group__twr__module__co2.html)
+- [**Modul SDK pro CO₂ Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_co2.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-co2-monitor/blob/main/src/application.c)
 
 :::info

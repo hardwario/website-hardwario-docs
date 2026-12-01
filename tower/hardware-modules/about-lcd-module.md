@@ -46,7 +46,7 @@ An example use-case for the **LCD Module** is a wireless thermostat, or it can d
 ## References
 - [**Store**](https://www.hardwario.store/p/lcd-module-bg)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-lcd)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__module__lcd)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_lcd.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73740)

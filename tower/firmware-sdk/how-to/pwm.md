@@ -23,7 +23,7 @@ Please check the **Core Module pinout** to see which pins **allow PWM**.
 ```
 
 ## References
-- [**PWM SDK Module**](https://sdk.hardwario.com/group__twr__pwm.html)
+- [**PWM SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_pwm.h)
 - GitHub Repository Example
 
 ## Duty cycle

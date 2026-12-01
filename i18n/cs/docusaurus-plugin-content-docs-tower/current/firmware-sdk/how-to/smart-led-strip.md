@@ -9,7 +9,7 @@ Na pásku Smart LED Strip snadno zobrazíte hodnoty, například **teplotu jako 
 Potřebujete k tomu modul [**Power Module**](../../hardware-modules/about-power-module.md), který se stará o napájení a o komunikaci mezi modulem [**Core Module**](../../hardware-modules/about-core-module.md) a **LED páskem**.
 
 ## Odkazy {#references}
-- [**Modul SDK pro LED Strip**](https://sdk.hardwario.com/twr__led__strip_8h_source.html)
+- [**Modul SDK pro LED Strip**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_led_strip.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/led-strip/application.c)
 
 ## Dostupné barvy {#available-colors}

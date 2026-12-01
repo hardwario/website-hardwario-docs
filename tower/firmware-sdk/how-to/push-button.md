@@ -15,7 +15,7 @@ This tutorial shows how to work with an integrated button or Button Module, but 
 :::
 
 ## References
-- [**Push Button SDK Module**](https://sdk.hardwario.com/group__twr__button.html)
+- [**Push Button SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-sdk/blob/master/_examples/button/application.c)
 
 

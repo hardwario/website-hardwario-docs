@@ -10,7 +10,7 @@ Vlastní plánovač (scheduler) jsme vyvinuli, protože jsme potřebovali jednod
 Je důležité **úlohu neblokovat**: potřebnou operaci proveďte rychle a nechte **plánovač spustit další úlohy**. Pokud potřebujete prodlevu, můžete například vytvořit stavový automat a volání úlohy naplánovat na později.
 
 ## Odkazy {#references}
-- [**Modul Scheduler v SDK**](https://sdk.hardwario.com/group__twr__scheduler.html)
+- [**Modul Scheduler v SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_scheduler.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/scheduler-advanced/application.c)
 
 ## Registrace úlohy {#registering-a-task}

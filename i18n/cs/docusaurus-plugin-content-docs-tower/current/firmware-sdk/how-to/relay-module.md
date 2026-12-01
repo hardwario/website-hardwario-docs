@@ -13,7 +13,7 @@ Relé spotřebovává energii pouze při změně stavu.
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro Relay Module**](https://sdk.hardwario.com/group__twr__module__relay.html)
+- [**Modul SDK pro Relay Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
 - Příklad v repozitáři na GitHubu
 
 :::tip

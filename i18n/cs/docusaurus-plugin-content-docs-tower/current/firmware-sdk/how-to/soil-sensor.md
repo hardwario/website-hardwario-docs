@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 Senzor půdní vlhkosti (Soil Sensor) měří vlhkost a teplotu půdy.
 
 ## Odkazy {#references}
-- [**Modul SDK pro Soil Sensor**](https://sdk.hardwario.com/group__twr__soil__sensor.html)
+- [**Modul SDK pro Soil Sensor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-soil-sensor/blob/main/src/application.c)
 
 :::info

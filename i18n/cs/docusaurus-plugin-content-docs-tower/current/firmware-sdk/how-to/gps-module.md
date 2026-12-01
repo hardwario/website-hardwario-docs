@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 Modul GPS Module určí **polohu**, **čas**, **datum** a **nadmořskou výšku**.
 
 ## Odkazy {#references}
-- [**Modul SDK pro GPS Module**](https://sdk.hardwario.com/group__twr__module__gps.html)
+- [**Modul SDK pro GPS Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/gps/application.c)
 
 Díky **SDK** je nastavení a používání modulu GPS Module **velmi jednoduché**. Stačí udělat dvě věci:

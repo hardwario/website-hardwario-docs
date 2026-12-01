@@ -11,7 +11,7 @@ It is a low-power module that can be battery-powered for a long period. Remember
 The module uses [**infrared light for measurements**](https://en.wikipedia.org/wiki/Carbon_dioxide_sensor).
 
 ## References
-- [**CO₂ SDK Module**](https://sdk.hardwario.com/group__twr__module__co2.html)
+- [**CO₂ SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_co2.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-radio-co2-monitor/blob/main/src/application.c)
 
 :::info

@@ -17,7 +17,7 @@ Reading from the EEPROM does not count, so it is completely **safe to read** fro
 
 
 ## References
-- [**EEPROM SDK Module**](https://sdk.hardwario.com/group__twr__eeprom.html)
+- [**EEPROM SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_eeprom.h)
 - GitHub Repository Example
 
 ### EEPROM size

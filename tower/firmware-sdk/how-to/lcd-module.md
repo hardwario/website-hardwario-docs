@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 The LCD Module **provides a simple way to show needed information** without connecting to a computer or any network. It is an **ultra-low-power device** so its usage should not bring you much trouble when powered with batteries.
 
 ## References
-- [**LCD SDK Module**](https://sdk.hardwario.com/group__twr__module__lcd.html)
+- [**LCD SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-lcd-clock-with-stopwatch/blob/main/src/application.c)
 
 :::info

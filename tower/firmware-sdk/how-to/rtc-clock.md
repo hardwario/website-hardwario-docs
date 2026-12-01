@@ -15,7 +15,7 @@ You can save **date** and **time** into its hardware registers and the clock is 
 :::
 
 ## References
-- [**RTC SDK Module**](https://sdk.hardwario.com/group__twr__rtc.html)
+- [**RTC SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_rtc.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-lcd-clock-with-stopwatch/blob/main/src/application.c)
 
 ## RTC structure

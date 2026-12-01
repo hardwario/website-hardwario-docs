@@ -34,7 +34,7 @@ import Image from '@theme/IdealImage';
 ## References
 - [**Store**](https://www.hardwario.store/p/lora-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-lora)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__cmwx1zzabz)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_cmwx1zzabz.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=74067)

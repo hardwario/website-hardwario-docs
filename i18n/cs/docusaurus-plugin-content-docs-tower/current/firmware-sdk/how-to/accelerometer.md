@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 Modul Core Module má tříosý **lineární akcelerometr (LIS2DH12)** s ultranízkou spotřebou, připojený přes sběrnici I²C. Pohyb umí detekovat pomocí přerušení.
 
 ## Odkazy {#references}
-- [**Modul SDK pro akcelerometr**](https://sdk.hardwario.com/group__twr__lis2dh12.html)
+- [**Modul SDK pro akcelerometr**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_lis2dh12.h)
 - Příklad v repozitáři na GitHubu
 
 Akcelerometr lze používat dvěma způsoby:

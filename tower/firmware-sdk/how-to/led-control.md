@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 Controlling the **LED integrated into Core Module** is like printing `Hello world`. In this chapter, we will go over some simple examples of how to do that.
 
 ## References
-- [**LED SDK Module**](https://sdk.hardwario.com/group__twr__led.html)
+- [**LED SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_led.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-sdk/blob/master/_examples/led-on-off/application.c)
 
 :::info

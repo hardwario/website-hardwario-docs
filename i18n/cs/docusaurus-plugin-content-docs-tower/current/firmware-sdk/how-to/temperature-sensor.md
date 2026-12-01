@@ -13,7 +13,7 @@ Modul [**Core Module**](../../hardware-modules/about-core-module.md) má integro
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro TMP112**](https://sdk.hardwario.com/group__twr__tmp112.html)
+- [**Modul SDK pro TMP112**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tmp112.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-air-quality-monitor/blob/7e8b21a8becbf9e9834c08a17c04bcb95d62233c/src/application.c)
 
 <details>

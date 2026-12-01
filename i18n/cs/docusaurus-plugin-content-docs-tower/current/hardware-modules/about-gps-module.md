@@ -32,6 +32,6 @@ import Image from '@theme/IdealImage';
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/gps-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-gps)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__module__gps.html)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_gps.c)

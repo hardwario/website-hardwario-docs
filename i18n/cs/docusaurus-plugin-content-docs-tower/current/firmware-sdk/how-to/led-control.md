@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 Ovládání **LED integrované na modulu Core Module** je obdoba programu `Hello world`. V této kapitole si ukážeme několik jednoduchých příkladů.
 
 ## Odkazy {#references}
-- [**Modul SDK pro LED**](https://sdk.hardwario.com/group__twr__led.html)
+- [**Modul SDK pro LED**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_led.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/led-on-off/application.c)
 
 :::info

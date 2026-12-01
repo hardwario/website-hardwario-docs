@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 Analogově-digitální převodník měří napětí na jednom ze sedmi vstupů **`A0`** až **`A6`** a vrací naměřenou hodnotu. Výsledkem může být hodnota **`16-bit`** nebo číslo typu **`float`** ve voltech.
 
 ## Odkazy {#references}
-- [**Modul SDK pro ADC**](https://sdk.hardwario.com/group__twr__adc.html)
+- [**Modul SDK pro ADC**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_adc.h)
 - Příklad v repozitáři na GitHubu
 
 ## Typy vzorkování {#sampling-types}

@@ -45,7 +45,7 @@ It will of course last less time because of just **2 batteries**.
 ## References
 - [**Store**](https://www.hardwario.store/p/battery-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-battery)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__module__battery)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_battery.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73734)

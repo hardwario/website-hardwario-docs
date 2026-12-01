@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 Kvůli snazší práci s některými zařízeními 1-Wire jsme vytvořili modul `twr_onewire_relay`, kterým ovládáte reléové moduly připojené přes sběrnici 1-Wire, například [**reléový modul od firmy Denkovi**](http://denkovi.com/1-wire-eight-channel-relay-module-for-home-automation-with-din-box).
 
 ## Odkazy {#references}
-- [**Modul SDK pro 1-Wire relé**](https://sdk.hardwario.com/group__twr__onewire__relay.html)
+- [**Modul SDK pro 1-Wire relé**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_onewire_relay.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/onewire-relay/application.c)
 
 :::info

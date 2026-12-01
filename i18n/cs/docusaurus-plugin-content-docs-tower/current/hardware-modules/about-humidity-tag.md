@@ -40,7 +40,7 @@ Hodnoty pod tímto rozsahem (**suchý vzduch**) mohou vést k různým **zdravot
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/humidity-tag)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-humidity)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__tag__humidity)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_tag_humidity.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=108576)

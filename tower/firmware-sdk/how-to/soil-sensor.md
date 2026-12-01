@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 Soil Moisture sensor measures moisture and temperature.
 
 ## References
-- [**Soil Sensor SDK Module**](https://sdk.hardwario.com/group__twr__soil__sensor.html)
+- [**Soil Sensor SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-radio-soil-sensor/blob/main/src/application.c)
 
 :::info

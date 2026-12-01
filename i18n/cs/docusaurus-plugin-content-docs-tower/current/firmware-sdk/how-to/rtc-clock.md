@@ -15,7 +15,7 @@ Do jejích hardwarových registrů můžete uložit **datum** a **čas** a hodin
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro RTC**](https://sdk.hardwario.com/group__twr__rtc.html)
+- [**Modul SDK pro RTC**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_rtc.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-lcd-clock-with-stopwatch/blob/main/src/application.c)
 
 ## Struktura RTC {#rtc-structure}

@@ -24,7 +24,7 @@ The [**Core Module**](../hardware-modules/about-core-module.md) has an integrate
 
 :::note
 
-You can visit the [**twr_log SDK Module**](https://sdk.hardwario.com/group__twr__log.html).
+You can visit the [**twr_log SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_log.h).
 
 :::
 

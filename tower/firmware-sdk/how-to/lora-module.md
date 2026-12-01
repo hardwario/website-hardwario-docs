@@ -10,7 +10,7 @@ The [**LoRa Module**](../../hardware-modules/about-lora-module.md) provides a si
 The most used community LoRa backends are [**The Things Network**](https://www.thethingsnetwork.org) and [**LorIoT**](https://www.loriot.io).
 
 ## References
-- [**LoRa SDK Module**](https://sdk.hardwario.com/group__twr__cmwx1zzabz.html)
+- [**LoRa SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-lora-push-button/blob/main/src/application.c)
 
 ## How does it work?

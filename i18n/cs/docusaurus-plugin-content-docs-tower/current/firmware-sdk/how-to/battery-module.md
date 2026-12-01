@@ -10,7 +10,7 @@ Modul automaticky rozpozná, že je připojeno externí napájení (AC modul, US
 S tímto modulem můžete kontrolovat napětí baterií (**ručně**, nebo **pravidelně**) a při určitých úrovních napětí spustit vhodné akce.
 
 ## Odkazy {#references}
-- [**Modul SDK pro Battery Module**](https://sdk.hardwario.com/group__twr__module__battery.html)
+- [**Modul SDK pro Battery Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - Příklad v repozitáři na GitHubu
 
 ## Prahové hodnoty modulu Battery Module {#battery-module-thresholds}

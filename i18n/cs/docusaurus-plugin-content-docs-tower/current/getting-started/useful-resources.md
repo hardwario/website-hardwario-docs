@@ -27,9 +27,9 @@ Jak vyvíjet vlastní firmware, popisuje kapitola [**Vývoj firmwaru**](../firmw
 
 Pokud se při vývoji nebo používání platformy TOWER zaseknete, obraťte se na naši podporu. Chyby a návrhy na vylepšení našeho open-source firmwaru a nástrojů nám můžete hlásit jako issue v příslušném [**repozitáři na GitHubu**](https://github.com/hardwario).
 
-### [Firmware SDK](https://sdk.hardwario.com) {#firmware-sdk}
+### [Firmware SDK](https://github.com/hardwario/twr-sdk) {#firmware-sdk}
 
-Jaké funkce jsou k dispozici pro jednotlivé moduly TOWER, se dozvíte na webu SDK vygenerovaném nástrojem Doxygen.
+Jaké funkce jsou k dispozici pro jednotlivé moduly TOWER, najdete v hlavičkových souborech v adresáři `twr/inc` repozitáře SDK; každá funkce je tam popsaná.
 
 Příklady použití funkcí SDK najdete v samostatné sekci [**Firmware SDK**](../firmware-sdk/index.md).
 

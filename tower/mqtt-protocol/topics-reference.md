@@ -36,7 +36,7 @@ import Image from '@theme/IdealImage';
 
 Values like `0:0` or `0:2` in the topics above describe which **I2C** bus the sensor is using and which revision the sensor is. The first value before `:` describes **I2C0** (default) or **I2C1** bus.
 
-The second number after `:` describes the **revision of the sensor**. These numbers are fixed and never change. This corresponds with [**firmware SDK values**](https://sdk.hardwario.com/group__twr__radio.html#gga99fb83031ce9923c84392b4e92f956b5aaf5134d4153977e4b88c6e20ceccfafd).
+The second number after `:` describes the **revision of the sensor**. These numbers are fixed and never change. This corresponds with [**firmware SDK values**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h#L10-L52).
 
 :::
 

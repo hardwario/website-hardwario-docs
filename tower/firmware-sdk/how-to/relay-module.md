@@ -13,7 +13,7 @@ The relay consumes power only when changing state.
 :::
 
 ## References
-- [**Relay Module SDK Module**](https://sdk.hardwario.com/group__twr__module__relay.html)
+- [**Relay Module SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
 - GitHub Repository Example
 
 :::tip

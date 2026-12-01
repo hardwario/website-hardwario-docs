@@ -24,7 +24,7 @@ Modul [**Core Module**](../hardware-modules/about-core-module.md) má integrovan
 
 :::note
 
-Podívejte se také na [**modul SDK twr_log**](https://sdk.hardwario.com/group__twr__log.html).
+Podívejte se také na [**modul SDK twr_log**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_log.h).
 
 :::
 

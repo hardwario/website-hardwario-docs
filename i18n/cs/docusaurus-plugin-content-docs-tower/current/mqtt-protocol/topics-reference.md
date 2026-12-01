@@ -36,7 +36,7 @@ import Image from '@theme/IdealImage';
 
 Hodnoty jako `0:0` nebo `0:2` ve výše uvedených topicích popisují, kterou sběrnici **I2C** senzor používá a jaká je jeho revize. První hodnota před `:` označuje sběrnici **I2C0** (výchozí) nebo **I2C1**.
 
-Druhé číslo za `:` označuje **revizi senzoru**. Tato čísla jsou fixní a nikdy se nemění. Odpovídá to [**hodnotám ve firmware SDK**](https://sdk.hardwario.com/group__twr__radio.html#gga99fb83031ce9923c84392b4e92f956b5aaf5134d4153977e4b88c6e20ceccfafd).
+Druhé číslo za `:` označuje **revizi senzoru**. Tato čísla jsou fixní a nikdy se nemění. Odpovídá to [**hodnotám ve firmware SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h#L10-L52).
 
 :::
 

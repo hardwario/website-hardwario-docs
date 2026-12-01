@@ -57,3 +57,13 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 ## Výkres modulu {#module-drawing}
 
 ![Výkres rozložení desky CHESTER-X2 R3.0 s rozmístěním součástek a popisky pinů na okraji](../../../../../chester/extension-modules/images/pc-chester-x2.png)
+
+## CHESTER SDK {#chester-sdk}
+
+Pro Modbus lze CHESTER-X2 v CHESTER SDK použít se shieldy `ctr_x2_modbus_a` a `ctr_x2_modbus_b`, nebo s featurami [**Project Generatoru**](../firmware-sdk/how-to-project-generator.md) `hardware-chester-x2-modbus-a` a `hardware-chester-x2-modbus-b`. Ty nastaví volby UART pro Modbus, včetně `CONFIG_UART_0_INTERRUPT_DRIVEN=n` pro modem LTE.
+
+:::note
+
+Pokud aplikace obsahuje i rozhraní LoRaWAN, přidejte do `prj.conf` také `CONFIG_UART_1_INTERRUPT_DRIVEN=n`: modem LoRaWAN používá UART1.
+
+:::

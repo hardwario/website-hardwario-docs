@@ -35,6 +35,7 @@ This article provides basic parameters of the CHESTER platform:
 | Extra current for BLE          | 50 μA                      | 1-second advertising interval                                 |
 | Extra current for NB-IoT/LTE-M | 100 μA                     | For ECL=0 and 30-minute transmission interval                 |
 | Extra current for LoRaWAN      | 50 μA                      | For SF12 and 30-minute transmission interval                  |
+| Extra current for GNSS         | 10 to 32 mA                | SAM-M8Q while it searches for or tracks a position; 0 when off |
 | Enclosure dimensions           | 130(w) x 175(h) x 45(d) mm | Standard enclosure                                            |
 | Enclosure dimensions           | 200(w) x 280(h) x 45(d) mm | Carrier board, low profile                                   |
 | Enclosure dimensions           | 200(w) x 280(h) x 65(d) mm | Carrier board, high profile                                  |

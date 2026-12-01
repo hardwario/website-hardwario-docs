@@ -90,6 +90,20 @@ Pro globální připojení použijte `"157.245.24.13"`.
 
 ---
 
+### `attach-policy`: Opakování připojení k síti {#attach-policy--attach-retry-policy}
+Určuje, jak CHESTER opakuje připojení (attach) k síti, když se nezdaří. Zkouší to v cyklu pokusů (5, 5 a 50 minut) a pak čeká:
+
+- `aggressive`: bez čekání
+- `periodic-2h` (výchozí), `periodic-6h`, `periodic-12h`, `periodic-1d`: cyklus se opakuje každé 2, 6 nebo 12 hodin nebo jednou denně
+- `progressive`: čekání se postupně prodlužuje z jedné hodiny až na týden
+
+---
+
+### `modemtrace`: Trace modemu {#modemtrace--modem-trace}
+Zapne trace modemu LTE pro řešení potíží (výchozí `false`). Zvyšuje spotřebu, proto ho po použití vypněte; viz [**Diagnostika**](diagnostics.md#modem-trace).
+
+---
+
 ## Konfigurace pro Cloud Legacy {#legacy-cloud-v1-configuration}
 
 Firmware pro [HARDWARIO Cloud Legacy](https://legacy.hardwario.cloud) (obvykle katalogový firmware CHESTER verze 2.x.x) potřebuje u těchto dvou konfiguračních položek jiné hodnoty:

@@ -57,3 +57,13 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 ## Module drawing
 
 ![CHESTER-X2 R3.0 board layout drawing with component placement and edge pin labels](images/pc-chester-x2.png)
+
+## CHESTER SDK
+
+For Modbus, CHESTER-X2 can be used in the CHESTER SDK with the `ctr_x2_modbus_a` and `ctr_x2_modbus_b` shields, or with the `hardware-chester-x2-modbus-a` and `hardware-chester-x2-modbus-b` [**Project Generator**](../firmware-sdk/how-to-project-generator.md) features. They set the UART options for Modbus, including `CONFIG_UART_0_INTERRUPT_DRIVEN=n` for the LTE modem.
+
+:::note
+
+When the application includes the LoRaWAN interface as well, add `CONFIG_UART_1_INTERRUPT_DRIVEN=n` to `prj.conf`: the LoRaWAN modem uses UART1.
+
+:::

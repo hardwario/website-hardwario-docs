@@ -90,6 +90,20 @@ For global connection use `"157.245.24.13"`
 
 ---
 
+### `attach-policy` – attach retry policy
+Sets how CHESTER repeats the attach to the network when it does not succeed. It tries in a cycle of attempts (5, 5 and 50 minutes) and then pauses:
+
+- `aggressive`: no pause
+- `periodic-2h` (default), `periodic-6h`, `periodic-12h`, `periodic-1d`: the cycle repeats every 2, 6 or 12 hours or once a day
+- `progressive`: the pauses grow step by step from one hour to a week
+
+---
+
+### `modemtrace` – modem trace
+Turns on the trace of the LTE modem for troubleshooting (default `false`). It raises the consumption, so turn it off after use; see [**Diagnostics**](diagnostics.md#modem-trace).
+
+---
+
 ## Cloud legacy configuration {#legacy-cloud-v1-configuration}
 
 For our [HARDWARIO Cloud Legacy](https://legacy.hardwario.cloud) firmwares (usually **CHESTER** catalogue firmware version 2.x.x) you need different values for these two config items:

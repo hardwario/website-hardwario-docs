@@ -140,6 +140,7 @@ const sidebars = {
             'hardware-modules/about-split-module',
             'hardware-modules/about-tag-module',
             'hardware-modules/about-temperature-tag',
+            'hardware-modules/about-voc-lp-tag',
           ],
         },
         {

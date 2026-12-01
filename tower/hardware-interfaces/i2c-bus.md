@@ -83,7 +83,7 @@ Addresses **0x00-0x07** and **0x78-0x7F** are I²C **reserved addresses** and ca
 | 0x4e    | SC16IS750 | **RS-485 Module I2C to UART bridge**                                                                                                        | Channel I2C0                            |
 | 0x4f    | SC16IS750 | **RS-232 Module I2C to UART bridge**                                                                                                        | Channel I2C0                            |
 | 0x58    | SGP30     | **VOC Tag**                                                                                                                                 | Default address                         |
-| 0x58    | SGPC3     | **VOC-LP Tag** |  |
+| 0x58    | SGPC3     | [**VOC-LP Tag**](../hardware-modules/about-voc-lp-tag.md) |  |
 | 0x5f    | HTS221    | [**Humidity Tag (R1.x)**](../hardware-modules/about-humidity-tag.md)                                                                        |                                         |
 | 0x60    | MPL3115A2 | [**Barometer Tag**](../hardware-modules/about-barometer-tag.md)<br/>[**Climate Module**](../hardware-modules/about-climate-module.md)       |                                         |
 | 0x64    | ATSHA204A | [**Radio Dongle**](../hardware-modules/about-radio-dongle.md)                                                                               | Channel I2C0                            |

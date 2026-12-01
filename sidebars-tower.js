@@ -218,6 +218,7 @@ const sidebars = {
             'firmware-sdk/how-to/analog-digital-converter',
             'firmware-sdk/how-to/battery-module',
             'firmware-sdk/how-to/co2-module',
+            'firmware-sdk/how-to/custom-mqtt-topics',
             'firmware-sdk/how-to/digital-analog-converter',
             'firmware-sdk/how-to/ds18b20',
             'firmware-sdk/how-to/eeprom',

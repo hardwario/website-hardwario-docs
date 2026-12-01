@@ -10,6 +10,7 @@ The [gateway service](../command-line-tools/gateway-service.md) (`bcg`) translat
 - `{id}` is the node ID (12 hexadecimal digits, e.g. `836d19821664`). When the node has an [alias](#aliases), the gateway service publishes its topics under the alias instead (e.g. `node/push-button:0/...`). When you publish to a node, both the alias and the ID work.
 - `{name}` is the gateway name: `usb-dongle` for the Radio Dongle by default, or the `name` from the [configuration file](../command-line-tools/gateway-service.md#configuration-file).
 - Every payload is JSON: a text value must be in quotes (`"#250000"`) and an empty payload means `null`. The gateway service drops a message whose payload is not valid JSON.
+- Your own firmware can publish and receive its own topics and handle the `set` topics below: see [**How to: Custom MQTT topics**](../firmware-sdk/how-to/custom-mqtt-topics.md).
 
 ## Node topics
 

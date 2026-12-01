@@ -10,6 +10,7 @@ import Image from '@theme/IdealImage';
 - `{id}` je ID uzlu (12 šestnáctkových číslic, např. `836d19821664`). Má-li uzel [alias](#aliases), služba brány publikuje jeho topicy pod aliasem (např. `node/push-button:0/...`). Při publikování do uzlu funguje alias i ID.
 - `{name}` je jméno brány: u zařízení Radio Dongle ve výchozím stavu `usb-dongle`, jinak `name` z [konfiguračního souboru](../command-line-tools/gateway-service.md#configuration-file).
 - Každý payload je JSON: textová hodnota musí být v uvozovkách (`"#250000"`) a prázdný payload znamená `null`. Zprávu, jejíž payload není platný JSON, služba brány zahodí.
+- Váš vlastní firmware může publikovat a přijímat vlastní topicy a obsluhovat topicy `set` uvedené níže: viz [**Jak na: vlastní topicy MQTT**](../firmware-sdk/how-to/custom-mqtt-topics.md).
 
 ## Topicy uzlů {#node-topics}
 

@@ -39,6 +39,7 @@ On Sensor Module R1.1, the VDD pin in the middle of the terminal block is contro
   - Control of digital 1-Wire relay block
   - Button or any type of switch
   - Voltage measurement
+  - Pulse counting from meters and flow sensors (see [**How to: Pulse counter**](../firmware-sdk/how-to/pulse-counter.md))
 - Plug-in screw terminal block: 5-pin on R1.1, 4-pin on R1.0
 - Operating voltage range: 1.65 V to 5.5 V
 - Operating temperature range: -20 to 70 °C

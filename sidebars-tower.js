@@ -110,6 +110,7 @@ const sidebars = {
           collapsed: true,
           items: [
             'hardware-modules/header-pinout',
+            'hardware-modules/enclosures',
             'hardware-modules/about-one-wire-slave-module',
             'hardware-modules/about-barometer-tag',
             'hardware-modules/about-base-module',
@@ -232,6 +233,7 @@ const sidebars = {
             'firmware-sdk/how-to/lora-module',
             'firmware-sdk/how-to/pir-module',
             'firmware-sdk/how-to/power-module',
+            'firmware-sdk/how-to/pulse-counter',
             'firmware-sdk/how-to/push-button',
             'firmware-sdk/how-to/pwm',
             'firmware-sdk/how-to/relay-module',

@@ -39,6 +39,7 @@ U modulu Sensor Module R1.1 se prostřední pin VDD svorkovnice ovládá softwar
   - Ovládání digitálního reléového bloku 1-Wire
   - Tlačítko nebo jakýkoli typ spínače
   - Měření napětí
+  - Počítání pulzů z měřičů a průtokoměrů (viz [**Jak na: čítač pulzů**](../firmware-sdk/how-to/pulse-counter.md))
 - Odnímatelná šroubovací svorkovnice: 5pinová u R1.1, 4pinová u R1.0
 - Rozsah provozního napětí: 1,65 V až 5,5 V
 - Rozsah provozních teplot: -20 až 70 °C

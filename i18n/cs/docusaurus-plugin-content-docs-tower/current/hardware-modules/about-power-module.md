@@ -29,6 +29,12 @@ Maximální dovolený proud je **6 A**.
 :::
 
 
+:::note
+
+Relé a výstup pro LED pásek se napájejí z 5V DC adaptéru.
+
+:::
+
 ## Vlastnosti {#features}
 - Vstup pro 5 V DC napájecí adaptér (konektor 2,1 mm)
 - Rozsah vstupního napětí: 4,2 V až 5,8 V

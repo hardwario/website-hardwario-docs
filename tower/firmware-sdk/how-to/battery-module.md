@@ -22,6 +22,15 @@ TWR_MODULE_BATTERY_EVENT_LEVEL_LOW
 TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL
 ```
 
+| Event                                     | Battery Module (4 × AAA) | Mini Battery Module (2 × AAA) |
+| :---------------------------------------- | :----------------------- | :---------------------------- |
+| `TWR_MODULE_BATTERY_EVENT_LEVEL_LOW`      | 4.8 V (1.2 V per cell)   | 2.4 V (1.2 V per cell)        |
+| `TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL` | 4.0 V (1.0 V per cell)   | 2.0 V (1.0 V per cell)        |
+
+Replace the batteries at the critical level at the latest. Nodes with the CO₂ Module or the LoRa Module, which draw higher current peaks, are best given new batteries at the low level.
+
+`twr_module_battery_get_charge_level()` counts 0 % at 1.0 V and 100 % at 1.5 V per cell, which matches alkaline cells. Rechargeable NiMH cells have a lower voltage, so follow the voltage with them.
+
 :::tip
 
   You can use these thresholds to notify yourself that your device will run out of batteries soon and you don't have to worry about checking the voltage now and then.

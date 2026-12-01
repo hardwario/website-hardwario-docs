@@ -51,7 +51,7 @@ The second number after `:` describes the **revision of the sensor** and its I²
 
 :::info
 
-Only allowed values for payload are `true/false`.
+Only allowed values for payload are `true/false`. The `duration` of a pulse is in milliseconds, 100 ms or longer.
 
 :::
 

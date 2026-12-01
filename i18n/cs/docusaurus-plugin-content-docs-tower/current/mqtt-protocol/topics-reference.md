@@ -51,7 +51,7 @@ Druhé číslo za `:` označuje **revizi senzoru** a jeho adresu I²C: 2 × (rev
 
 :::info
 
-Jediné povolené hodnoty payloadu jsou `true/false`.
+Jediné povolené hodnoty payloadu jsou `true/false`. `duration` pulzu je v milisekundách, od 100 ms.
 
 :::
 

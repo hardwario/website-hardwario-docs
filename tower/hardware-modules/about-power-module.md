@@ -29,6 +29,12 @@ The maximum allowed current is **6 A**.
 :::
 
 
+:::note
+
+The relay and the LED strip output are powered from the 5 V DC adapter.
+
+:::
+
 ## Features
 - 5 V DC power adapter input (2.1 mm jack)
 - Input voltage range: 4.2 V to 5.8 V

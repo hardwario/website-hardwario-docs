@@ -12,7 +12,7 @@ import Image from '@theme/IdealImage';
     </div>
     <div class="col col--6">
 
-        The <b>Relay Module</b> is suitable for switching <b>small power appliances</b>, e.g. LED strip, cooling fan, siren, buzzer, garage door opener, etc. It features a <b>bistable (or latching) relay</b> and that makes it suitable for battery-operated applications, because the relay simply <b>remembers its state</b>.
+        The <b>Relay Module</b> is suitable for switching <b>small power appliances</b>, e.g. LED strip, cooling fan, siren, buzzer, garage door opener, etc. It features a <b>bistable (or latching) relay</b> and that makes it suitable for battery-operated applications, because the relay simply <b>remembers its state</b>. To receive commands over the radio, the node must listen: power it from USB or the Power Module, or let a battery-powered node listen for a moment after each of its messages (see <a href="../../radio-communication/sub-ghz-radio/#radio-power-management">radio power management</a>).
 
         The energy is needed only during the transition state. Once the new state has been set, it is <b>not necessary to energize the relay’s coil anymore</b>. The switching period is indicated using the <b>green LED</b> (in software referred to as <b>TRUE</b> state), or <b>red LED</b> (in software referred to as <b>FALSE</b> state).
 

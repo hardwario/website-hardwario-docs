@@ -22,6 +22,15 @@ TWR_MODULE_BATTERY_EVENT_LEVEL_LOW
 TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL
 ```
 
+| Událost                                   | Battery Module (4 × AAA) | Mini Battery Module (2 × AAA) |
+| :---------------------------------------- | :----------------------- | :---------------------------- |
+| `TWR_MODULE_BATTERY_EVENT_LEVEL_LOW`      | 4,8 V (1,2 V na článek)  | 2,4 V (1,2 V na článek)       |
+| `TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL` | 4,0 V (1,0 V na článek)  | 2,0 V (1,0 V na článek)       |
+
+Baterie vyměňte nejpozději při kritické úrovni. Uzlům s modulem CO₂ Module nebo LoRa Module, které odebírají vyšší proudové špičky, je nejlepší dát nové baterie už při nízké úrovni.
+
+`twr_module_battery_get_charge_level()` počítá 0 % při 1,0 V a 100 % při 1,5 V na článek, což odpovídá alkalickým článkům. Nabíjecí články NiMH mají nižší napětí, u nich se proto řiďte napětím.
+
 :::tip
 
   Podle těchto prahových hodnot se můžete nechat upozornit, že se baterie v zařízení brzy vybijí, a nemusíte napětí průběžně kontrolovat.

@@ -67,3 +67,13 @@ Příklad kódu: přepínání relé na modulu Relay Module
   ```
 
 </details>
+
+## Pulz {#pulse}
+
+`twr_module_relay_pulse()` přepne relé na zadanou dobu do daného stavu a pak zpět, například pro stisk tlačítka pohonu garážových vrat:
+
+```c
+twr_module_relay_pulse(&relay, true, 1000); // switch on for 1 s, then off
+```
+
+Pulz je určený pro délky od 100 ms. Příkaz poslaný během pulzu se provede až po jeho skončení. Přes MQTT totéž udělá `node/{id}/relay/0:0/pulse/set` s `{"duration": 1000, "direction": true}`.

@@ -67,3 +67,13 @@ Relay Module Toggle Code Example
   ```
 
 </details>
+
+## Pulse
+
+`twr_module_relay_pulse()` switches the relay to a state for a given time and then back, for example to press the button of a garage door opener:
+
+```c
+twr_module_relay_pulse(&relay, true, 1000); // switch on for 1 s, then off
+```
+
+The pulse is meant for durations of 100 ms and longer. A command sent during a pulse runs after the pulse ends. Over MQTT, the same does `node/{id}/relay/0:0/pulse/set` with `{"duration": 1000, "direction": true}`.

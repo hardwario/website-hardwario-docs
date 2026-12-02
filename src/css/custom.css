@@ -261,13 +261,13 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   }
 }
 
-/* Narrow desktop, 997 to 1469 px. The row needs about 1,210 px on the
-   homepage and up to about 1,450 px on a page whose dropdown names a long
+/* Narrow desktop, 997 to 1499 px. The row needs about 1,210 px on the
+   homepage and up to about 1,475 px on a page whose dropdown names a long
    entry (Czech "Aplikace › HARDWARIO Manager"). In a narrower window the
    items used to shrink onto the logo, wrap onto two lines and run into the
    right side. Now the brand keeps its size, no label wraps, and this gives
    way instead:
-   - below 1470 px: the search field takes the room that is left, from its
+   - below 1500 px: the search field takes the room that is left, from its
      usual 12.5rem down to 6rem. On a page whose dropdown names its entry, the
      keyboard hint in the search field and the GitHub link go before that
      (the link stays reachable by keyboard, see below);
@@ -277,10 +277,10 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
      the red pill stays on the item.
    1280 and 1140 are where the widest row (Czech, HARDWARIO Manager) stops
    fitting, measured in Chromium on macOS, plus 17 px for a classic scrollbar
-   and a few pixels of reserve. The upper bound 1469 px covers the common
-   1366 px laptop, where the long Czech and English entries wrapped too.
-   From 1470 px up nothing here applies. */
-@media (min-width: 997px) and (max-width: 1469px) {
+   and a few pixels of reserve. The upper bound 1499 px covers the common
+   1366 px laptop and the widest row (it fits from 1473 px, 1490 px with a
+   classic scrollbar). From 1500 px up nothing here applies. */
+@media (min-width: 997px) and (max-width: 1499px) {
   /* The left side is as wide as its items and never narrower; the right side
      takes the rest, and only its search field may shrink. */
   .navbar__inner {

@@ -28,7 +28,13 @@ Přes Wi-Fi se připojíte k přístupovému bodu zařízení. Jeho SSID má tva
 | Stav serveru DHCP na Wi-Fi    | `wifi.net.dhcp`               | Bool    | true            | Při true je DHCP na Wi-Fi zapnuté                   |
 | IP adresa Wi-Fi               | `wifi.net.ip`                 | IP      | 192.168.254.1   | IP adresa rozhraní Wi-Fi                            |
 | Maska sítě Wi-Fi              | `wifi.net.netmask`            | IP      | 255.255.255.0   | Maska rozhraní Wi-Fi                                |
-| Filtr aktivního stavu vstupu #N | `inputs[n].active_duration`   | Integer | 20            | Délka filtru aktivního stavu                       |
-| Filtr neaktivního stavu vstupu #N | `inputs[n].inactive_duration` | Integer | 20          | Délka filtru neaktivního stavu                     |
+| Filtr aktivního stavu vstupu #N | `inputs[n].active_duration`   | Integer | 20            | Délka filtru aktivního stavu v ms                  |
+| Filtr neaktivního stavu vstupu #N | `inputs[n].inactive_duration` | Integer | 20          | Délka filtru neaktivního stavu v ms                |
 | Port Modbus                  | `modbus.port`                 | Integer | 502             | Port serveru Modbus                                |
 | Stav Modbus                  | `modbus.enabled`              | Bool    | true            | Při true je Modbus zapnutý                         |
+
+## Filtry vstupů {#input-filters}
+
+Hodnoty `inputs[n].active_duration` a `inputs[n].inactive_duration` jsou v milisekundách. Vstup musí zůstat aktivní (nebo neaktivní) alespoň po tuto dobu, než se aktivace (nebo deaktivace) započítá. Kratší impulzy zařízení bere jako zákmity a nezapočítá je.
+
+Výchozí hodnota je 20 ms. Povolený rozsah je 5 až 86 400 000 ms (24 hodin). Hodnotu 0 zařízení nepřijme, filtr tedy nelze vypnout.

@@ -28,7 +28,13 @@ Connecting through Wi-Fi is done by connecting to the device’s Access Point. T
 | Wi-Fi DHCP server status  | `wifi.net.dhcp`               | Bool    | true          | If true, Wi-Fi DHCP is enabled             |
 | Wi-Fi IP address          | `wifi.net.ip`                 | IP      | 192.168.254.1 | IP address of the Wi-Fi interface          |
 | Wi-Fi Netmask             | `wifi.net.netmask`            | IP      | 255.255.255.0 | Mask of the Wi-Fi interface                |
-| Input #N Active filter   | `inputs[n].active_duration`   | Integer | 20            | Active filter duration                    |
-| Input #N Inactive filter | `inputs[n].inactive_duration` | Integer | 20            | Inactive filter duration                  |
+| Input #N Active filter   | `inputs[n].active_duration`   | Integer | 20            | Active filter duration in ms              |
+| Input #N Inactive filter | `inputs[n].inactive_duration` | Integer | 20            | Inactive filter duration in ms            |
 | Modbus Port              | `modbus.port`                 | Integer | 502           | Port of the Modbus server                 |
 | Modbus Status            | `modbus.enabled`              | Bool    | true          | If true, Modbus is enabled                |
+
+## Input filters
+
+`inputs[n].active_duration` and `inputs[n].inactive_duration` are in milliseconds. An input must stay active (or inactive) for at least this time before the activation (or deactivation) is counted. Shorter pulses are ignored as bounce.
+
+The default is 20 ms. The allowed range is 5 to 86,400,000 ms (24 hours). The value 0 is not accepted, so the filter cannot be switched off.

@@ -13,7 +13,6 @@ title_meta: "Hardware Description (GAUGER)"
 | :------------------------ | ---------------: |
 | Minimal supply voltage    |               9 V |
 | Maximum supply voltage    |              28 V |
-| Maximum input voltage     |              60 V |
 | Input threshold voltage   |              12 V |
 | Typical power consumption |               1 W |
 | Maximum power consumption |              24 W |
@@ -24,4 +23,4 @@ title_meta: "Hardware Description (GAUGER)"
 | **Inputs**                |                  |
 | Ethernet class            |            CAT 5 |
 | Maximum input voltage     |          28 V DC |
-| Type of input logic       |        NPN / PNP |
+| Type of input logic       |      NPN and PNP |

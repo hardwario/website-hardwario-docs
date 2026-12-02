@@ -13,7 +13,6 @@ title_meta: "Popis hardwaru (GAUGER)"
 | :------------------------ | ---------------: |
 | Minimální napájecí napětí |               9 V |
 | Maximální napájecí napětí |              28 V |
-| Maximální vstupní napětí  |              60 V |
 | Prahové vstupní napětí    |              12 V |
 | Typický příkon            |               1 W |
 | Maximální příkon          |              24 W |
@@ -24,4 +23,4 @@ title_meta: "Popis hardwaru (GAUGER)"
 | **Vstupy**                |                  |
 | Kategorie Ethernetu       |            CAT 5 |
 | Maximální vstupní napětí  |          28 V DC |
-| Typ vstupní logiky        |        NPN / PNP |
+| Typ vstupní logiky        |        NPN a PNP |

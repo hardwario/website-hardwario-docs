@@ -20,6 +20,16 @@ import Image from '@theme/IdealImage';
   </div>
 </div>
 
+:::info
+
+Tag měří **absolutní tlak**. Meteorologické služby uvádějí tlak přepočtený na hladinu moře, který je vyšší: například ve 442 m a při 20 °C odpovídá absolutním 968 hPa asi 1019 hPa na hladině moře. Pro srovnání hodnotu přepočtěte podle nadmořské výšky místa *h* (m) a teploty *T* (°C):
+
+*P*₀ = *P* × (1 − 0,0065 *h* / (*T* + 0,0065 *h* + 273,15))<sup>−5,257</sup>
+
+**Nadmořská výška**, kterou senzor hlásí, se počítá z tlaku pro standardní atmosféru, takže se mění s počasím; není to měření výšky. Přes MQTT chodí tlak v pascalech a výška v metrech.
+
+:::
+
 ## Vlastnosti {#features}
 - Senzor absolutního tlaku **MPL3115A2 (NXP)**
 - Senzor potřebuje jen sběrnici I²C
@@ -37,7 +47,7 @@ import Image from '@theme/IdealImage';
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/barometer-tag)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-barometer)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__tag__barometer)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_barometer.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/HEAD/twr/inc/twr_tag_barometer.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/HEAD/twr/src/twr_tag_barometer.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=108578)

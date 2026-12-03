@@ -104,7 +104,7 @@ If you need to use primary (non-rechargeable) cells and more battery capacity th
 
 ## External power sources
 
-The CHESTER device can be powered from a DC line (or power adapter) using these modules:
+The CHESTER device can be powered from a DC line (or power adapter) using these modules, and for bench work through the BATTERY connector:
 
 * Backside module CHESTER-X4
 
@@ -117,3 +117,13 @@ The CHESTER device can be powered from a DC line (or power adapter) using these 
 * Cover module CHESTER-Z1
 
   CHESTER-Z1 is a DC/DC converter with a voltage range of 6–26 VDC + lithium-ion battery charger.
+
+* BATTERY connector of the mainboard
+
+  For bench work, CHESTER-M can be powered with up to 5.25 V (for example 5 V from USB) through its BATTERY connector. The `+` mark shows the positive wire, and the input has a reverse-polarity protection.
+
+  :::danger
+
+  Remove the Li-SOCl₂ battery before you power CHESTER through the BATTERY connector. With the solder bridge S5 closed (marked NO DIODE, on older boards NO FUSE), the external voltage would reach the battery, which could damage it with a risk of overheating and fire.
+
+  :::

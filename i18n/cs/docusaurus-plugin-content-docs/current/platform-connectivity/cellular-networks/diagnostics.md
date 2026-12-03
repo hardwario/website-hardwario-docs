@@ -72,3 +72,12 @@ Odpověď se v logu aplikace objeví za několik minut (např. asi za 3 minuty p
 `<AcT>`
 - 7: LTE-M
 - 9: NB-IoT
+
+## Trace modemu {#modem-trace}
+
+Při potížích se sítí vás podpora HARDWARIO může požádat o trace modemu LTE:
+
+1. V konzoli trace zapněte: `lte config modemtrace true` a `config save`.
+2. Připojte J-Link k [**portu LTE**](../../developer-tools/segger-j-link.md#segger-j-link-to-lte-port-connection).
+3. Trace zaznamenejte nástrojem [**HARDWARIO CLI**](../../developer-tools/command-line-tools.md): `hardwario chester lte trace --file trace.bin` (`--duration` ho ukončí po zadaném počtu sekund).
+4. Soubor pošlete podpoře a trace vypněte: `lte config modemtrace false` a `config save`.

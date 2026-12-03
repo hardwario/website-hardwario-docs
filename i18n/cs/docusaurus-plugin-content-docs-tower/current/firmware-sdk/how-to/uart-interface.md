@@ -9,7 +9,7 @@ Modul [**Core Module**](../../hardware-modules/about-core-module.md) má 3 rozhr
 Pozice signálů najdete ve výkresu s pinoutem modulu.
 
 ## Odkazy {#references}
-- [**Modul SDK pro UART**](https://sdk.hardwario.com/group__twr__uart.html)
+- [**Modul SDK pro UART**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_uart.h)
 - Příklad v repozitáři na GitHubu
 
 ## Zápis na UART {#uart-write}

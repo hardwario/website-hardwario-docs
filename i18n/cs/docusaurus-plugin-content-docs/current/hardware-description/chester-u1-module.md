@@ -14,6 +14,7 @@ Místo abyste do zařízení **CHESTER-M** vkládali rozšiřující moduly, nav
 **CHESTER-U1** má tyto vlastnosti:
 
 - Elektricky shodný s deskou **CHESTER-M** (poběží na něm stejný binární soubor firmwaru beze změn)
+- GNSS integrované v nRF9160, kde má CHESTER-M u-blox SAM-M8Q; CHESTER SDK volí backend GNSS podle produktové řady
 - Cenově optimalizovaný
 - Nosná deska může být jen **dvouvrstvá**
 - Obsahuje stejný **aplikační MCU** (APP/BLE nRF52840) a modem **LTE** (nRF9160)

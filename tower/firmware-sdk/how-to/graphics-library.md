@@ -9,7 +9,7 @@ With more and more types of LCD types supported by TOWER, we have developed a **
 Starting with our [**LCD Module**](../../hardware-modules/about-lcd-module.md), **SSD1306**, **ST7735**, **MAX7219** or even using [**WS2812B**](./smart-led-strip.md) digital LED strip in matrix configuration as a display.
 
 ## References
-- [**GFX SDK Module**](https://sdk.hardwario.com/group__twr__gfx.html)
+- [**GFX SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_gfx.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-infra-grid-lcd-mirror/blob/main/src/application.c)
 
 

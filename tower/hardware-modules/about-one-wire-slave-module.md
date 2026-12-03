@@ -26,7 +26,7 @@ import Image from '@theme/IdealImage';
 
 ## References
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-1-wire)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__onewire)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_onewire.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_onewire.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_onewire.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73837)

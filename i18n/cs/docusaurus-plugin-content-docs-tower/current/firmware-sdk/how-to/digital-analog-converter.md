@@ -9,7 +9,7 @@ Modul Core Module má dva analogové výstupy: `DAC0` a `DAC1`. Jde o skutečné
 Oba kanály mohou běžet úplně samostatně s různými vzorkovacími frekvencemi.
 
 ## Odkazy {#references}
-- [**Modul SDK pro DAC**](https://sdk.hardwario.com/group__twr__dac.html)
+- [**Modul SDK pro DAC**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_dac.h)
 - Příklad v repozitáři na GitHubu
 
 :::info

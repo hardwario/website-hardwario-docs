@@ -30,8 +30,8 @@ Maximální proud pro **všechny GPIO dohromady je 90 mA**.
 | :--- | :--------- | :-------- | :------------ |
 | 1    | P0/A0/TXD0 | PA0 (10)  |               |
 | 2    | P1/A1/RXD0 | PA1 (11)  | Ano           |
-| 3    | P2/A2/TXD1 | PA3 (13)  | Ano           |
-| 4    | P3/A3/RXD0 | PA2 (12)  | Ano           |
+| 3    | P2/A2/TXD1 | PA2 (12)  | Ano           |
+| 4    | P3/A3/RXD1 | PA3 (13)  | Ano           |
 | 5    | P4/A4/DAC0 | PA4 (14)  |               |
 | 6    | P5/A5/DAC1 | PA5 (15)  |               |
 | 7    | P6/RTS1    | PB1 (19)  | Ano           |
@@ -66,15 +66,35 @@ Maximální proud pro **všechny GPIO dohromady je 90 mA**.
 - 3osý akcelerometr LIS2DH12 (ST)
 - Červená LED
 - Tlačítka RESET a BOOT (tlačítko BOOT je přístupné z MCU)
-- Snadné programování přes USB (bootloader DFU)
+- Snadné programování přes USB (převodník USB–UART FTDI; nástroje přepnou MCU do zavaděče automaticky)
 - 10pinový konektor SWD pro debugování
 - Micro-USB pro komunikaci s hostitelem nebo napájení
 - 18x GPIO (plně k dispozici aplikaci)
-- 3x UART, 2x I²C, 1x SPI, 5x ADC, 2x DAC
+- 3x UART, 2x I²C, 1x SPI, 7x ADC, 2x DAC
 - Režim hlubokého spánku: < 5 µA
 - Rozsah provozního napětí: 2,0 V až 3,6 V
 - Rozsah provozních teplot: -20 až 70 °C
 - Mechanické rozměry: 33 x 55 mm
+
+:::note
+
+Při připojeném USB ukazuje teplotní senzor kvůli teplu mikrokontroléru asi o 2 °C víc; viz [**Jak na: teplotní senzor**](../firmware-sdk/how-to/temperature-sensor.md).
+
+:::
+
+## Core Module R1.x {#core-module-r1x}
+
+První série modulu Core Module (R1.x) nemá čip FTDI. USB zařízením je přímo mikrokontrolér (USB CDC, v Linuxu `/dev/ttyACM*`) a firmware se do něj nahrává přes zavaděč DFU mikrokontroléru STM32:
+
+1. Nainstalujte `dfu-util` (v Linuxu `sudo apt install dfu-util`). Ve Windows nainstalujte nástrojem [Zadig](https://zadig.akeo.ie) ovladač WinUSB pro zařízení `0483:DF11`.
+2. Přepněte Core Module do režimu DFU: připojte kabel USB, stiskněte a držte **BOOT** (označené **B**), stiskněte a pusťte **RESET** (označené **R**) a potom pusťte **BOOT**.
+3. Nahrajte firmware s volbou `--dfu`:
+
+```bash
+bcf flash --dfu hardwario/twr-radio-push-button:latest
+```
+
+Jako rádiová brána potřebuje Core Module R1.x gateway firmware sestavený pro Core Module. Současný Core Module, připojený přes FTDI stejně jako Radio Dongle, používá gateway firmware pro Radio Dongle.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/core-module)

@@ -22,7 +22,7 @@ import Image from '@theme/IdealImage';
 
 :::tip
 
-Prostřední pin VCC lze ovládat softwarově. Na tomto pinu můžete zapnout 3 V.
+U modulu Sensor Module R1.1 se prostřední pin VDD svorkovnice ovládá softwarově: může napájet připojená čidla napětím 3 V.
 
 :::
 
@@ -39,15 +39,32 @@ Prostřední pin VCC lze ovládat softwarově. Na tomto pinu můžete zapnout 3 
   - Ovládání digitálního reléového bloku 1-Wire
   - Tlačítko nebo jakýkoli typ spínače
   - Měření napětí
-- Odnímatelná 4pinová šroubovací svorkovnice
+  - Počítání pulzů z měřičů a průtokoměrů (viz [**Jak na: čítač pulzů**](../firmware-sdk/how-to/pulse-counter.md))
+- Odnímatelná šroubovací svorkovnice: 5pinová u R1.1, 4pinová u R1.0
 - Rozsah provozního napětí: 1,65 V až 5,5 V
 - Rozsah provozních teplot: -20 až 70 °C
 - Rozměry: 33 x 55 mm
 
+## Revize {#revisions}
+
+- **R1.1** má 5pinovou svorkovnici: A, GND, VDD, C, B. Svorka VDD napájí připojená čidla a na sběrnici může být mnoho čidel 1-Wire. Z výroby je svorka C spojená s GND (R20 = 0 Ω, R21 neosazený); kanál C (P7/A6) na ni dostanete přesunutím nulového rezistoru z R20 na R21.
+- **R1.0** má 4pinovou svorkovnici bez svorky VDD. Zařízení 1-Wire se napájí z kanálu A přes pull-up 56 Ω, který spolehlivě napájí jen dvě čidla.
+
+SDK revizi rozpozná samo (`twr_module_sensor_get_revision()`). Zapojení 1-Wire pro obě revize najdete v [**Jak na: teploměr DS18B20**](../firmware-sdk/how-to/ds18b20.md#wiring).
+
+## Dělič napětí {#voltage-divider}
+
+Vstupy Sensor Module měří asi do 3 V. Pro vyšší napětí osaďte dělič přímo na desce Sensor Module R1.1 (viz [**schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)):
+
+- **Kanál A:** nulový rezistor R15 nahraďte horním rezistorem děliče a jako dolní osaďte R4 (z výroby neosazený).
+- **Kanál B:** stejně R16 a R11.
+
+Jak rezistory zvolit, popisuje [**Jak na: Analogově-digitální převodník**](../firmware-sdk/how-to/analog-digital-converter.md#input-range-and-protection).
+
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/sensor-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__module__sensor)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_sensor.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73750)

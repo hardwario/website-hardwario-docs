@@ -29,6 +29,12 @@ The maximum allowed current is **6 A**.
 :::
 
 
+:::note
+
+The relay and the LED strip output are powered from the 5 V DC adapter.
+
+:::
+
 ## Features
 - 5 V DC power adapter input (2.1 mm jack)
 - Input voltage range: 4.2 V to 5.8 V
@@ -46,7 +52,7 @@ The maximum allowed current is **6 A**.
 ## References
 - [**Store**](https://www.hardwario.store/p/power-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-power)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__module__power)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_power.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73717)

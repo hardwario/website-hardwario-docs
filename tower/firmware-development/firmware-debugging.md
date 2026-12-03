@@ -24,7 +24,7 @@ The [**Core Module**](../hardware-modules/about-core-module.md) has an integrate
 
 :::note
 
-You can visit the [**twr_log SDK Module**](https://sdk.hardwario.com/group__twr__log.html).
+You can visit the [**twr_log SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_log.h).
 
 :::
 
@@ -151,6 +151,20 @@ To learn more about this console you can visit [**HARDWARIO TOWER Console chapte
 
 <Image img={require('./images/code-console-debug-example.webp')} alt="TOWER console tab in VS Code streaming application log lines with timestamps and a temperature reading" />
 <br />
+
+## SOS blinking
+
+When the red LED of the Core Module blinks SOS (three short, three long and three short blinks, then a 2-second pause), the SDK has stopped on an error. Attach the console (`bcf log` or **Attach Console**): every third blink prints the code of the error.
+
+| Error                           | Cause                                                                                    |
+| :------------------------------ | :--------------------------------------------------------------------------------------- |
+| `TWR_ERROR_NOT_ENOUGH_TASKS`    | More tasks than the [**scheduler**](../firmware-sdk/task-scheduler.md) has slots, for example an init function called repeatedly |
+| `TWR_ERROR_LOG_NOT_INITIALIZED` | Logging without `twr_log_init()` in `application_init()`                                 |
+| `TWR_ERROR_INVALID_PARAMETER`   | A scheduler function called with an invalid task ID                                      |
+| `TWR_ERROR_ERROR_UNLOCK`        | An unlock without a lock in a driver (1-Wire, timer, Sensor Module power)                |
+| `TWR_ERROR_CALLBACK`            | A missing function in the 1-Wire driver                                                  |
+
+A firmware built as release restarts the Core Module instead of blinking. To restart the Core Module from your firmware, call `twr_system_reset()`.
 
 :::tip
 

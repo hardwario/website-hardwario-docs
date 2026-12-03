@@ -1,15 +1,15 @@
 ---
 slug: how-to-analog-digital-converter
 title: "How to: Analog/digital converter"
-description: "Read voltage on inputs A0 to A5 with the TOWER SDK analog-to-digital converter, as a 16-bit value or volts, with synchronous or asynchronous sampling."
+description: "Read voltage on inputs A0 to A6 with the TOWER SDK analog-to-digital converter, as a 16-bit value or volts, with synchronous or asynchronous sampling."
 ---
 import Image from '@theme/IdealImage';
 
-Analog to digital converter can measure the voltage on one of the six inputs **`A0`** to **`A5`** and return the measured value. The result can be a **`16-bit`** value or **`float`** number in volts.
+Analog to digital converter can measure the voltage on one of the seven inputs **`A0`** to **`A6`** and return the measured value. The result can be a **`16-bit`** value or **`float`** number in volts.
 
 ## References
-- [**ADC SDK Module**](https://sdk.hardwario.com/group__twr__adc.html)
-- GitHub Repository Example
+- [**ADC SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_adc.h)
+- [**GitHub Repository Example**](https://github.com/hardwario/twr-radio-sensor-module-analog-inputs/blob/main/src/application.c)
 
 ## Sampling types
 
@@ -90,7 +90,7 @@ Asynchronous Sampling Code Example
           twr_log_debug("%d", adc);
 
           float voltage;
-          twr_adc_get_result_voltage(TWR_ADC_CHANNEL_A2, &voltage);
+          twr_adc_async_get_voltage(TWR_ADC_CHANNEL_A2, &voltage);
           twr_log_debug("%f", voltage);
       }
   }
@@ -114,3 +114,32 @@ Asynchronous Sampling Code Example
   ```
 
 </details>
+
+## Input range and protection
+
+:::caution
+
+An analog input measures from 0 V to the supply voltage of the Core Module, about **3 V**. A higher voltage can damage the pin: the 5 V tolerance in the [**Core Module pinout**](../../hardware-modules/about-core-module.md) applies to digital inputs only.
+
+:::
+
+- To measure a higher voltage, use a voltage divider. Keep its resistors in the order of kilohms: the STM32L083 needs a low source impedance for an exact sample (R<sub>AIN</sub> in its datasheet, up to about 50 kΩ depending on the sampling time). On a battery-powered node, connect the divider only for the measurement.
+- A series resistor of about 100 Ω in front of the input helps the clamping diodes of the pin when the voltage goes above 3 V by mistake.
+- The [**Sensor Module**](../../hardware-modules/about-sensor-module.md#voltage-divider) has places for a divider on the board.
+
+## Sensor Module channels
+
+| Sensor Module channel | ADC channel          |
+| :-------------------- | :------------------- |
+| A                     | `TWR_ADC_CHANNEL_A4` |
+| B                     | `TWR_ADC_CHANNEL_A5` |
+| C                     | `TWR_ADC_CHANNEL_A6` |
+
+The [**Sensor Module analog inputs firmware**](https://github.com/hardwario/twr-radio-sensor-module-analog-inputs/blob/main/src/application.c) measures all three channels and publishes the voltages over the radio as `node/{id}/sensormodule/a/voltage`, `.../b/voltage` and `.../c/voltage`.
+
+## Measuring 4–20 mA
+
+A 4–20 mA sensor needs its own loop supply (12 or 24 V); the TOWER node can still run on batteries. Convert the current to a voltage with a resistor between the input and GND:
+
+- At 20 mA, the voltage across the resistor must not exceed 3 V, so use **at most 150 Ω** (150 Ω × 0.02 A = 3 V). With 150 Ω, 4 mA gives 0.6 V and 20 mA gives 3.0 V; the current is the measured voltage divided by the resistance.
+- A Zener or TVS diode together with a series resistor protects the pin when the loop voltage gets to it, for example when the ground disconnects.

@@ -520,7 +520,6 @@ const config = {
               { label: 'Instagram', href: 'https://www.instagram.com/hardwario/' },
               { label: 'YouTube', href: 'https://www.youtube.com/c/hardwario' },
               { label: 'GitHub', href: 'https://github.com/hardwario' },
-              { label: 'Forum', href: 'https://forum.hardwario.com' },
             ],
           },
           {

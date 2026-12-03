@@ -31,10 +31,14 @@ import Image from '@theme/IdealImage';
 - Rozsah provozních teplot: -20 až 70 °C
 - Rozměry: 33 x 55 mm
 
+## Firmware modemu {#modem-firmware}
+
+Modem modulu LoRa Module má z výroby firmware od firmy Murata. Alternativou je open-source [**firmware LoRa modemu**](https://github.com/hardwario/lora-modem) s kompatibilním rozhraním příkazů AT a podporou LoRaWAN 1.0.4 a 1.1; jak ho do modulu LoRa Module nahrát, popisuje jeho [**wiki**](https://github.com/hardwario/lora-modem/wiki/LoRa-Module-Firmware-Update).
+
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/lora-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-lora)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__cmwx1zzabz)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_cmwx1zzabz.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=74067)

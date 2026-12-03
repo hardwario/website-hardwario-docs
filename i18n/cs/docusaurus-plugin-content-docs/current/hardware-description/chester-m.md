@@ -35,6 +35,7 @@ Tento článek uvádí základní parametry platformy CHESTER:
 | Přídavný proud pro BLE         | 50 μA                      | Interval advertisingu 1 s                                     |
 | Přídavný proud pro NB-IoT/LTE-M | 100 μA                    | Pro ECL=0 a 30minutový interval vysílání                      |
 | Přídavný proud pro LoRaWAN     | 50 μA                      | Pro SF12 a 30minutový interval vysílání                       |
+| Přídavný proud pro GNSS        | 10 až 32 mA                | SAM-M8Q při hledání nebo sledování polohy; 0, když je vypnutý |
 | Rozměry krabičky               | 130(š) x 175(v) x 45(h) mm | Standardní krabička                                           |
 | Rozměry krabičky               | 200(š) x 280(v) x 45(h) mm | Nosná deska, nízký profil                                     |
 | Rozměry krabičky               | 200(š) x 280(v) x 65(h) mm | Nosná deska, vysoký profil                                    |

@@ -80,6 +80,14 @@ When CHESTER is mounted in the enclosure, you can check the module **"X_"** numb
 | [**CHESTER-X14**](chester-x14.md) | 10/100 Ethernet connectivity with a built-in step-down converter (up to 28 V)                                                                                     |
 | [**CHESTER-K1**](chester-k1.md)   | 4-channel differential input converter with software-controlled 5 V boost converter for current probes and other industrial sensors                                |
 
+## Slot A and slot B in firmware
+
+In the CHESTER SDK, the suffix `_a` or `_b` names the **slot** of a backside module, not a variant of the module: `ctr_x0_b` is the CHESTER-X0 (X0A or X0B) in slot B. The slot decides which four GPIO signals the driver uses and, for modules on the I²C bus, the address, which the ADR solder bridge on the module sets (see the [**I²C address space**](../hardware-description/i2c-address-space.md)).
+
+- Enable a module with its shield (`ctr_x0_b`) or with the [**Project Generator**](../firmware-sdk/how-to-project-generator.md) feature (`hardware-chester-x0-b`).
+- In the code, use the node label of the slot: `DEVICE_DT_GET(DT_NODELABEL(ctr_x0_b))`.
+- To check the I²C address of a module, scan the bus with [**`i2c scan`**](../firmware-sdk/how-to-i2c-bus.md).
+
 ## Cover modules
 
 | Module name                       | Module description                                                                                                                                                  |

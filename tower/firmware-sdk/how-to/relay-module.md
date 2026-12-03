@@ -4,7 +4,7 @@ title: "How to: Relay Module"
 ---
 import Image from '@theme/IdealImage';
 
-With our [**Relay Module**](../../hardware-modules/about-relay-module.md) you can easily control **high voltage/current circuits**. This module is specially designed to consume low levels of power.
+With our [**Relay Module**](../../hardware-modules/about-relay-module.md) you can easily switch **small DC loads** (up to 60 W: 12 V DC / 5 A or 24 V DC / 2.5 A). This module is specially designed to consume low levels of power.
 
 :::info
 
@@ -13,7 +13,7 @@ The relay consumes power only when changing state.
 :::
 
 ## References
-- [**Relay Module SDK Module**](https://sdk.hardwario.com/group__twr__module__relay.html)
+- [**Relay Module SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
 - GitHub Repository Example
 
 :::tip
@@ -35,7 +35,7 @@ In the example below, the relay on the **Relay Module** will turn **On/Off** eve
 <details>
 <summary>
 <b>
-Relay Module Pulse Code Example
+Relay Module Toggle Code Example
 </b>
 </summary>
 
@@ -67,3 +67,13 @@ Relay Module Pulse Code Example
   ```
 
 </details>
+
+## Pulse
+
+`twr_module_relay_pulse()` switches the relay to a state for a given time and then back, for example to press the button of a garage door opener:
+
+```c
+twr_module_relay_pulse(&relay, true, 1000); // switch on for 1 s, then off
+```
+
+The pulse is meant for durations of 100 ms and longer. A command sent during a pulse runs after the pulse ends. Over MQTT, the same does `node/{id}/relay/0:0/pulse/set` with `{"duration": 1000, "direction": true}`.

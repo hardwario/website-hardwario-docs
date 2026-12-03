@@ -26,6 +26,12 @@ import Image from '@theme/IdealImage';
 
 :::
 
+:::note
+
+Tlak je absolutní; jak ho přepočítat na hladinu moře, popisuje [**O tagu Barometer Tag**](./about-barometer-tag.md).
+
+:::
+
 ## Vlastnosti {#features}
 - Integrované **4 senzory prostředí**: teplota, vlhkost, intenzita osvětlení a atmosférický tlak
 - Všechny senzory jsou **digitální** a připojené přes **sběrnici I²C**
@@ -36,8 +42,9 @@ import Image from '@theme/IdealImage';
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/climate-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-climate)
-- [**SDK – teplota (TMP112)**](https://sdk.hardwario.com/group__twr__tmp112)
-- [**SDK – vlhkost a teplota (HDC2080)**](https://sdk.hardwario.com/group__twr__hdc2080)
-- [**SDK – osvětlenost (OPT3001)**](https://sdk.hardwario.com/group__twr__opt3001)
-- [**SDK – tlak (MPL3115A2)**](https://sdk.hardwario.com/group__twr__mpl3115a2)
+- [**SDK – vlhkost a teplota, R2.x (SHT30)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht30.h)
+- [**SDK – vlhkost a teplota, R1.x (SHT20)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht20.h)
+- [**SDK – teplota, R1.x (TMP112)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tmp112.h)
+- [**SDK – osvětlenost (OPT3001)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_opt3001.h)
+- [**SDK – tlak (MPL3115A2)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_mpl3115a2.h)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73735)

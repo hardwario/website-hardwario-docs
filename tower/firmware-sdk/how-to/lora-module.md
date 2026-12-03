@@ -10,7 +10,7 @@ The [**LoRa Module**](../../hardware-modules/about-lora-module.md) provides a si
 The most used community LoRa backends are [**The Things Network**](https://www.thethingsnetwork.org) and [**LorIoT**](https://www.loriot.io).
 
 ## References
-- [**LoRa SDK Module**](https://sdk.hardwario.com/group__twr__module__gps.html)
+- [**LoRa SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-lora-push-button/blob/main/src/application.c)
 
 ## How does it work?
@@ -18,3 +18,6 @@ The most used community LoRa backends are [**The Things Network**](https://www.t
 - LoRa gateway receives the message which is processed by the backend
 - Backend resends the message to your server
 
+## Decoding the payload
+
+The network server passes the data of the node on, usually encoded in base64. Every `twr-lora-*` firmware has a decoder of its data in its repository, for example `decode.py` in [**twr-lora-push-button**](https://github.com/hardwario/twr-lora-push-button).

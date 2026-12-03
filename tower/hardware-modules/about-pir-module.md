@@ -36,7 +36,7 @@ import Image from '@theme/IdealImage';
 ## References
 - [**Store**](https://www.hardwario.store/p/pir-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-pir)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__module__pir)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_pir.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73716)

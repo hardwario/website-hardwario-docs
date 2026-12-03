@@ -71,10 +71,6 @@
     "message": "GitHub",
     "description": "The label of footer link with label=GitHub linking to https://github.com/hardwario"
   },
-  "link.item.label.Forum": {
-    "message": "Fórum",
-    "description": "The label of footer link with label=Forum linking to https://forum.hardwario.com"
-  },
   "link.item.label.Support": {
     "message": "Podpora",
     "description": "The label of footer link with label=Support linking to https://www.hardwario.com/support/"

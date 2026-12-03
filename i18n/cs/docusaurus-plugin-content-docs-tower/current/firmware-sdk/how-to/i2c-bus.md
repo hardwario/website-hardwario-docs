@@ -9,7 +9,7 @@ Je to hlavní **sběrnice, přes kterou TOWER komunikuje** s většinou **senzor
 
 :::info
 
-  API pro I²C běžně nepotřebujete, protože **všechny senzory mají své knihovny** v [**SDK**](https://sdk.hardwario.com/group__twr__i2c.html), které vám naměřená data předají. API pro I²C budete potřebovat, jen pokud chcete implementovat nový senzor nebo čip s rozhraním I²C.
+  API pro I²C běžně nepotřebujete, protože **všechny senzory mají své knihovny** v [**SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_i2c.h), které vám naměřená data předají. API pro I²C budete potřebovat, jen pokud chcete implementovat nový senzor nebo čip s rozhraním I²C.
 
 :::
 
@@ -20,7 +20,7 @@ Tato kapitola na příkladech kódu ukazuje, jak API pro I²C používat. Více 
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro I²C**](https://sdk.hardwario.com/group__twr__i2c.html)
+- [**Modul SDK pro I²C**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_i2c.h)
 - Příklad v repozitáři na GitHubu
 
 :::caution

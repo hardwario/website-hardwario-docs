@@ -27,7 +27,7 @@ import Image from '@theme/IdealImage';
 ## References
 - [**Store**](https://www.hardwario.store/p/button-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-button)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__button)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_button.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73683)

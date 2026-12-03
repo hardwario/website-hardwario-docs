@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 The Core Module comes with three-axis ultra-low-power **linear accelerometer (LIS2DH12)** connected via the I²C bus. It is capable of motion detection based on interrupts.
 
 ## References
-- [**Accelerometer SDK Module**](https://sdk.hardwario.com/group__twr__lis2dh12.html)
+- [**Accelerometer SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_lis2dh12.h)
 - GitHub Repository Example
 
 You have two options for how to use the accelerometer:
@@ -75,7 +75,7 @@ The module uses interrupts to inform the microcontroller. This means that it can
 
 You can set conditions for the alarm in structure `twr_lis2dh12_alarm_t`.
 
-When the accelerometer checks these settings it uses **logical AND operation** meaning that every set condition needs to occur for the alarm to be triggered.
+When the accelerometer checks these settings it uses **logical OR operation**, meaning that the alarm is triggered as soon as any one of the set conditions occurs.
 
 :::info
 

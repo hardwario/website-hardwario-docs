@@ -41,10 +41,16 @@ Oxid uhličitý (CO₂) je bezbarvý plyn bez zápachu, který je nezbytný pro 
 - Rozsah provozních teplot: 0 až 50 °C
 - Mechanické rozměry: 88 x 55 mm
 
+## Dobré vědět {#good-to-know}
+
+- První hodnota přijde až po několika minutách: modul nejdřív nabije svůj superkondenzátor.
+- 10 000 ppm je horní mez rozsahu; dosáhnete jí i dýcháním na senzor. Modul, který ukazuje 10 000 ppm trvale, i venku a po [**kalibraci**](../firmware-sdk/how-to/co2-module.md#calibration), je vadný: obraťte se na podporu.
+- Superkondenzátor po vyjmutí baterií ještě chvíli napájí Core Module. Zařízení restartujete tak, že moduly od sebe odpojíte.
+
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/co2-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-co2)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__module__co2)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_co2.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_co2.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_co2.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73699)

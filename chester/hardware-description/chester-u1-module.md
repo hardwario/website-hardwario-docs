@@ -14,6 +14,7 @@ Instead of using **CHESTER-M** and putting extension modules in it, you design a
 **CHESTER-U1** has these properties:
 
 - Electrically identical to **CHESTER-M** (the same firmware binary can run without any changes)
+- GNSS integrated in the nRF9160, where CHESTER-M has the u-blox SAM-M8Q; the CHESTER SDK selects the GNSS backend by the product family
 - Cost-optimized
 - Carrier board can be just a **two-layer board**
 - Contains the same **Application MCU** (APP/BLE nRF52840) and **LTE** (nRF9160)

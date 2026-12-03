@@ -8,7 +8,7 @@ S okolním světem propojíte modul Core Module pomocí řady **pinů GPIO** (**
 Piny popisuje stránka Pinout konektorů. V SDK mají názvy `TWR_GPIO_P0` až `TWR_GPIO_P17`. Dva speciální piny jsou navíc vyhrazené pro `TWR_GPIO_LED` a `TWR_GPIO_BUTTON`.
 
 ## Odkazy {#references}
-- [**Modul SDK pro GPIO**](https://sdk.hardwario.com/group__twr__gpio.html)
+- [**Modul SDK pro GPIO**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_gpio.h)
 - Příklad v repozitáři na GitHubu
 
 :::info

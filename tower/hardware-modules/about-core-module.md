@@ -30,8 +30,8 @@ The maximum current for all **GPIOs combined is 90 mA**.
 | :--- | :--------- | :-------- | :----------- |
 | 1    | P0/A0/TXD0 | PA0 (10)  |              |
 | 2    | P1/A1/RXD0 | PA1 (11)  | Yes          |
-| 3    | P2/A2/TXD1 | PA3 (13)  | Yes          |
-| 4    | P3/A3/RXD0 | PA2 (12)  | Yes          |
+| 3    | P2/A2/TXD1 | PA2 (12)  | Yes          |
+| 4    | P3/A3/RXD1 | PA3 (13)  | Yes          |
 | 5    | P4/A4/DAC0 | PA4 (14)  |              |
 | 6    | P5/A5/DAC1 | PA5 (15)  |              |
 | 7    | P6/RTS1    | PB1 (19)  | Yes          |
@@ -66,15 +66,35 @@ The maximum current for all **GPIOs combined is 90 mA**.
 - 3-axis accelerometer LIS2DH12 (ST)
 - Red color LED
 - Push button RESET and BOOT (BOOT is available to MCU)
-- Easily programmable via USB (DFU bootloader)
+- Easily programmable via USB (FTDI USB-to-UART bridge; the tools switch the MCU to its bootloader automatically)
 - 10-pin SWD connector for debugging
 - Micro-USB for host communication and/or power
 - 18x GPIO (completely free for application)
-- 3x UART, 2x I²C, 1x SPI, 5x ADC, 2x DAC
+- 3x UART, 2x I²C, 1x SPI, 7x ADC, 2x DAC
 - Deep sleep mode: < 5 µA
 - Operating voltage range: 2.0 V to 3.6 V
 - Operating temperature range: -20 to 70 °C
 - Mechanical dimensions: 33 x 55 mm
+
+:::note
+
+With USB connected, the temperature sensor reads about 2 °C more because of the heat of the MCU; see [**How to: Temperature Sensor**](../firmware-sdk/how-to/temperature-sensor.md).
+
+:::
+
+## Core Module R1.x
+
+The first series of the Core Module (R1.x) has no FTDI chip. The MCU itself is the USB device (USB CDC, `/dev/ttyACM*` on Linux), and its firmware is flashed through the DFU bootloader of the STM32:
+
+1. Install `dfu-util` (on Linux `sudo apt install dfu-util`). On Windows, install the WinUSB driver for the device `0483:DF11` with [Zadig](https://zadig.akeo.ie).
+2. Switch the Core Module to DFU mode: connect the USB cable, press and hold **BOOT** (marked **B**), press and release **RESET** (marked **R**), then release **BOOT**.
+3. Flash the firmware with the `--dfu` option:
+
+```bash
+bcf flash --dfu hardwario/twr-radio-push-button:latest
+```
+
+As a radio gateway, the Core Module R1.x needs the gateway firmware built for the Core Module. The current Core Module, connected over FTDI like the Radio Dongle, runs the Radio Dongle gateway firmware.
 
 ## References
 - [**Store**](https://www.hardwario.store/p/core-module)

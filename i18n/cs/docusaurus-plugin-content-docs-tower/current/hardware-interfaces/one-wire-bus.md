@@ -1,11 +1,11 @@
 ---
 slug: one-wire-bus
 title: "Sběrnice 1-Wire"
-description: 1-Wire je sériová sběrnice, po které master komunikuje s více podřízenými zařízeními obousměrně a poloduplexně přes pouhé dva vodiče.
+description: "1-Wire je sériová sběrnice pro poloduplexní komunikaci s více zařízeními po jednom datovém vodiči; v TOWER se zařízení zapojují třemi vodiči."
 ---
 import Image from '@theme/IdealImage';
 
-1-Wire je sériová sběrnice, po které řídicí zařízení (master) 1-Wire komunikuje s jedním nebo více podřízenými zařízeními (slave) 1-Wire. Stačí jí jen **dva vodiče** (datový a zem) a komunikace je **poloduplexní a obousměrná**.
+1-Wire je sériová sběrnice, po které řídicí zařízení (master) 1-Wire komunikuje s jedním nebo více podřízenými zařízeními (slave) 1-Wire. Komunikace je **poloduplexní a obousměrná** po jediném datovém vodiči a zemi. V TOWER zapojujte zařízení 1-Wire **třemi vodiči** (VDD, GND a DATA): parazitní napájení z datového vodiče není podporováno.
 
 :::info
 
@@ -22,3 +22,12 @@ Zařízení 1-Wire k platformě TOWER připojíte snadno: vyvinuli jsme modul [*
 - [**Soil Sensor**](https://www.hardwario.store/p/soil-sensor)
 - [**Machine Probe**](https://www.hardwario.store/p/machine-probe)
 - [**Teplotní senzor DS18B20**](https://www.hardwario.store/p/temperature-sensor-ds18b20-10m)
+
+Čtení teploměrů DS18B20 ve firmwaru popisuje [**Jak na: teploměr DS18B20**](../firmware-sdk/how-to/ds18b20.md).
+
+## Doporučení pro zapojení {#wiring-recommendations}
+
+- Na dlouhé trasy řaďte zařízení za sebou na jedno vedení; hvězdu použijte jen pro krátké odbočky.
+- Kabely kolem 5 m k čidlu fungují v praxi spolehlivě.
+- Sensor Module R1.0 spolehlivě napájí jen dvě čidla, R1.1 se svorkou VDD mnohem víc.
+- Pokud se některá zařízení na větší sběrnici nečtou, přidejte k některým čidlům kondenzátor 1 až 10 µF mezi VDD a GND, nechte čidla trvale napájená a řiďte se dokumentem [**Guidelines for Reliable Long Line 1-Wire Networks**](https://www.analog.com/en/technical-articles/guidelines-for-reliable-long-line-1wire-networks.html).

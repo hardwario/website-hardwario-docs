@@ -111,3 +111,8 @@ Toto je příklad elektronického obvodu **bateriového energizeru**.
     </div>
   </div>
 </div>
+
+## Další zdroje napájení {#other-power-sources}
+
+- **Článek Li-Pol:** připojte ho k externímu vstupu modulu [**Battery Module**](../hardware-modules/about-battery-module.md) (konektor JST). Napájení uzlu přes linku USB napájí i převodník USB v Core Module, a tím zvyšuje spotřebu.
+- **Měření spotřeby:** proud měřte na pinech baterie nebo mezi VDD a GND. Měření na kabelu USB zahrnuje i převodník USB v Core Module, takže neukazuje spotřebu uzlu.

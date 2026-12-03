@@ -17,7 +17,7 @@ Tento návod popisuje **ovládání relé**. Ovládání LED pásku popisuje sam
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro Power Module**](https://sdk.hardwario.com/group__twr__module__power.html)
+- [**Modul SDK pro Power Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-power-controller/blob/main/src/application.c)
 
 :::info

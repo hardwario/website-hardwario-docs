@@ -73,3 +73,11 @@ Response will be in application log during several minutes (e.g. approx. 3 minut
 - 7: LTE-M
 - 9: NB-IoT
 
+## Modem trace
+
+For network issues, HARDWARIO support may ask you for a trace of the LTE modem:
+
+1. In the console, turn the trace on: `lte config modemtrace true` and `config save`.
+2. Connect the J-Link to the [**LTE port**](../../developer-tools/segger-j-link.md#segger-j-link-to-lte-port-connection).
+3. Record the trace with [**HARDWARIO CLI**](../../developer-tools/command-line-tools.md): `hardwario chester lte trace --file trace.bin` (`--duration` stops it after the given number of seconds).
+4. Send the file to the support, then turn the trace off: `lte config modemtrace false` and `config save`.

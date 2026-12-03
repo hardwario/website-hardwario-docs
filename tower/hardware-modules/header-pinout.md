@@ -91,7 +91,7 @@ The following table defines signal assignment on the module header
 | 4    | P3<br/>A3<br/>RXD1                                 | GPIO channel 3<br/>ADC channel 3<br/>UART channel 1 (RXD signal)                             | PA3        |
 | 5    | P4<br/>A4<br/>DAC0<br/>A                           | GPIO channel 4<br/>ADC channel 4<br/>DAC channel 0<br/>Sensor Module Channel A               | PA4        |
 | 6    | P5<br/>A5<br/>DAC1<br/>B                           | GPIO channel 5<br/>ADC channel 5<br/>DAC channel 1<br/>Sensor Module Channel B               | PA5        |
-| 7    | P6<br/>RST1                                        | GPIO channel 6<br/>UART channel 1 (RTS signal)                                               | PB1        |
+| 7    | P6<br/>RTS1                                        | GPIO channel 6<br/>UART channel 1 (RTS signal)                                               | PB1        |
 | 8    | P7<br/>A6<br/>CTS1<br/>C                           | GPIO channel 7<br/>ADC channel 6<br/>UART channel 1 (CTS signal)<br/>Sensor Module Channel C | PA6        |
 | 9    | P8                                                 | GPIO channel 8                                                                               | PB0        |
 | 10   | P9                                                 | GPIO channel 9                                                                               | PB2        |

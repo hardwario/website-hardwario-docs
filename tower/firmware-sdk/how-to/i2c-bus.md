@@ -9,7 +9,7 @@ This is the main **bus TOWER uses** to communicate with most of the **sensors an
 
 :::info
 
-  Normally you don’t need to use I²C API, because **all the sensors have their libraries** in the [**SDK**](https://sdk.hardwario.com/group__twr__i2c.html) that gives you the measured data. You will need I²C APIs in case you want to implement a new I²C sensor or chip.
+  Normally you don’t need to use I²C API, because **all the sensors have their libraries** in the [**SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_i2c.h) that gives you the measured data. You will need I²C APIs in case you want to implement a new I²C sensor or chip.
 
 :::
 
@@ -20,7 +20,7 @@ This chapter goes over some code examples of how to use I²C API. To read more a
 :::
 
 ## References
-- [**I²C SDK Module**](https://sdk.hardwario.com/group__twr__i2c.html)
+- [**I²C SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_i2c.h)
 - GitHub Repository Example
 
 :::caution

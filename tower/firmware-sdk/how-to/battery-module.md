@@ -10,7 +10,7 @@ It automatically recognizes if external power is applied (AC module, USB, …) a
 With this module, you can check the battery voltage (**manually** or **periodically**) and schedule appropriate actions for certain voltage levels.
 
 ## References
-- [**Battery SDK Module**](https://sdk.hardwario.com/group__twr__module__battery.html)
+- [**Battery SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - GitHub Repository Example
 
 ## Battery Module thresholds
@@ -21,6 +21,15 @@ SDK offers two voltage level **thresholds**:
 TWR_MODULE_BATTERY_EVENT_LEVEL_LOW
 TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL
 ```
+
+| Event                                     | Battery Module (4 × AAA) | Mini Battery Module (2 × AAA) |
+| :---------------------------------------- | :----------------------- | :---------------------------- |
+| `TWR_MODULE_BATTERY_EVENT_LEVEL_LOW`      | 4.8 V (1.2 V per cell)   | 2.4 V (1.2 V per cell)        |
+| `TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL` | 4.0 V (1.0 V per cell)   | 2.0 V (1.0 V per cell)        |
+
+Replace the batteries at the critical level at the latest. Nodes with the CO₂ Module or the LoRa Module, which draw higher current peaks, are best given new batteries at the low level.
+
+`twr_module_battery_get_charge_level()` counts 0 % at 1.0 V and 100 % at 1.5 V per cell, which matches alkaline cells. Rechargeable NiMH cells have a lower voltage, so follow the voltage with them.
 
 :::tip
 
@@ -117,7 +126,7 @@ Voltage Periodically Over Radio Code Example
       }
       if(event == TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL)
       {
-          twr_radio_pub_string("battery/level", "CRITICAL")
+          twr_radio_pub_string("battery/level", "CRITICAL");
       }
   }
 
@@ -129,7 +138,7 @@ Voltage Periodically Over Radio Code Example
 
       // Initialize radio
       twr_radio_init(TWR_RADIO_MODE_NODE_SLEEPING);
-      twr_radio_pairing_request("battery-example", VERSION);
+      twr_radio_pairing_request("battery-example", FW_VERSION);
   }
 
   ```

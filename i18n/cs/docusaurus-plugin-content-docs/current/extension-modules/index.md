@@ -80,6 +80,14 @@ Je-li zařízení CHESTER v krabičce, můžete po vyjmutí baterie přes malé 
 | [**CHESTER-X14**](chester-x14.md) | Připojení Ethernet 10/100 s vestavěným snižujícím měničem (až 28 V)                                                                                     |
 | [**CHESTER-K1**](chester-k1.md)   | Čtyřkanálový převodník s diferenciálním vstupem a softwarově řízeným zvyšujícím měničem 5 V pro proudové sondy a další průmyslové senzory                                |
 
+## Slot A a slot B ve firmwaru {#slot-a-and-slot-b-in-firmware}
+
+V CHESTER SDK označuje přípona `_a` nebo `_b` **slot** modulu na zadní straně, ne variantu modulu: `ctr_x0_b` je CHESTER-X0 (X0A nebo X0B) ve slotu B. Slot určuje, které čtyři signály GPIO ovladač použije, a u modulů na sběrnici I²C také adresu, kterou nastavuje pájecí můstek ADR na modulu (viz [**adresní prostor I²C**](../hardware-description/i2c-address-space.md)).
+
+- Modul zapnete jeho shieldem (`ctr_x0_b`) nebo featurou [**Project Generatoru**](../firmware-sdk/how-to-project-generator.md) (`hardware-chester-x0-b`).
+- V kódu použijte node label slotu: `DEVICE_DT_GET(DT_NODELABEL(ctr_x0_b))`.
+- Adresu I²C modulu ověříte skenem sběrnice příkazem [**`i2c scan`**](../firmware-sdk/how-to-i2c-bus.md).
+
 ## Moduly do krytu {#cover-modules}
 
 | Název modulu                      | Popis modulu                                                                                                                                                  |

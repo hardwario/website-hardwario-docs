@@ -114,6 +114,10 @@ Firmware modemu nahrajete příkazem `hardwario chester lte flash firmware.zip`.
 
 ### Reset procesoru {#processor-reset-1}
 
+### Trace modemu {#modem-trace}
+
+Trace modemu zaznamenáte příkazem `hardwario chester lte trace --file trace.bin`, viz [**Diagnostika**](../platform-connectivity/cellular-networks/diagnostics.md#modem-trace).
+
 ## Firmware modemu LoRaWAN {#lorawan-modem-firmware}
 
 ### Nahrání firmwaru {#image-flashing-2}

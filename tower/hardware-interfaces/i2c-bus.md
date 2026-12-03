@@ -67,12 +67,15 @@ Addresses **0x00-0x07** and **0x78-0x7F** are I²C **reserved addresses** and ca
 | 0x3d    | TCA9534A  |                                                                                                                                             | Reserved                                |
 | 0x3e    | TCA9534A  | [**Sensor Module**](../hardware-modules/about-sensor-module.md)                                                                             | Default address                         |
 | 0x3f    | TCA9534A  | [**Relay Module**](../hardware-modules/about-relay-module.md)                                                                               | Alternate address                       |
-| 0x40    | SHT20     | [**Humidity Tag (R3.x+)**](../hardware-modules/about-humidity-tag.md)<br/>[**Climate Module**](../hardware-modules/about-climate-module.md) |                                         |
+| 0x40    | SHT20     | [**Humidity Tag (R3.x)**](../hardware-modules/about-humidity-tag.md)<br/>[**Climate Module (R1.x)**](../hardware-modules/about-climate-module.md) |                                         |
 | 0x40    | HDC2080   | [**Humidity Tag (R2.x)**](../hardware-modules/about-humidity-tag.md)                                                                        | Default address                         |
 | 0x41    | HDC2080   | [**Humidity Tag (R2.x)**](../hardware-modules/about-humidity-tag.md)                                                                        | Alternate address                       |
+| 0x42    | SAM-M8Q   | [**GPS Module**](../hardware-modules/about-gps-module.md) |  |
 | 0x44    | OPT3001   | [**Lux Meter Tag**](../hardware-modules/about-lux-meter-tag.md)<br/>[**Climate Module**](../hardware-modules/about-climate-module.md)       | Default address                         |
+| 0x44    | SHT30     | [**Humidity Tag (R4.x)**](../hardware-modules/about-humidity-tag.md) | Default address |
 | 0x45    | OPT3001   | [**Lux Meter Tag**](../hardware-modules/about-lux-meter-tag.md)                                                                             | Alternate address                       |
-| 0x48    | TMP112    | [**Temperature Tag**](../hardware-modules/about-temperature-tag.md)<br/>[**Climate Module**](../hardware-modules/about-climate-module.md)   | Default address                         |
+| 0x45    | SHT30     | [**Humidity Tag (R4.x)**](../hardware-modules/about-humidity-tag.md)<br/>[**Climate Module (R2.x)**](../hardware-modules/about-climate-module.md) | Alternate address (Humidity Tag) |
+| 0x48    | TMP112    | [**Temperature Tag**](../hardware-modules/about-temperature-tag.md)<br/>[**Climate Module (R1.x)**](../hardware-modules/about-climate-module.md)   | Default address                         |
 | 0x49    | TMP112    | [**Temperature Tag**](../hardware-modules/about-temperature-tag.md)                                                                         | Alternate address                       |
 | 0x49    | TMP112    | [**Core Module**](../hardware-modules/about-core-module.md)                                                                                 | Channel I2C0                            |
 | 0x4b    | TLA2021   | **RS-485 Module ADC**                                                                                                                       | Channel I2C0                            |
@@ -80,6 +83,7 @@ Addresses **0x00-0x07** and **0x78-0x7F** are I²C **reserved addresses** and ca
 | 0x4e    | SC16IS750 | **RS-485 Module I2C to UART bridge**                                                                                                        | Channel I2C0                            |
 | 0x4f    | SC16IS750 | **RS-232 Module I2C to UART bridge**                                                                                                        | Channel I2C0                            |
 | 0x58    | SGP30     | **VOC Tag**                                                                                                                                 | Default address                         |
+| 0x58    | SGPC3     | [**VOC-LP Tag**](../hardware-modules/about-voc-lp-tag.md) |  |
 | 0x5f    | HTS221    | [**Humidity Tag (R1.x)**](../hardware-modules/about-humidity-tag.md)                                                                        |                                         |
 | 0x60    | MPL3115A2 | [**Barometer Tag**](../hardware-modules/about-barometer-tag.md)<br/>[**Climate Module**](../hardware-modules/about-climate-module.md)       |                                         |
 | 0x64    | ATSHA204A | [**Radio Dongle**](../hardware-modules/about-radio-dongle.md)                                                                               | Channel I2C0                            |

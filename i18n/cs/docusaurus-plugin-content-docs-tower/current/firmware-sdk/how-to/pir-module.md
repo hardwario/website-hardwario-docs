@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 Modul [**PIR Module**](../../hardware-modules/about-pir-module.md) se nejčastěji používá jako **detektor pohybu**. Díky nízké spotřebě ho můžete bez obav napájet **jen z baterií**.
 
 ## Odkazy {#references}
-- [**Modul SDK pro PIR Module**](https://sdk.hardwario.com/group__twr__module__pir.html)
+- [**Modul SDK pro PIR Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/pir/application.c)
 
 ## Citlivost {#sensitivity}

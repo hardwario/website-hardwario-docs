@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 Modul Core Module má tříosý **lineární akcelerometr (LIS2DH12)** s ultranízkou spotřebou, připojený přes sběrnici I²C. Pohyb umí detekovat pomocí přerušení.
 
 ## Odkazy {#references}
-- [**Modul SDK pro akcelerometr**](https://sdk.hardwario.com/group__twr__lis2dh12.html)
+- [**Modul SDK pro akcelerometr**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_lis2dh12.h)
 - Příklad v repozitáři na GitHubu
 
 Akcelerometr lze používat dvěma způsoby:
@@ -75,7 +75,7 @@ Modul dává mikrokontroléru vědět přerušením. Mikrokontrolér tak může 
 
 Podmínky alarmu nastavíte ve struktuře `twr_lis2dh12_alarm_t`.
 
-Akcelerometr nastavení vyhodnocuje **logickou operací AND**: alarm se spustí, jen když nastanou všechny nastavené podmínky.
+Akcelerometr nastavení vyhodnocuje **logickou operací OR**: alarm se spustí, jakmile nastane kterákoli z nastavených podmínek.
 
 :::info
 

@@ -10,7 +10,7 @@ We’ve developed our scheduler based on our need for simplicity, and low-power 
 It is important to **not block the task** but do the necessary operation quickly and let the **scheduler run other tasks**. In case you need to create some delay, then the one solution is to create for example a state machine and schedule to call the task later.
 
 ## References
-- [**Scheduler SDK Module**](https://sdk.hardwario.com/group__twr__scheduler.html)
+- [**Scheduler SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_scheduler.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-sdk/blob/master/_examples/scheduler-advanced/application.c)
 
 ## Registering a task
@@ -188,3 +188,15 @@ void application_init(void) {
 ```
 
 </details>
+
+## How the scheduler works
+
+- The scheduler runs in a loop. At the start of each pass it reads the current tick and then runs, one after another, every task whose planned time has come. A task is not interrupted: a long task delays all the others.
+- Before a task runs, its plan is cleared, so it runs once unless it plans itself again. The `relative` functions count from the start of the current pass, the `from_now` functions from the moment of the call; `twr_scheduler_plan_current_relative()` therefore keeps the period of a repeating task steady however long the task takes.
+- A task that has run stays registered until `twr_scheduler_unregister()`. There are 32 task slots (`TWR_SCHEDULER_MAX_TASKS`), shared with the tasks of the SDK drivers (sensors, radio, buttons, etc.).
+
+:::caution
+
+Scheduler time is not exact. The tick (`twr_tick_get()`) adds 10 ms at every wake-up of the RTC, but the wake-ups come every 10.25 ms, so scheduler time runs about 2.5 % slower than real time: a task planned one hour ahead runs after about 61.5 minutes. For the time of day or long intervals, use the [RTC](./how-to/rtc-clock.md).
+
+:::

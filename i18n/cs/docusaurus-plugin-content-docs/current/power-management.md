@@ -104,7 +104,7 @@ Pokud potřebujete primární (nedobíjecí) články a větší kapacitu, než 
 
 ## Externí zdroje napájení {#external-power-sources}
 
-Zařízení CHESTER lze napájet z DC linky (nebo napájecího adaptéru) pomocí těchto modulů:
+Zařízení CHESTER lze napájet z DC linky (nebo napájecího adaptéru) pomocí těchto modulů, při práci na stole také přes konektor BATTERY:
 
 * Zadní modul CHESTER-X4
 
@@ -117,3 +117,13 @@ Zařízení CHESTER lze napájet z DC linky (nebo napájecího adaptéru) pomoc�
 * Krycí modul CHESTER-Z1
 
   CHESTER-Z1 je DC/DC měnič s napěťovým rozsahem 6–26 VDC + nabíječka lithium-iontových baterií.
+
+* Konektor BATTERY na základní desce
+
+  Při práci na stole lze CHESTER-M napájet až 5,25 V (například 5 V z USB) přes jeho konektor BATTERY. Značka `+` ukazuje kladný vodič a vstup má ochranu proti přepólování.
+
+  :::danger
+
+  Než začnete CHESTER napájet přes konektor BATTERY, vyjměte článek Li-SOCl₂. Při propojeném pájecím můstku S5 (označený NO DIODE, na starších deskách NO FUSE) by se externí napětí dostalo na článek a mohlo by ho poškodit s rizikem přehřátí a požáru.
+
+  :::

@@ -110,6 +110,7 @@ const sidebars = {
           collapsed: true,
           items: [
             'hardware-modules/header-pinout',
+            'hardware-modules/enclosures',
             'hardware-modules/about-one-wire-slave-module',
             'hardware-modules/about-barometer-tag',
             'hardware-modules/about-base-module',
@@ -140,6 +141,7 @@ const sidebars = {
             'hardware-modules/about-split-module',
             'hardware-modules/about-tag-module',
             'hardware-modules/about-temperature-tag',
+            'hardware-modules/about-voc-lp-tag',
           ],
         },
         {
@@ -217,7 +219,9 @@ const sidebars = {
             'firmware-sdk/how-to/analog-digital-converter',
             'firmware-sdk/how-to/battery-module',
             'firmware-sdk/how-to/co2-module',
+            'firmware-sdk/how-to/custom-mqtt-topics',
             'firmware-sdk/how-to/digital-analog-converter',
+            'firmware-sdk/how-to/ds18b20',
             'firmware-sdk/how-to/eeprom',
             'firmware-sdk/how-to/configuration',
             'firmware-sdk/how-to/graphics-library',
@@ -229,6 +233,7 @@ const sidebars = {
             'firmware-sdk/how-to/lora-module',
             'firmware-sdk/how-to/pir-module',
             'firmware-sdk/how-to/power-module',
+            'firmware-sdk/how-to/pulse-counter',
             'firmware-sdk/how-to/push-button',
             'firmware-sdk/how-to/pwm',
             'firmware-sdk/how-to/relay-module',

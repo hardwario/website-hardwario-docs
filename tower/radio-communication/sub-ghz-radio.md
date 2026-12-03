@@ -32,9 +32,17 @@ Also, the single Radio Dongle / Core Module is enough to cover a three-story hou
 
 :::note
 
-On the other hand, if the radio communication range is not sufficient, the network can be expanded on the IP level thanks to MQTT message replication to a master server.
+To cover a larger area, add another Radio Dongle with its own [**gateway service**](../command-line-tools/gateway-service.md#multiple-radio-dongles) and connect both to the same MQTT broker.
 
 :::
+
+### Improving the range
+
+- Place the Radio Dongle vertically with the antenna up, for example on a USB extension cable, and away from metal objects such as window frames or radiators.
+- Place the nodes higher above the ground where you can.
+- The **EA** variants of the [**Radio Dongle**](https://www.hardwario.store/p/radio-dongle-ea) and the [**Core Module**](https://www.hardwario.store/p/core-module-ea) have a connector for an external antenna, which extends the range further.
+
+In the firmware, `twr_radio_get_peer_device(id)->rssi` gives the signal strength (RSSI) of the last packet from a paired device. Close to the Radio Dongle, it is around −50 dBm.
 
 ## Radio topology
 
@@ -67,7 +75,7 @@ By using [**Power Module**](../hardware-modules/about-power-module.md) or [**Cor
 
 :::note
 
-You can use this only thanks to the constant power input. It is unusable for battery-operated devices for a longer period.
+You can use this only thanks to the constant power input: a listening radio draws about 10 mA, so this mode is meant for powered nodes.
 
 :::
 
@@ -108,14 +116,16 @@ Sleeping Node Listening Code Example
  * and allow the Core Module to switch to Listening mode for 400ms            */
 void tmp112_event_handler(twr_tmp112_t *self, twr_tmp112_event_t event, void *event_param)
 {
-    float value;
-    event_param_t *param = (event_param_t *)event_param;
+    (void) event_param;
 
     if (event == TWR_TMP112_EVENT_UPDATE)
     {
-        twr_radio_pub_temperature(param->channel, &value);
-        param->value = value;
-        values.temperature = value;
+        float value;
+
+        if (twr_tmp112_get_temperature_celsius(self, &value))
+        {
+            twr_radio_pub_temperature(TWR_RADIO_PUB_CHANNEL_R1_I2C0_ADDRESS_ALTERNATE, &value);
+        }
     }
 }
 
@@ -125,15 +135,28 @@ void application_init(void)
     static twr_tmp112_t temperature;
     twr_tmp112_init(&temperature, TWR_I2C_I2C0, 0x49);
     twr_tmp112_set_event_handler(&temperature, tmp112_event_handler, NULL);
-    twr_tmp112_set_update_interval(&temperature, 60 * 1000);               // Update every 10 minutes
+    twr_tmp112_set_update_interval(&temperature, 10 * 60 * 1000);          // Update every 10 minutes
 
     twr_radio_init(TWR_RADIO_MODE_NODE_SLEEPING);
-    twr_radio_pairing_request("relay", VERSION);
+    twr_radio_pairing_request("relay", FW_VERSION);
     twr_radio_set_rx_timeout_for_sleeping_node(400);
 }
 ```
 
 </details>
+
+- The listening window starts when the gateway acknowledges the message of the node.
+- `twr_radio_listen(timeout)` opens a listening window of a sleeping node at any time, without sending a message.
+- Call `twr_radio_init()` only once.
+- After a restart of the Radio Dongle, a node with [**its own topics**](../firmware-sdk/how-to/custom-mqtt-topics.md) registers them again with its next message.
+
+## Reliability and limits
+
+Every message of a node is acknowledged by the gateway; without an acknowledgement, the node sends it again, up to 6 attempts in total. The radio then reports `TWR_RADIO_EVENT_TX_DONE` or `TWR_RADIO_EVENT_TX_ERROR` to the handler set with `twr_radio_set_event_handler()`.
+
+- **Batches of messages:** the send queue holds about 16 short messages; `twr_radio_pub_*` returns `false` when it is full. Send larger batches step by step, for example the next message after `TWR_RADIO_EVENT_TX_DONE`.
+- **Size of a message:** see the [**limits of the radio messages**](../firmware-sdk/how-to/custom-mqtt-topics.md#limits).
+- **Duty cycle:** in the 868 MHz band, a device may transmit about 1 % of the time (36 seconds per hour), which suits short messages.
 
 ## Radio parameters
 
@@ -146,6 +169,8 @@ void application_init(void)
 | TX frequency deviation           | 20 kHz    |
 | TX transmit power                | 11.6 dBm  |
 | RX filter bandwidth              | 100 kHz   |
+
+The 915 MHz variant is different hardware; firmware for it is built with `BAND=915` (868 MHz is the default).
 
 
 ## Packet structure

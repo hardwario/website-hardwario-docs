@@ -37,7 +37,7 @@ It also features pull-up resistors on **SDA/SCL** signals of the **I2C1 bus**.
 ## References
 - [**Store**](https://www.hardwario.store/p/tag-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-barometer)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__tag__barometer)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_barometer.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/HEAD/twr/inc/twr_tag_barometer.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/HEAD/twr/src/twr_tag_barometer.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=108578)

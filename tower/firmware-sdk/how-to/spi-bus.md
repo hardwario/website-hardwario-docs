@@ -11,7 +11,7 @@ This chapter goes over how to use TOWER SPI SDK Module if you want to read about
 :::
 
 ## References
-- [**SPI SDK Module**](https://sdk.hardwario.com/group__twr__spi.html)
+- [**SPI SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_spi.h)
 - GitHub Repository Example
 
 ## SPI speed

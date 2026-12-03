@@ -114,6 +114,10 @@ Use the command `hardwario chester lte flash firmware.zip` to flash the modem fi
 
 ### Processor reset
 
+### Modem trace
+
+Use the command `hardwario chester lte trace --file trace.bin` to record the trace of the modem, see [**Diagnostics**](../platform-connectivity/cellular-networks/diagnostics.md#modem-trace).
+
 ## LoRaWAN modem firmware
 
 ### Image flashing

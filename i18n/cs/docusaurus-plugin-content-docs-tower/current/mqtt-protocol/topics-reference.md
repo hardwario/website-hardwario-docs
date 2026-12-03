@@ -5,13 +5,20 @@ description: "Přehled topiců MQTT pro TOWER: topicy uzlů pro firmware, bateri
 ---
 import Image from '@theme/IdealImage';
 
+[Služba brány](../command-line-tools/gateway-service.md) (`bcg`) překládá zprávy rádiové sítě na tyto topicy MQTT:
+
+- `{id}` je ID uzlu (12 šestnáctkových číslic, např. `836d19821664`). Má-li uzel [alias](#aliases), služba brány publikuje jeho topicy pod aliasem (např. `node/push-button:0/...`). Při publikování do uzlu funguje alias i ID.
+- `{name}` je jméno brány: u zařízení Radio Dongle ve výchozím stavu `usb-dongle`, jinak `name` z [konfiguračního souboru](../command-line-tools/gateway-service.md#configuration-file).
+- Každý payload je JSON: textová hodnota musí být v uvozovkách (`"#250000"`) a prázdný payload znamená `null`. Zprávu, jejíž payload není platný JSON, služba brány zahodí.
+- Váš vlastní firmware může publikovat a přijímat vlastní topicy a obsluhovat topicy `set` uvedené níže: viz [**Jak na: vlastní topicy MQTT**](../firmware-sdk/how-to/custom-mqtt-topics.md).
+
 ## Topicy uzlů {#node-topics}
 
 ### Firmware {#firmware}
 
 |  Vysvětlení  |    Topic MQTT    |                        Payload                         |
 | :-----------: | :--------------: | :----------------------------------------------------: |
-| Informace o firmwaru | `node/{id}/info` | `{"firmware": "motion-detector", "version": "v1.3.0"`} |
+| Informace o firmwaru | `node/{id}/info` | `{"firmware": "motion-detector", "version": "v1.3.0"}` |
 
 ### Baterie {#battery}
 
@@ -24,19 +31,19 @@ import Image from '@theme/IdealImage';
 
 |            Vysvětlení            |                  Topic MQTT                  |
 | :-------------------------------: | :------------------------------------------: |
-|           Osvětlenost           |    `node/{id}/lux-meter/0:0/illuminance`     |
-|         Relativní vlhkost         | `node/{id}/hygrometer/0:2/relative-humidity` |
-|             Tlak              |      `node/{id}/barometer/0:0/pressure`      |
-|             Nadmořská výška              |      `node/{id}/barometer/0:0/altitude`      |
-|     Teplota (Core Module)     |   `node/{id}/thermometer/0:1/temperature`    |
-| Teplota (Climate Module, Tag) |   `node/{id}/thermometer/0:0/temperature`    |
-|             Měřič CO2             |    `node/{id}/co2-meter/-/concentration`     |
+| Osvětlenost (lx) |    `node/{id}/lux-meter/0:0/illuminance`     |
+| Relativní vlhkost (%) | `node/{id}/hygrometer/0:4/relative-humidity` |
+| Tlak (Pa) |      `node/{id}/barometer/0:0/pressure`      |
+| Nadmořská výška (m) |      `node/{id}/barometer/0:0/altitude`      |
+| Teplota (Core Module, °C) |   `node/{id}/thermometer/0:1/temperature`    |
+| Teplota (Climate Module, Tag, °C) |   `node/{id}/thermometer/0:0/temperature`    |
+| Měřič CO2 (ppm) |    `node/{id}/co2-meter/-/concentration`     |
 
 :::info
 
 Hodnoty jako `0:0` nebo `0:2` ve výše uvedených topicích popisují, kterou sběrnici **I2C** senzor používá a jaká je jeho revize. První hodnota před `:` označuje sběrnici **I2C0** (výchozí) nebo **I2C1**.
 
-Druhé číslo za `:` označuje **revizi senzoru**. Tato čísla jsou fixní a nikdy se nemění. Odpovídá to [**hodnotám ve firmware SDK**](https://sdk.hardwario.com/group__twr__radio.html#gga99fb83031ce9923c84392b4e92f956b5aaf5134d4153977e4b88c6e20ceccfafd).
+Druhé číslo za `:` označuje **revizi senzoru** a jeho adresu I²C: 2 × (revize − 1), plus 1 pro alternativní adresu. Například `hygrometer/0:4` je Humidity Tag R3 a `thermometer/0:1` je TMP112 v Core Module, který používá alternativní adresu. Tato čísla jsou fixní a nikdy se nemění. Odpovídá to [**hodnotám ve firmware SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h#L10-L52).
 
 :::
 
@@ -44,7 +51,7 @@ Druhé číslo za `:` označuje **revizi senzoru**. Tato čísla jsou fixní a n
 
 :::info
 
-Jediné povolené hodnoty payloadu jsou `true/false`.
+Jediné povolené hodnoty payloadu jsou `true/false`. `duration` pulzu je v milisekundách, od 100 ms.
 
 :::
 
@@ -81,8 +88,8 @@ Jediné povolené hodnoty payloadu jsou `true/false`.
 
 |                Vysvětlení                |        Topic MQTT / vysvětlení         | Příklad                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | :---------------------------------------: | :-------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|           Nastavení jasu 0-100 %           | `node/{id}/led-strip/-/brightness/set`  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Nastavení barvy *#250000* nebo RGBW *#250000(80)* |    `node/{id}/led-strip/-/color/set`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|           Nastavení jasu 0-100 %           | `node/{id}/led-strip/-/brightness/set`  | `50` |
+| Nastavení barvy *#250000* nebo RGBW *#250000(80)* |    `node/{id}/led-strip/-/color/set`    | `"#250000"`, RGBW `"#250000(80)"` |
 |      Nastavení kompozice (části LED pásku)      |  `node/{id}/led-strip/-/compound/set`   | `[20, "#ff0000", 20, "#00ff00"]`                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |                Nastavení efektu                 |   `node/{id}/led-strip/-/effect/set`    | <ul><li>`{"type":"test"}`</li><li>`{"type":"rainbow", "wait":50}`</li><li>`{"type":"rainbow-cycle", "wait":50}`</li><li>`{"type":"theater-chase-rainbow", "wait":50}`</li><li>`{"type":"color-wipe", "wait":50, "color":"#800000"}`</li><li>`{"type":"theater-chase", "wait":50, "color":"#008000"}`</li><li>`{"type":"stroboscope", "wait":50, "color":"#0000ff"}`</li><li>`{"type":"icicle", "wait":50, "color":"#ff0000"}`</li><li>`{"type":"pulse-color", "wait":200, "color":"#ff0000"}`</li></ul> |
 |            Efekt teploměru             | `node/{id}/led-strip/-/thermometer/set` | <ul><li>`{"temperature": 22.5, "min":-20, "max": 50}`</li><li>`{"temperature": 22.5, "min":-20, "max": 50, "white-dots": 10}`</li><li>`{"temperature": 22.5, "min":-20, "max": 50, "set-point": 30, "color":"#ff0000"}`</li><li>`{"temperature": 22.5, "min":-20, "max": 50, "white-dots": 10, "set-point": 30, "color":"#ff0000"}`</li><li>`{"temperature": -20, "min":-20, "max": 50, "set-point": 30, "color":"#00ff00"}`</li></ul>                                                                  |
@@ -105,39 +112,64 @@ Jediné povolené hodnoty payloadu jsou `true/false`.
 
 :::
 
+Na tyto topicy odpoví služba brány za všechny připojené brány:
+
+| Vysvětlení |         Topic MQTT         |                                                     Odpověď                                                      |
+| :---------: | :------------------------: | :--------------------------------------------------------------------------------------------------------------: |
+|  Informace  | `gateway/all/info/get`     | `gateway/{name}/info` `{"id": "836d19839c3b", "firmware": "bcf-gateway-usb-dongle", "version": "v1.15.0"}`       |
+|    Ping     | `gateway/ping`             | `gateway/pong` `"{name}"`                                                                                        |
+
 ### Párování {#pairing}
 
-| Vysvětlení |            Topic MQTT             |               Odpověď                |
-| :---------: | :-------------------------------: | :-----------------------------------: |
-|    Start    | `gateway/{id}/pairing-mode/start` | `gateway/{id}/pairing-mode` `"start"` |
-|    Stop     | `gateway/{id}/pairing-mode/stop`  | `gateway/{id}/pairing-mode` `"stop"`  |
+|  Vysvětlení   |              Topic MQTT               |                   Odpověď                   |
+| :-----------: | :-----------------------------------: | :-----------------------------------------: |
+|     Start     |  `gateway/{name}/pairing-mode/start`  |  `gateway/{name}/pairing-mode` `"start"`    |
+|     Stop      |  `gateway/{name}/pairing-mode/stop`   |  `gateway/{name}/pairing-mode` `"stop"`     |
+| Uzel spárován |                                       |  `gateway/{name}/attach` `"{id-node}"`      |
+| Není volné místo |                                    | `gateway/{name}/attach-failure` `"{id-node}"` |
 
 ### Spárované uzly {#paired-nodes}
 
-|   Vysvětlení   |         Topic MQTT         |                                                             Odpověď                                                             |
-| :-------------: | :------------------------: | :------------------------------------------------------------------------------------------------------------------------------: |
-|      Výpis       |  `gateway/{id}/nodes/get`  | `gateway/{id}/nodes` `[{"id": "a7c8b05762dd", "alias": "generic-node:0"},  {"id": "836d1983718a", "alias": "lcd-thermostat:0"}]` |
-| Smazání všech uzlů | `gateway/{id}/nodes/purge` |                                                    `gateway/{id}/nodes` `[]`                                                     |
+|   Vysvětlení   |          Topic MQTT          |                                                          Odpověď                                                          |
+| :-------------: | :--------------------------: | :-----------------------------------------------------------------------------------------------------------------------: |
+|      Výpis       |  `gateway/{name}/nodes/get`  | `gateway/{name}/nodes` `[{"id": "a7c8b05762dd", "alias": "generic-node:0", "firmware": "generic-node", "version": "v1.0.0"}]` |
+| Smazání všech uzlů | `gateway/{name}/nodes/purge` |                                                 `gateway/{name}/nodes` `[]`                                               |
+
+Položky `firmware` a `version` výpis obsahuje, jakmile uzel pošle své informace.
 
 ### Ruční přidání/odebrání {#manual-addremove}
 
-| Vysvětlení |                Topic MQTT                 |              Odpověď               |
-| :---------: | :---------------------------------------: | :---------------------------------: |
-|     Přidání     |  `gateway/{id}/nodes/add` `"{id-node}"`   | `gateway/{id}/attach` `"{id-node}"` |
-|   Odebrání    | `gateway/{id}/nodes/remove` `"{id-node}"` | `gateway/{id}/detach` `"{id-node}"` |
-
+| Vysvětlení |                 Topic MQTT                  |                                  Odpověď                                   |
+| :---------: | :-----------------------------------------: | :------------------------------------------------------------------------: |
+|   Přidání   |  `gateway/{name}/nodes/add` `"{id-node}"`   | `gateway/{name}/attach` `"{id-node}"` (`attach-failure`, není-li volné místo) |
+|  Odebrání   | `gateway/{name}/nodes/remove` `"{id-node}"` |                   `gateway/{name}/detach` `"{id-node}"`                    |
 
 ### Aliasy {#aliases}
 
-| Vysvětlení  |                            Topic MQTT                             |
-| :----------: | :---------------------------------------------------------------: |
-|     Nastavení      | `gateway/{id}/alias/set` `{"id": "id-node", "alias": "new-name"}` |
-|    Odebrání    |             `gateway/{id}/alias/remove` `"{id-node}"`             |
-| Odebrání aliasu |    `gateway/{id}/alias/set` `{"id": "id-node", "alias": null}`    |
+Služba brány dá každému novému uzlu alias složený z názvu firmwaru a čísla, např. `push-button:0`: úvodní `kit-` se vynechá a generické uzly dostanou `generic-node:N`. Aliasy se ukládají do paměti EEPROM brány. Nový uzel dostane nejnižší volné číslo, takže po odebrání uzlu může jeho číslo dostat jiný uzel; kde potřebujete stálý identifikátor, použijte ID uzlu.
+
+|  Vysvětlení  |                                Topic MQTT                                 |                                   Odpověď                                   |
+| :----------: | :-----------------------------------------------------------------------: | :-------------------------------------------------------------------------: |
+|  Nastavení   | `gateway/{name}/alias/set` `{"id": "{id-node}", "alias": "new-name"}`     | `gateway/{name}/alias/set/ok` `{"id": "{id-node}", "alias": "new-name"}`    |
+|   Odebrání   |              `gateway/{name}/alias/remove` `"{id-node}"`                  |                       `gateway/{name}/alias/remove/ok`                      |
+| Odebrání aliasu |    `gateway/{name}/alias/set` `{"id": "{id-node}", "alias": null}`     |                       `gateway/{name}/alias/remove/ok`                      |
 
 ### Bezdrátové skenování {#scan-wireless}
 
-| Vysvětlení |        Topic MQTT         |           Odpověď            |
-| :---------: | :-----------------------: | :---------------------------: |
-|    Start    | `gateway/{id}/scan/start` | `gateway/{id}/scan` `"start"` |
-|    Stop     | `gateway/{id}/scan/stop`  | `gateway/{id}/scan` `"stop"`  |
+| Vysvětlení |         Topic MQTT          |                                                Odpověď                                                 |
+| :---------: | :-------------------------: | :----------------------------------------------------------------------------------------------------: |
+|    Start    | `gateway/{name}/scan/start` | `gateway/{name}/scan` `"start"`, potom `gateway/{name}/found` `"{id-node}"` za každý zachycený nespárovaný uzel |
+|    Stop     | `gateway/{name}/scan/stop`  |                                    `gateway/{name}/scan` `"stop"`                                      |
+
+### Automatické párování {#automatic-pairing}
+
+:::caution
+
+Automatické párování je experimentální.
+
+:::
+
+| Vysvětlení |                Topic MQTT                |                                          Odpověď                                           |
+| :---------: | :--------------------------------------: | :----------------------------------------------------------------------------------------: |
+|    Start    | `gateway/{name}/automatic-pairing/start` | `gateway/{name}/automatic-pairing` `"start"`, potom `gateway/{name}/attach` `"{id-node}"` za každý spárovaný uzel |
+|    Stop     | `gateway/{name}/automatic-pairing/stop`  |                        `gateway/{name}/automatic-pairing` `"stop"`                         |

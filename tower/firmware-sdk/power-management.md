@@ -111,3 +111,8 @@ This is an example of the electronic circuit of the **battery energizer**.
     </div>
   </div>
 </div>
+
+## Other power sources
+
+- **Li-Pol cell:** connect it to the external input of the [**Battery Module**](../hardware-modules/about-battery-module.md) (JST connector). Powering a node through the USB line powers the USB bridge of the Core Module as well, which raises the consumption.
+- **Measuring the consumption:** measure the current on the battery pins or between VDD and GND. A measurement on the USB cable includes the USB bridge of the Core Module, so it does not show the consumption of the node.

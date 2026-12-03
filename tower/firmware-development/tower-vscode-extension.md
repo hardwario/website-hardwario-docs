@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 :::caution
 
-If you experience some issues or difficulties with the extension or portable version, please let us know on [**our forum**](https://forum.hardwario.com/) or directly on [**GitHub**](https://github.com/hardwario/hardwario-tower-vscode-extension/issues).
+If you experience some issues or difficulties with the extension or portable version, please let us know on [**GitHub**](https://github.com/hardwario/hardwario-tower-vscode-extension/issues).
 
 :::
 

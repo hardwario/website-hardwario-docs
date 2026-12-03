@@ -9,7 +9,7 @@ import Image from '@theme/IdealImage';
 Please refer to the module drawing pinout where you find the signal's positions.
 
 ## References
-- [**UART SDK Module**](https://sdk.hardwario.com/group__twr__uart.html)
+- [**UART SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_uart.h)
 - GitHub Repository Example
 
 ## UART write

@@ -1,4 +1,13 @@
 {
+  "static/download/hio-enclosure-4push-130x175-cmyk.pdf": {
+    "artwork": "chester-push-faceplate-print-template",
+    "file": "chester-push-faceplate-print-template.pdf",
+    "sha256": "447e32388a99883c8330f71dfe632079a529eca5ce180693941630222d48c3d5",
+    "commit": "8f74d90",
+    "params": {
+      "format": "pdf"
+    }
+  },
   "static/img/hardwario-docs-logo-reversed.svg": {
     "artwork": "hardwario-docs-logo",
     "file": "hardwario-docs-logo-reversed.svg",

@@ -645,6 +645,9 @@
 /cs/download/ibom/hio-chester-x7-r2.1.html                   /download/ibom/hio-chester-x7-r2.1                           301
 /cs/download/ibom/hio-chester-x8-r1.0.html                   /download/ibom/hio-chester-x8-r1.0                           301
 /cs/download/ibom/hio-chester-x9-r1.0.html                   /download/ibom/hio-chester-x9-r1.0                           301
+# Unused TOWER module photo (4.2 MB, no page used it; removed 2026-12-03): the module's page
+/img/tower/modules/1-wire-module.png                         /tower/hardware-modules/about-one-wire-slave-module/         301
+/cs/img/tower/modules/1-wire-module.png                      /cs/tower/hardware-modules/about-one-wire-slave-module/      301
 
 
 # --- Dynamic rules (splats) — MUST stay after all static rules: wrangler counts

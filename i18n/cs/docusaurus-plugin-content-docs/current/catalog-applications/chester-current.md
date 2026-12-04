@@ -273,12 +273,11 @@ app config w1-therm-interval-aggreg <1-86400>
 
 Nejnovější firmware najdete na stránce Katalogové aplikace v kapitole [Firmware aplikací](/chester/catalog-applications/catalog-applications#application-firmware).
 
-### Firmware v4.0.1 {#firmware-v401}
+### Firmware v4.1.0 {#firmware-v410}
 
 | Varianta | Verze | Odkaz |
 |---------|---------|------|
-| **CHESTER Current** | v4.0.1 | [Stáhnout](https://firmware.hardwario.com/chester/98f42b431dfb4ba681abfea1958f0ef9) |
-| **CHESTER Current Z** | v4.0.1 | [Stáhnout](https://firmware.hardwario.com/chester/bd7bf21e742f4172ae48378ae55a3d6a) |
+| **CHESTER Current** | v4.1.0 | [Stáhnout](https://firmware.hardwario.com/chester/4fa7b8226df249b987ca175a06da6ec4) |
 
 ## Ukázková zpráva JSON {#example-json-message}
 

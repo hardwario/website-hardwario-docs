@@ -12,7 +12,7 @@ Tato stránka zachycuje všechny významné změny ve firmwaru katalogových apl
 
 :::tip Nejnovější vydání
 
-**SDK v4.0.1** (2026-09-07): [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.0.1) · [Firmware ke stažení](/chester/catalog-applications/catalog-applications/#application-firmware)
+**SDK v4.1.0** (2026-12-08): [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.1.0) · [Poznámky ke kompatibilitě](/chester/sdk-v4-1-compatibility-notes) · [Firmware ke stažení](/chester/catalog-applications/catalog-applications/#application-firmware)
 
 :::
 
@@ -21,6 +21,76 @@ Tato stránka zachycuje všechny významné změny ve firmwaru katalogových apl
 Tento seznam změn zahrnuje **vydání SDK** a změny katalogových aplikací. Chronologický přehled všech změn platformy včetně revizí hardwaru najdete v [**Seznamu změn CHESTER**](/chester/changelog).
 
 :::
+
+---
+
+## v4.1.0 (2026-12-08) {#v410}
+
+**NCS:** 3.4.2 · **Zephyr:** 4.4.2 · [Úplný seznam commitů](https://github.com/hardwario/chester-sdk/compare/v4.0.1...v4.1.0) · [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.1.0)
+
+Toto vydání přidává subsystém `ctr_power`, diagnostiku sítě LTE a sestavení firmwaru se zabezpečeným bootováním a zvyšuje spolehlivost připojení přes LTE i ke cloudu. Některé změny se týkají formátu dat v cloudu a vydávaných variant firmwaru; podrobnosti najdete v [poznámkách ke kompatibilitě v4.1.0](/chester/sdk-v4-1-compatibility-notes).
+
+### SDK / společné {#v410-sdk-common}
+
+- NCS aktualizováno na v3.4.2.
+- Přidán subsystém `ctr_power`: rozpozná externí zdroj napájení (CHESTER-Z, X4, X10) a hlásí napětí systému a záložního zdroje i události napájecí linky. Samostatné varianty firmwaru `Z` už nejsou potřeba.
+- Ve všech katalogových aplikacích zapnuta optimalizace při linkování, každá tak ušetří přibližně 21–24 kB flash.
+- Zásobník zpráv cloudu zapnut ve všech katalogových aplikacích kromě CHESTER wM-Bus.
+- Takt SPI flash zdvojnásoben na 16 MHz.
+- Přidána nápověda `-h` ke všem příkazům shellu a konfiguračním parametrům.
+- Opraven limit četnosti hlášení událostí, který propouštěl jedno hlášení za hodinu navíc.
+- Do vydání přidány zabezpečené varianty (`-sb`) všech firmwarů; viz [Zabezpečení firmwaru](/chester/firmware-sdk/firmware-hardening).
+- Do devicetree přidány kanály CHESTER-X1.
+- Přidána obecná podpora mastera 1-Wire pro strojní sondy.
+- Do `ctr_lrw` přidána podpora downlinků LoRaWAN (třída C).
+- Do schémat kodeků přidána direktiva `$include`.
+
+### BLE tagy {#v410-ble-tags}
+
+- Sloty tagů jsou nyní konfigurační položky (`tag config slot-N`), nastavitelné až do počtu 32 (`CONFIG_CTR_BLE_TAG_SLOTS`).
+- Přidány příkazy `tag list`, `tag discovery` a `tag apply` (použije změny bez restartu).
+
+### LTE a cloud {#v410-lte-cloud}
+
+- Přidána diagnostika sítě `lte scan` a `lte ncellmeas` a příkaz `lte history` s odmítnutími registrace a jejich příčinami.
+- Vyšší spolehlivost připojení: neúspěšné přenosy i kroky inicializace cloudu se opakují a modem se po ztrátě sítě zotaví bez resetu.
+- RSRP a RSRQ se nyní počítají stejně jako v knihovně `modem_info` od Nordicu (RSRP vychází o 1 dB nižší).
+
+### CHESTER Control {#v410-chester-control}
+
+- Přidána modulární vrstva senzorů s podporou detektoru zaplavení Jablotron LD-81.
+- Podpora CHESTER-Z je vestavěná; varianty jsou nyní CHESTER Control a CHESTER Control 8Ch.
+- Přidáno ovládání výstupů downlinkem LoRaWAN (nastavení, přepnutí, puls, dotaz na stav).
+- Přidáno stavové hlášení přes LoRaWAN jako alternativa k běžnému hlášení.
+- Přidány události vstupů trigger přes LoRaWAN (fPort 3).
+- Hodnoty čítačů se nyní zachovají i po restartu.
+
+### CHESTER Current, Meteo, Range, Scale {#v410-chester-current-meteo-range-scale}
+
+- Podpora CHESTER-Z je vestavěná; varianty `Z` byly odstraněny.
+
+### CHESTER Motion {#v410-chester-motion}
+
+- Přidáno hlášení průchodů: směr a čas mezi oběma senzory.
+
+### CHESTER Push {#v410-chester-push}
+
+- CHESTER Push FM sloučen do CHESTER Push (`led-mode single`); barvy LED a časový limit lze nastavit a LED lze ovládat downlinkem.
+
+### CHESTER Serial {#v410-chester-serial}
+
+- Nové ovladače: Seeed SenseCAP S1000 / S700 / S500, Cubic 6303, Piketronic RPP-U (nový sériový režim `uart`).
+- Každé zařízení si uchovává vlastní data; velká hlášení se rozdělí, místo aby selhala.
+- Payload LoRaWAN v4 spojí více zařízení do jednoho uplinku a posílá energie jako 32bitové hodnoty ve Wh.
+
+### CHESTER Clime {#v410-chester-clime}
+
+- Opraveno zablokování aplikace radonovým senzorem po chybě čtení.
+- Do uplinku LoRaWAN přidány údaje o externím napájení.
+
+### Průvodce aktualizací {#v410-update-guide}
+
+Toto vydání přináší řadu nekompatibilních změn v API SDK i v katalogových aplikacích. Zda se vás týkají, zjistíte v [poznámkách ke kompatibilitě v4.1.0](/chester/sdk-v4-1-compatibility-notes).
 
 ---
 

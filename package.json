@@ -21,7 +21,7 @@
     "verify:redirects": "node scripts/check-redirects.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.131.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/faster": "^3.10.2",
     "@docusaurus/module-type-aliases": "^3.10.2",
@@ -34,7 +34,7 @@
     "docusaurus-plugin-image-zoom": "^3.0.1",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-gfm": "^3.1.0",
-    "mermaid": "^12.3.0",
+    "mermaid": "^12.4.1",
     "micromark-extension-gfm": "^3.0.0",
     "prism-react-renderer": "^2.4.1",
     "qrcode": "^1.5.4",
@@ -46,7 +46,7 @@
     "@hubpav/hwio-web-worker": "0.10.10",
     "@types/mdast": "^4.0.4",
     "github-slugger": "^2.0.0",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.171.0"
   },
   "browserslist": {
     "production": [

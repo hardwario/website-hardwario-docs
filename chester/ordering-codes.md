@@ -420,6 +420,22 @@ Only a single instance of this module can be installed on CHESTER-M.
 | `CHESTER-X10:A` |
 | `CHESTER-X10:B` |
 
+### CHESTER-X17: 28 V buck + 5 V / 12 V outputs {#chester-x17}
+
+**Format:** `CHESTER-X17[:{A|B}]`
+
+**Legend:**
+
+* `:A` = Expansion module configured for backside slot "A" position
+* `:B` = Expansion module configured for backside slot "B" position
+
+**Available parts:**
+
+| Ordering code   |
+| :-------------- |
+| `CHESTER-X17:A` |
+| `CHESTER-X17:B` |
+
 ## Enclosures
 
 For more details and drawings, see [Enclosures](hardware-description/enclosures.md#list-of-enclosures) article.

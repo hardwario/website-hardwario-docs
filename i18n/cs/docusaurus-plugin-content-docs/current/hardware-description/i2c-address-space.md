@@ -59,10 +59,12 @@ Při práci s **CHESTER SDK** adresy I²C obvykle hledat nemusíte, protože vš
 | CHESTER-X4     | `0x49`  | TLA2021         |                                    |
 | CHESTER-X10    | `0x49`  | TLA2024         |                                    |
 | CHESTER-X12    | `0x49`  | TLA2021         |                                    |
+| CHESTER-X17    | `0x49`  | ADS1013         | Propojka S1 přeříznutá             |
 | CHESTER-X99    | `0x49`  | TLA2021         |                                    |
 | CHESTER-C5     | `0x49`  | TLA2024         |                                    |
 | CHESTER-C6     | `0x49`  | TLA2021         |                                    |
 | CHESTER-X3     | `0x4a`  | ADS122C04 (CH1) | Adresa ve slotu B                  |
+| CHESTER-X17    | `0x4a`  | ADS1013         | Výchozí (propojka S1 spojená)      |
 | CHESTER-M      | `0x4b`  | TLA2021         |                                    |
 | CHESTER-V1     | `0x4c`  | SC16IS740       |                                    |
 | CHESTER-X6     | `0x4d`  | SC16IS740       |                                    |

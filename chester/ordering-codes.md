@@ -420,6 +420,28 @@ Only a single instance of this module can be installed on CHESTER-M.
 | `CHESTER-X10:A` |
 | `CHESTER-X10:B` |
 
+### CHESTER-X16: 28 V buck + 1-Wire slave {#chester-x16}
+
+:::info
+
+Only a single instance of this module can be installed on CHESTER-M.
+
+:::
+
+**Format:** `CHESTER-X16[:{A|B}]`
+
+**Legend:**
+
+* `:A` = Expansion module configured for backside slot "A" position
+* `:B` = Expansion module configured for backside slot "B" position
+
+**Available parts:**
+
+| Ordering code   |
+| :-------------- |
+| `CHESTER-X16:A` |
+| `CHESTER-X16:B` |
+
 ### CHESTER-X17: 28 V buck + 5 V / 12 V outputs {#chester-x17}
 
 **Format:** `CHESTER-X17[:{A|B}]`

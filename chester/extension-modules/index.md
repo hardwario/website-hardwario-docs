@@ -78,6 +78,7 @@ When CHESTER is mounted in the enclosure, you can check the module **"X_"** numb
 | [**CHESTER-X12**](chester-x12.md) | RS-232 serial interface with a dedicated 6-28 VDC power input for industrial serial devices and legacy equipment                                                  |
 | [**CHESTER-X13**](chester-x13.md) | CAN Bus interface with CAN FD support and a built-in step-down converter (up to 28 V)                                                                             |
 | [**CHESTER-X14**](chester-x14.md) | 10/100 Ethernet connectivity with a built-in step-down converter (up to 28 V)                                                                                     |
+| [**CHESTER-X16**](chester-x16.md) | 1-Wire slave interface: CHESTER as a device on a host's 1-Wire bus, with a built-in step-down converter (up to 28 V)                                              |
 | [**CHESTER-X17**](chester-x17.md) | Switchable 5 V and 12 V outputs for external sensors, with a built-in step-down converter (up to 28 V)                                                            |
 | [**CHESTER-K1**](chester-k1.md)   | 4-channel differential input converter with software-controlled 5 V boost converter for current probes and other industrial sensors                                |
 

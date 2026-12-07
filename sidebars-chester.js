@@ -208,6 +208,7 @@ const sidebars = {
             'extension-modules/chester-x12',
             'extension-modules/chester-x13',
             'extension-modules/chester-x14',
+            'extension-modules/chester-x16',
             'extension-modules/chester-x17',
             'extension-modules/chester-k1',
             'extension-modules/chester-c1',

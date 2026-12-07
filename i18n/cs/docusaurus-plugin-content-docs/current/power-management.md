@@ -114,6 +114,10 @@ Zařízení CHESTER lze napájet z DC linky (nebo napájecího adaptéru) pomoc�
 
   CHESTER-X10 je DC/DC měnič s napěťovým rozsahem 6 až 28 VDC + nabíječka lithium-polymerových baterií.
 
+* Zadní modul CHESTER-X16
+
+  CHESTER-X16 je DC/DC měnič s napěťovým rozsahem 6 až 28 VDC + rozhraní 1-Wire v roli slave.
+
 * Zadní modul CHESTER-X17
 
   CHESTER-X17 je DC/DC měnič s napěťovým rozsahem 6 až 28 VDC + spínané výstupy 5 V a 12 V pro externí senzory.

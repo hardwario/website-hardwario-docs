@@ -136,6 +136,27 @@ Address `0x4a` is free on every CHESTER mainboard and carrier board, so the modu
 Cut S1 only when the other slot holds a module that also uses `0x4a`: a CHESTER-X3 set for slot B or a second CHESTER-X17. Do not cut S1 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10 or CHESTER-X12: they use `0x49`. To restore `0x4a`, close S1 again with solder.
 :::
 
+## Compatible CHESTER configurations
+
+The CHESTER-X17 module can be used with various CHESTER mainboard configurations. Below are examples of compatible setups:
+
+<div class="container">
+<div class="row">
+<div class="col col--6">
+<h4>CHESTER-M (CGLS)</h4>
+
+![CHESTER-M CGLS mainboard with D-cell battery, supercapacitors, and A/B terminal blocks](images/chester-x17-cgls.webp)
+
+</div>
+<div class="col col--6">
+<h4>CHESTER-C4</h4>
+
+![CHESTER-C4 carrier board, a blue PCB with dual D-cell battery holder and terminal blocks](images/chester-x17-c4.webp)
+
+</div>
+</div>
+</div>
+
 ## Schematic diagrams
 
 The complete schematic, covering the main page, the power input and voltage measurement, and the 5 V and 12 V outputs, is available as a PDF:

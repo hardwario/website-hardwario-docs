@@ -136,6 +136,27 @@ Adresa `0x4a` je volná na každé základní i nosné desce CHESTER, takže mod
 Propojku S1 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`: CHESTER-X3 nastavený pro slot B nebo druhý CHESTER-X17. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10 nebo CHESTER-X12 S1 nepřeřezávejte: ty používají `0x49`. Adresu `0x4a` obnovíte opětovným spojením S1 cínem.
 :::
 
+## Kompatibilní konfigurace CHESTER {#compatible-chester-configurations}
+
+Modul CHESTER-X17 lze použít s různými konfiguracemi základních desek CHESTER. Níže jsou příklady kompatibilních sestav:
+
+<div class="container">
+<div class="row">
+<div class="col col--6">
+<h4>CHESTER-M (CGLS)</h4>
+
+![Základní deska CHESTER-M CGLS s baterií velikosti D, superkondenzátory a svorkovnicemi A/B](../../../../../chester/extension-modules/images/chester-x17-cgls.webp)
+
+</div>
+<div class="col col--6">
+<h4>CHESTER-C4</h4>
+
+![Nosná deska CHESTER-C4, modrá deska s dvojitým držákem baterií velikosti D a svorkovnicemi](../../../../../chester/extension-modules/images/chester-x17-c4.webp)
+
+</div>
+</div>
+</div>
+
 ## Schémata {#schematic-diagrams}
 
 Kompletní schéma s hlavní stránkou, napájecím vstupem a měřením napětí a výstupy 5 V a 12 V je k dispozici v PDF:

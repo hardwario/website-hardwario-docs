@@ -2,14 +2,13 @@
 slug: chester-x17
 title: CHESTER-X17 (5 V and 12 V outputs)
 description: "Power extension module for CHESTER with a 6–28 VDC input, switchable 5 V and 12 V outputs for external sensors, and input voltage measurement."
-keywords: [CHESTER-X17, power module, 5 V output, 12 V output, sensor power supply, boost converter, step-down, TPS62933, TLV61047, TPS22917, TLA2021, input voltage measurement, CHESTER]
+keywords: [CHESTER-X17, power module, 5 V output, 12 V output, sensor power supply, boost converter, step-down, TPS62933, TLV61047, TPS22917, ADS1013, input voltage measurement, CHESTER]
 ---
 import Image from '@theme/IdealImage';
 
 {/* Draft (branch docs/chester-x17, 2026-12-07): hardware revision v1 before the first prototype. Before publishing:
-    photo of the real board instead of the 3D render, measured output currents, CHESTER SDK shield, the slot
-    address bridge (I²C address section) built into the board, schematic and iBOM from the v1 release tag,
-    images imported to the artwork library. */}
+    photo of the real board instead of the 3D render, measured output currents, CHESTER SDK shield, schematic and iBOM from the v1 release tag, images
+    imported to the artwork library. */}
 
 # CHESTER-X17
 
@@ -33,7 +32,7 @@ An external **6–28 VDC** line on **+VIN** feeds the on-board **TPS62933** step
 
 The outputs are made from the mainboard supply (+V), so they work from the CHESTER battery as well as from the DC line. A **TPS22917** load switch connects +V to the converters. A **TLV61047** boost converter makes the **5 V** rail, and a second TLV61047 makes **12 V** from that rail. Each output reaches the terminal block through a resettable PTC fuse (**0ZCG0050AF2C**).
 
-An on-board **TLA2021** 12-bit ADC, read over **I²C**, measures the voltage on +VIN through a precision divider. The divider is connected only for the measurement, so it draws no current from the DC line in between.
+An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the voltage on +VIN through a precision divider. The divider is connected only for the measurement, so it draws no current from the DC line in between.
 
 ## Key features
 
@@ -43,7 +42,7 @@ An on-board **TLA2021** 12-bit ADC, read over **I²C**, measures the voltage on 
 * **Wide DC Input:** Optional external **6–28 VDC** on +VIN via the on-board TPS62933 step-down converter, which also powers the CHESTER mainboard.
 * **Runs from the Battery:** Without the DC line, both outputs run from the CHESTER battery.
 * **Input Protection:** Schottky diode (PMEG6010ELR) on the DC input.
-* **Input Voltage Measurement:** 12-bit I²C ADC (TLA2021) with a divider that is switched off between measurements.
+* **Input Voltage Measurement:** 12-bit I²C ADC (ADS1013) with a divider that is switched off between measurements.
 
 ## Typical applications
 
@@ -61,7 +60,7 @@ An on-board **TLA2021** 12-bit ADC, read over **I²C**, measures the voltage on 
 | **Power output (+V)** | Step-down output through a Schottky OR-ing diode, powers the CHESTER mainboard |
 | **5 V output** | 5.0 V, switched by the CHESTER mainboard, PTC fuse |
 | **12 V output** | 12.0 V, switched by the CHESTER mainboard, PTC fuse |
-| **Voltage monitoring** | On-board 12-bit I²C ADC (TLA2021), measures +VIN |
+| **Voltage monitoring** | On-board 12-bit I²C ADC (ADS1013), measures +VIN |
 | **Host interface** | I²C, GP0–GP3 control outputs |
 | **Board interface** | Castellated holes on two opposite edges, soldered to the CHESTER mainboard |
 | **Hardware revision** | v1 |
@@ -75,7 +74,7 @@ An on-board **TLA2021** 12-bit ADC, read over **I²C**, measures the voltage on 
 | **DC-DC Converter** | TPS62933 | Step-down converter, 6–28 VDC input |
 | **Boost Converters** | TLV61047 (2x) | Boost converters for the 5 V and 12 V outputs |
 | **Load Switch** | TPS22917 | Connects the mainboard supply to the boost converters |
-| **Voltage-Monitoring ADC** | TLA2021 | 12-bit I²C ADC; measures +VIN |
+| **Voltage-Monitoring ADC** | ADS1013 | 12-bit I²C ADC; measures +VIN; I²C address set by the S1 solder bridge |
 | **Divider Switch** | DMP4065S, MMUN2234 | P-channel MOSFET with its driver, connects the +VIN divider for the measurement |
 | **Protection** | PMEG6010ELR, 0ZCG0050AF2C | Schottky diodes (input protection, OR-ing) and resettable PTC fuses on the outputs |
 
@@ -116,29 +115,26 @@ The CHESTER mainboard controls the module through the GP pins of the module slot
 | GP1 | PWR_ON | Turns on the TPS22917 load switch that supplies both boost converters |
 | GP2 | EN_12V | Enables the 12 V boost converter |
 | GP3 | EN_5V | Enables the 5 V boost converter |
-| SDA, SCL | I²C | TLA2021 ADC |
+| SDA, SCL | I²C | ADS1013 ADC |
 
 To turn on the 5 V output, set **PWR_ON** and **EN_5V**. The 12 V converter is supplied from the 5 V rail, so the 12 V output needs **PWR_ON**, **EN_5V** and **EN_12V**.
 
 ### Host interface (I²C)
 
-The on-board **TLA2021** ADC measures +VIN on its AIN0 input through a **100 kΩ / 10 kΩ** divider (0.1 % resistors). Set **ADC_EN** (GP0) before the measurement and clear it afterwards.
+The on-board **ADS1013** ADC measures +VIN on its AIN0 input through a **100 kΩ / 10 kΩ** divider (0.1 % resistors). Set **ADC_EN** (GP0) before the measurement and clear it afterwards.
 
-The I²C address of the ADC depends on the slot. The module is made for slot **A**; for slot **B**, close the **ADR** solder bridge on the module:
+The I²C address of the ADC is set by the **S1** solder bridge on the module. S1 is closed when the module leaves the factory:
 
-| Slot | ADR solder bridge | I²C address |
-| :--- | :--- | :---: |
-| A | open (default) | `0x49` |
-| B | closed | `0x4a` |
+| Solder bridge S1 | I²C address |
+| :--- | :---: |
+| Closed (default) | `0x4a` |
+| Cut | `0x49` |
+
+Address `0x4a` is free on every CHESTER mainboard and carrier board, so the module works in either slot as delivered.
 
 :::caution
-Address `0x49` is also used by CHESTER-X4, CHESTER-X10 and CHESTER-X12, and by the ADC of the CHESTER-C5 carrier board. On the CHESTER-C5, and together with one of these modules in slot B, install the CHESTER-X17 in slot B. Address `0x4a` is free on every CHESTER mainboard and carrier board.
+Cut S1 only when the other slot holds a module that also uses `0x4a`: a CHESTER-X3 set for slot B or a second CHESTER-X17. Do not cut S1 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10 or CHESTER-X12: they use `0x49`. To restore `0x4a`, close S1 again with solder.
 :::
-
-{/* The ADR bridge is the recommended change of the v1 design (2026-12-07, waiting for approval): the TLA2021 knows
-    only 0x48, 0x49 and 0x4b (no SDA option), so the ADC becomes the pin-compatible ADS1013 (ADDR to VDD through
-    1 MΩ = 0x49, bridge ADDR to SDA = 0x4a); then replace TLA2021 by ADS1013 on this page and in the I²C table.
-    The v1 board files have the TLA2021 fixed at 0x49. */}
 
 ## Schematic diagrams
 

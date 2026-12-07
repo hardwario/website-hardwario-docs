@@ -2,13 +2,13 @@
 slug: chester-x17
 title: CHESTER-X17 (výstupy 5 V a 12 V)
 description: "Napájecí rozšiřující modul pro CHESTER se vstupem 6–28 V DC, spínanými výstupy 5 V a 12 V pro externí senzory a měřením vstupního napětí."
-keywords: [CHESTER-X17, napájecí modul, výstup 5 V, výstup 12 V, napájení senzorů, zvyšující měnič, step-down, TPS62933, TLV61047, TPS22917, TLA2021, měření vstupního napětí, CHESTER]
+keywords: [CHESTER-X17, napájecí modul, výstup 5 V, výstup 12 V, napájení senzorů, zvyšující měnič, step-down, TPS62933, TLV61047, TPS22917, ADS1013, měření vstupního napětí, CHESTER]
 ---
 import Image from '@theme/IdealImage';
 
 {/* Návrh (větev docs/chester-x17, 2026-12-07): revize hardwaru v1 před prvním prototypem. Před zveřejněním: fotografie
-    skutečné desky místo 3D renderu, změřené výstupní proudy, shield v CHESTER SDK, propojka adresy podle slotu (oddíl
-    o adrese I²C) zapracovaná do desky, schéma a iBOM z release tagu v1, obrázky v knihovně artwork. */}
+    skutečné desky místo 3D renderu, změřené výstupní proudy, shield v CHESTER SDK, schéma a iBOM z release tagu v1, obrázky v knihovně
+    artwork. */}
 
 # CHESTER-X17 {#chester-x17}
 
@@ -32,7 +32,7 @@ Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62
 
 Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z baterie zařízení CHESTER stejně jako ze stejnosměrné linky. Zátěžový spínač **TPS22917** připojuje +V k měničům. Zvyšující měnič **TLV61047** vytváří větev **5 V** a druhý TLV61047 z ní vytváří **12 V**. Každý výstup vede na svorkovnici přes vratnou pojistku PTC (**0ZCG0050AF2C**).
 
-12bitový převodník ADC **TLA2021** na desce, čtený po **I²C**, měří přes přesný dělič napětí na +VIN. Dělič se připojuje jen na dobu měření, takže mezi měřeními z linky neodebírá žádný proud.
+12bitový převodník ADC **ADS1013** na desce, čtený po **I²C**, měří přes přesný dělič napětí na +VIN. Dělič se připojuje jen na dobu měření, takže mezi měřeními z linky neodebírá žádný proud.
 
 ## Klíčové vlastnosti {#key-features}
 
@@ -42,7 +42,7 @@ Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z b
 * **Široký stejnosměrný vstup:** Volitelné externí napájení **6–28 V DC** na +VIN přes snižující měnič TPS62933 na desce, který napájí i základní desku CHESTER.
 * **Provoz z baterie:** Bez stejnosměrné linky běží oba výstupy z baterie zařízení CHESTER.
 * **Ochrana vstupu:** Schottkyho dioda (PMEG6010ELR) na stejnosměrném vstupu.
-* **Měření vstupního napětí:** 12bitový ADC na I²C (TLA2021) s děličem, který se mezi měřeními odpojuje.
+* **Měření vstupního napětí:** 12bitový ADC na I²C (ADS1013) s děličem, který se mezi měřeními odpojuje.
 
 ## Typické aplikace {#typical-applications}
 
@@ -60,7 +60,7 @@ Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z b
 | **Napájecí výstup (+V)** | Výstup snižujícího měniče přes Schottkyho diodu (diodové OR), napájí základní desku CHESTER |
 | **Výstup 5 V** | 5,0 V, spíná základní deska CHESTER, pojistka PTC |
 | **Výstup 12 V** | 12,0 V, spíná základní deska CHESTER, pojistka PTC |
-| **Monitorování napětí** | 12bitový ADC na I²C (TLA2021) na desce, měří +VIN |
+| **Monitorování napětí** | 12bitový ADC na I²C (ADS1013) na desce, měří +VIN |
 | **Rozhraní k hostu** | I²C, ovládací výstupy GP0–GP3 |
 | **Rozhraní desky** | Půlené prokovené otvory (castellated) na dvou protilehlých hranách, deska je připájená k základní desce CHESTER |
 | **Revize hardwaru** | v1 |
@@ -74,7 +74,7 @@ Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z b
 | **Měnič DC-DC** | TPS62933 | Snižující měnič, vstup 6–28 V DC |
 | **Zvyšující měniče** | TLV61047 (2×) | Zvyšující měniče pro výstupy 5 V a 12 V |
 | **Zátěžový spínač** | TPS22917 | Připojuje napájení základní desky ke zvyšujícím měničům |
-| **ADC pro měření napětí** | TLA2021 | 12bitový ADC na I²C; měří +VIN |
+| **ADC pro měření napětí** | ADS1013 | 12bitový ADC na I²C; měří +VIN; adresu I²C nastavuje pájecí propojka S1 |
 | **Spínač děliče** | DMP4065S, MMUN2234 | Tranzistor MOSFET s kanálem P a jeho budič, připojují dělič +VIN na dobu měření |
 | **Ochrana** | PMEG6010ELR, 0ZCG0050AF2C | Schottkyho diody (ochrana vstupu, diodové OR) a vratné pojistky PTC na výstupech |
 
@@ -115,29 +115,26 @@ Základní deska CHESTER ovládá modul přes piny GP slotu modulu:
 | GP1 | PWR_ON | Zapne zátěžový spínač TPS22917, který napájí oba zvyšující měniče |
 | GP2 | EN_12V | Zapne zvyšující měnič 12 V |
 | GP3 | EN_5V | Zapne zvyšující měnič 5 V |
-| SDA, SCL | I²C | ADC TLA2021 |
+| SDA, SCL | I²C | ADC ADS1013 |
 
 Výstup 5 V zapnete signály **PWR_ON** a **EN_5V**. Měnič 12 V se napájí z větve 5 V, proto výstup 12 V potřebuje **PWR_ON**, **EN_5V** i **EN_12V**.
 
 ### Rozhraní k hostu (I²C) {#host-interface-ic}
 
-ADC **TLA2021** na desce měří +VIN na vstupu AIN0 přes dělič **100 kΩ / 10 kΩ** (rezistory 0,1 %). Před měřením nastavte **ADC_EN** (GP0) a po měření ho vypněte.
+ADC **ADS1013** na desce měří +VIN na vstupu AIN0 přes dělič **100 kΩ / 10 kΩ** (rezistory 0,1 %). Před měřením nastavte **ADC_EN** (GP0) a po měření ho vypněte.
 
-Adresa I²C převodníku závisí na slotu. Modul je vyrobený pro slot **A**; pro slot **B** zapájejte na modulu propojku **ADR**:
+Adresu I²C převodníku nastavuje pájecí propojka **S1** na modulu. Z výroby je S1 spojená:
 
-| Slot | Propojka ADR | Adresa I²C |
-| :--- | :--- | :---: |
-| A | rozpojená (výchozí) | `0x49` |
-| B | zapájená | `0x4a` |
+| Pájecí propojka S1 | Adresa I²C |
+| :--- | :---: |
+| Spojená (výchozí) | `0x4a` |
+| Přeříznutá | `0x49` |
+
+Adresa `0x4a` je volná na každé základní i nosné desce CHESTER, takže modul tak, jak je dodaný, funguje v obou slotech.
 
 :::caution
-Adresu `0x49` používají také moduly CHESTER-X4, CHESTER-X10 a CHESTER-X12 a převodník ADC na nosné desce CHESTER-C5. Na nosné desce CHESTER-C5 a společně s některým z těchto modulů ve slotu B osaďte CHESTER-X17 do slotu B. Adresa `0x4a` je volná na každé základní a nosné desce CHESTER.
+Propojku S1 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`: CHESTER-X3 nastavený pro slot B nebo druhý CHESTER-X17. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10 nebo CHESTER-X12 S1 nepřeřezávejte: ty používají `0x49`. Adresu `0x4a` obnovíte opětovným spojením S1 cínem.
 :::
-
-{/* Propojka ADR je doporučená změna návrhu v1 (2026-12-07, čeká na schválení): TLA2021 zná jen 0x48, 0x49 a 0x4b
-    (adresu přes SDA nemá), proto se ADC mění na pinově kompatibilní ADS1013 (ADDR přes 1 MΩ na VDD = 0x49,
-    propojka ADDR na SDA = 0x4a); pak na této stránce a v tabulce I²C nahradit TLA2021 za ADS1013. Deska v1 má
-    TLA2021 napevno na 0x49. */}
 
 ## Schémata {#schematic-diagrams}
 

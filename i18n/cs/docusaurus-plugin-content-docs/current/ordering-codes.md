@@ -420,6 +420,28 @@ Na desku CHESTER-M lze osadit jen jeden kus tohoto modulu.
 | `CHESTER-X10:A` |
 | `CHESTER-X10:B` |
 
+### CHESTER-X16: 28 V buck + 1-Wire slave {#chester-x16}
+
+:::info
+
+Na desku CHESTER-M lze osadit jen jeden kus tohoto modulu.
+
+:::
+
+**Formát:** `CHESTER-X16[:{A|B}]`
+
+**Legenda:**
+
+* `:A` = Rozšiřující modul nastavený pro slot „A“ na zadní straně
+* `:B` = Rozšiřující modul nastavený pro slot „B“ na zadní straně
+
+**Dostupné varianty:**
+
+| Objednací kód   |
+| :-------------- |
+| `CHESTER-X16:A` |
+| `CHESTER-X16:B` |
+
 ### CHESTER-X17: 28 V buck + výstupy 5 V / 12 V {#chester-x17}
 
 **Formát:** `CHESTER-X17[:{A|B}]`

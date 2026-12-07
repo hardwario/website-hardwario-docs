@@ -133,7 +133,7 @@ The I²C address of the ADC is set by the **S1** solder bridge on the module. S1
 Address `0x4a` is free on every CHESTER mainboard and carrier board, so the module works in either slot as delivered.
 
 :::caution
-Cut S1 only when the other slot holds a module that also uses `0x4a`: a CHESTER-X3 set for slot B or a second CHESTER-X17. Do not cut S1 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10 or CHESTER-X12: they use `0x49`. To restore `0x4a`, close S1 again with solder.
+Cut S1 only when the other slot holds a module that also uses `0x4a`: a CHESTER-X3 set for slot B, a CHESTER-X16 with its S2 closed, or a second CHESTER-X17. Do not cut S1 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10 or CHESTER-X12: they use `0x49`. To restore `0x4a`, close S1 again with solder.
 :::
 
 ## Schematic diagrams

@@ -133,7 +133,7 @@ Adresu I²C převodníku nastavuje pájecí propojka **S1** na modulu. Z výroby
 Adresa `0x4a` je volná na každé základní i nosné desce CHESTER, takže modul tak, jak je dodaný, funguje v obou slotech.
 
 :::caution
-Propojku S1 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`: CHESTER-X3 nastavený pro slot B nebo druhý CHESTER-X17. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10 nebo CHESTER-X12 S1 nepřeřezávejte: ty používají `0x49`. Adresu `0x4a` obnovíte opětovným spojením S1 cínem.
+Propojku S1 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`: CHESTER-X3 nastavený pro slot B, CHESTER-X16 se spojenou S2 nebo druhý CHESTER-X17. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10 nebo CHESTER-X12 S1 nepřeřezávejte: ty používají `0x49`. Adresu `0x4a` obnovíte opětovným spojením S1 cínem.
 :::
 
 ## Schémata {#schematic-diagrams}

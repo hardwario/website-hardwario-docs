@@ -420,6 +420,22 @@ Na desku CHESTER-M lze osadit jen jeden kus tohoto modulu.
 | `CHESTER-X10:A` |
 | `CHESTER-X10:B` |
 
+### CHESTER-X17: 28 V buck + výstupy 5 V / 12 V {#chester-x17}
+
+**Formát:** `CHESTER-X17[:{A|B}]`
+
+**Legenda:**
+
+* `:A` = Rozšiřující modul nastavený pro slot „A“ na zadní straně
+* `:B` = Rozšiřující modul nastavený pro slot „B“ na zadní straně
+
+**Dostupné varianty:**
+
+| Objednací kód   |
+| :-------------- |
+| `CHESTER-X17:A` |
+| `CHESTER-X17:B` |
+
 ## Krabičky {#enclosures}
 
 Více podrobností a výkresy najdete v článku [Krabičky](hardware-description/enclosures.md#list-of-enclosures).

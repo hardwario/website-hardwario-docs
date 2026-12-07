@@ -78,6 +78,7 @@ Je-li zařízení CHESTER v krabičce, můžete po vyjmutí baterie přes malé 
 | [**CHESTER-X12**](chester-x12.md) | Sériové rozhraní RS-232 s vyhrazeným napájecím vstupem 6-28 VDC pro průmyslová sériová zařízení a starší techniku                                  |
 | [**CHESTER-X13**](chester-x13.md) | Rozhraní sběrnice CAN s podporou CAN FD a vestavěným snižujícím měničem (až 28 V)                                                                             |
 | [**CHESTER-X14**](chester-x14.md) | Připojení Ethernet 10/100 s vestavěným snižujícím měničem (až 28 V)                                                                                     |
+| [**CHESTER-X17**](chester-x17.md) | Spínané výstupy 5 V a 12 V pro externí senzory s vestavěným snižujícím měničem (až 28 V)                                                                |
 | [**CHESTER-K1**](chester-k1.md)   | Čtyřkanálový převodník s diferenciálním vstupem a softwarově řízeným zvyšujícím měničem 5 V pro proudové sondy a další průmyslové senzory                                |
 
 ## Slot A a slot B ve firmwaru {#slot-a-and-slot-b-in-firmware}

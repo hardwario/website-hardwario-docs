@@ -114,6 +114,10 @@ The CHESTER device can be powered from a DC line (or power adapter) using these 
 
   CHESTER-X10 is a DC/DC converter with a voltage range of 6 to 28 VDC + lithium-polymer battery charger.
 
+* Backside module CHESTER-X17
+
+  CHESTER-X17 is a DC/DC converter with a voltage range of 6 to 28 VDC + switchable 5 V and 12 V outputs for external sensors.
+
 * Cover module CHESTER-Z1
 
   CHESTER-Z1 is a DC/DC converter with a voltage range of 6–26 VDC + lithium-ion battery charger.

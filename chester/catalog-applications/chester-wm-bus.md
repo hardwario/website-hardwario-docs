@@ -1,7 +1,7 @@
 ---
 slug: chester-wm-bus
 title: CHESTER wM-Bus
-description: "CHESTER wM-Bus catalog application: battery or mains-powered variant, periodic to monthly scans with two antennas, address enrollment and cloud decoding."
+description: "CHESTER wM-Bus: whitelist or pass-thru mode for any T1/C1 meter, battery or mains power, periodic to monthly scans, two antennas, enrollment, cloud decoding."
 ---
 import Image from '@theme/IdealImage';
 
@@ -31,9 +31,9 @@ Some of the basics are not provided, as they are common for all CHESTER catalog 
 
 ## Application overview
 
-**CHESTER wM-Bus** is a **Wireless M-Bus** gateway. It **supports all wM-Bus meters of the T1 and C1 classes, regardless of manufacturer**, and works as a **pass-thru gateway**: the decoding of the received telegrams into meaningful units happens in the end IoT application.
+**CHESTER wM-Bus** is a **Wireless M-Bus** gateway. It **supports all wM-Bus meters of the T1 and C1 classes, regardless of manufacturer**, and forwards the received telegrams **without decoding them**: the decoding into meaningful units happens in the end IoT application.
 
-The device listens for the configured wM-Bus meters in specific intervals, aggregates the raw received wM-Bus packets and sends them over the **NB-IoT/LTE-M** network.
+The device listens to the wM-Bus meters in specific intervals, aggregates the raw received wM-Bus packets and sends them over the **NB-IoT/LTE-M** network. It sends either only the meters on its address list (**whitelist mode**, up to 128 meters guaranteed) or every meter it hears (**pass-thru mode**, no list to maintain and no limit on the number of meters), see [Operating modes](#operating-modes).
 
 It is used in homes and apartments for measuring the consumption of **heat**, **gas**, **electricity**, **water** and reading **other wM-Bus devices**.
 
@@ -75,11 +75,83 @@ The catalog **CHESTER wM-Bus DC** hardware consists of the following ordering co
 
 See [**Ordering Codes**](../ordering-codes.md) for more details.
 
-## Scanning and behavior
+## Operating modes
 
-Addresses of the wM-Bus devices and device mode could be imported and reconfigured over the cloud.
+CHESTER wM-Bus works in one of two modes. The mode follows from the address list: with addresses configured the gateway runs in the **whitelist mode**, with an empty list it runs in the **pass-thru mode**. The address list and all scan parameters can be changed locally over Bluetooth or remotely over the Cloud.
 
-The device has adjustable parameters where it can scan wM-Bus devices periodically, daily, weekly or monthly. The scan time and other parameters can also be set.
+| | Whitelist mode | Pass-thru mode |
+|---|---|---|
+| What is sent | Only the meters on the address list | Every meter the gateway hears |
+| Number of meters | Up to 128 guaranteed, 256 with typical frame length | No limit, only what the gateway receives and sends |
+| End of the scan | As soon as all listed meters are received, at the latest after `scan-timeout` | Always after the full `scan-timeout` (2× with `scan-ant dual`) |
+| Typical use | Billing, a known set of meters, battery operation | Site survey, apartment buildings, meters you do not want to list one by one |
+
+### Whitelist mode
+
+The gateway sends only the telegrams of the meters on the address list. Telegrams of other meters in range (for example the neighbor's) are ignored.
+
+- **Capacity**: up to **128 addresses** are guaranteed. The firmware accepts up to **256 addresses**; above 128 it works as long as the meters send frames of typical length (see [How a scan works](#how-a-scan-works)).
+- **Shorter scan**: the scan ends as soon as a telegram from every listed meter has arrived, and the data is sent right away. `scan-timeout` is only the upper limit for the case that a meter is out of range or broken. A shorter scan saves the battery.
+- **Filling the list**: add the addresses one by one with `app config address add`, send them in a batch over the Cloud, or let the gateway learn the meters in range with `wm enroll`. See [Address list configuration](#address-list-configuration).
+
+### Pass-thru mode
+
+Without any configured address, the gateway sends **everything it hears**. There is no list to maintain: new or replaced meters show up in the Cloud on their own, and the selection of the meters you need is done in your application.
+
+- **No limit on the number of meters**: there is no address list and no maximum number of meters. The only limit is what the gateway receives during the scan and manages to send over LTE-M/NB-IoT (see [NB-IoT or LTE-M](#nb-iot-or-lte-m)).
+- **Scan length**: the gateway cannot know when it has heard everybody, so each scan always runs for the full `scan-timeout`, and with `scan-ant dual` for 2× `scan-timeout`. Set `scan-timeout` a little longer than the transmit interval of the slowest meter.
+- **Switching on**: erase the address list (`app config address erase` and `config save` over Bluetooth, or `app config address count 0` over the Cloud). The gateway decides the mode after the restart that follows saving the configuration.
+
+:::tip
+The pass-thru mode is also the quickest way to find out which meters are in range at a new site. Run one scan, check the received addresses and RSSI in the Cloud, and switch to the whitelist mode later if you need to.
+:::
+
+### How a scan works
+
+These rules apply in both modes:
+
+- **One telegram per meter and scan**: the gateway keeps only the first telegram it receives from each address and ignores the repeats, also when the meter is heard on both antennas. The RSSI in the message belongs to this first telegram.
+- **Memory**: the received telegrams are kept in RAM until they are sent, up to approx. 46 kB in one scan (256 telegrams of 180 bytes on average). Long telegrams use up this space faster, which is why the whitelist guarantees 128 addresses.
+- **Messages of 20 telegrams**: when the scan ends, the receiver turns off and the gateway sends the telegrams in messages of up to **20 telegrams** each, one message after another. 100 meters make 5 messages. The `cycle` field counts the scans, the `part` field numbers the messages of one scan, starting from 0.
+- **Nothing is kept for later**: after sending, the buffer is cleared. Telegrams that arrive while the gateway is sending are not received.
+
+### NB-IoT or LTE-M
+
+The application works over both networks, the choice is a setting of the cellular modem (`lte config mode`, see [Configuration parameters](/chester/platform-connectivity/cellular-networks/configuration-parameters)).
+
+- **LTE-M** has a higher data rate and lower latency. It is the **recommended choice for the pass-thru mode** and for whitelists of more than a few dozen meters, where one scan produces several messages.
+- **NB-IoT** has better coverage in basements and deep indoor locations, but sending many messages takes longer and uses more energy. It suits smaller whitelists, where one scan fits in one or two messages.
+
+Where the operator offers both, use `lte-m,nb-iot`: prefer LTE-M, fall back to NB-IoT.
+
+### Recommended configuration
+
+**Whitelist mode**, battery variant, meters sending every 2 minutes, one readout a day:
+
+```
+app config scan-mode daily
+app config scan-hour 12
+app config scan-timeout 130
+app config scan-ant dual
+app config address count 2
+app config address add 111111
+app config address add 222222
+```
+
+The scan usually ends after the first telegram of each meter, `scan-timeout` with `dual` only limits the worst case to 260 seconds.
+
+**Pass-thru mode**, DC variant, meters sending every 2 minutes, readout every 2 hours:
+
+```
+app config scan-mode interval
+app config scan-interval 7200
+app config scan-timeout 130
+app config scan-ant single
+app config address count 0
+lte config mode "lte-m,nb-iot"
+```
+
+Every scan runs the full 130 seconds. With `scan-ant dual` it would run 260 seconds, which helps when the meters are mounted in different orientations. For the battery variant, use the pass-thru mode with `daily`, `weekly` or `monthly` scans and a short `scan-timeout`.
 
 ## Default configuration
 
@@ -92,12 +164,12 @@ app config scan-hour 12
 app config scan-weekday 3
 app config scan-day 15
 app config scan-mode off
-app config scan-ant dual
+app config scan-ant single
 app config poll-interval 28800
 app config downlink-wdg-interval 172800
 ```
 
-If you have any wM-Bus addresses configured, you will also see them in the log together with the count of them.
+If you have any wM-Bus addresses configured (whitelist mode), you will also see them in the log together with the count of them. Without addresses the gateway runs in the [pass-thru mode](#pass-thru-mode).
 
 ```
 app config address count 1
@@ -127,12 +199,12 @@ Performs a scan and lists all devices in range (shows their addresses and manufa
 
 `wm enroll <timeout> <threshold>`
 
-Registers (enrolls) all devices within range.
+Registers (enrolls) all devices within range: erases the current address list, listens to all meters, saves every meter it hears as the new address list (up to 256), sends the received data and restarts in the whitelist mode.
 
-- `timeout`: duration of the scan in seconds.  
-- `threshold` (RSSI): minimum signal strength of devices to be accepted (range 0 to -150 dBm).  
+- `timeout`: duration of the scan in seconds (5–86400). If omitted, `scan-timeout` is used.  
+- `threshold` (RSSI): minimum signal strength of devices to be accepted (-128 to 0 dBm). If omitted, there is no limit.  
 
-If parameters are not provided, the default value from `config timeout` is used.
+Example: `wm enroll 300 -90` listens for 5 minutes and saves only the meters received at -90 dBm or stronger, which leaves out the weak meters of the neighbors.
 
 `app config address`
 
@@ -159,8 +231,8 @@ After completing the configuration, you need to confirm everything.
 Sends values from the collected data to the cloud.  
 Useful to verify the data flow and check if sensors are sending data correctly.
 
-:::caution
-**Behavior without addresses** → If no addresses are configured, the device scans all available devices and sends all their data to the cloud.
+:::tip
+**No addresses = pass-thru mode.** If no addresses are configured, the gateway sends the data of every meter it hears, see [Pass-thru mode](#pass-thru-mode).
 :::
 
 ### Cloud decode configuration
@@ -186,13 +258,13 @@ Scanning indicates the time during which CHESTER captures wM-Bus packets. The sc
 
 `app config scan-timeout 480`
 
-After the scan is started, it is scanned for the maximum `scan-timeout` time (adjustable in the range of 10-86400 seconds), or until packets arrive from all devices from the address list.
+After the scan is started, it is scanned for the maximum `scan-timeout` time (adjustable in the range of 1–86400 seconds), or until packets arrive from all devices from the address list. In the [pass-thru mode](#pass-thru-mode) there is no list, so the scan always runs for the full `scan-timeout`.
 
 This is a safety timer which, in the worst case, prevents the scanning from remaining on indefinitely in case of non-acceptance/failure of the sensor. The timeout is doubled if both antennas are activated by the `scan-ant` parameter.
 
 `app config scan-interval 600`
 
-Fixed scan in intervals if `scan-mode` is set to **interval**, for debug only, units of seconds 0-86400.
+Fixed scan in intervals if `scan-mode` is set to **interval**, in seconds (30–604800).
 
 `app config scan-hour 12`
 
@@ -204,7 +276,7 @@ Specifies the day of the week to scan for a weekly scan. 0 = Sunday, 1 = Monday,
 
 `app config scan-day 2`
 
-Specifies the day of the month when scanning 1-28 during the monthly scan
+Specifies the day of the month for the monthly scan (1–31). Use 1–28 if the scan must run every month: on a day the month does not have, no scan takes place.
 
 `app config scan-ant <mode>`
 
@@ -308,7 +380,7 @@ import TabItem from '@theme/TabItem';
     
 In this example **JSON** you can see raw data from two wM-Bus sensors
 
-Each JSON cloud message contains up to 20 wM-Bus packets. If CHESTER is configured for more than 20 devices, then the raw wM-Bus packets are split to multiple JSON messages.
+Each JSON cloud message contains up to 20 wM-Bus packets. If more than 20 meters are received in one scan, the raw wM-Bus packets are split into multiple JSON messages with the same `cycle` and an increasing `part`. The `devices` field is the number of addresses on the list, in the pass-thru mode the number of different meters heard in this scan; `received` is the number of packets received in this scan.
 
 <details>
 <summary><b>Show JSON Example</b></summary>
@@ -431,7 +503,7 @@ There is also the option to take the incoming data from the Cloud and **manually
 
 **CHESTER wM-Bus receives packets from any wM-Bus meter transmitting in the T1 or C1 mode, regardless of manufacturer.** There is no compatibility list to check your meters against.
 
-The device works as a **pass-thru gateway**: it forwards the received wM-Bus telegrams to the Cloud, and the **decoding into meaningful units happens in the end IoT application**. Optionally, the telegrams can be decrypted on the Cloud side using the [decryption keys](#hardwario-cloud--decryption-keys) stored per device.
+The device forwards the received wM-Bus telegrams to the Cloud without decoding them, and the **decoding into meaningful units happens in the end IoT application**. Optionally, the telegrams can be decrypted on the Cloud side using the [decryption keys](#hardwario-cloud--decryption-keys) stored per device.
 
 The meters listed below are the ones we have tested in-house and documented, including **water meters**, **heat meters** and **heat cost allocators** from **BMeters** and **Zenner**. They are a starting point, not a limitation.
 

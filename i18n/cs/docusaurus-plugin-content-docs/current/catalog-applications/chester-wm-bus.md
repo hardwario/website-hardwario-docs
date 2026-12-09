@@ -1,7 +1,7 @@
 ---
 slug: chester-wm-bus
 title: CHESTER wM-Bus
-description: "Katalogová aplikace CHESTER wM-Bus: na baterie nebo ze sítě, skenování periodické až měsíční se dvěma anténami, registrace adres a dekódování v cloudu."
+description: "CHESTER wM-Bus: režim whitelist nebo pass-thru pro měřiče T1/C1, baterie nebo síť, skenování periodické až měsíční, dvě antény, cloudové dekódování."
 ---
 import Image from '@theme/IdealImage';
 
@@ -31,9 +31,9 @@ Základy společné pro všechny katalogové aplikace CHESTER tu neopakujeme. Na
 
 ## Přehled aplikace {#application-overview}
 
-**CHESTER wM-Bus** je brána **Wireless M-Bus**. **Podporuje všechny měřiče wM-Bus tříd T1 a C1 bez ohledu na výrobce** a funguje jako **průchozí brána (pass-thru)**: přijaté telegramy se na smysluplné jednotky dekódují až v koncové IoT aplikaci.
+**CHESTER wM-Bus** je brána **Wireless M-Bus**. **Podporuje všechny měřiče wM-Bus tříd T1 a C1 bez ohledu na výrobce** a přijaté telegramy přeposílá **bez dekódování**: na smysluplné jednotky se dekódují až v koncové IoT aplikaci.
 
-Zařízení v nastavených intervalech naslouchá vybraným měřičům wM-Bus, přijaté surové pakety shromažďuje a odesílá přes síť **NB-IoT/LTE-M**.
+Zařízení v nastavených intervalech naslouchá měřičům wM-Bus, přijaté surové pakety shromažďuje a odesílá přes síť **NB-IoT/LTE-M**. Odesílá buď jen měřiče ze svého seznamu adres (**režim whitelist**, garantováno až 128 měřičů), nebo každý měřič, který zachytí (**režim pass-thru**, bez seznamu k údržbě a bez limitu počtu měřičů), viz [Režimy provozu](#operating-modes).
 
 Používá se v domech a bytech k měření spotřeby **tepla**, **plynu**, **elektřiny** a **vody** a k odečtu **dalších zařízení wM-Bus**.
 
@@ -75,11 +75,83 @@ Hardware katalogové aplikace **CHESTER wM-Bus DC** tvoří tyto položky (objed
 
 Podrobnosti najdete na stránce [**Objednací kódy**](../ordering-codes.md).
 
-## Skenování a chování {#scanning-and-behavior}
+## Režimy provozu {#operating-modes}
 
-Adresy zařízení wM-Bus i režim zařízení lze importovat a měnit přes cloud.
+CHESTER wM-Bus pracuje v jednom ze dvou režimů. Režim vyplývá ze seznamu adres: s nastavenými adresami běží brána v režimu **whitelist**, s prázdným seznamem v režimu **pass-thru**. Seznam adres i všechny parametry skenování lze měnit lokálně přes Bluetooth nebo na dálku přes cloud.
 
-Zařízení může podle nastavení skenovat zařízení wM-Bus periodicky, denně, týdně nebo měsíčně. Nastavit lze i čas skenování a další parametry.
+| | Režim whitelist | Režim pass-thru |
+|---|---|---|
+| Co se odesílá | Jen měřiče ze seznamu adres | Každý měřič, který brána zachytí |
+| Počet měřičů | Garantováno až 128, při běžné délce rámců 256 | Bez limitu, jen podle toho, co brána přijme a odešle |
+| Konec skenování | Jakmile dorazí všechny měřiče ze seznamu, nejpozději po `scan-timeout` | Vždy po celém `scan-timeout` (2× při `scan-ant dual`) |
+| Typické použití | Fakturace, známá sada měřičů, provoz na baterie | Průzkum lokality, bytové domy, měřiče, které nechcete vypisovat jeden po druhém |
+
+### Režim whitelist {#whitelist-mode}
+
+Brána odesílá jen telegramy měřičů ze seznamu adres. Telegramy ostatních měřičů v dosahu (třeba sousedových) ignoruje.
+
+- **Kapacita**: garantováno je až **128 adres**. Firmware přijme až **256 adres**; nad 128 to funguje, pokud měřiče posílají rámce běžné délky (viz [Jak probíhá skenování](#how-a-scan-works)).
+- **Kratší skenování**: skenování skončí, jakmile dorazí telegram od každého měřiče ze seznamu, a data se hned odešlou. `scan-timeout` je jen horní mez pro případ, že je některý měřič mimo dosah nebo porouchaný. Kratší skenování šetří baterii.
+- **Naplnění seznamu**: adresy přidejte po jedné příkazem `app config address add`, pošlete je dávkově přes cloud, nebo nechte bránu měřiče v dosahu naučit příkazem `wm enroll`. Viz [Konfigurace seznamu adres](#address-list-configuration).
+
+### Režim pass-thru {#pass-thru-mode}
+
+Bez nastavených adres brána odesílá **všechno, co zachytí**. Není potřeba udržovat žádný seznam: nové nebo vyměněné měřiče se v cloudu objeví samy a potřebné měřiče si vyberete ve své aplikaci.
+
+- **Bez limitu počtu měřičů**: žádný seznam adres ani maximální počet měřičů. Omezuje jen to, co brána během skenování přijme a stihne odeslat přes LTE-M/NB-IoT (viz [NB-IoT, nebo LTE-M](#nb-iot-or-lte-m)).
+- **Délka skenování**: brána nemůže vědět, že už zachytila všechny, takže každé skenování trvá vždy celý `scan-timeout`, se `scan-ant dual` 2× `scan-timeout`. Nastavte `scan-timeout` o něco delší, než je interval vysílání nejpomalejšího měřiče.
+- **Zapnutí**: smažte seznam adres (`app config address erase` a `config save` přes Bluetooth, nebo `app config address count 0` přes cloud). Brána určí režim po restartu, který následuje po uložení konfigurace.
+
+:::tip
+Režim pass-thru je také nejrychlejší způsob, jak zjistit, které měřiče jsou na nové lokalitě v dosahu. Spusťte jedno skenování, v cloudu zkontrolujte přijaté adresy a RSSI a podle potřeby později přepněte na režim whitelist.
+:::
+
+### Jak probíhá skenování {#how-a-scan-works}
+
+Tato pravidla platí v obou režimech:
+
+- **Jeden telegram na měřič a skenování**: brána si od každé adresy ponechá jen první přijatý telegram a opakování ignoruje, i když měřič slyší na obou anténách. RSSI ve zprávě patří k tomuto prvnímu telegramu.
+- **Paměť**: přijaté telegramy se do odeslání drží v RAM, v jednom skenování přibližně 46 kB (256 telegramů o průměrné délce 180 bajtů). Dlouhé telegramy toto místo zaplní rychleji, proto whitelist garantuje 128 adres.
+- **Zprávy po 20 telegramech**: po skončení skenování se přijímač vypne a brána odešle telegramy ve zprávách po nejvýš **20 telegramech**, jednu po druhé. 100 měřičů dá 5 zpráv. Pole `cycle` počítá skenování, pole `part` čísluje zprávy jednoho skenování od 0.
+- **Nic se neukládá na později**: po odeslání se paměť vymaže. Telegramy, které dorazí během odesílání, se nepřijmou.
+
+### NB-IoT, nebo LTE-M {#nb-iot-or-lte-m}
+
+Aplikace funguje v obou sítích, volba je nastavením celulárního modemu (`lte config mode`, viz [Konfigurační parametry](/chester/platform-connectivity/cellular-networks/configuration-parameters)).
+
+- **LTE-M** má vyšší datovou rychlost a nižší latenci. Je **doporučenou volbou pro režim pass-thru** a pro seznamy s více než několika desítkami měřičů, kde jedno skenování vytvoří několik zpráv.
+- **NB-IoT** má lepší pokrytí ve sklepech a hluboko uvnitř budov, odeslání mnoha zpráv ale trvá déle a spotřebuje víc energie. Hodí se pro menší seznamy, kdy se jedno skenování vejde do jedné nebo dvou zpráv.
+
+Kde operátor nabízí obě sítě, použijte `lte-m,nb-iot`: přednostně LTE-M, záložně NB-IoT.
+
+### Doporučená konfigurace {#recommended-configuration}
+
+**Režim whitelist**, bateriová varianta, měřiče vysílají každé 2 minuty, jeden odečet denně:
+
+```
+app config scan-mode daily
+app config scan-hour 12
+app config scan-timeout 130
+app config scan-ant dual
+app config address count 2
+app config address add 111111
+app config address add 222222
+```
+
+Skenování obvykle skončí po prvním telegramu každého měřiče, `scan-timeout` s `dual` jen omezuje nejhorší případ na 260 sekund.
+
+**Režim pass-thru**, varianta DC, měřiče vysílají každé 2 minuty, odečet každé 2 hodiny:
+
+```
+app config scan-mode interval
+app config scan-interval 7200
+app config scan-timeout 130
+app config scan-ant single
+app config address count 0
+lte config mode "lte-m,nb-iot"
+```
+
+Každé skenování trvá celých 130 sekund. Se `scan-ant dual` by trvalo 260 sekund, což pomůže, když jsou měřiče namontované v různé orientaci. U bateriové varianty používejte režim pass-thru se skenováním `daily`, `weekly` nebo `monthly` a krátkým `scan-timeout`.
 
 ## Výchozí konfigurace {#default-configuration}
 
@@ -92,12 +164,12 @@ app config scan-hour 12
 app config scan-weekday 3
 app config scan-day 15
 app config scan-mode off
-app config scan-ant dual
+app config scan-ant single
 app config poll-interval 28800
 app config downlink-wdg-interval 172800
 ```
 
-Pokud máte nastavené adresy wM-Bus, uvidíte je v logu také, spolu s jejich počtem.
+Pokud máte nastavené adresy wM-Bus (režim whitelist), uvidíte je v logu také, spolu s jejich počtem. Bez adres brána běží v [režimu pass-thru](#pass-thru-mode).
 
 ```
 app config address count 1
@@ -127,12 +199,12 @@ Provede skenování a vypíše všechna zařízení v dosahu (zobrazí jejich ad
 
 `wm enroll <timeout> <threshold>`
 
-Zaregistruje (naučí) všechna zařízení v dosahu.
+Zaregistruje (naučí) všechna zařízení v dosahu: smaže stávající seznam adres, naslouchá všem měřičům, každý zachycený měřič uloží do nového seznamu adres (až 256), odešle přijatá data a restartuje se v režimu whitelist.
 
-- `timeout`: délka skenování v sekundách.  
-- `threshold` (RSSI): minimální síla signálu, od které se zařízení přijme (rozsah 0 až -150 dBm).  
+- `timeout`: délka skenování v sekundách (5–86400). Když ho nezadáte, použije se `scan-timeout`.  
+- `threshold` (RSSI): minimální síla signálu, od které se zařízení přijme (-128 až 0 dBm). Když ho nezadáte, žádný limit neplatí.  
 
-Pokud parametry nezadáte, použije se výchozí hodnota z `config timeout`.
+Příklad: `wm enroll 300 -90` naslouchá 5 minut a uloží jen měřiče přijaté se signálem -90 dBm nebo silnějším, takže vynechá slabé měřiče sousedů.
 
 `app config address`
 
@@ -159,8 +231,8 @@ Po dokončení konfigurace vše potvrďte.
 Odešle nasbíraná data do cloudu.  
 Hodí se k ověření toku dat a ke kontrole, zda senzory správně vysílají.
 
-:::caution
-**Chování bez adres** → Pokud nejsou nastavené žádné adresy, zařízení skenuje všechna dostupná zařízení a do cloudu odesílá všechna jejich data.
+:::tip
+**Bez adres = režim pass-thru.** Pokud nejsou nastavené žádné adresy, brána odesílá data každého měřiče, který zachytí, viz [Režim pass-thru](#pass-thru-mode).
 :::
 
 ### Konfigurace dekódování v cloudu {#cloud-decode-configuration}
@@ -186,13 +258,13 @@ Skenováním se rozumí doba, po kterou zařízení CHESTER zachytává pakety w
 
 `app config scan-timeout 480`
 
-Spuštěné skenování trvá nejdéle `scan-timeout` (nastavitelné v rozsahu 10–86400 sekund), nebo dokud nedorazí pakety od všech zařízení ze seznamu adres.
+Spuštěné skenování trvá nejdéle `scan-timeout` (nastavitelné v rozsahu 1–86400 sekund), nebo dokud nedorazí pakety od všech zařízení ze seznamu adres. V [režimu pass-thru](#pass-thru-mode) žádný seznam není, takže skenování trvá vždy celý `scan-timeout`.
 
 Jde o pojistný časovač: když se paket ze senzoru nepodaří přijmout nebo je senzor porouchaný, zabrání tomu, aby skenování běželo donekonečna. Pokud jsou parametrem `scan-ant` zapnuté obě antény, časový limit se zdvojnásobí.
 
 `app config scan-interval 600`
 
-Pevný interval skenování v sekundách (0–86400), pokud je `scan-mode` nastavený na **interval**; jen pro ladění.
+Pevný interval skenování v sekundách (30–604800), pokud je `scan-mode` nastavený na **interval**.
 
 `app config scan-hour 12`
 
@@ -204,7 +276,7 @@ Určuje den v týdnu pro týdenní skenování: 0 = neděle, 1 = pondělí, ...
 
 `app config scan-day 2`
 
-Určuje den v měsíci (1–28) pro měsíční skenování.
+Určuje den v měsíci (1–31) pro měsíční skenování. Pokud má skenování proběhnout každý měsíc, použijte 1–28: v den, který měsíc nemá, se neskenuje.
 
 `app config scan-ant <mode>`
 
@@ -308,7 +380,7 @@ import TabItem from '@theme/TabItem';
     
 Tato ukázka **JSON** obsahuje surová data ze dvou senzorů wM-Bus
 
-Každá zpráva JSON pro cloud obsahuje až 20 paketů wM-Bus. Pokud je v zařízení CHESTER nastaveno více než 20 zařízení wM-Bus, surové pakety se rozdělí do více zpráv JSON.
+Každá zpráva JSON pro cloud obsahuje až 20 paketů wM-Bus. Pokud se v jednom skenování přijme víc než 20 měřičů, surové pakety se rozdělí do více zpráv JSON se stejným `cycle` a rostoucím `part`. Pole `devices` je počet adres v seznamu, v režimu pass-thru počet různých měřičů zachycených v tomto skenování; `received` je počet paketů přijatých v tomto skenování.
 
 <details>
 <summary><b>Zobrazit ukázku JSON</b></summary>
@@ -431,7 +503,7 @@ Příchozí data z cloudu můžete také **dešifrovat ručně** v **online nás
 
 **CHESTER wM-Bus přijímá pakety z jakéhokoli měřiče wM-Bus, který vysílá v režimu T1 nebo C1, bez ohledu na výrobce.** Své měřiče tedy nemusíte ověřovat proti žádnému seznamu kompatibility.
 
-Zařízení funguje jako **průchozí brána (pass-thru)**: přijaté telegramy wM-Bus přeposílá do cloudu a **dekódování na smysluplné jednotky probíhá v koncové IoT aplikaci**. Telegramy lze volitelně dešifrovat v cloudu pomocí [dešifrovacích klíčů](#hardwario-cloud--decryption-keys) uložených pro jednotlivá zařízení.
+Zařízení přijaté telegramy wM-Bus přeposílá do cloudu bez dekódování a **dekódování na smysluplné jednotky probíhá v koncové IoT aplikaci**. Telegramy lze volitelně dešifrovat v cloudu pomocí [dešifrovacích klíčů](#hardwario-cloud--decryption-keys) uložených pro jednotlivá zařízení.
 
 Níže uvedené měřiče jsme sami otestovali a zdokumentovali, mimo jiné **vodoměry**, **měřiče tepla** a **indikátory topných nákladů** značek **BMeters** a **Zenner**. Seznam je výchozím bodem, ne omezením.
 

@@ -1,14 +1,16 @@
 ---
 slug: wm-bus_sensors
 title: wM-Bus sensors
-description: "CHESTER wM-Bus works as a pass-thru gateway for any T1 or C1 wM-Bus meter; see the BMeters and Zenner meters we have tested and documented."
+description: "CHESTER wM-Bus forwards any T1 or C1 wM-Bus meter, from a whitelist or all in range; see the BMeters and Zenner meters we have tested."
 ---
 
 import Image from '@theme/IdealImage';
 
 # wM-Bus sensors
 
-**CHESTER wM-Bus supports all wM-Bus meters of the T1 and C1 classes, regardless of manufacturer.** It works as a **pass-thru gateway**: it forwards the received telegrams as they are, and the decoding into meaningful units happens in the end IoT application.
+**CHESTER wM-Bus supports all wM-Bus meters of the T1 and C1 classes, regardless of manufacturer.** It forwards the received telegrams as they are, and the decoding into meaningful units happens in the end IoT application.
+
+The gateway sends either only the meters on its address list (**whitelist mode**) or every meter it hears (**pass-thru mode**), see [Operating modes](/chester/catalog-applications/chester-wm-bus#operating-modes).
 
 :::info
 The list below is therefore not a compatibility list. It contains the meters we have tested in-house and documented; any other T1/C1 wM-Bus device on the market works with the gateway as well.

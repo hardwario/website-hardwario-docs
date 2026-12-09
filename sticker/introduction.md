@@ -24,6 +24,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 * [**Ordering Codes**](/sticker/ordering-codes): List of components and part numbers.
 * [**Hardware Description**](/sticker/hardware-description): Technical details and hardware overview.
 * [**Official Product Page**](https://www.hardwario.com/products/sticker/): Features and overview.
+* [**Product video**](videos-sticker/sticker-product-video.md): Eight reasons to choose STICKER in three minutes.
 * [**Changelog**](changelog): Latest SDK releases, firmware versions, and per-application changes.
 
 ## Typical use cases

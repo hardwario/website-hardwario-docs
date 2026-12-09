@@ -24,6 +24,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 * [**Objednací kódy**](/sticker/ordering-codes): Seznam součástí a jejich objednacích čísel.
 * [**Popis hardwaru**](/sticker/hardware-description): Technické údaje a přehled hardwaru.
 * [**Oficiální stránka produktu**](https://www.hardwario.com/products/sticker/): Funkce a přehled.
+* [**Produktové video**](videos-sticker/sticker-product-video.md): Osm důvodů, proč si vybrat STICKER, za tři minuty.
 * [**Seznam změn**](changelog): Nejnovější vydání SDK, verze firmwaru a změny v jednotlivých aplikacích.
 
 ## Typická použití {#typical-use-cases}

@@ -46,11 +46,6 @@
   height: 45%;
 }
 
-/* The triangle's visual centre sits right of its box centre. */
-.icon .play {
-  margin-left: 8%;
-}
-
 .poster:hover .icon,
 .poster:focus-visible .icon {
   transform: scale(1.06);

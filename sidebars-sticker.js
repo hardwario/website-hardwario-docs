@@ -125,6 +125,18 @@ const sidebars = {
             'device-behavior/troubleshooting',
           ],
         },
+        {
+          type: 'category',
+          label: 'Videos',
+          link: {
+            type: 'doc',
+            id: 'videos-sticker/index',
+          },
+          collapsed: true,
+          items: [
+            'videos-sticker/sticker-product-video',
+          ],
+        },
       ],
     },
     {

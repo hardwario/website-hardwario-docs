@@ -15,7 +15,8 @@ import styles from './styles.module.css';
 function PlayIcon() {
   return (
     <svg viewBox="0 0 24 24" className={styles.play} aria-hidden="true" focusable="false">
-      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+      {/* Centroid at (12, 12): a play triangle looks centred when its centroid, not its box, is in the middle. */}
+      <path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor" />
     </svg>
   );
 }

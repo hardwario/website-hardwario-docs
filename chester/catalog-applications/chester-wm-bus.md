@@ -33,7 +33,7 @@ Some of the basics are not provided, as they are common for all CHESTER catalog 
 
 **CHESTER wM-Bus** is a **Wireless M-Bus** gateway. It **supports all wM-Bus meters of the T1 and C1 classes, regardless of manufacturer**, and forwards the received telegrams **without decoding them**: the decoding into meaningful units happens in the end IoT application.
 
-The device listens to the wM-Bus meters in specific intervals, aggregates the raw received wM-Bus packets and sends them over the **NB-IoT/LTE-M** network. It sends either only the meters on its address list (**whitelist mode**, up to 128 meters guaranteed) or every meter it hears (**pass-thru mode**, no list to maintain), see [Operating modes](#operating-modes).
+The device listens to the wM-Bus meters in specific intervals, aggregates the raw received wM-Bus packets and sends them over the **NB-IoT/LTE-M** network. It sends either only the meters on its address list (**whitelist mode**, up to 128 meters guaranteed) or every meter it hears (**pass-thru mode**, no list to maintain and no limit on the number of meters), see [Operating modes](#operating-modes).
 
 It is used in homes and apartments for measuring the consumption of **heat**, **gas**, **electricity**, **water** and reading **other wM-Bus devices**.
 
@@ -82,7 +82,7 @@ CHESTER wM-Bus works in one of two modes. The mode follows from the address list
 | | Whitelist mode | Pass-thru mode |
 |---|---|---|
 | What is sent | Only the meters on the address list | Every meter the gateway hears |
-| Number of meters | Up to 128 guaranteed, 256 with typical frame length | Up to 256 different meters in one scan |
+| Number of meters | Up to 128 guaranteed, 256 with typical frame length | No limit, only what the gateway receives and sends |
 | End of the scan | As soon as all listed meters are received, at the latest after `scan-timeout` | Always after the full `scan-timeout` (2× with `scan-ant dual`) |
 | Typical use | Billing, a known set of meters, battery operation | Site survey, apartment buildings, meters you do not want to list one by one |
 
@@ -98,7 +98,7 @@ The gateway sends only the telegrams of the meters on the address list. Telegram
 
 Without any configured address, the gateway sends **everything it hears**. There is no list to maintain: new or replaced meters show up in the Cloud on their own, and the selection of the meters you need is done in your application.
 
-- **Number of meters**: there is no address list to fill, but one scan carries up to **256 different meters** (the first 256 heard). The real limit is usually lower and given by what the gateway receives during the scan and manages to send over LTE-M/NB-IoT (see [NB-IoT or LTE-M](#nb-iot-or-lte-m)).
+- **No limit on the number of meters**: there is no address list and no maximum number of meters. The only limit is what the gateway receives during the scan and manages to send over LTE-M/NB-IoT (see [NB-IoT or LTE-M](#nb-iot-or-lte-m)).
 - **Scan length**: the gateway cannot know when it has heard everybody, so each scan always runs for the full `scan-timeout`, and with `scan-ant dual` for 2× `scan-timeout`. Set `scan-timeout` a little longer than the transmit interval of the slowest meter.
 - **Switching on**: erase the address list (`app config address erase` and `config save` over Bluetooth, or `app config address count 0` over the Cloud). The gateway decides the mode after the restart that follows saving the configuration.
 
@@ -111,8 +111,8 @@ The pass-thru mode is also the quickest way to find out which meters are in rang
 These rules apply in both modes:
 
 - **One telegram per meter and scan**: the gateway keeps only the first telegram it receives from each address and ignores the repeats, also when the meter is heard on both antennas. The RSSI in the message belongs to this first telegram.
-- **Memory**: the received telegrams are kept in RAM until they are sent, up to approx. 46 kB in one scan (256 telegrams of 180 bytes on average). Long telegrams use up this space faster, which is why only 128 meters are guaranteed.
-- **Messages of 20 telegrams**: when the scan ends, the receiver turns off and the gateway sends the telegrams in messages of up to **20 telegrams** each, one message after another. 256 meters make 13 messages. The `cycle` field counts the scans, the `part` field numbers the messages of one scan, starting from 0.
+- **Memory**: the received telegrams are kept in RAM until they are sent, up to approx. 46 kB in one scan (256 telegrams of 180 bytes on average). Long telegrams use up this space faster, which is why the whitelist guarantees 128 addresses.
+- **Messages of 20 telegrams**: when the scan ends, the receiver turns off and the gateway sends the telegrams in messages of up to **20 telegrams** each, one message after another. 100 meters make 5 messages. The `cycle` field counts the scans, the `part` field numbers the messages of one scan, starting from 0.
 - **Nothing is kept for later**: after sending, the buffer is cleared. Telegrams that arrive while the gateway is sending are not received.
 
 ### NB-IoT or LTE-M

@@ -33,7 +33,7 @@ Základy společné pro všechny katalogové aplikace CHESTER tu neopakujeme. Na
 
 **CHESTER wM-Bus** je brána **Wireless M-Bus**. **Podporuje všechny měřiče wM-Bus tříd T1 a C1 bez ohledu na výrobce** a přijaté telegramy přeposílá **bez dekódování**: na smysluplné jednotky se dekódují až v koncové IoT aplikaci.
 
-Zařízení v nastavených intervalech naslouchá měřičům wM-Bus, přijaté surové pakety shromažďuje a odesílá přes síť **NB-IoT/LTE-M**. Odesílá buď jen měřiče ze svého seznamu adres (**režim whitelist**, garantováno až 128 měřičů), nebo každý měřič, který zachytí (**režim pass-thru**, bez seznamu k údržbě), viz [Režimy provozu](#operating-modes).
+Zařízení v nastavených intervalech naslouchá měřičům wM-Bus, přijaté surové pakety shromažďuje a odesílá přes síť **NB-IoT/LTE-M**. Odesílá buď jen měřiče ze svého seznamu adres (**režim whitelist**, garantováno až 128 měřičů), nebo každý měřič, který zachytí (**režim pass-thru**, bez seznamu k údržbě a bez limitu počtu měřičů), viz [Režimy provozu](#operating-modes).
 
 Používá se v domech a bytech k měření spotřeby **tepla**, **plynu**, **elektřiny** a **vody** a k odečtu **dalších zařízení wM-Bus**.
 
@@ -82,7 +82,7 @@ CHESTER wM-Bus pracuje v jednom ze dvou režimů. Režim vyplývá ze seznamu ad
 | | Režim whitelist | Režim pass-thru |
 |---|---|---|
 | Co se odesílá | Jen měřiče ze seznamu adres | Každý měřič, který brána zachytí |
-| Počet měřičů | Garantováno až 128, při běžné délce rámců 256 | Až 256 různých měřičů v jednom skenování |
+| Počet měřičů | Garantováno až 128, při běžné délce rámců 256 | Bez limitu, jen podle toho, co brána přijme a odešle |
 | Konec skenování | Jakmile dorazí všechny měřiče ze seznamu, nejpozději po `scan-timeout` | Vždy po celém `scan-timeout` (2× při `scan-ant dual`) |
 | Typické použití | Fakturace, známá sada měřičů, provoz na baterie | Průzkum lokality, bytové domy, měřiče, které nechcete vypisovat jeden po druhém |
 
@@ -98,7 +98,7 @@ Brána odesílá jen telegramy měřičů ze seznamu adres. Telegramy ostatních
 
 Bez nastavených adres brána odesílá **všechno, co zachytí**. Není potřeba udržovat žádný seznam: nové nebo vyměněné měřiče se v cloudu objeví samy a potřebné měřiče si vyberete ve své aplikaci.
 
-- **Počet měřičů**: žádný seznam adres neplníte, jedno skenování ale nese nejvýš **256 různých měřičů** (prvních 256 zachycených). Skutečná mez bývá nižší a dává ji to, co brána během skenování přijme a stihne odeslat přes LTE-M/NB-IoT (viz [NB-IoT, nebo LTE-M](#nb-iot-or-lte-m)).
+- **Bez limitu počtu měřičů**: žádný seznam adres ani maximální počet měřičů. Omezuje jen to, co brána během skenování přijme a stihne odeslat přes LTE-M/NB-IoT (viz [NB-IoT, nebo LTE-M](#nb-iot-or-lte-m)).
 - **Délka skenování**: brána nemůže vědět, že už zachytila všechny, takže každé skenování trvá vždy celý `scan-timeout`, se `scan-ant dual` 2× `scan-timeout`. Nastavte `scan-timeout` o něco delší, než je interval vysílání nejpomalejšího měřiče.
 - **Zapnutí**: smažte seznam adres (`app config address erase` a `config save` přes Bluetooth, nebo `app config address count 0` přes cloud). Brána určí režim po restartu, který následuje po uložení konfigurace.
 
@@ -111,8 +111,8 @@ Režim pass-thru je také nejrychlejší způsob, jak zjistit, které měřiče 
 Tato pravidla platí v obou režimech:
 
 - **Jeden telegram na měřič a skenování**: brána si od každé adresy ponechá jen první přijatý telegram a opakování ignoruje, i když měřič slyší na obou anténách. RSSI ve zprávě patří k tomuto prvnímu telegramu.
-- **Paměť**: přijaté telegramy se do odeslání drží v RAM, v jednom skenování přibližně 46 kB (256 telegramů o průměrné délce 180 bajtů). Dlouhé telegramy toto místo zaplní rychleji, proto je garantováno jen 128 měřičů.
-- **Zprávy po 20 telegramech**: po skončení skenování se přijímač vypne a brána odešle telegramy ve zprávách po nejvýš **20 telegramech**, jednu po druhé. 256 měřičů dá 13 zpráv. Pole `cycle` počítá skenování, pole `part` čísluje zprávy jednoho skenování od 0.
+- **Paměť**: přijaté telegramy se do odeslání drží v RAM, v jednom skenování přibližně 46 kB (256 telegramů o průměrné délce 180 bajtů). Dlouhé telegramy toto místo zaplní rychleji, proto whitelist garantuje 128 adres.
+- **Zprávy po 20 telegramech**: po skončení skenování se přijímač vypne a brána odešle telegramy ve zprávách po nejvýš **20 telegramech**, jednu po druhé. 100 měřičů dá 5 zpráv. Pole `cycle` počítá skenování, pole `part` čísluje zprávy jednoho skenování od 0.
 - **Nic se neukládá na později**: po odeslání se paměť vymaže. Telegramy, které dorazí během odesílání, se nepřijmou.
 
 ### NB-IoT, nebo LTE-M {#nb-iot-or-lte-m}

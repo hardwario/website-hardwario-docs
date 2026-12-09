@@ -1,14 +1,16 @@
 ---
 slug: wm-bus_sensors
 title: Senzory wM-Bus
-description: "CHESTER wM-Bus funguje jako průchozí brána pro všechny měřiče wM-Bus tříd T1 a C1; přehled měřičů BMeters a Zenner, které jsme otestovali a zdokumentovali."
+description: "CHESTER wM-Bus přeposílá měřiče wM-Bus T1 a C1 ze seznamu adres nebo všechny v dosahu; přehled otestovaných měřičů BMeters a Zenner."
 ---
 
 import Image from '@theme/IdealImage';
 
 # Senzory wM-Bus {#wm-bus-sensors}
 
-**CHESTER wM-Bus podporuje všechny měřiče wM-Bus tříd T1 a C1 bez ohledu na výrobce.** Funguje jako **průchozí brána (pass-thru gateway)**: přijaté telegramy přeposílá beze změny a na smysluplné jednotky je dekóduje až koncová aplikace IoT.
+**CHESTER wM-Bus podporuje všechny měřiče wM-Bus tříd T1 a C1 bez ohledu na výrobce.** Přijaté telegramy přeposílá beze změny a na smysluplné jednotky je dekóduje až koncová aplikace IoT.
+
+Brána odesílá buď jen měřiče ze svého seznamu adres (**režim whitelist**), nebo každý měřič, který zachytí (**režim pass-thru**), viz [Režimy provozu](/chester/catalog-applications/chester-wm-bus#operating-modes).
 
 :::info
 Seznam níže proto není výčtem kompatibilních měřičů. Obsahuje měřiče, které jsme sami otestovali a zdokumentovali; s bránou funguje i jakékoli jiné zařízení wM-Bus T1/C1 na trhu.

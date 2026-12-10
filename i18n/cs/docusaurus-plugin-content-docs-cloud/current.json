@@ -31,6 +31,14 @@
     "message": "Integrace",
     "description": "The label for category 'Integrations' in sidebar 'docs'"
   },
+  "sidebar.docs.category.Connectors": {
+    "message": "Konektory",
+    "description": "The label for category 'Connectors' in sidebar 'docs'"
+  },
+  "sidebar.docs.doc.Webhook": {
+    "message": "Webhook",
+    "description": "The label for the doc item 'Webhook' in sidebar 'docs', linking to the doc connectors"
+  },
   "sidebar.docs.category.REST API": {
     "message": "REST API",
     "description": "The label for category 'REST API' in sidebar 'docs'"

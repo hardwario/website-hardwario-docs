@@ -39,6 +39,14 @@ MQTT, the REST API, Prometheus metrics and MCP are off until you switch them on.
 | You want to download the app and start it for the first time | [**Installation**](installation.md) |
 | You want to know whether the app works with your module or tag | [**Supported modules and tags**](supported-modules.md) |
 | You want to know where to plug the modules and tags in and which channel they are on | [**Wiring and I²C channels**](wiring.md) |
+| You want to read the values and charts on the dashboard | [**Dashboard**](dashboard.md) |
+| You want to switch the relay, write the NFC Tag or use the LCD Module or Sensor Module | [**Module controls**](module-controls.md) |
+| You want to look back at the history or export it to CSV or XLSX | [**Data and export**](data-export.md) |
+| You want a notification when a value leaves its range | [**Alerts**](alerts.md) |
+| You want to change the language, units, I²C channels or the check for updates | [**Settings**](settings.md) |
+| You want to send the readings to Home Assistant, Node-RED or another MQTT client | [**MQTT**](mqtt.md) |
+| You want to read the values from a script, Prometheus, an AI assistant or a phone | [**API and MCP**](api.md) |
+| You want to use TOWER Bridge in a terminal or from scripts | [**Command line**](command-line.md) |
 | You want to run `tower-bridge-cli` as a service on a Raspberry Pi and follow it from another computer | [**Raspberry Pi**](raspberry-pi.md) |
 
 ## Source code and releases

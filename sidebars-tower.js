@@ -36,6 +36,8 @@ const sidebars = {
           collapsed: true,
           items: [
             'tower-bridge/installation',
+            'tower-bridge/supported-modules',
+            'tower-bridge/wiring',
           ],
         },
         {

@@ -1,6 +1,6 @@
 ---
 slug: about-voc-lp-tag
-title: O tagu VOC-LP Tag
+title: VOC-LP Tag
 description: "VOC-LP Tag pro TOWER se senzorem Sensirion SGPC3 na I²C: celkové těkavé organické látky od 0 do 60 000 ppb, spolehlivé hodnoty po 24 hodinách."
 ---
 import Image from '@theme/IdealImage';

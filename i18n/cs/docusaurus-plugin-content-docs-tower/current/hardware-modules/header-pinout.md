@@ -16,7 +16,7 @@ TOWER používá dobře známý a široce rozšířený standard: takzvané kone
 
 :::tip
 
-Více informací najdete v samostatné kapitole [**O modulu Core Module**](./about-core-module.md).
+Více informací najdete v samostatné kapitole [**Core Module**](./about-core-module.md).
 
 :::
 

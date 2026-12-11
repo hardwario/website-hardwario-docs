@@ -1,6 +1,6 @@
 ---
 slug: about-sensor-module
-title: About Sensor Module
+title: Sensor Module
 description: "TOWER Sensor Module with up to four universal analog or digital inputs or outputs on a pluggable terminal block, 1-Wire master and selectable pull-ups."
 ---
 import Image from '@theme/IdealImage';

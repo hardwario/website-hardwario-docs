@@ -36,6 +36,7 @@ MQTT, the REST API, Prometheus metrics and MCP are off until you switch them on.
 
 | Situation | Page |
 |---|---|
+| You want to see the first values as quickly as possible | [**Quick start**](quick-start.md) |
 | You want to download the app and start it for the first time | [**Installation**](installation.md) |
 | You want to know whether the app works with your module or tag | [**Supported modules and tags**](supported-modules.md) |
 | You want to know where to plug the modules and tags in and which channel they are on | [**Wiring and I²C channels**](wiring.md) |
@@ -48,6 +49,7 @@ MQTT, the REST API, Prometheus metrics and MCP are off until you switch them on.
 | You want to read the values from a script, Prometheus, an AI assistant or a phone | [**API and MCP**](api.md) |
 | You want to use TOWER Bridge in a terminal or from scripts | [**Command line**](command-line.md) |
 | You want to run `tower-bridge-cli` as a service on a Raspberry Pi and follow it from another computer | [**Raspberry Pi**](raspberry-pi.md) |
+| The app does not find the Bridge Module, the sensors or the values look wrong | [**Troubleshooting**](troubleshooting.md) |
 
 ## Source code and releases
 

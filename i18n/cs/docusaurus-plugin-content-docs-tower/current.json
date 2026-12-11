@@ -23,9 +23,9 @@
     "message": "První kroky",
     "description": "The label for category 'Getting Started' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Getting Started.link.generated-index.description": {
-    "message": "Seznamte se s architekturou HARDWARIO TOWER, principy návrhu, programováním a dalšími zdroji.",
-    "description": "The generated-index page description for category 'Getting Started' in sidebar 'docs'"
+  "sidebar.docs.category.Getting started.link.generated-index.description": {
+    "message": "Seznamte se s architekturou HARDWARIO TOWER, principy návrhu, programováním a dalšími zdroji. Moduly přes USB bez programování čte aplikace TOWER Bridge.",
+    "description": "The generated-index page description for category 'Getting started' in sidebar 'docs'"
   },
   "sidebar.docs.category.Desktop programming": {
     "message": "Programování na počítači",

@@ -15,7 +15,7 @@ const sidebars = {
           label: 'Getting started',
           link: {
             type: 'generated-index',
-            description: 'Start with the HARDWARIO TOWER architecture, design principles, programming, and resources.',
+            description: 'Start with the HARDWARIO TOWER architecture, design principles, programming and resources. To read modules over USB without programming, use TOWER Bridge.',
           },
           collapsed: true,
           items: [
@@ -35,6 +35,7 @@ const sidebars = {
           },
           collapsed: true,
           items: [
+            'tower-bridge/quick-start',
             'tower-bridge/installation',
             'tower-bridge/supported-modules',
             'tower-bridge/wiring',
@@ -47,6 +48,7 @@ const sidebars = {
             'tower-bridge/api',
             'tower-bridge/command-line',
             'tower-bridge/raspberry-pi',
+            'tower-bridge/troubleshooting',
           ],
         },
         {

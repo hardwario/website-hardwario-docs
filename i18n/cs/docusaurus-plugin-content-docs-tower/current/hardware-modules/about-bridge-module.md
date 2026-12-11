@@ -1,6 +1,6 @@
 ---
 slug: about-bridge-module
-title: O modulu Bridge Module
+title: Bridge Module
 ---
 import Image from '@theme/IdealImage';
 

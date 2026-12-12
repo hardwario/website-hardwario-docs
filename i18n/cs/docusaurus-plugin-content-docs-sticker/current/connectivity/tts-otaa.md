@@ -44,7 +44,7 @@ Budete potřebovat:
 
 Ve své aplikaci:  
 **Application → + Register end device**
-![Tlačítko registrace koncového zařízení v TTS](../../../../../sticker/connectivity/images/tts-register-end-device.png)
+![Tlačítko registrace koncového zařízení v TTS](../../../../../sticker/connectivity/images/tts-register-end-device.webp)
 
 Zvolte **Enter end device specifics manually**.
 
@@ -55,7 +55,7 @@ V části **End Device Type** nastavte:
 
 V části **Provisioning Information** zadejte **JoinEUI (AppEUI)** a klikněte na **Confirm**.
 
-![Nastavení typu koncového zařízení v TTS](../../../../../sticker/connectivity/images/tts-create-end-device-lrw.png)
+![Nastavení typu koncového zařízení v TTS](../../../../../sticker/connectivity/images/tts-create-end-device-lrw.webp)
 
 V části **Device Identifiers** vyplňte:
 - DevEUI: **DEVICE_EUI** (jedinečný identifikátor vytištěný na zařízení)
@@ -64,7 +64,7 @@ V části **Device Identifiers** vyplňte:
 
 Klikněte na **Register end device**.
 
-![Identifikátory zařízení v TTS](../../../../../sticker/connectivity/images/tts-create-end-device-otaa.png)
+![Identifikátory zařízení v TTS](../../../../../sticker/connectivity/images/tts-create-end-device-otaa.webp)
 
 
 ---
@@ -77,7 +77,7 @@ Aby se surové bajty uplinku dekódovaly do čitelných polí JSON, přejděte n
 Nastavte typ formátovače na **Custom Javascript formatter** a vložte dekodér STICKER z odkazu níže:
 - https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
 
-![Přidání dekodéru v TTS](../../../../../sticker/connectivity/images/tts-decoder.png)
+![Přidání dekodéru v TTS](../../../../../sticker/connectivity/images/tts-decoder.webp)
 
 Klikněte na **Save changes**.
 

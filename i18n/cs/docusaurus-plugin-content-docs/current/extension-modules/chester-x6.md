@@ -73,7 +73,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X6 {#chester-x6-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X6: +V, +5 V, GND, DATA, DATA, GND, +5 V, +V na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x6.png)
+![Zapojení svorkovnice CHESTER-X6: +V, +5 V, GND, DATA, DATA, GND, +5 V, +V na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x6.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -146,6 +146,6 @@ Kompletní schéma (převodník UART SC16IS740, expandér TCA9534A, budič linky
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X6 R1.0 se signály slotu nahoře a svorkovnicí napájení a DATA pro S-Wire dole](../../../../../chester/extension-modules/images/pc-chester-x6.png)
+![Výkres rozvržení desky CHESTER-X6 R1.0 se signály slotu nahoře a svorkovnicí napájení a DATA pro S-Wire dole](../../../../../chester/extension-modules/images/pc-chester-x6.webp)
 
 </div>

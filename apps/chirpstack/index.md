@@ -13,7 +13,7 @@ ChirpStack is an open-source solution for building private or public [**LoRaWAN 
 
 ## Example of a dashboard overview {#example-of-an-dashboard-overview}
 
-![ChirpStack Dashboard Overview](images/chirpstack-dashboard.png)
+![ChirpStack Dashboard Overview](images/chirpstack-dashboard.webp)
 
 ---
 

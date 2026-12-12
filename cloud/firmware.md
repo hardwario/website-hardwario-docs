@@ -29,7 +29,7 @@ Identifier the same way, see
 Open the device's detail, switch to the **Firmware** tab, and click
 **+ DOWNLOAD FIRMWARE**.
 
-![The device's Firmware tab with the + DOWNLOAD FIRMWARE button](images/fota-firmware-tab.png)
+![The device's Firmware tab with the + DOWNLOAD FIRMWARE button](images/fota-firmware-tab.webp)
 
 Paste the firmware **Identifier** and click **ADD**.
 
@@ -44,11 +44,11 @@ minutes**, so the device keeps measuring and sending data normally.
 The **Firmware** list shows each scheduled download with its **state** (Scheduled,
 Downloading, Swapping, Succeeded, Cancelled):
 
-![The firmware list showing each download and its state](images/fota-list.png)
+![The firmware list showing each download and its state](images/fota-list.webp)
 
 Open an entry to follow the whole update step by step on its timeline:
 
-![A firmware update timeline: Scheduled, Downloading, Swapping, Succeeded](images/fota-timeline.png)
+![A firmware update timeline: Scheduled, Downloading, Swapping, Succeeded](images/fota-timeline.webp)
 
 ## What happens on the device
 

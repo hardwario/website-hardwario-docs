@@ -113,7 +113,7 @@ Během aktualizace firmwaru neodpojujte napájení a práci zařízení
 nepřerušujte. Přerušená aktualizace může modem vyřadit z provozu.
 :::
 
-![Aktualizace LTE](../../../../ember/images/ember-update-lte.png)
+![Aktualizace LTE](../../../../ember/images/ember-update-lte.webp)
 ## Konfigurace rozhraní {#interface-configuration}
 
 ### LAN {#lan}

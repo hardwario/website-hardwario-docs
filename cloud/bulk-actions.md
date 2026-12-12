@@ -16,7 +16,7 @@ On the **Devices** page, tick the checkbox next to each device you want to inclu
 checkbox to select them all). The **BULK ACTIONS** button shows how many devices are selected. Click
 it to open the Bulk Actions dialog.
 
-![Devices page with three devices selected and the BULK ACTIONS button active](images/bulk-actions.png)
+![Devices page with three devices selected and the BULK ACTIONS button active](images/bulk-actions.webp)
 
 ## Running an action
 

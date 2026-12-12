@@ -51,21 +51,21 @@ You will need:
 
 In ChirpStack v4:  
 **Tenant → Device Profiles → Add Device Profile**
-![Chirpstack create device profile](images/chripstack-add-profile.png)
+![Chirpstack create device profile](images/chripstack-add-profile.webp)
 
 Next, configure the following parameters:
 - Name: **STICKER-OTAA** (or your chosen identifier for the device)
 - MAC Version: **LoRaWAN 1.0.4**
 - Region: **EU868** (or **US915**, **AU915** or **AS923** outside the EU; the firmware's AS923 is the AS923-1 channel plan)
 - Expected uplink interval: **X** (according to your STICKER firmware configuration)
-![Chirpstack profile general](images/chripstack-profile-general-otaa.png)
+![Chirpstack profile general](images/chripstack-profile-general-otaa.webp)
 
 Go to the **Join (OTAA / ABP)** tab and verify that **Device supports OTAA** is toggled on.
 ![Chirpstack profile OTAA](images/chirpstack-profile-join.png)
 
 As the final step, add a codec to the device profile. Switch to the Codec tab, select JavaScript functions in the Payload codec dropdown, and paste the codec linked below into the input field:
 - https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
-![Chirpstack create device codec](images/chirpstack-profile-codec.png)
+![Chirpstack create device codec](images/chirpstack-profile-codec.webp)
 
 Save the device profile by clicking **Submit**.
 
@@ -83,7 +83,7 @@ This codec also **encodes downlink commands** (via its `encodeDownlink` function
 
 In ChirpStack, go to **Applications → Add Application** and fill in the fields:
 - Name: **STICKER** (or any name of your choice)
-![Chirpstack add Application](images/chirpstack-add-appliaction.png)
+![Chirpstack add Application](images/chirpstack-add-appliaction.webp)
 
 Save by clicking **Submit**.
 
@@ -99,13 +99,13 @@ Fill:
 - **Name** (human-readable)
 - **Device EUI (DevEUI)**
 - **Device Profile** → select the STICKER profile you created
-![Chirpstack add end device](images/chirpstack-add-device-config-otaa.png)
+![Chirpstack add end device](images/chirpstack-add-device-config-otaa.webp)
 
 
 Save by clicking **Submit**.
 
 New window will pop up. In **Application key** fill the App Key of your device.
-![Chirpstack add App key](images/chirpstack-add-otaa-keys.png)
+![Chirpstack add App key](images/chirpstack-add-otaa-keys.webp)
 
 ---
 

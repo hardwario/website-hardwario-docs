@@ -13,7 +13,7 @@ Někdy je ale potřeba skutečné nízkoúrovňové ladění hardwaru s kroková
 
 Snadno ho zvládnete s rozšířením [**nRF Connect for VS Code**](https://marketplace.visualstudio.com/items?itemName=nordic-semiconductor.nrf-connect) pro VS Code.
 
-![Relace ladění ve VS Code zastavená na breakpointu v main.c s proměnnými, zásobníkem volání a registry periferií](../../../../../chester/firmware-sdk/images/debugging.png)
+![Relace ladění ve VS Code zastavená na breakpointu v main.c s proměnnými, zásobníkem volání a registry periferií](../../../../../chester/firmware-sdk/images/debugging.webp)
 
 
 ## Instalace {#install}
@@ -24,7 +24,7 @@ Ve VSCode stiskněte `Ctrl` + `P`, napište `ext install nordic-semiconductor.nr
 
 1. Otevřete rozšíření **nRF Connect for VS Code**, klikněte na `Open Existing Application` a vyberte složku aplikace, ve které obvykle spouštíte `west build`.
 
-![Panel nRF Connect ve VS Code se zvýrazněným tlačítkem Open Existing Application](../../../../../chester/firmware-sdk/images/open-existing-application.png)
+![Panel nRF Connect ve VS Code se zvýrazněným tlačítkem Open Existing Application](../../../../../chester/firmware-sdk/images/open-existing-application.webp)
 
 2. V souboru projektu `prj.conf` řádek zakomentujte znakem `#` nebo **odstraňte `CONFIG_CTR_BLE=y`. BLE je citlivé na časování, a když je zapnuté, ladění nefunguje správně.**
 
@@ -54,10 +54,10 @@ Jednotka zabezpečená snippety pro secure boot, včetně jednotek s katalogový
 
 V levém panelu **Connected devices** můžete se zařízením otevřít komunikaci přes RTT. Používá kanál 0 se shellem Zephyr, takže do terminálu můžete zadávat příkazy. Druhý kanál RTT s logy se tu nezobrazuje.
 
-![Panel Connected devices se zvýrazněnou položkou RTT a seznamem příkazů shellu Zephyr v terminálu](../../../../../chester/firmware-sdk/images/rtt-shell.png)
+![Panel Connected devices se zvýrazněnou položkou RTT a seznamem příkazů shellu Zephyr v terminálu](../../../../../chester/firmware-sdk/images/rtt-shell.webp)
 
 ## Vlákna {#threads}
 
 Na záložce **NRF DEBUG** můžete zkoumat vlákna a paměť.
 
-![Záložka NRF DEBUG s přehledem vláken, využitím zásobníku a prohlížečem paměti flash](../../../../../chester/firmware-sdk/images/nrf-debug.png)
+![Záložka NRF DEBUG s přehledem vláken, využitím zásobníku a prohlížečem paměti flash](../../../../../chester/firmware-sdk/images/nrf-debug.webp)

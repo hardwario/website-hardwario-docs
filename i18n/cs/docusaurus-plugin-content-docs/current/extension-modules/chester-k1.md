@@ -42,6 +42,6 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 - [Schéma (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-k1-r1.4.pdf)
 - [Interaktivní prohlížeč konektorů, součástek, testovacích bodů a signálů na PCB](pathname:///download/ibom/hio-chester-k1-r1.4.html)
 
-![Schéma CHESTER-K1, list 1: expandér TCA9534A, napájení se zvyšujícím měničem a LDO a čtyři zátěžové spínače TPS22917](../../../../../chester/extension-modules/images/hio-chester-k1-r1.4-1.png)
-![Schéma CHESTER-K1, list 2: obvody diferenciálních zesilovačů pro vstupní kanály 1 a 2](../../../../../chester/extension-modules/images/hio-chester-k1-r1.4-2.png)
-![Schéma CHESTER-K1, list 3: obvody diferenciálních zesilovačů pro vstupní kanály 3 a 4](../../../../../chester/extension-modules/images/hio-chester-k1-r1.4-3.png)
+![Schéma CHESTER-K1, list 1: expandér TCA9534A, napájení se zvyšujícím měničem a LDO a čtyři zátěžové spínače TPS22917](../../../../../chester/extension-modules/images/hio-chester-k1-r1.4-1.webp)
+![Schéma CHESTER-K1, list 2: obvody diferenciálních zesilovačů pro vstupní kanály 1 a 2](../../../../../chester/extension-modules/images/hio-chester-k1-r1.4-2.webp)
+![Schéma CHESTER-K1, list 3: obvody diferenciálních zesilovačů pro vstupní kanály 3 a 4](../../../../../chester/extension-modules/images/hio-chester-k1-r1.4-3.webp)

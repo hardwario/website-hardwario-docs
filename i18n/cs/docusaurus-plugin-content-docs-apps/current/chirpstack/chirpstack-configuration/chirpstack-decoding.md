@@ -19,7 +19,7 @@ Data v síti LoRaWAN se přenášejí v komprimovaném formátu, a proto je pot�
 
 U zařízení **STICKER** zvolte jako payload codec **JavaScript functions** a klikněte na **Submit**.  
 
-![ChirpStack v4 – kodek payloadu](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-17.png)
+![ChirpStack v4 – kodek payloadu](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-17.webp)
 
 #### Zobrazení dekódovaných dat {#viewing-decoded-data}
 

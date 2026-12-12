@@ -26,7 +26,7 @@ After adding gateways, the next step is to create device profiles in ChirpStack.
    - ADR Algorithm  
    - Expected Uplink Interval  
 
-![ChirpStack v4 - Device Profiles](images/chirpstack-tutorial-5.png)
+![ChirpStack v4 - Device Profiles](images/chirpstack-tutorial-5.webp)
 
 ---
 
@@ -57,7 +57,7 @@ Next, create an application:
 
 Click **Submit**.  
 
-![ChirpStack v4 - Add device](images/chirpstack-tutorial-11.png)
+![ChirpStack v4 - Add device](images/chirpstack-tutorial-11.webp)
 
 After creating the device, go to the **Activation** tab and enter:  
 - **Device Address**  
@@ -66,7 +66,7 @@ After creating the device, go to the **Activation** tab and enter:
 
 Finally, click **(Re)activate Device**.  
 
-![ChirpStack v4 - Device activation](images/chirpstack-tutorial-13.png)
+![ChirpStack v4 - Device activation](images/chirpstack-tutorial-13.webp)
 
 ## Video tutorial
 

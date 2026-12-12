@@ -77,7 +77,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X5 {#chester-x5-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X5: INP1 na pinu 2, INM1 na pinu 3, INM2 na pinu 6, INP2 na pinu 7; piny 1, 4, 5, 8 nezapojeny](../../../../../chester/extension-modules/images/tb-chester-x5.png)
+![Zapojení svorkovnice CHESTER-X5: INP1 na pinu 2, INM1 na pinu 3, INM2 na pinu 6, INP2 na pinu 7; piny 1, 4, 5, 8 nezapojeny](../../../../../chester/extension-modules/images/tb-chester-x5.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -156,6 +156,6 @@ Kompletní schéma (dva izolované vstupní kanály AMC3330, jejich zátěžové
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X5 R2.1 se signály slotu nahoře a izolovanými vstupními svorkami dole](../../../../../chester/extension-modules/images/pc-chester-x5.png)
+![Výkres rozvržení desky CHESTER-X5 R2.1 se signály slotu nahoře a izolovanými vstupními svorkami dole](../../../../../chester/extension-modules/images/pc-chester-x5.webp)
 
 </div>

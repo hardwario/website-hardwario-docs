@@ -37,7 +37,7 @@ A form will appear where you can enter gateway information such as:
 
 Once completed, click **Submit**.
 
-![ChirpStack v4 - Gateways](images/chirpstack-tutorial-1.png)
+![ChirpStack v4 - Gateways](images/chirpstack-tutorial-1.webp)
 
 :::info
 If you are using our **EMBER gateway**, the **Gateway ID** can be found in the **MikroTik software** under **LoRa → Devices**.

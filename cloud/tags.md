@@ -21,13 +21,13 @@ Tags let you route messages flexibly without hardcoding device IDs anywhere:
 
 1. Open **Tags** in the left sidebar and click **+&nbsp;NEW TAG**.
 
-   ![The Tags page with the "+ NEW TAG" button highlighted](images/tags-list.png)
+   ![The Tags page with the "+ NEW TAG" button highlighted](images/tags-list.webp)
 
 2. Enter a name (following the [naming conventions](/cloud/#naming-conventions)), pick a **color** for visual identification in device and connector views, then click **CREATE**.
 
    <div className="screenshot-narrow">
 
-   ![The "Create new tag" dialog with name, color picker, and live preview](images/tag-create.png)
+   ![The "Create new tag" dialog with name, color picker, and live preview](images/tag-create.webp)
 
    </div>
 

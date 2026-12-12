@@ -51,21 +51,21 @@ Budete potřebovat:
 
 V ChirpStack v4:  
 **Tenant → Device Profiles → Add Device Profile**
-![ChirpStack: vytvoření profilu zařízení](../../../../../sticker/connectivity/images/chripstack-add-profile.png)
+![ChirpStack: vytvoření profilu zařízení](../../../../../sticker/connectivity/images/chripstack-add-profile.webp)
 
 Dále nastavte tyto parametry:
 - Name: **STICKER-OTAA** (nebo vlastní označení zařízení)
 - MAC Version: **LoRaWAN 1.0.4**
 - Region: **EU868** (mimo EU **US915**, **AU915** nebo **AS923**; AS923 je ve firmwaru frekvenční plán AS923-1)
 - Expected uplink interval: **X** (podle konfigurace firmwaru zařízení STICKER)
-![ChirpStack: obecné nastavení profilu](../../../../../sticker/connectivity/images/chripstack-profile-general-otaa.png)
+![ChirpStack: obecné nastavení profilu](../../../../../sticker/connectivity/images/chripstack-profile-general-otaa.webp)
 
 Přejděte na záložku **Join (OTAA / ABP)** a zkontrolujte, že je zapnutá volba **Device supports OTAA**.
 ![ChirpStack: profil OTAA](../../../../../sticker/connectivity/images/chirpstack-profile-join.png)
 
 Nakonec k profilu zařízení přidejte kodek. Přepněte na záložku Codec, v rozbalovacím seznamu Payload codec zvolte JavaScript functions a do vstupního pole vložte kodek z odkazu níže:
 - https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
-![ChirpStack: nastavení kodeku zařízení](../../../../../sticker/connectivity/images/chirpstack-profile-codec.png)
+![ChirpStack: nastavení kodeku zařízení](../../../../../sticker/connectivity/images/chirpstack-profile-codec.webp)
 
 Profil zařízení uložte kliknutím na **Submit**.
 
@@ -83,7 +83,7 @@ Tento kodek zároveň **kóduje příkazy pro downlink** (funkcí `encodeDownlin
 
 V ChirpStack přejděte na **Applications → Add Application** a vyplňte pole:
 - Name: **STICKER** (nebo libovolný název)
-![ChirpStack: přidání aplikace](../../../../../sticker/connectivity/images/chirpstack-add-appliaction.png)
+![ChirpStack: přidání aplikace](../../../../../sticker/connectivity/images/chirpstack-add-appliaction.webp)
 
 Uložte kliknutím na **Submit**.
 
@@ -99,13 +99,13 @@ Vyplňte:
 - **Name** (srozumitelný název)
 - **Device EUI (DevEUI)**
 - **Device Profile** → zvolte profil STICKER, který jste vytvořili
-![ChirpStack: přidání koncového zařízení](../../../../../sticker/connectivity/images/chirpstack-add-device-config-otaa.png)
+![ChirpStack: přidání koncového zařízení](../../../../../sticker/connectivity/images/chirpstack-add-device-config-otaa.webp)
 
 
 Uložte kliknutím na **Submit**.
 
 Otevře se nové okno. Do pole **Application key** zadejte App Key zařízení.
-![ChirpStack: zadání App Key](../../../../../sticker/connectivity/images/chirpstack-add-otaa-keys.png)
+![ChirpStack: zadání App Key](../../../../../sticker/connectivity/images/chirpstack-add-otaa-keys.webp)
 
 ---
 

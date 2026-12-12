@@ -77,7 +77,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X5 connector pinout
 
-![CHESTER-X5 terminal block pinout: INP1 on pin 2, INM1 on pin 3, INM2 on pin 6, INP2 on pin 7; pins 1, 4, 5, 8 do not connect](images/tb-chester-x5.png)
+![CHESTER-X5 terminal block pinout: INP1 on pin 2, INM1 on pin 3, INM2 on pin 6, INP2 on pin 7; pins 1, 4, 5, 8 do not connect](images/tb-chester-x5.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -156,6 +156,6 @@ The complete schematic (the two AMC3330 isolated input channels, their TPS22917 
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X5 R2.1 board layout drawing with slot signals on top and the isolated input terminals on the bottom](images/pc-chester-x5.png)
+![CHESTER-X5 R2.1 board layout drawing with slot signals on top and the isolated input terminals on the bottom](images/pc-chester-x5.webp)
 
 </div>

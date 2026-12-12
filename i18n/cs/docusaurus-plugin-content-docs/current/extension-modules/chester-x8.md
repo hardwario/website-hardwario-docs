@@ -76,7 +76,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X8 {#chester-x8-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X8: VDD, GND, DIO1, SCL, SDA, DIO2, GND, +V na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x8.png)
+![Zapojení svorkovnice CHESTER-X8: VDD, GND, DIO1, SCL, SDA, DIO2, GND, +V na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x8.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -157,6 +157,6 @@ Kompletní schéma s akcelerometrem ADXL355, jeho rozhraním I²C, vedením pře
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X8 R1.0 se signály slotu nahoře a svorkovnicí VDD/GND/DIO/SCL/SDA dole](../../../../../chester/extension-modules/images/pc-chester-x8.png)
+![Výkres rozvržení desky CHESTER-X8 R1.0 se signály slotu nahoře a svorkovnicí VDD/GND/DIO/SCL/SDA dole](../../../../../chester/extension-modules/images/pc-chester-x8.webp)
 
 </div>

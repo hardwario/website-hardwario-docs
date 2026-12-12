@@ -76,7 +76,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X8 connector pinout
 
-![CHESTER-X8 terminal block pinout: VDD, GND, DIO1, SCL, SDA, DIO2, GND, +V on pins 1-8](images/tb-chester-x8.png)
+![CHESTER-X8 terminal block pinout: VDD, GND, DIO1, SCL, SDA, DIO2, GND, +V on pins 1-8](images/tb-chester-x8.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -157,6 +157,6 @@ The complete schematic, showing the ADXL355 accelerometer, its I²C interface an
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X8 R1.0 board layout drawing with slot signals on top and the VDD/GND/DIO/SCL/SDA terminal block on the bottom](images/pc-chester-x8.png)
+![CHESTER-X8 R1.0 board layout drawing with slot signals on top and the VDD/GND/DIO/SCL/SDA terminal block on the bottom](images/pc-chester-x8.webp)
 
 </div>

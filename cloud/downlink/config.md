@@ -14,7 +14,7 @@ Cloud.
 Open the device's **Messages** → **+&nbsp;SCHEDULE DOWNLINK**, set **Message type** to **config**, and
 enter the commands in the **Body** as plain **text** or **JSON**, then **SEND**.
 
-![The "Schedule downlink" dialog with Message type "config" and app config commands in the Body](images/downlink-config.png)
+![The "Schedule downlink" dialog with Message type "config" and app config commands in the Body](images/downlink-config.webp)
 
 <Tabs>
   <TabItem value="text" label="Text" default>

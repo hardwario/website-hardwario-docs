@@ -72,7 +72,7 @@ Podrobnosti najdete na stránce [**Objednací kódy**](../ordering-codes.md).
 | ------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | Použijte vstupy **CH1** až **CH4** a **GND** | Externí napájení připojte na **VIN** a **GND**.                                              |
 |                                             | Použijte výstupy **CH1** až **CH4**; zapnutý výstup přivádí napětí z **VIN**                 |
-| ![Rozložení svorek CHESTER-X0: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](../../../../../chester/catalog-applications/../extension-modules/images/tb-chester-x0.png) | ![Rozložení svorek CHESTER-X4: GND, CH1, CH2, CH3, CH4, GND, GND, VIN](../../../../../chester/catalog-applications/../extension-modules/images/tb-chester-x4.png)                                                  |
+| ![Rozložení svorek CHESTER-X0: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](../../../../../chester/catalog-applications/../extension-modules/images/tb-chester-x0.webp) | ![Rozložení svorek CHESTER-X4: GND, CH1, CH2, CH3, CH4, GND, GND, VIN](../../../../../chester/catalog-applications/../extension-modules/images/tb-chester-x4.webp)                                                  |
 
 ## Parametry a chování vstupů {#input-parameters-and-behavior}
 

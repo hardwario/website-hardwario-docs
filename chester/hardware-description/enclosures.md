@@ -57,18 +57,18 @@ Suffix explanation:
 
 ### CHESTER-E1-P
 
-![Dimensioned drawing of the CHESTER-E1-P bottom base with cable entry holes in the side walls](images/chester-e1-p-hwe017-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E1-P top cover with one small sensor hole](images/chester-e1-p-hwe017-top-cover.png)
+![Dimensioned drawing of the CHESTER-E1-P bottom base with cable entry holes in the side walls](images/chester-e1-p-hwe017-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E1-P top cover with one small sensor hole](images/chester-e1-p-hwe017-top-cover.webp)
 
 ### CHESTER-E2-P
 
-![Dimensioned drawing of the CHESTER-E2-P bottom base with machined hole positions](images/chester-e2-p-hwe018-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E2-P top cover with machined hole positions](images/chester-e2-p-hwe018-top-cover.png)
+![Dimensioned drawing of the CHESTER-E2-P bottom base with machined hole positions](images/chester-e2-p-hwe018-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E2-P top cover with machined hole positions](images/chester-e2-p-hwe018-top-cover.webp)
 
 ### CHESTER-E3-P
 
-![Dimensioned drawing of the CHESTER-E3-P bottom base with machined hole positions](images/chester-e3-p-hwe019-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E3-P top cover with machined hole positions](images/chester-e3-p-hwe019-top-cover.png)
+![Dimensioned drawing of the CHESTER-E3-P bottom base with machined hole positions](images/chester-e3-p-hwe019-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E3-P top cover with machined hole positions](images/chester-e3-p-hwe019-top-cover.webp)
 
 ### CHESTER-E4-FP
 
@@ -77,64 +77,64 @@ Suffix explanation:
 
 See `1`-`F` or `X` explanation in [CHESTER-Z1 Ordering Codes](../ordering-codes.md#chester-z).
 
-![Dimensioned drawing of the CHESTER-E4-FP bottom base with machined hole positions](images/chester-e4-fp-hwe020-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E4-FP top cover with four push-button holes along the left side](images/chester-e4-fp-hwe020-top-cover.png)
+![Dimensioned drawing of the CHESTER-E4-FP bottom base with machined hole positions](images/chester-e4-fp-hwe020-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E4-FP top cover with four push-button holes along the left side](images/chester-e4-fp-hwe020-top-cover.webp)
 
 ### CHESTER-E5-P
 
-![Dimensioned drawing of the CHESTER-E5-P bottom base with machined hole positions](images/chester-e5-p-hwe021-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E5-P top cover with machined hole positions](images/chester-e5-p-hwe021-top-cover.png)
+![Dimensioned drawing of the CHESTER-E5-P bottom base with machined hole positions](images/chester-e5-p-hwe021-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E5-P top cover with machined hole positions](images/chester-e5-p-hwe021-top-cover.webp)
 
 ### CHESTER-E6-P
 
-![Dimensioned drawing of the CHESTER-E6-P bottom base with machined hole positions](images/chester-e6-p-hwe022-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E6-P top cover with machined hole positions](images/chester-e6-p-hwe022-top-cover.png)
+![Dimensioned drawing of the CHESTER-E6-P bottom base with machined hole positions](images/chester-e6-p-hwe022-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E6-P top cover with machined hole positions](images/chester-e6-p-hwe022-top-cover.webp)
 
 ### CHESTER-E7-P
 
-![Dimensioned drawing of the CHESTER-E7-P bottom base with machined hole positions](images/chester-e7-p-hwe023-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E7-P top cover with four sensor and vent holes on the centerline](images/chester-e7-p-hwe023-top-cover-1.png)
-![Dimensioned drawing of the CHESTER-E7-P top cover variant with three sensor holes and a vent hole](images/chester-e7-p-hwe023-top-cover-2.png)
+![Dimensioned drawing of the CHESTER-E7-P bottom base with machined hole positions](images/chester-e7-p-hwe023-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E7-P top cover with four sensor and vent holes on the centerline](images/chester-e7-p-hwe023-top-cover-1.webp)
+![Dimensioned drawing of the CHESTER-E7-P top cover variant with three sensor holes and a vent hole](images/chester-e7-p-hwe023-top-cover-2.webp)
 
 ### CHESTER-E8-P
 
-![Dimensioned drawing of the CHESTER-E8-P bottom base with machined hole positions](images/chester-e8-p-hwe028-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E8-P top cover with machined hole positions](images/chester-e8-p-hwe028-top-cover.png)
+![Dimensioned drawing of the CHESTER-E8-P bottom base with machined hole positions](images/chester-e8-p-hwe028-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E8-P top cover with machined hole positions](images/chester-e8-p-hwe028-top-cover.webp)
 
 ### CHESTER-E9-P
 
-![Dimensioned drawing of the CHESTER-E9-P bottom base with machined hole positions](images/chester-e9-p-hwe029-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E9-P top cover with machined hole positions](images/chester-e9-p-hwe029-top-cover.png)
+![Dimensioned drawing of the CHESTER-E9-P bottom base with machined hole positions](images/chester-e9-p-hwe029-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E9-P top cover with machined hole positions](images/chester-e9-p-hwe029-top-cover.webp)
 
 ### CHESTER-E10-P
 
-![Dimensioned drawing of the CHESTER-E10-P bottom base with machined hole positions](images/chester-e10-p-hwe030-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E10-P top cover with one small vent hole](images/chester-e10-p-hwe030-top-cover.png)
+![Dimensioned drawing of the CHESTER-E10-P bottom base with machined hole positions](images/chester-e10-p-hwe030-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E10-P top cover with one small vent hole](images/chester-e10-p-hwe030-top-cover.webp)
 
 ### CHESTER-E11-P
 
-![Dimensioned drawing of the CHESTER-E11-P bottom base with machined hole positions](images/chester-e11-p-hwe031-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E11-P top cover with the rectangular display window cutout](images/chester-e11-p-hwe031-top-cover.png)
+![Dimensioned drawing of the CHESTER-E11-P bottom base with machined hole positions](images/chester-e11-p-hwe031-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E11-P top cover with the rectangular display window cutout](images/chester-e11-p-hwe031-top-cover.webp)
 
 ### CHESTER-E12-P
 
-![Dimensioned drawing of the CHESTER-E12-P bottom base with machined hole positions](images/chester-e12-p-hwe032-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E12-P top cover with machined hole positions](images/chester-e12-p-hwe032-top-cover.png)
+![Dimensioned drawing of the CHESTER-E12-P bottom base with machined hole positions](images/chester-e12-p-hwe032-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E12-P top cover with machined hole positions](images/chester-e12-p-hwe032-top-cover.webp)
 
 ### CHESTER-E13-P
 
-![Dimensioned drawing of the CHESTER-E13-P bottom base with machined hole positions](images/chester-e13-p-hwe033-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E13-P top cover with machined hole positions](images/chester-e13-p-hwe033-top-cover.png)
+![Dimensioned drawing of the CHESTER-E13-P bottom base with machined hole positions](images/chester-e13-p-hwe033-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E13-P top cover with machined hole positions](images/chester-e13-p-hwe033-top-cover.webp)
 
 ### CHESTER-E14-P
 
-![Dimensioned drawing of the CHESTER-E14-P bottom base with machined hole positions](images/chester-e14-p-hwe034-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E14-P top cover with machined hole positions](images/chester-e14-p-hwe034-top-cover.png)
+![Dimensioned drawing of the CHESTER-E14-P bottom base with machined hole positions](images/chester-e14-p-hwe034-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E14-P top cover with machined hole positions](images/chester-e14-p-hwe034-top-cover.webp)
 
 ### CHESTER-E15-P
 
-![Dimensioned drawing of the CHESTER-E15-P bottom base with machined hole positions](images/chester-e15-p-hwe035-bottom-base.png)
-![Dimensioned drawing of the CHESTER-E15-P top cover with machined hole positions](images/chester-e15-p-hwe035-top-cover.png)
+![Dimensioned drawing of the CHESTER-E15-P bottom base with machined hole positions](images/chester-e15-p-hwe035-bottom-base.webp)
+![Dimensioned drawing of the CHESTER-E15-P top cover with machined hole positions](images/chester-e15-p-hwe035-top-cover.webp)
 
 ### CHESTER-E16-P
 

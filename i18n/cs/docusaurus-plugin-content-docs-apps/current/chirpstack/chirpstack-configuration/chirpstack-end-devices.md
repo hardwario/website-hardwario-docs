@@ -26,7 +26,7 @@ Po přidání bran vytvořte v ChirpStack profily zařízení.
    - ADR Algorithm  
    - Expected Uplink Interval  
 
-![ChirpStack v4 – profily zařízení](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-5.png)
+![ChirpStack v4 – profily zařízení](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-5.webp)
 
 ---
 
@@ -57,7 +57,7 @@ Dále vytvořte aplikaci:
 
 Klikněte na **Submit**.  
 
-![ChirpStack v4 – přidání zařízení](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-11.png)
+![ChirpStack v4 – přidání zařízení](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-11.webp)
 
 Po vytvoření zařízení přejděte na záložku **Activation** a zadejte:  
 - **Device Address**  
@@ -66,7 +66,7 @@ Po vytvoření zařízení přejděte na záložku **Activation** a zadejte:
 
 Nakonec klikněte na **(Re)activate Device**.  
 
-![ChirpStack v4 – aktivace zařízení](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-13.png)
+![ChirpStack v4 – aktivace zařízení](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-13.webp)
 
 ## Videonávod {#video-tutorial}
 

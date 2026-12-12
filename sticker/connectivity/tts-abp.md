@@ -45,7 +45,7 @@ You will need:
 
 Inside your application:  
 **Application → + Register end device**
-![TTS register end device button](images/tts-register-end-device.png)
+![TTS register end device button](images/tts-register-end-device.webp)
 
 Select **Enter end device specifics manually**.
 
@@ -65,7 +65,7 @@ Under **Activation Information**, fill in:
 - Network session key (NwkSKey): **NETWORK_SESSION_KEY**
 - Application session key (AppSKey): **APPLICATION_SESSION_KEY**
 
-![TTS ABP device identifiers](images/tts-create-end-device-abp.png)
+![TTS ABP device identifiers](images/tts-create-end-device-abp.webp)
 
 Click **Register end device**.
 
@@ -81,7 +81,7 @@ To decode raw uplink bytes into readable JSON fields, navigate to:
 Set the formatter type to **Custom Javascript formatter** and paste the STICKER decoder from the link below:
 - https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
 
-![TTS add decoder](images/tts-decoder.png)
+![TTS add decoder](images/tts-decoder.webp)
 
 Click **Save changes**.
 

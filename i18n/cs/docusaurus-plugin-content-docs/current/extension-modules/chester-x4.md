@@ -28,7 +28,7 @@ Každý ze čtyř výstupů chrání vratná pojistka PTC (femtoSMDC005F). Výst
 
 ## Schéma zapojení pinů zařízení CHESTER {#chester-pin-configuration-diagram}
 
-![Piny svorkovnice 1–8 přiřazené k GND, CH1, CH2, CH3, CH4, GND, GND, VIN](../../../../../chester/extension-modules/images/tb-chester-x4.png)
+![Piny svorkovnice 1–8 přiřazené k GND, CH1, CH2, CH3, CH4, GND, GND, VIN](../../../../../chester/extension-modules/images/tb-chester-x4.webp)
 
 ## Zapojení pinů a jejich funkce {#pin-configuration-and-functions}
 
@@ -50,8 +50,8 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 - [Schéma (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x4-r3.1.pdf)
 - [Interaktivní prohlížeč konektorů, součástek, testovacích bodů a signálů na PCB](pathname:///download/ibom/hio-chester-x4-r3.1.html)
 
-![Schéma CHESTER-X4 R3.1: snižující měnič TPS62175, ADC TLA2021 a čtyři jištěné výstupní spínače P-MOS](../../../../../chester/extension-modules/images/hio-chester-x4-r3.1-1.png)
+![Schéma CHESTER-X4 R3.1: snižující měnič TPS62175, ADC TLA2021 a čtyři jištěné výstupní spínače P-MOS](../../../../../chester/extension-modules/images/hio-chester-x4-r3.1-1.webp)
 
 ## Výkres modulu {#module-drawing}
 
-![Osazovací výkres CHESTER-X4 se signály slotu nahoře a svorkami VIN, GND a CH1–CH4 dole](../../../../../chester/extension-modules/images/pc-chester-x4.png)
+![Osazovací výkres CHESTER-X4 se signály slotu nahoře a svorkami VIN, GND a CH1–CH4 dole](../../../../../chester/extension-modules/images/pc-chester-x4.webp)

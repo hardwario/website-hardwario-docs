@@ -26,7 +26,7 @@ CHESTER-X1 provides 8 independent 1-Wire channels for connecting digital sensors
 
 ## CHESTER pin configuration diagram
 
-![CHESTER-X1 terminal block pinout: pins 1-8 map to 1-Wire channels CH1-CH8](images/tb-chester-x1.png)
+![CHESTER-X1 terminal block pinout: pins 1-8 map to 1-Wire channels CH1-CH8](images/tb-chester-x1.webp)
 
 ## Pin configuration and functions
 
@@ -45,7 +45,7 @@ CHESTER-X1 provides 8 independent 1-Wire channels for connecting digital sensors
 
 CHESTER-X1 supports connection using the parasitic powering method. In that case, only 2 wires are necessary. In the parasitic mode, the 5.0 V power supply is used. The standard 3-wire connection powered from VDD supports only 3.0 V peripherals. This figure shows parasitic and standard powering method:
 
-![Wiring comparison: 2-wire parasitic power with sensor VDD tied to GND versus 3-wire standard power from VDD](images/sc-chester-x1.png)
+![Wiring comparison: 2-wire parasitic power with sensor VDD tied to GND versus 3-wire standard power from VDD](images/sc-chester-x1.webp)
 
 ## Schematic diagram
 
@@ -54,9 +54,9 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x1-r3.2.pdf)
 - [Interactive PCB connector, part, testpoint and signal browser](pathname:///download/ibom/hio-chester-x1-r3.2.html)
 
-![CHESTER-X1 schematic sheet 1: DS2482S-800 1-Wire master with solder-bridge routing of IO0-IO7 to channels CH1-CH8](images/hio-chester-x1-r3.2-1.png)
-![CHESTER-X1 schematic sheet 2: 5.76 V boost converter, 5.0 V LDO, and I2C level shifters](images/hio-chester-x1-r3.2-2.png)
+![CHESTER-X1 schematic sheet 1: DS2482S-800 1-Wire master with solder-bridge routing of IO0-IO7 to channels CH1-CH8](images/hio-chester-x1-r3.2-1.webp)
+![CHESTER-X1 schematic sheet 2: 5.76 V boost converter, 5.0 V LDO, and I2C level shifters](images/hio-chester-x1-r3.2-2.webp)
 
 ## Module drawing
 
-![CHESTER-X1 board outline with edge signals: +V, GP0/A0, SDA, SCL, VDD, GND on top and CH8-CH1 on bottom](images/pc-chester-x1.png)
+![CHESTER-X1 board outline with edge signals: +V, GP0/A0, SDA, SCL, VDD, GND on top and CH8-CH1 on bottom](images/pc-chester-x1.webp)

@@ -100,7 +100,7 @@ documentation: [LoRa General Properties](https://help.mikrotik.com/docs/spaces/R
 4. Set **Antenna Gain** to the antenna's gain in dBi.
 5. Click **Apply**.
 
-![The Antenna Gain field in the WebFig / WinBox LoRa Device dialog](images/antenna-gain-winbox.png)
+![The Antenna Gain field in the WebFig / WinBox LoRa Device dialog](images/antenna-gain-winbox.webp)
 
 ### CLI (terminal / SSH)
 

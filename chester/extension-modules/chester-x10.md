@@ -78,7 +78,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X10 connector pinout
 
-![CHESTER-X10 terminal block pinout: GND, BAT-, BAT-, BAT+, BAT+, GND, GND, VIN on pins 1-8](images/tb-chester-x10.png)
+![CHESTER-X10 terminal block pinout: GND, BAT-, BAT-, BAT+, BAT+, GND, GND, VIN on pins 1-8](images/tb-chester-x10.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -163,6 +163,6 @@ The complete schematic, covering the power supply and charger, and the voltage-m
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X10 board layout drawing with edge signals: +V, GP0-GP3, SDA, SCL, VDD, GND on top; VIN, GND, BAT+, BAT- on the terminal block](images/pc-chester-x10.png)
+![CHESTER-X10 board layout drawing with edge signals: +V, GP0-GP3, SDA, SCL, VDD, GND on top; VIN, GND, BAT+, BAT- on the terminal block](images/pc-chester-x10.webp)
 
 </div>

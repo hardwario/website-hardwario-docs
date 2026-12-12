@@ -192,27 +192,27 @@ LED lze ovládat přímo z vývojářské konzole příkazy `ats led`, což se h
 ### Napájení {#power}
 
 **[Stáhnout schéma napájení (PDF)](pathname:///sticker/hardware-diagrams/power.pdf)**
-![STICKER - napájení](../../../../sticker/images/power.png)
+![STICKER - napájení](../../../../sticker/images/power.webp)
 
 ### Anténa {#antenna}
 
 **[Stáhnout schéma antény (PDF)](pathname:///sticker/hardware-diagrams/antenna.pdf)**
-![STICKER - anténa](../../../../sticker/images/antenna.png)
+![STICKER - anténa](../../../../sticker/images/antenna.webp)
 
 ### MCU {#mcu}
 
 **[Stáhnout schéma MCU (PDF)](pathname:///sticker/hardware-diagrams/mcu.pdf)**
-![STICKER - MCU](../../../../sticker/images/mcu.png)
+![STICKER - MCU](../../../../sticker/images/mcu.webp)
 
 ### Senzory {#sensors}
 
 **[Stáhnout schéma senzorů (PDF)](pathname:///sticker/hardware-diagrams/sensors.pdf)**
-![STICKER - senzory](../../../../sticker/images/sensors.png)
+![STICKER - senzory](../../../../sticker/images/sensors.webp)
 
 ### NFC {#nfc}
 
 **[Stáhnout schéma NFC (PDF)](pathname:///sticker/hardware-diagrams/nfc.pdf)**
-![STICKER - NFC](../../../../sticker/images/nfc.png)
+![STICKER - NFC](../../../../sticker/images/nfc.webp)
 
 ---
 
@@ -237,4 +237,4 @@ LED lze ovládat přímo z vývojářské konzole příkazy `ats led`, což se h
 |                   | PIR: dosah detekce     | 5 m                                |
 |                   | PIR: zorný úhel       | ≥ 50°                              |
 
-![Varianty zařízení STICKER](../../../../sticker/images/sticker.png)
+![Varianty zařízení STICKER](../../../../sticker/images/sticker.webp)

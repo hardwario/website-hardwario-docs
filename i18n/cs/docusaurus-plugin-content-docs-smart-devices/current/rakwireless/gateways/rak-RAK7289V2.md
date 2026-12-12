@@ -99,7 +99,7 @@ Aby brána mohla komunikovat se síťovým serverem, potřebuje připojení k in
 * **Mobilní síť (modely s LTE):** Pokud používáte SIM kartu, nastavte APN v sekci **Cellular**.
 
 Pokud SIM karta vyžaduje PIN, zadejte ho v nastavení. Přejděte do **Network → WAN → Cellular → General**, zapněte LTE Network, do pole **PIN code** zadejte PIN SIM karty a klikněte na **Save**.
-![PIN kód](../../../../../../smart-devices/rakwireless/gateways/images/sim-pin.png)
+![PIN kód](../../../../../../smart-devices/rakwireless/gateways/images/sim-pin.webp)
 :::warning Mobilní síť
 Pokud SIM kartu nepoužíváte, vypněte mobilní rozhraní, jinak log zahltí zprávy `SIM_ABSENT`.
 :::

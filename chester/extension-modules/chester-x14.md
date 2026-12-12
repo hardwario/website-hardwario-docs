@@ -77,7 +77,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X14 connector pinout
 
-![CHESTER-X14 terminal block pinout: INT, +V, +VIN, GND, Rx-, Rx+, Tx-, Tx+ on pins 1-8](images/tb-chester-x14.png)
+![CHESTER-X14 terminal block pinout: INT, +V, +VIN, GND, Rx-, Rx+, Tx-, Tx+ on pins 1-8](images/tb-chester-x14.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -111,7 +111,7 @@ The W5500 interrupt output (INTn) is routed to the module's **INT** terminal (pi
 
 The W5500 signals events (such as an incoming packet) on its interrupt output, which is brought out to the module's **INT** terminal (pin 1). This interrupt **must be wired to the CHESTER mainboard's INT terminal** so the mainboard can detect it. On the **CHESTER-M CGLS** mainboard, add a jumper wire from the extension module's terminal block to the mainboard's INT terminal. The wiring below is shown for a module in **slot B**; a module in another slot connects to that slot's INT terminal the same way.
 
-![CHESTER mainboard drawing with a wire linking the slot B INT terminal to the module interrupt pin](images/int-pin.png)
+![CHESTER mainboard drawing with a wire linking the slot B INT terminal to the module interrupt pin](images/int-pin.webp)
 
 * Example: interrupt wiring for a module in slot B (CHESTER-M CGLS).
 
@@ -185,6 +185,6 @@ The complete schematic, covering the main page, the Ethernet interface, and the 
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X14 R1.0 board layout drawing with component placement and edge pin labels](images/pc-chester-x14.png)
+![CHESTER-X14 R1.0 board layout drawing with component placement and edge pin labels](images/pc-chester-x14.webp)
 
 </div>

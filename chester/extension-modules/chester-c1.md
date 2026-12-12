@@ -45,7 +45,7 @@ For more details see [**Ordering Codes**](../ordering-codes.md#chester-m).
 
 ## Module drawing
 
-![CHESTER-C1 board drawing with battery positions BT1-BT4, relays K1/K2, and terminal connectors JP16 to JP5](images/chester-c1.png)
+![CHESTER-C1 board drawing with battery positions BT1-BT4, relays K1/K2, and terminal connectors JP16 to JP5](images/chester-c1.webp)
 
 ## Inputs and outputs overview
 
@@ -71,23 +71,23 @@ _\** Use the BYPASS BUTTON to initiate start from the battery without DC input p
 
 ### Block A connectors
 
-![Block A connector pinout, pins 1-8: +V, A, B, EN, TX, RX, VDD, GND](images/block-a.png)
+![Block A connector pinout, pins 1-8: +V, A, B, EN, TX, RX, VDD, GND](images/block-a.webp)
 
 ### 1-Wire connectors
 
-![1-Wire connector pinout, pins 1-3: VDD, DQ, GND](images/1-wire.png)
+![1-Wire connector pinout, pins 1-3: VDD, DQ, GND](images/1-wire.webp)
 
 ### I2C connector
 
-![I2C connector pinout, pins 1-5: INT, SDA, SCL, VDD, GND](images/i2c.png)
+![I2C connector pinout, pins 1-5: INT, SDA, SCL, VDD, GND](images/i2c.webp)
 
 ### SYSTEM connector
 
-![SYSTEM connector pinout, pins 1-7: NC, +V, GND, VDD, SCL, SDA, INT](images/system.png)
+![SYSTEM connector pinout, pins 1-7: NC, +V, GND, VDD, SCL, SDA, INT](images/system.webp)
 
 ### Block B connectors
 
-![Block B connector pinout, pins 1-8: +V, DI2, GND, DI1, AI2, GND, AI1, VDD](images/block-b.png)
+![Block B connector pinout, pins 1-8: +V, DI2, GND, DI1, AI2, GND, AI1, VDD](images/block-b.webp)
 
 ## Schematic diagram
 
@@ -99,7 +99,7 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [TODO Interactive PCB connector, part, testpoint and signal browser]
 -->
 
-![CHESTER-C1 schematic sheet 1: X0 and X2 mainboard connectors, 1-Wire, SYSTEM, RS-485, relays, M-Bus, and I2C](images/hio-chester-c1-r1.1-1.png)
+![CHESTER-C1 schematic sheet 1: X0 and X2 mainboard connectors, 1-Wire, SYSTEM, RS-485, relays, M-Bus, and I2C](images/hio-chester-c1-r1.1-1.webp)
 ![CHESTER-C1 schematic sheet 2: TCA9534A GPIO expander, RGY LED, and relay driver circuits](images/hio-chester-c1-r1.1-2.png)
 ![CHESTER-C1 schematic sheet 3: battery C-cell/D-cell wiring, power input, and 5 V step-down converter](images/hio-chester-c1-r1.1-3.png)
 

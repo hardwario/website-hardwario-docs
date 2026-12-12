@@ -92,7 +92,7 @@ However, this is just to understand the modes. You only need to know which mode 
 
 ## CHESTER pin configuration diagram
 
-![CHESTER-X0 terminal block pinout, pins 1-8: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](images/tb-chester-x0.png)
+![CHESTER-X0 terminal block pinout, pins 1-8: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](images/tb-chester-x0.webp)
 
 ## Pin configuration and functions
 
@@ -118,12 +118,12 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x0-r2.0.pdf)
 - [Interactive PCB connector, part, testpoint and signal browser](pathname:///download/ibom/hio-chester-x0-r2.0.html)
 
-![CHESTER-X0 schematic sheet 1: PCAL6416A GPIO expander and TPS61099 boost converter with module pin headers](images/hio-chester-x0-r2.0-1.png)
-![CHESTER-X0 schematic sheet 2: configuration switch circuits for channels 1 and 2](images/hio-chester-x0-r2.0-2.png)
-![CHESTER-X0 schematic sheet 3: configuration switch circuits for channels 3 and 4](images/hio-chester-x0-r2.0-3.png)
+![CHESTER-X0 schematic sheet 1: PCAL6416A GPIO expander and TPS61099 boost converter with module pin headers](images/hio-chester-x0-r2.0-1.webp)
+![CHESTER-X0 schematic sheet 2: configuration switch circuits for channels 1 and 2](images/hio-chester-x0-r2.0-2.webp)
+![CHESTER-X0 schematic sheet 3: configuration switch circuits for channels 3 and 4](images/hio-chester-x0-r2.0-3.webp)
 
 ## Module drawing
-![CHESTER-X0 board outline with edge signals: +V, GP0-GP3, SDA, SCL, VDD, GND on top; +V, CH1-CH4, GND, VDD on bottom](images/pc-chester-x0.png)
+![CHESTER-X0 board outline with edge signals: +V, GP0-GP3, SDA, SCL, VDD, GND on top; +V, CH1-CH4, GND, VDD on bottom](images/pc-chester-x0.webp)
 
 ## CHESTER SDK
 

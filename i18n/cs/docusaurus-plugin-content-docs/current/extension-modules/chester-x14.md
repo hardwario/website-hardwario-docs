@@ -77,7 +77,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X14 {#chester-x14-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X14: INT, +V, +VIN, GND, Rx-, Rx+, Tx-, Tx+ na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x14.png)
+![Zapojení svorkovnice CHESTER-X14: INT, +V, +VIN, GND, Rx-, Rx+, Tx-, Tx+ na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x14.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -111,7 +111,7 @@ Výstup přerušení (INTn) čipu W5500 je vyvedený na svorku **INT** modulu (p
 
 Kontrolér W5500 signalizuje události (například příchozí paket) na svém výstupu přerušení, který je vyvedený na svorku **INT** modulu (pin 1). Toto přerušení **musí být propojené se svorkou INT základní desky CHESTER**, aby ho deska mohla zaznamenat. Na základní desce **CHESTER-M CGLS** přidejte propojovací vodič ze svorkovnice rozšiřujícího modulu na svorku INT základní desky. Zapojení níže je znázorněné pro modul ve **slotu B**; modul v jiném slotu se stejným způsobem připojí ke svorce INT daného slotu.
 
-![Nákres základní desky CHESTER s vodičem, který spojuje svorku INT slotu B s pinem přerušení modulu](../../../../../chester/extension-modules/images/int-pin.png)
+![Nákres základní desky CHESTER s vodičem, který spojuje svorku INT slotu B s pinem přerušení modulu](../../../../../chester/extension-modules/images/int-pin.webp)
 
 * Příklad: zapojení přerušení pro modul ve slotu B (CHESTER-M CGLS).
 
@@ -185,6 +185,6 @@ Kompletní schéma (hlavní list, rozhraní Ethernet a napájení) je k dispozic
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X14 R1.0 s rozmístěním součástek a popisky pinů na hranách](../../../../../chester/extension-modules/images/pc-chester-x14.png)
+![Výkres rozvržení desky CHESTER-X14 R1.0 s rozmístěním součástek a popisky pinů na hranách](../../../../../chester/extension-modules/images/pc-chester-x14.webp)
 
 </div>

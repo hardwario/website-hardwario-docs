@@ -78,7 +78,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X10 {#chester-x10-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X10: GND, BAT-, BAT-, BAT+, BAT+, GND, GND, VIN na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x10.png)
+![Zapojení svorkovnice CHESTER-X10: GND, BAT-, BAT-, BAT+, BAT+, GND, GND, VIN na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x10.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -163,6 +163,6 @@ Kompletní schéma napájení, nabíječky a převodníku ADC pro monitorování
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X10 se signály na hranách: +V, GP0-GP3, SDA, SCL, VDD, GND nahoře; VIN, GND, BAT+, BAT- na svorkovnici](../../../../../chester/extension-modules/images/pc-chester-x10.png)
+![Výkres rozvržení desky CHESTER-X10 se signály na hranách: +V, GP0-GP3, SDA, SCL, VDD, GND nahoře; VIN, GND, BAT+, BAT- na svorkovnici](../../../../../chester/extension-modules/images/pc-chester-x10.webp)
 
 </div>

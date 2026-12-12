@@ -105,7 +105,7 @@ Po otevření aplikace byste v seznamu měli vidět své zařízení **EMBER**.
 ### 3.1 Nastavení hesla {#31-set-password}
 **Otevřete nové okno terminálu** (nebo se k zařízení EMBER připojte přes SSH na adrese `172.31.255.254`):
 
-![Winbox 4: otevření nového terminálu](../../../../ember/images/winbox-open-terminal.png)    
+![Winbox 4: otevření nového terminálu](../../../../ember/images/winbox-open-terminal.webp)    
 
 **Nastavte bezpečné heslo administrátora**
 Vložte následující skript, nebo postupujte ručně.
@@ -115,7 +115,7 @@ Vložte následující skript, nebo postupujte ručně.
 
 V levém panelu otevřete **System**→ **Password**.
 
-![Winbox 4: změna hesla](../../../../ember/images/winbox-change-pass-1.png)
+![Winbox 4: změna hesla](../../../../ember/images/winbox-change-pass-1.webp)
 
 Vyplňte pole: 
  - Old Password: **ember** (výchozí heslo) 
@@ -143,11 +143,11 @@ Potom aktualizujte RouterOS, viz [Kontrola a instalace aktualizací RouterOS](#c
 #### Ruční nastavení: {#manual-setup}
 Nastaví identitu systému na „ember“.
 - V **System → Identity** změňte identitu na **ember** a klikněte na **OK**.
-![EMBER: změna identity](../../../../ember/images/ember-change-identity.png)
+![EMBER: změna identity](../../../../ember/images/ember-change-identity.webp)
 
 Vytvoří rozhraní bridge (bridge0) a přidá do něj ether2 a ether3.
 - V **Bridge → New** změňte název na **bridge0** a klikněte na **OK**.
-![EMBER: vytvoření bridge0](../../../../ember/images/ember-bridge-add.png)
+![EMBER: vytvoření bridge0](../../../../ember/images/ember-bridge-add.webp)
 
 Přiřadí rozhraní bridge IP adresu 172.31.255.1/24 pro přístup z LAN a přidá do něj porty.
 - Otevřete **IP → Addresses → New**, vyplňte **Address** a **Network** a vyberte **Interface**:
@@ -156,22 +156,22 @@ Přiřadí rozhraní bridge IP adresu 172.31.255.1/24 pro přístup z LAN a při
   - Interface: **bridge0**
 - Potvrďte kliknutím na **OK**
 
-![EMBER: IP adresa rozhraní bridge0](../../../../ember/images/ember-bridge-add-ip.png)
+![EMBER: IP adresa rozhraní bridge0](../../../../ember/images/ember-bridge-add-ip.webp)
 
 - V okně Bridge přejděte na **Ports → New** a vyberte rozhraní **ether2**. Zkontrolujte, že je vybraný **bridge0**, a klikněte na **OK**
-![EMBER: přidání ether2 do bridge0](../../../../ember/images/ember-bridge-ether2.png)
+![EMBER: přidání ether2 do bridge0](../../../../ember/images/ember-bridge-ether2.webp)
 
 - V okně Bridge přejděte na **Ports → New** a vyberte rozhraní **ether3**. Zkontrolujte, že je vybraný **bridge0**, a klikněte na **OK**
-![EMBER: přidání ether3 do bridge0](../../../../ember/images/ember-bridge-ether3.png)
+![EMBER: přidání ether3 do bridge0](../../../../ember/images/ember-bridge-ether3.webp)
 
 
 Zapne klienta DHCP na ether1 (WAN) kvůli připojení k internetu.
 - V levém panelu otevřete **IP → DHCP Client → New**, jako rozhraní vyberte **ether1** a klikněte na **OK**.
-![EMBER: klient DHCP na ether1](../../../../ember/images/ember-ether1-dhcp-client.png) 
+![EMBER: klient DHCP na ether1](../../../../ember/images/ember-ether1-dhcp-client.webp) 
 
 Vypne úvodní poznámku při přihlášení.
 - V levém panelu otevřete **System → Note**, zrušte zaškrtnutí **Show At Login** a klikněte na **OK**.
-![EMBER: vypnutí poznámky při přihlášení](../../../../ember/images/ember-note.png)
+![EMBER: vypnutí poznámky při přihlášení](../../../../ember/images/ember-note.webp)
 
 #### Kontrola a instalace aktualizací RouterOS {#checks-for-routeros-updates-and-installs-if-available}
 - V levém panelu otevřete **System → Packages → Check for Updates**. V novém okně zkontrolujte, zda se verze shodují. Pokud ne, klikněte na **Download&Install** a několik minut počkejte.
@@ -181,7 +181,7 @@ Vypne úvodní poznámku při přihlášení.
 
 ### 3.3 Instalace balíčku IoT {#33-install-iot-package}
 Až se znovu připojíte, otevřete v levém panelu **System → Packages → Check for Updates**. V seznamu najděte **iot** a klikněte na něj. V pravém panelu klikněte na **Enable** a poté na **Apply Changes**. V novém okně klikněte na **OK** a několik sekund počkejte.
-![EMBER: instalace balíčku IoT](../../../../ember/images/ember-install-iot-package.png)
+![EMBER: instalace balíčku IoT](../../../../ember/images/ember-install-iot-package.webp)
 
 ---
 
@@ -205,10 +205,10 @@ anténu nastavíte spolu s backendem, viz
 
 ### 3.5 Aktualizace RouterBOARD {#35-upgrade-routerboard}
 V levém panelu přejděte na **System → RouterBOARD** a klikněte na **Upgrade**. V novém okně klikněte na **OK**.
-![EMBER: aktualizace RouterBOARD](../../../../ember/images/ember-upgrade-routerboard.png)
+![EMBER: aktualizace RouterBOARD](../../../../ember/images/ember-upgrade-routerboard.webp)
 
 Po aktualizaci zařízení EMBER restartujte. V levém panelu přejděte na **System → Reboot** a v novém okně klikněte na **OK**.
-![EMBER: restart](../../../../ember/images/ember-reboot.png)
+![EMBER: restart](../../../../ember/images/ember-reboot.webp)
 
 
 ---

@@ -74,7 +74,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X7 {#chester-x7-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X7: +V, GND, VDD, VIN, GND, INP, INM, VOUT na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x7.png)
+![Zapojení svorkovnice CHESTER-X7: +V, GND, VDD, VIN, GND, INP, INM, VOUT na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x7.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -156,6 +156,6 @@ Kompletní schéma (napájení sond ze zvyšujícího měniče a LDO a vstupní 
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X7 R2.1 se signály slotu nahoře a svorkovnicí VOUT/INM/INP/VIN dole](../../../../../chester/extension-modules/images/pc-chester-x7.png)
+![Výkres rozvržení desky CHESTER-X7 R2.1 se signály slotu nahoře a svorkovnicí VOUT/INM/INP/VIN dole](../../../../../chester/extension-modules/images/pc-chester-x7.webp)
 
 </div>

@@ -42,6 +42,6 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-k1-r1.4.pdf)
 - [Interactive PCB connector, part, testpoint and signal browser](pathname:///download/ibom/hio-chester-k1-r1.4.html)
 
-![CHESTER-K1 schematic sheet 1: TCA9534A expander, step-up and LDO supply, and four TPS22917 load switches](images/hio-chester-k1-r1.4-1.png)
-![CHESTER-K1 schematic sheet 2: differential amplifier circuits for input channels 1 and 2](images/hio-chester-k1-r1.4-2.png)
-![CHESTER-K1 schematic sheet 3: differential amplifier circuits for input channels 3 and 4](images/hio-chester-k1-r1.4-3.png)
+![CHESTER-K1 schematic sheet 1: TCA9534A expander, step-up and LDO supply, and four TPS22917 load switches](images/hio-chester-k1-r1.4-1.webp)
+![CHESTER-K1 schematic sheet 2: differential amplifier circuits for input channels 1 and 2](images/hio-chester-k1-r1.4-2.webp)
+![CHESTER-K1 schematic sheet 3: differential amplifier circuits for input channels 3 and 4](images/hio-chester-k1-r1.4-3.webp)

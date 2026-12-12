@@ -26,4 +26,4 @@ Any device shell command works here. Some useful ones:
 | `lrw config show` | Print the LoRaWAN network configuration |
 | `config reset` | Reset the configuration to its defaults |
 
-![The shell console showing scheduled commands and their responses](images/shell-console.png)
+![The shell console showing scheduled commands and their responses](images/shell-console.webp)

@@ -40,7 +40,7 @@ CHESTER-X3C provides 2 inputs for load cells (strain gauges) that can be used fo
 
 ## CHESTER pin configuration diagram
 
-![Terminal block pins 1–8 mapped to signals CH1P, CH1A, CH1B, CH1M, CH2P, CH2A, CH2B, CH2M](images/tb-chester-x3.png)
+![Terminal block pins 1–8 mapped to signals CH1P, CH1A, CH1B, CH1M, CH2P, CH2A, CH2B, CH2M](images/tb-chester-x3.webp)
 
 ## Pin configuration and functions
 
@@ -62,8 +62,8 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x3-r3.2.pdf)
 - [Interactive PCB connector, part, testpoint and signal browser](pathname:///download/ibom/hio-chester-x3-r3.2.html)
 
-![CHESTER-X3 R3.2 schematic: two ADS122C04 ADC channels with input filtering and I2C interface](images/hio-chester-x3-r3.2-1.png)
+![CHESTER-X3 R3.2 schematic: two ADS122C04 ADC channels with input filtering and I2C interface](images/hio-chester-x3-r3.2-1.webp)
 
 ## Module drawing
 
-![CHESTER-X3 placement drawing with slot signals on top and channel terminals CH1P–CH2M on bottom](images/pc-chester-x3.png)
+![CHESTER-X3 placement drawing with slot signals on top and channel terminals CH1P–CH2M on bottom](images/pc-chester-x3.webp)

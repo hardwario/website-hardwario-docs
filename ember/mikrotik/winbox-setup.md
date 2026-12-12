@@ -55,7 +55,7 @@ Click the link below and go to the MikroTik download page:
 
 On the page, click **Linux (64-bit)**. This will download a `.zip` file. Make sure to place it somewhere easy to access, like the **Downloads** folder.
 
-![Winbox 4 download page](images/winbox-4.png)
+![Winbox 4 download page](images/winbox-4.webp)
 
 ---
 

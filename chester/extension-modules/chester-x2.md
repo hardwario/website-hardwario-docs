@@ -26,7 +26,7 @@ CHESTER-X2 provides TTL/UART interface and RS-485 interface (e.g., for Modbus co
 
 ## CHESTER pin configuration diagram
 
-![CHESTER-X2 terminal block pinout: GND, VDD, RX, TX, EN, B, A, +V on pins 1-8](images/tb-chester-x2.png)
+![CHESTER-X2 terminal block pinout: GND, VDD, RX, TX, EN, B, A, +V on pins 1-8](images/tb-chester-x2.webp)
 
 ## Pin configuration and functions
 
@@ -52,11 +52,11 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x2-r3.0.pdf)
 - [Interactive PCB connector, part, testpoint and signal browser](pathname:///download/ibom/hio-chester-x2-r3.0.html)
 
-![Schematic of CHESTER-X2 with SC16IS740 UART bridge and THVD1450 RS-485 transceiver](images/hio-chester-x2-r3.0-1.png)
+![Schematic of CHESTER-X2 with SC16IS740 UART bridge and THVD1450 RS-485 transceiver](images/hio-chester-x2-r3.0-1.webp)
 
 ## Module drawing
 
-![CHESTER-X2 R3.0 board layout drawing with component placement and edge pin labels](images/pc-chester-x2.png)
+![CHESTER-X2 R3.0 board layout drawing with component placement and edge pin labels](images/pc-chester-x2.webp)
 
 ## CHESTER SDK
 

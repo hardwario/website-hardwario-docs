@@ -79,7 +79,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X13 {#chester-x13-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X13: INT, RH, CANH, CANL, RL, GND, GND, +VIN na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x13.png)
+![Zapojení svorkovnice CHESTER-X13: INT, RH, CANH, CANL, RL, GND, GND, +VIN na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x13.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -113,7 +113,7 @@ Výstup přerušení (INT) čipu MCP2518FD je vyvedený na svorku **INT** modulu
 
 Řadič MCP2518FD signalizuje události (například přijatý rámec CAN) na svém výstupu přerušení, který je vyvedený na svorku **INT** modulu (pin 1). Toto přerušení **musí být propojené se svorkou INT základní desky CHESTER**, aby ho deska mohla zaznamenat. Na základní desce **CHESTER-M CGLS** přidejte propojovací vodič ze svorkovnice rozšiřujícího modulu na svorku INT základní desky. Zapojení níže je znázorněné pro modul ve **slotu B**; modul v jiném slotu se stejným způsobem připojí ke svorce INT daného slotu.
 
-![Nákres základní desky CHESTER s vodičem, který spojuje svorku INT slotu B s pinem přerušení modulu](../../../../../chester/extension-modules/images/int-pin.png)
+![Nákres základní desky CHESTER s vodičem, který spojuje svorku INT slotu B s pinem přerušení modulu](../../../../../chester/extension-modules/images/int-pin.webp)
 
 * Příklad: zapojení přerušení pro modul ve slotu B (CHESTER-M CGLS).
 
@@ -174,6 +174,6 @@ Kompletní schéma (hlavní list, rozhraní CAN a napájení) je k dispozici jak
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X13 R1.2 s rozmístěním součástek a popisky pinů na hranách](../../../../../chester/extension-modules/images/pc-chester-x13.png)
+![Výkres rozvržení desky CHESTER-X13 R1.2 s rozmístěním součástek a popisky pinů na hranách](../../../../../chester/extension-modules/images/pc-chester-x13.webp)
 
 </div>

@@ -57,18 +57,18 @@ Vysvětlení přípon:
 
 ### CHESTER-E1-P {#chester-e1-p}
 
-![Kótovaný výkres spodní části CHESTER-E1-P s otvory pro průchodky v bočních stěnách](../../../../../chester/hardware-description/images/chester-e1-p-hwe017-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E1-P s jedním malým otvorem pro senzor](../../../../../chester/hardware-description/images/chester-e1-p-hwe017-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E1-P s otvory pro průchodky v bočních stěnách](../../../../../chester/hardware-description/images/chester-e1-p-hwe017-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E1-P s jedním malým otvorem pro senzor](../../../../../chester/hardware-description/images/chester-e1-p-hwe017-top-cover.webp)
 
 ### CHESTER-E2-P {#chester-e2-p}
 
-![Kótovaný výkres spodní části CHESTER-E2-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e2-p-hwe018-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E2-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e2-p-hwe018-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E2-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e2-p-hwe018-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E2-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e2-p-hwe018-top-cover.webp)
 
 ### CHESTER-E3-P {#chester-e3-p}
 
-![Kótovaný výkres spodní části CHESTER-E3-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e3-p-hwe019-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E3-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e3-p-hwe019-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E3-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e3-p-hwe019-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E3-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e3-p-hwe019-top-cover.webp)
 
 ### CHESTER-E4-FP {#chester-e4-fp}
 
@@ -77,64 +77,64 @@ Vysvětlení přípon:
 
 Vysvětlení `1`-`F` nebo `X` najdete v [objednacích kódech CHESTER-Z1](../ordering-codes.md#chester-z).
 
-![Kótovaný výkres spodní části CHESTER-E4-FP s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e4-fp-hwe020-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E4-FP se čtyřmi otvory pro tlačítka podél levé strany](../../../../../chester/hardware-description/images/chester-e4-fp-hwe020-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E4-FP s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e4-fp-hwe020-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E4-FP se čtyřmi otvory pro tlačítka podél levé strany](../../../../../chester/hardware-description/images/chester-e4-fp-hwe020-top-cover.webp)
 
 ### CHESTER-E5-P {#chester-e5-p}
 
-![Kótovaný výkres spodní části CHESTER-E5-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e5-p-hwe021-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E5-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e5-p-hwe021-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E5-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e5-p-hwe021-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E5-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e5-p-hwe021-top-cover.webp)
 
 ### CHESTER-E6-P {#chester-e6-p}
 
-![Kótovaný výkres spodní části CHESTER-E6-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e6-p-hwe022-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E6-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e6-p-hwe022-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E6-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e6-p-hwe022-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E6-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e6-p-hwe022-top-cover.webp)
 
 ### CHESTER-E7-P {#chester-e7-p}
 
-![Kótovaný výkres spodní části CHESTER-E7-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e7-p-hwe023-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E7-P se čtyřmi otvory pro senzory a odvětrání na středové ose](../../../../../chester/hardware-description/images/chester-e7-p-hwe023-top-cover-1.png)
-![Kótovaný výkres varianty horního krytu CHESTER-E7-P se třemi otvory pro senzory a odvětrávacím otvorem](../../../../../chester/hardware-description/images/chester-e7-p-hwe023-top-cover-2.png)
+![Kótovaný výkres spodní části CHESTER-E7-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e7-p-hwe023-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E7-P se čtyřmi otvory pro senzory a odvětrání na středové ose](../../../../../chester/hardware-description/images/chester-e7-p-hwe023-top-cover-1.webp)
+![Kótovaný výkres varianty horního krytu CHESTER-E7-P se třemi otvory pro senzory a odvětrávacím otvorem](../../../../../chester/hardware-description/images/chester-e7-p-hwe023-top-cover-2.webp)
 
 ### CHESTER-E8-P {#chester-e8-p}
 
-![Kótovaný výkres spodní části CHESTER-E8-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e8-p-hwe028-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E8-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e8-p-hwe028-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E8-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e8-p-hwe028-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E8-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e8-p-hwe028-top-cover.webp)
 
 ### CHESTER-E9-P {#chester-e9-p}
 
-![Kótovaný výkres spodní části CHESTER-E9-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e9-p-hwe029-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E9-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e9-p-hwe029-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E9-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e9-p-hwe029-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E9-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e9-p-hwe029-top-cover.webp)
 
 ### CHESTER-E10-P {#chester-e10-p}
 
-![Kótovaný výkres spodní části CHESTER-E10-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e10-p-hwe030-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E10-P s jedním malým odvětrávacím otvorem](../../../../../chester/hardware-description/images/chester-e10-p-hwe030-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E10-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e10-p-hwe030-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E10-P s jedním malým odvětrávacím otvorem](../../../../../chester/hardware-description/images/chester-e10-p-hwe030-top-cover.webp)
 
 ### CHESTER-E11-P {#chester-e11-p}
 
-![Kótovaný výkres spodní části CHESTER-E11-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e11-p-hwe031-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E11-P s obdélníkovým výřezem pro displej](../../../../../chester/hardware-description/images/chester-e11-p-hwe031-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E11-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e11-p-hwe031-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E11-P s obdélníkovým výřezem pro displej](../../../../../chester/hardware-description/images/chester-e11-p-hwe031-top-cover.webp)
 
 ### CHESTER-E12-P {#chester-e12-p}
 
-![Kótovaný výkres spodní části CHESTER-E12-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e12-p-hwe032-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E12-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e12-p-hwe032-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E12-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e12-p-hwe032-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E12-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e12-p-hwe032-top-cover.webp)
 
 ### CHESTER-E13-P {#chester-e13-p}
 
-![Kótovaný výkres spodní části CHESTER-E13-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e13-p-hwe033-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E13-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e13-p-hwe033-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E13-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e13-p-hwe033-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E13-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e13-p-hwe033-top-cover.webp)
 
 ### CHESTER-E14-P {#chester-e14-p}
 
-![Kótovaný výkres spodní části CHESTER-E14-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e14-p-hwe034-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E14-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e14-p-hwe034-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E14-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e14-p-hwe034-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E14-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e14-p-hwe034-top-cover.webp)
 
 ### CHESTER-E15-P {#chester-e15-p}
 
-![Kótovaný výkres spodní části CHESTER-E15-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e15-p-hwe035-bottom-base.png)
-![Kótovaný výkres horního krytu CHESTER-E15-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e15-p-hwe035-top-cover.png)
+![Kótovaný výkres spodní části CHESTER-E15-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e15-p-hwe035-bottom-base.webp)
+![Kótovaný výkres horního krytu CHESTER-E15-P s pozicemi obráběných otvorů](../../../../../chester/hardware-description/images/chester-e15-p-hwe035-top-cover.webp)
 
 ### CHESTER-E16-P {#chester-e16-p}
 

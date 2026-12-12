@@ -81,7 +81,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X12 {#chester-x12-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X12: GND, VDD, RS232 RX, RS232 TX, GND, +V, GND, +VIN na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x12.png)
+![Zapojení svorkovnice CHESTER-X12: GND, VDD, RS232 RX, RS232 TX, GND, +V, GND, +VIN na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x12.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -176,6 +176,6 @@ Kompletní schéma (hlavní list, rozhraní a napájení) je k dispozici jako PD
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X12 s rozmístěním součástek a popisky pinů na hranách](../../../../../chester/extension-modules/images/pc-chester-x12.png)
+![Výkres rozvržení desky CHESTER-X12 s rozmístěním součástek a popisky pinů na hranách](../../../../../chester/extension-modules/images/pc-chester-x12.webp)
 
 </div>

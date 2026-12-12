@@ -80,7 +80,7 @@ Díky nízkému nabíjecímu proudu (100 mA) se rozsah teplot pro nabíjení roz
 
 ## Výkres modulu {#module-drawing}
 
-![Výkres desky CHESTER-Z1 s umístěním držáku baterie BT1, tlačítka bypass S6, vstupů VIN JP1/JP2 a konektoru SYSTEM](../../../../../chester/extension-modules/images/chester-z1.png)
+![Výkres desky CHESTER-Z1 s umístěním držáku baterie BT1, tlačítka bypass S6, vstupů VIN JP1/JP2 a konektoru SYSTEM](../../../../../chester/extension-modules/images/chester-z1.webp)
 
 ## Vstupy / výstupy a funkce {#input--output-and-functions}
 
@@ -97,10 +97,10 @@ _\* Tlačítkem BYPASS spustíte zařízení z baterie, i když není připojen�
 
 ## Zapojení konektoru SYSTEM {#system-connector-pinout-description}
 
-![Piny 1–7 konektoru SYSTEM přiřazené k NC, +V, GND, VDD, SCL, SDA, INT](../../../../../chester/extension-modules/images/system.png)
+![Piny 1–7 konektoru SYSTEM přiřazené k NC, +V, GND, VDD, SCL, SDA, INT](../../../../../chester/extension-modules/images/system.webp)
 
 ## Blokové schéma {#block-diagram}
-![Blokové schéma: chráněný stejnosměrný vstup, stabilizátory, nabíječka a ochrana baterie Li-Ion, MCU Cortex-M0+, HMI, systémový konektor](../../../../../chester/extension-modules/images/chester-z-block-diagram.png)
+![Blokové schéma: chráněný stejnosměrný vstup, stabilizátory, nabíječka a ochrana baterie Li-Ion, MCU Cortex-M0+, HMI, systémový konektor](../../../../../chester/extension-modules/images/chester-z-block-diagram.webp)
 
 ## Schéma zapojení {#schematic-diagram}
 
@@ -112,8 +112,8 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 - [TODO Interactive PCB connector, part, testpoint and signal browser]
 -->
 
-![Schéma CHESTER-Z1 R2.1, list 1: stejnosměrný vstup 6-26 V, eFuse, snižující měniče a konektor SYSTEM](../../../../../chester/extension-modules/images/hio-chester-z1-r2.1-1.png)
+![Schéma CHESTER-Z1 R2.1, list 1: stejnosměrný vstup 6-26 V, eFuse, snižující měniče a konektor SYSTEM](../../../../../chester/extension-modules/images/hio-chester-z1-r2.1-1.webp)
 ![Schéma CHESTER-Z1 R2.1, list 2: nabíječka Li-Ion MCP73833, ochrana baterie AP9101C a tlačítko bypass](../../../../../chester/extension-modules/images/hio-chester-z1-r2.1-2.png)
-![Schéma CHESTER-Z1 R2.1, list 3: MCU STM32L010, ladicí konektor, výstup přerušení a měření napětí](../../../../../chester/extension-modules/images/hio-chester-z1-r2.1-3.png)
+![Schéma CHESTER-Z1 R2.1, list 3: MCU STM32L010, ladicí konektor, výstup přerušení a měření napětí](../../../../../chester/extension-modules/images/hio-chester-z1-r2.1-3.webp)
 ![Schéma CHESTER-Z1 R2.1, list 4: zapojení konektoru KIT pro HARDWARIO TOWER s tranzistorem signálu INT](../../../../../chester/extension-modules/images/hio-chester-z1-r2.1-4.png)
-![Schéma CHESTER-Z1 R2.1, list 5: dva budiče RGB LED LP55231, pět tlačítek a bzučák](../../../../../chester/extension-modules/images/hio-chester-z1-r2.1-5.png)
+![Schéma CHESTER-Z1 R2.1, list 5: dva budiče RGB LED LP55231, pět tlačítek a bzučák](../../../../../chester/extension-modules/images/hio-chester-z1-r2.1-5.webp)

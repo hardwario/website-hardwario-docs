@@ -105,7 +105,7 @@ After opening the application, look at the list where you should see your **EMBE
 ### 3.1 Set password
 **Open a New Terminal window** (or connect via SSH to your EMBER at `172.31.255.254`):
 
-![Winbox 4 Open new Terminal](images/winbox-open-terminal.png)    
+![Winbox 4 Open new Terminal](images/winbox-open-terminal.webp)    
 
 **Set a secure admin password**
 Then paste the following script, or you can do it manually.
@@ -115,7 +115,7 @@ Then paste the following script, or you can do it manually.
 
 In the left panel, open **System**→ **Password**.
 
-![Winbox 4 Change password](images/winbox-change-pass-1.png)
+![Winbox 4 Change password](images/winbox-change-pass-1.webp)
 
 Fill the box: 
  - Old Password: **ember** (default password) 
@@ -143,11 +143,11 @@ Now you need to update RouterOS. Go to [Checks for RouterOS updates and installs
 #### Manual setup:
 Sets the system identity to "ember".
 - **System → Identity** change your identity to **ember** and click **OK**.
-![EMBER change identity](images/ember-change-identity.png)
+![EMBER change identity](images/ember-change-identity.webp)
 
 Creates a bridge interface (bridge0) and adds ether2 and ether3 to it.
 - **Bridge → New**  change name to **bridge0** and click **OK**.
-![EMBER create bridge0](images/ember-bridge-add.png)
+![EMBER create bridge0](images/ember-bridge-add.webp)
 
 Assigns IP address 172.31.255.1/24 to the bridge for LAN access and add ports to the bridge.
 - **IP → Addresses →  New** and fill **Address**, **Network** and select **Interface**:
@@ -156,22 +156,22 @@ Assigns IP address 172.31.255.1/24 to the bridge for LAN access and add ports to
   - Interface: **bridge0**
 - Confirm it by clicking **OK**
 
-![EMBER bridge0 IP address](images/ember-bridge-add-ip.png)
+![EMBER bridge0 IP address](images/ember-bridge-add-ip.webp)
 
 - In Bridge window go to **Ports → New**, select interface **ether2**. Make sure, that the **bridge0** is selected and click **OK**
-![EMBER ether2 add to bridge0](images/ember-bridge-ether2.png)
+![EMBER ether2 add to bridge0](images/ember-bridge-ether2.webp)
 
 - In Bridge window go to **Ports → New**, select interface **ether3**. Make sure, that the **bridge0** is selected and click **OK**
-![EMBER ether3 add to bridge0](images/ember-bridge-ether3.png)
+![EMBER ether3 add to bridge0](images/ember-bridge-ether3.webp)
 
 
 Enables DHCP client on ether1 (WAN) for internet connectivity.
 - In the left panel **IP → DHCP Client → New**, select **ether1** as interface and click **OK**.
-![EMBER ether1 dhcp client](images/ember-ether1-dhcp-client.png) 
+![EMBER ether1 dhcp client](images/ember-ether1-dhcp-client.webp) 
 
 Turns off the login note.
 - In the left panel **System → Note**, uncheck **Show At Login** and click **OK**.
-![EMBER login note](images/ember-note.png)
+![EMBER login note](images/ember-note.webp)
 
 #### Checks for RouterOS updates and installs if available
 - In the left panel **System → Packages → Check for Updates**. A new window will open, check if the versions match. If not, click **Download&Install** and wait a few minutes.
@@ -181,7 +181,7 @@ Turns off the login note.
 
 ### 3.3 Install IoT package
 After reconnecting, go to the left panel **System → Packages → Check for Updates**. At the list, find **iot**, click on it. In the right panel, click **Enable** and then **Apply Changes**. A new window will open, click **OK** and wait a few seconds.
-![EMBER IoT package install](images/ember-install-iot-package.png)
+![EMBER IoT package install](images/ember-install-iot-package.webp)
 
 ---
 
@@ -205,10 +205,10 @@ antenna you attached, is set together with your backend. See
 
 ### 3.5 Upgrade RouterBOARD
 In the left panel, go to **System → RouterBOARD** and click **Upgrade**. A new window will open, click **OK**.
-![EMBER upgrade RouterBOARD](images/ember-upgrade-routerboard.png)
+![EMBER upgrade RouterBOARD](images/ember-upgrade-routerboard.webp)
 
 After upgrade you need to reboot the EMBER. In the left panel, go to **System → Reboot**. A new window will open, click **OK**.
-![EMBER reboot](images/ember-reboot.png)
+![EMBER reboot](images/ember-reboot.webp)
 
 
 ---

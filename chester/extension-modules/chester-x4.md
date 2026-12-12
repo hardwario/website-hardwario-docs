@@ -28,7 +28,7 @@ Each of the four outputs has a resettable PTC fuse protection (femtoSMDC005F). E
 
 ## CHESTER pin configuration diagram
 
-![Terminal block pins 1–8 mapped to GND, CH1, CH2, CH3, CH4, GND, GND, VIN](images/tb-chester-x4.png)
+![Terminal block pins 1–8 mapped to GND, CH1, CH2, CH3, CH4, GND, GND, VIN](images/tb-chester-x4.webp)
 
 ## Pin configuration and functions
 
@@ -50,8 +50,8 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x4-r3.1.pdf)
 - [Interactive PCB connector, part, testpoint and signal browser](pathname:///download/ibom/hio-chester-x4-r3.1.html)
 
-![CHESTER-X4 R3.1 schematic: TPS62175 step-down converter, TLA2021 ADC, and four fused P-MOS output switches](images/hio-chester-x4-r3.1-1.png)
+![CHESTER-X4 R3.1 schematic: TPS62175 step-down converter, TLA2021 ADC, and four fused P-MOS output switches](images/hio-chester-x4-r3.1-1.webp)
 
 ## Module drawing
 
-![CHESTER-X4 placement drawing with slot signals on top and VIN, GND, and CH1–CH4 terminals on bottom](images/pc-chester-x4.png)
+![CHESTER-X4 placement drawing with slot signals on top and VIN, GND, and CH1–CH4 terminals on bottom](images/pc-chester-x4.webp)

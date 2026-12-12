@@ -74,7 +74,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X9 connector pinout
 
-![CHESTER-X9 terminal block pinout: GND, CH1, GND, CH2, GND, CH3, GND, CH4 on pins 1-8](images/tb-chester-x9.png)
+![CHESTER-X9 terminal block pinout: GND, CH1, GND, CH2, GND, CH3, GND, CH4 on pins 1-8](images/tb-chester-x9.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -159,6 +159,6 @@ The complete schematic, showing the four NCV8412ASTT1G low-side switches and the
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X9 R1.0 board layout drawing with slot signals on top and GND/CH1–CH4 terminals on the terminal block](images/pc-chester-x9.png)
+![CHESTER-X9 R1.0 board layout drawing with slot signals on top and GND/CH1–CH4 terminals on the terminal block](images/pc-chester-x9.webp)
 
 </div>

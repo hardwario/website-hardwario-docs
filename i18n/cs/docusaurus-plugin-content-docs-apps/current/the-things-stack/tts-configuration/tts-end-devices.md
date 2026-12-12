@@ -17,7 +17,7 @@ Tento návod vás provede vytvořením profilů zařízení a přidáním koncov
 1. Na záložce **Home** klikněte na **Create application**.  
    - Pokud jste na jiné záložce, klikněte vpravo nahoře na modré tlačítko **+ Add** a zvolte **Add application**.
 
-![Dashboard Home v The Things Stack s tlačítkem Create application v řádku rychlých akcí](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-0.png)
+![Dashboard Home v The Things Stack s tlačítkem Create application v řádku rychlých akcí](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-0.webp)
 
 2. Přejdete na stránku vytvoření aplikace. Vyplňte tato pole:
    - **Application ID (app id)**
@@ -27,7 +27,7 @@ Tento návod vás provede vytvořením profilů zařízení a přidáním koncov
 
 3. Klikněte na modré tlačítko **Create application**.
 
-![Formulář Create application s Application ID, jménem, popisem, labely a tlačítkem Create application](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-1.png)
+![Formulář Create application s Application ID, jménem, popisem, labely a tlačítkem Create application](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-1.webp)
 
 ---
 
@@ -44,7 +44,7 @@ V The Things Stack lze koncová zařízení zaregistrovat dvěma způsoby:
 1. V aplikaci klikněte na modré tlačítko **+ Register end device**.  
    - Případně klikněte na **+ Add** a zvolte **Register end device in an application**.
 
-![Přehledová stránka prázdné aplikace s tlačítkem Register end device](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-2.png)
+![Přehledová stránka prázdné aplikace s tlačítkem Register end device](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-2.webp)
 
 2. Zvolte **Select the end device in the LoRaWAN Device Repository**.
 
@@ -69,7 +69,7 @@ Tento způsob doporučujeme vždy, když je zařízení v LoRaWAN Device Reposit
 
 6. Klikněte na modré tlačítko **Register end device**.
 
-![Formulář Provisioning information s poli JoinEUI, DevEUI, AppKey a End device ID a tlačítkem Register end device](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-4.png)
+![Formulář Provisioning information s poli JoinEUI, DevEUI, AppKey a End device ID a tlačítkem Register end device](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-4.webp)
 
 ---
 
@@ -96,7 +96,7 @@ Tento způsob použijte, když zařízení v LoRaWAN Device Repository **není d
      - Zvolte odpovídající verzi regionálních parametrů  
        (například **RP002 Regional Parameters 1.0.4**).
 
-![Ruční registrace koncového zařízení s volbou frekvenčního plánu, verze LoRaWAN a verze regionálních parametrů](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-5.png)
+![Ruční registrace koncového zařízení s volbou frekvenčního plánu, verze LoRaWAN a verze regionálních parametrů](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-5.webp)
 
 ---
 
@@ -124,7 +124,7 @@ Tento způsob použijte, když zařízení v LoRaWAN Device Repository **není d
 
 8. Klikněte na modré tlačítko **Register end device**.
 
-![Vyplněný formulář zprovoznění s DevEUI, AppKey a End device ID, připravený k registraci koncového zařízení](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-6.png)
+![Vyplněný formulář zprovoznění s DevEUI, AppKey a End device ID, připravený k registraci koncového zařízení](../../../../../../apps/the-things-stack/tts-configuration/images/tts-end-device-6.webp)
 
 ---
 

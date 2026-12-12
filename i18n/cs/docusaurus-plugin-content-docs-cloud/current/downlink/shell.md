@@ -26,4 +26,4 @@ Funguje zde jakýkoli příkaz shellu zařízení. Několik užitečných:
 | `lrw config show` | Vypíše konfiguraci sítě LoRaWAN |
 | `config reset` | Obnoví výchozí konfiguraci |
 
-![Konzole shellu s naplánovanými příkazy a jejich odpověďmi](../../../../../cloud/downlink/images/shell-console.png)
+![Konzole shellu s naplánovanými příkazy a jejich odpověďmi](../../../../../cloud/downlink/images/shell-console.webp)

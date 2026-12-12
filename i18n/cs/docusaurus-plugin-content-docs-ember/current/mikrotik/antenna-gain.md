@@ -100,7 +100,7 @@ společnosti MikroTik: [LoRa General Properties](https://help.mikrotik.com/docs/
 4. Nastavte **Antenna Gain** na zisk antény v dBi.
 5. Klikněte na **Apply**.
 
-![Pole Antenna Gain v dialogu LoRa Device ve WebFig / WinBox](../../../../../ember/mikrotik/images/antenna-gain-winbox.png)
+![Pole Antenna Gain v dialogu LoRa Device ve WebFig / WinBox](../../../../../ember/mikrotik/images/antenna-gain-winbox.webp)
 
 ### CLI (terminál / SSH) {#cli-terminal--ssh}
 

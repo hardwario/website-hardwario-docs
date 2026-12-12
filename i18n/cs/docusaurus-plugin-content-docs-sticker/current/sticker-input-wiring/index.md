@@ -44,7 +44,7 @@ Firmware polohu přepínače DIP nepozná. Pokud je vstup nastavený jako `analo
 Zapojení pro 1-Wire (Dallas, ...):
 - Přepínače DIP zapínají datové linky (DQ1/DQ2).
 
-![STICKER 1-Wire](../../../../../sticker/sticker-input-wiring/images/sticker-1w.png)
+![STICKER 1-Wire](../../../../../sticker/sticker-input-wiring/images/sticker-1w.webp)
 
 ---
 
@@ -52,7 +52,7 @@ Zapojení pro 1-Wire (Dallas, ...):
 Zapojení pro bezpotenciálový kontakt:  
 - Pull-up rezistor 560 kΩ k VDD na vstupu; konektor je ke vstupu připojený přes sériový rezistor 33 kΩ (přepínače S1 2+4 pro A, 5+7 pro B).  
 
-![STICKER bezpotenciálový kontakt](../../../../../sticker/sticker-input-wiring/images/sticker-dry-contact.png)
+![STICKER bezpotenciálový kontakt](../../../../../sticker/sticker-input-wiring/images/sticker-dry-contact.webp)
 
 ---
 
@@ -60,10 +60,10 @@ Zapojení pro bezpotenciálový kontakt:
 Analogový vstup 0–24 V:  
 - Dělič 1 kΩ / 33 kΩ.
 
-![STICKER analogový vstup](../../../../../sticker/sticker-input-wiring/images/sticker-analog-input.png)
+![STICKER analogový vstup](../../../../../sticker/sticker-input-wiring/images/sticker-analog-input.webp)
 
 ## Senzor S0 {#so-sensor}
 
 Impulzní výstup S0 měřiče energií nebo médií, počítaný v režimu `cap-gpio-input-x pulse`. Konfiguraci a způsob počítání popisuje stránka [Rozhraní S0](./s0-interface.md).
 
-![STICKER se senzorem S0](../../../../../sticker/sticker-input-wiring/images/sticker-so-sensor.png)
+![STICKER se senzorem S0](../../../../../sticker/sticker-input-wiring/images/sticker-so-sensor.webp)

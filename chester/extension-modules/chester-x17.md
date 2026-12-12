@@ -1,7 +1,7 @@
 ---
 slug: chester-x17
 title: CHESTER-X17 (5 V and 12 V outputs)
-description: "Power extension module for CHESTER with a 6–28 VDC input, switchable 5 V and 12 V outputs for external sensors, and input voltage measurement."
+description: "Power extension module for CHESTER: switchable 5 V and 12 V outputs for external sensors from the CHESTER battery, optional 6–28 VDC input."
 keywords: [CHESTER-X17, power module, 5 V output, 12 V output, sensor power supply, boost converter, step-down, TPS62933, TLV61047, TPS22917, ADS1013, input voltage measurement, CHESTER]
 ---
 import Image from '@theme/IdealImage';
@@ -12,7 +12,7 @@ import Image from '@theme/IdealImage';
 
 # CHESTER-X17
 
-The **CHESTER-X17** is a **power** extension module for the CHESTER platform. It supplies external sensors with a switchable **5 V** and **12 V** output, and powers CHESTER from an external **6–28 VDC** line.
+The **CHESTER-X17** is a **power** extension module for the CHESTER platform. It supplies external sensors with a switchable **5 V** and **12 V** output. Both outputs run from the CHESTER battery alone; an optional external **6–28 VDC** line can power CHESTER and both outputs instead.
 
 <div class="container">
 <div class="row">

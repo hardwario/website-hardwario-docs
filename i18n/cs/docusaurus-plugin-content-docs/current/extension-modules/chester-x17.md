@@ -1,7 +1,7 @@
 ---
 slug: chester-x17
 title: CHESTER-X17 (výstupy 5 V a 12 V)
-description: "Napájecí rozšiřující modul pro CHESTER se vstupem 6–28 V DC, spínanými výstupy 5 V a 12 V pro externí senzory a měřením vstupního napětí."
+description: "Napájecí rozšiřující modul pro CHESTER: spínané výstupy 5 V a 12 V pro externí senzory z baterie zařízení CHESTER, volitelný vstup 6–28 V DC."
 keywords: [CHESTER-X17, napájecí modul, výstup 5 V, výstup 12 V, napájení senzorů, zvyšující měnič, step-down, TPS62933, TLV61047, TPS22917, ADS1013, měření vstupního napětí, CHESTER]
 ---
 import Image from '@theme/IdealImage';
@@ -12,7 +12,7 @@ import Image from '@theme/IdealImage';
 
 # CHESTER-X17 {#chester-x17}
 
-**CHESTER-X17** je **napájecí** rozšiřující modul pro platformu CHESTER. Externím senzorům dává spínaný výstup **5 V** a **12 V** a zařízení CHESTER napájí z externí linky **6–28 V DC**.
+**CHESTER-X17** je **napájecí** rozšiřující modul pro platformu CHESTER. Externím senzorům dává spínaný výstup **5 V** a **12 V**. Oba výstupy běží i jen z baterie zařízení CHESTER; volitelná externí linka **6–28 V DC** může místo ní napájet zařízení CHESTER i oba výstupy.
 
 <div class="container">
 <div class="row">

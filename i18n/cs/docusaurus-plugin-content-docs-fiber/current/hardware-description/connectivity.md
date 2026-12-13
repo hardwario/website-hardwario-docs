@@ -1,6 +1,6 @@
 ---
 title: Konektivita
-description: "Komunikační rozhraní zařízení FIBER: Ethernet, Wi-Fi, Bluetooth Low Energy, volitelně LTE Cat 4 a rádio ISM 868/915 MHz pro bezdrátové senzory STICKER."
+description: "Komunikační rozhraní zařízení FIBER: gigabitový Ethernet s PoE, Wi-Fi, Bluetooth Low Energy, volitelně modem LTE nebo karta LoRaWAN a rádio 868/915 MHz."
 ---
 
 # Konektivita {#connectivity}
@@ -8,18 +8,24 @@ description: "Komunikační rozhraní zařízení FIBER: Ethernet, Wi-Fi, Blueto
 Zařízení **FIBER** nabízí několik komunikačních rozhraní pro nejrůznější instalace:
 
 * **Ethernet (LAN)**
-  Spolehlivé kabelové připojení do sítě pro průmyslová prostředí.
+  Gigabitový Ethernet, který zařízení FIBER zároveň napájí přes PoE. FIBER dostane adresu přes DHCP.
 
 * **Wi-Fi**
-  Pro bezdrátová nasazení bez kabeláže.
+  Na modulu Compute Module 4, nastavuje se v aplikaci FIBER Setup.
 
 * **Bluetooth Low Energy (BLE)**
-  Vhodné pro uvedení do provozu, diagnostiku nebo připojení periferií.
+  Na modulu Compute Module 4. Aplikace HARDWARIO Manager ho bude používat k připojení zařízení FIBER
+  k Wi-Fi z vašeho telefonu.
 
-* **LTE (volitelně)**
-  Modul LTE Cat 4 pro vzdálená nebo mobilní nasazení.
+* **Slot mini-PCIe (volitelně)**
+  Modem LTE Cat 4, nebo karta koncentrátoru LoRaWAN RAK5146, která ze zařízení FIBER udělá bránu
+  LoRaWAN. Slot má vyvedené jen USB.
 
 * **Rádio ISM 868/915 MHz**
-  Komunikace se vzdálenými bezdrátovými senzory STICKER.
+  Brána pro uzly HARDWARIO TOWER; podpora senzorů STICKER v režimu LoRa P2P se připravuje.
 
-Díky těmto rozhraním lze zařízení **FIBER** integrovat do stávajících průmyslových sítí i do moderních distribuovaných architektur IoT.
+* **USB-B**
+  Pro zápis systému aplikací FIBER Setup, s propojkou na `BOOT`.
+
+Díky těmto rozhraním lze zařízení **FIBER** integrovat do stávajících průmyslových sítí i do
+moderních distribuovaných architektur IoT.

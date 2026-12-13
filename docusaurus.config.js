@@ -189,8 +189,6 @@ const config = {
           // Both spellings: the site emits trailing-slash URLs, so the crawlable path is /search/.
           ignorePatterns: [
             '/search', '/search/', '/search/**', '/cs/search', '/cs/search/', '/cs/search/**',
-            // The FIBER display guide is a stub until its MQTT API is documented (noindex in static/_headers too).
-            '/fiber/fiber-hardware-guides/using-the-display/', '/cs/fiber/fiber-hardware-guides/using-the-display/',
           ],
           filename: 'sitemap.xml',
         },

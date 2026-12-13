@@ -1,36 +1,58 @@
 ---
 slug: /
 title: FIBER
-description: "FIBER je robustní průmyslové zařízení IoT postavené na platformě embedded Linux a určené pro aplikace průmyslového IoT."
 sidebar_label: Úvod
+description: "FIBER je průmyslová brána IoT na modulu Raspberry Pi Compute Module 4 s osmi porty 1-Wire, rádiem sub-GHz, displejem a otevřenou platformou FIBER."
 ---
-import Image from '@theme/IdealImage';
 import ProductSpin from '@site/src/components/ProductSpin';
 
 # FIBER {#fiber}
 
-:::info Máte zařízení FIBER Lite?
+**FIBER** je průmyslová brána IoT postavená na modulu **Raspberry Pi Compute Module 4**. Má **osm
+portů 1-Wire** pro kabelové teplotní sondy, **rádio 868/915 MHz** pro bezdrátové uzly, displej se
+třemi tlačítky a bzučákem a **Power over Ethernet** se záložní baterií.
 
-**FIBER Lite** je varianta zařízení FIBER pro testování na stole, postavená na Raspberry Pi 5. Tato stránka
-popisuje průmyslové zařízení FIBER s modulem CM4, stránky [**Instalace**](installation) (nebo
-[**Rychlý průvodce**](first-steps)) níže ale popisují **stejný postup pro obě varianty** včetně celého stacku
-ChirpStack, Node-RED, InfluxDB, Grafana a Dashboard; na několika místech, kde se postup liší, mají záložky.
-Skutečné rozdíly jsou jen v hardwaru (FIBER Lite nemá displej ani senzory 1-Wire), viz
-[**FIBER Lite**](fiber-lite/introduction) v postranním panelu.
-
-:::
-
-**FIBER** je robustní průmyslové zařízení IoT postavené na platformě **embedded Linux** a určené pro **aplikace průmyslového IoT**. Integruje **bezdrátové rádio 868/915 MHz** i **8kanálový hub 1-Wire pro senzory a akční členy**.
-
-Díky modulární a otevřené architektuře podporuje zařízení **FIBER** standardní distribuce **Raspberry Pi OS** i **vlastní linuxové image sestavené pomocí Yocto**, takže ho lze použít jako předem nakonfigurované měřicí zařízení i jako vývojovou platformu. Zařízení je určené pro nasazení v průmyslovém a komerčním prostředí. Nabízí bezdrátové i drátové komunikační kanály pro spolehlivý sběr dat ze senzorů, lokální vizualizaci na integrovaném displeji a odolné síťové připojení přes **Ethernet**, **Wi-Fi** nebo volitelně **LTE**.
+Běží na něm **Raspberry Pi OS** s otevřenou **platformou FIBER**. Nastavíte ho ze svého počítače
+v aplikaci **FIBER Setup**, zaškrtnete součásti, které chcete (broker MQTT, Node-RED, ChirpStack),
+a svou aplikaci stavíte na systému, který už je propojený: každá sonda, tlačítko i rádiový uzel jsou
+na MQTT a plný přístup root k běžnému Linuxu vám zůstává.
 
 <ProductSpin product="fiber" variants={[{id: "basic", label: "FIBER"}]} width={446} ratio={1157 / 960} caption="Na ukázce: FIBER" />
 
 ## Rychlé odkazy {#quick-links}
 
-* [**Instalace**](installation): Instalace a konfigurace linuxového systému na zařízení FIBER.
-* [**Popis hardwaru**](category/hardware-description): Výpočetní platforma, rozhraní pro senzory, konektivita a úplné technické specifikace.
-* [**Seznam změn**](changelog): Nejnovější změny firmwaru a platformy.
+* [**Rychlý průvodce**](/fiber/first-steps/): od vybalení k prvnímu měření asi za 15 minut.
+* [**Instalace**](/fiber/installation/): FIBER Setup krok za krokem, jeho nastavení a co dělat po prvním startu.
+* [**Součásti**](/fiber/components/): co přináší platforma FIBER a jak každou její část zapnout nebo vypnout.
+* [**MQTT API**](/fiber/mqtt/): topicy a požadavky, které používají vaše vlastní programy.
+* [**Popis hardwaru**](/fiber/category/hardware-description/): deska, její rozhraní a technické specifikace.
+* [**Seznam změn**](/fiber/changelog/): vydání aplikace FIBER Setup a platformy FIBER.
+
+## Jak spolu části souvisejí {#how-it-fits-together}
+
+```mermaid
+flowchart LR
+  P[1-Wire probes] --> A
+  T[TOWER nodes] -->|868 MHz| A
+  G[LoRaWAN gateways] -->|UDP 1700| C
+  subgraph FIBER
+    A[FIBER agent] <--> M[Mosquitto]
+    C[ChirpStack] --> M
+    N[Node-RED and its dashboard] <--> M
+  end
+  M <-->|MQTT| Y[Your systems]
+```
+
+- **Agent FIBER** spravuje desku: čte sondy, ovládá displej, tlačítka, bzučák a stavové LED,
+  obsluhuje rádio a všechno to zveřejňuje na MQTT pod `fiber/`.
+- **Mosquitto** je broker, přes který spolu všechno komunikuje, na zařízení FIBER a, pokud to
+  povolíte, i z vaší sítě.
+- **Node-RED** přichází s dashboardem a s flow, který už teploměry zobrazuje.
+- **ChirpStack** je síťový server LoRaWAN pro brány ve vaší síti a s kartou koncentrátoru
+  v zařízení FIBER i samotná brána.
+
+Každá z těchto částí je součást, kterou vyberete v aplikaci FIBER Setup a později ji můžete zapnout
+nebo vypnout. Viz [Součásti](/fiber/components/).
 
 ## Typické využití {#typical-use-cases}
 
@@ -45,12 +67,22 @@ Díky modulární a otevřené architektuře podporuje zařízení **FIBER** sta
 
 | Vlastnost | Popis |
 |---|---|
-| **Platforma embedded Linux** | Kompatibilní s Raspberry Pi OS nebo vlastními image založenými na Yocto. |
-| **Hybridní integrace senzorů** | Bezdrátové senzory v pásmech ISM 868/915 MHz a navíc 8 plně nezávislých portů 1-Wire pro drátové senzory. |
-| **Průmyslové provedení** | Rozsah provozních teplot –20 °C až +60 °C; základem je modul Compute Module 4 kvůli dlouhodobé spolehlivosti. |
-| **Flexibilní konektivita** | Ethernet, Wi-Fi, BLE nebo volitelný modul LTE Cat 4. |
-| **Lokální vizualizace a diagnostika** | LCD s podsvícením, stavové LED pro každý kanál a integrovaný akustický bzučák. |
-| **Power-over-Ethernet** | Napájení přes PoE se záložní baterií Li-Ion na desce. |
-| **Plný root přístup k Linuxu** | Podpora Dockeru pro vývoj vlastního firmwaru a aplikací. |
-| **Zabezpečený MQTT** | Protokol MQTT se šifrováním TLS pro bezpečný přenos dat. |
-| **Otevřené cílové systémy pro data** | Data posíláte do vlastních systémů. Na otevřené linuxové platformě poběží v podstatě jakýkoli protokol, který váš projekt potřebuje. |
+| **Nastavení z počítače** | FIBER Setup pro Windows, macOS a Linux zapíše systém přes USB, až do osmi zařízení FIBER najednou. První start nepotřebuje internet. |
+| **Otevřený software** | Raspberry Pi OS Lite (64bitový) s platformou FIBER pod licencí MIT. Plný přístup root, žádné kontejnery, které by překážely. |
+| **Kabelové sondy** | Osm nezávislých portů 1-Wire pro sondy DS18B20, každý s vlastním spínatelným napájením a stavovou LED. |
+| **Bezdrátové uzly** | Rádio 868/915 MHz: už dnes brána pro uzly HARDWARIO TOWER, podpora senzorů STICKER se připravuje. |
+| **LoRaWAN** | ChirpStack přímo na zařízení FIBER, pro brány ve vaší síti nebo kartu koncentrátoru RAK5146 ve slotu mini-PCIe. |
+| **Místní ovládání** | Podsvícený displej s pěti stránkami a nabídkou, tři tlačítka, bzučák a stavová LED u každého portu. |
+| **Všechno na MQTT** | Sondy, tlačítka, displej, bzučák, LED i rádiové uzly přes jedno zdokumentované API. Lze doplnit TLS. |
+| **Flexibilní konektivita** | Gigabitový Ethernet, Wi-Fi, Bluetooth Low Energy a volitelně modem LTE. |
+| **Power over Ethernet** | IEEE 802.3af, se záložní baterií Li-ion. |
+| **Průmyslové provedení** | Provozní teplota –20 °C až +60 °C, postaveno na modulu Compute Module 4. |
+
+## Otevřený zdrojový kód {#open-source}
+
+Obě části softwaru najdete na GitHubu pod licencí MIT:
+
+- [**hardwario/fiber-setup**](https://github.com/hardwario/fiber-setup): FIBER Setup, aplikace pro počítač a její příkazový řádek.
+- [**hardwario/fiber-platform**](https://github.com/hardwario/fiber-platform): všechno, co běží na zařízení FIBER, od součástí po agenta a firmware obou mikrokontrolérů desky.
+
+V obou repozitářích jsou vítána hlášení problémů (issues) i pull requesty.

@@ -79,6 +79,15 @@ function linkTargets(text, fileDir) {
 const sameWwwPage = (url, locale) =>
   url.replace(new RegExp(`^(https://www\\.hardwario\\.com)/${locale}(?=[/?#]|$)`), '$1');
 
+/**
+ * A screenshot of an app in the page's language sits next to the English one, in
+ * images/<locale>/ (fiber/images/cs/fiber-setup-write.webp for
+ * fiber/images/fiber-setup-write.webp). It shows the same thing, so the locale
+ * folder is dropped before comparing.
+ */
+const sameImage = (url, locale) =>
+  url.replace(new RegExp(`([\\\\/])images[\\\\/]${locale}(?=[\\\\/])`), '$1images');
+
 const frontMatterSlug = (text) => (text.match(/^slug:\s*(.+)$/m) || [])[1];
 
 const frontMatter = (raw) => {
@@ -367,7 +376,7 @@ function main() {
 
       const [la, lb] = [
         linkTargets(en, path.dirname(abs)),
-        linkTargets(cs, path.dirname(target)).map((url) => sameWwwPage(url, locale)),
+        linkTargets(cs, path.dirname(target)).map((url) => sameImage(sameWwwPage(url, locale), locale)),
       ];
       const lost = la.filter((l) => !lb.includes(l));
       if (lost.length) found.push(`link targets changed: ${lost.slice(0, 3).join(', ')}`);

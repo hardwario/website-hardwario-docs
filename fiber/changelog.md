@@ -52,6 +52,12 @@ updates its platform with `sudo fiber platform update`.
 
 <TabItem value="platform" label="FIBER platform">
 
+### 1.2.0 (2026-12-13)
+
+- **MQTT over TLS as a setting,** `mqtt.tls`: port 8883 over TLS with the login, a certificate the
+  FIBER makes for its name and renews by itself, and works beside port 1884 or alone. See
+  [MQTT over TLS](/fiber/mqtt-tls/).
+
 ### 1.1.3 (2026-12-12)
 
 - The battery's voltage reads right while the FIBER runs on its battery, and the PoE input shows about

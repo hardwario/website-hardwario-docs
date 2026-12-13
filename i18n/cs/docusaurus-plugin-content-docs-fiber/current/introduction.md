@@ -73,7 +73,7 @@ nebo vypnout. Viz [Součásti](/fiber/components/).
 | **Bezdrátové uzly** | Rádio 868/915 MHz: už dnes brána pro uzly HARDWARIO TOWER, podpora senzorů STICKER se připravuje. |
 | **LoRaWAN** | ChirpStack přímo na zařízení FIBER, pro brány ve vaší síti nebo kartu koncentrátoru RAK5146 ve slotu mini-PCIe. |
 | **Místní ovládání** | Podsvícený displej s pěti stránkami a nabídkou, tři tlačítka, bzučák a stavová LED u každého portu. |
-| **Všechno na MQTT** | Sondy, tlačítka, displej, bzučák, LED i rádiové uzly přes jedno zdokumentované API. Lze doplnit TLS. |
+| **Všechno na MQTT** | Sondy, tlačítka, displej, bzučák, LED i rádiové uzly přes jedno zdokumentované API. I přes TLS, jako nastavení. |
 | **Flexibilní konektivita** | Gigabitový Ethernet, Wi-Fi, Bluetooth Low Energy a volitelně modem LTE. |
 | **Power over Ethernet** | IEEE 802.3af, se záložní baterií Li-ion. |
 | **Průmyslové provedení** | Provozní teplota –20 °C až +60 °C, postaveno na modulu Compute Module 4. |

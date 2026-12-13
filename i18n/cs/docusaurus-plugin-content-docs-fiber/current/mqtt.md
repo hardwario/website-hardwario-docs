@@ -16,7 +16,9 @@ i vaše vlastní programy používají stejné topicy.
 - **Na samotném zařízení FIBER:** `localhost`, port 1883, bez přihlášení.
 - **Z vaší sítě:** port 1884, s uživatelským jménem a heslem z aplikace FIBER Setup, když je zapnuté
   *MQTT ze sítě* (nastavení `mqtt.lan`).
-- **Šifrovaně z vaší sítě:** port s TLS, který si přidáte sami, viz [MQTT přes TLS](/fiber/mqtt-tls/).
+- **Šifrovaně z vaší sítě:** port 8883 přes TLS, se stejným přihlášením, když je zapnuté *MQTT přes
+  TLS* (nastavení `mqtt.tls`). Klient důvěřuje souboru `/etc/fiber/mqtt-ca.crt` ze zařízení FIBER
+  a připojuje se přes jeho název; viz [MQTT přes TLS](/fiber/mqtt-tls/).
 
 ```sh
 mosquitto_sub -h localhost -t 'fiber/#' -v                                        # on the FIBER
@@ -53,7 +55,7 @@ mosquitto_sub -h fiber-xxxxxxxx.local -p 1884 -u <user> -P '<password>' -t 'fibe
 Příklady toho, co nesou:
 
 ```json
-fiber/status                         {"state":"online","schema":1,"version":"1.1.3","name":"fiber-abcdef12",...}
+fiber/status                         {"state":"online","schema":1,"version":"1.2.0","name":"fiber-abcdef12",...}
 fiber/power                          {"source":"poe","input":12.07,"battery":4.11,"ts":1794952515}
 fiber/ports/3                        {"power":true,"led":"auto","thermometers":["28-0000034a5b1c"],"ts":1794952515}
 fiber/thermometers/28-0000034a5b1c   {"port":3,"temperature":21.44,"ts":1794952515}

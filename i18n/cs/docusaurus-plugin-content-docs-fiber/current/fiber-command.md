@@ -31,7 +31,7 @@ Tyto příkazy komunikují s agentem přes MQTT, takže potřebují součást `a
 ```
 $ fiber status
 FIBER       fiber-abcdef12, FIBER-R2 2.1, serial 10000000abcdef12
-Agent       online, 1.1.3, schema 1
+Agent       online, 1.2.0, schema 1
 Power       PoE, input 12.07 V, battery 4.11 V
 Ports       1 2 3 4 5 6 7 8 on
 South       running 0.1.0, image 0x6f1c2a90 (the one carried)

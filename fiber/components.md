@@ -51,9 +51,11 @@ The MQTT broker everything else talks through, Debian's Mosquitto.
   programs.
 - **From the network:** off by default. With *Also from the network* ticked in FIBER Setup (the
   setting `mqtt.lan`), port 1884 listens on every interface and asks for the login.
-- **Encrypted:** you can add a TLS port of your own; see [MQTT over TLS](/fiber/mqtt-tls/).
+- **Encrypted, from the network:** off by default. With *Also from the network over TLS* ticked
+  (the setting `mqtt.tls`), port 8883 listens on every interface, over TLS with a certificate the
+  FIBER makes and renews, and asks for the same login; see [MQTT over TLS](/fiber/mqtt-tls/).
 
-To change the password of port 1884 later:
+To change the password of ports 1884 and 8883 later:
 `sudo mosquitto_passwd /etc/mosquitto/fiber-passwd <user>`, then `sudo systemctl restart mosquitto`.
 
 ## Node-RED
@@ -107,7 +109,7 @@ components:          # true: on, false: off (its data kept), absent: left alone
   agent: true
   node-red: true
 settings:
-  mqtt: { lan: false }
+  mqtt: { lan: false, tls: false }
   lorawan: { region: eu868 }
   hardware: { minipcie: none }       # none, lte or rak5146
 ```

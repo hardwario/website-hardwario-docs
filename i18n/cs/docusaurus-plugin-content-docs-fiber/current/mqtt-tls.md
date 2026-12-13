@@ -1,130 +1,80 @@
 ---
 slug: mqtt-tls
 title: MQTT přes TLS
-description: "Přidejte do zařízení FIBER šifrovaný port MQTT: vlastní certifikát, listener s TLS na portu 8883 s přihlášením a klienty, kteří certifikát ověřují."
+description: "Zapněte na zařízení FIBER šifrované MQTT: port 8883 přes TLS s přihlášením z aplikace FIBER Setup a certifikát, který si FIBER sám vytvoří a obnovuje."
 title_meta: "MQTT přes TLS (FIBER)"
 ---
 
 # MQTT přes TLS {#mqtt-over-tls}
 
-Po vybalení obsluhuje broker MQTT na zařízení FIBER samotný FIBER na portu 1883 a se zapnutým *MQTT
-ze sítě* i vaši síť na portu 1884, s přihlášením, ale bez šifrování. Tato stránka místo něj přidá
-**šifrovaný port 8883**: TLS s vlastním certifikátem a s přihlášením. Zabere to asi 10 minut, na
-zařízení FIBER přes SSH.
+Se zapnutým **MQTT přes TLS** naslouchá broker na zařízení FIBER pro vaši síť i na **portu 8883**:
+šifrovaně, s přihlášením z aplikace FIBER Setup. FIBER si svůj certifikát sám vytvoří a sám ho
+obnovuje; vaši klienti jednou začnou důvěřovat jednomu souboru ze zařízení FIBER.
 
-Co zůstane beze změny: port 1883 na samotném zařízení FIBER, bez přihlášení, který používají agent
-FIBER, Node-RED, ChirpStack a vaše programy na zařízení FIBER.
+Potřebuje platformu FIBER 1.2.0 nebo novější: vydání ukáže `fiber version`. Na starším vydání nejdřív
+spusťte `sudo fiber platform update`.
 
-## Než začnete {#before-you-start}
+Port 1883 na samotném zařízení FIBER zůstává, jak je, bez přihlášení, pro agenta FIBER, Node-RED,
+ChirpStack a vaše programy na zařízení FIBER. Port 1884 (*MQTT ze sítě*, bez šifrování) je
+samostatné nastavení: nechte ho vypnuté, když všichni klienti používají TLS.
 
-TLS nahrazuje port 1884, takže **MQTT ze sítě musí být vypnuté**:
+## Zapnutí {#turn-it-on}
 
-```sh
-grep lan /etc/fiber/platform.yaml
+**V aplikaci FIBER Setup:** u součásti Mosquitto zaškrtněte *I ze sítě přes TLS: port 8883,
+s přihlášením výše*. FIBER ho pak má od prvního startu.
+
+**Na zařízení FIBER, které už běží:** v `/etc/fiber/platform.yaml` nastavte pod `mqtt:` hodnotu
+`tls: true`:
+
+```yaml
+settings:
+  mqtt:
+    lan: false
+    tls: true
 ```
 
-Výstup musí být `mqtt: { lan: false }`. Pokud je tam `true`, změňte to v
-`/etc/fiber/platform.yaml` na `false` a spusťte `sudo fiber platform apply`.
-
-:::warning
-
-Když je soubor z této stránky na místě, *MQTT ze sítě* znovu nezapínejte: Mosquitto pak odmítne
-nastartovat (`per_listener_settings must be set before any other security settings`) a s ním
-přestane fungovat i MQTT agenta FIBER. Nejdřív soubor odstraňte, jak popisuje část
-[Vrácení změn](#undo).
-
-:::
-
-## 1. Vytvořte certifikát {#1-make-a-certificate}
-
-Certifikát zařízení FIBER podepíše malá vlastní certifikační autorita (CA). Vaši klienti důvěřují
-certifikátu CA, `ca.crt`. Na zařízení FIBER:
+Pak ho použijte:
 
 ```sh
-NAME=$(hostname)
-cd /etc/mosquitto/certs
-sudo openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -noenc -days 3650 \
-  -subj "/CN=$NAME MQTT CA" -keyout ca.key -out ca.crt
-sudo openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -noenc \
-  -subj "/CN=$NAME.local" -addext "subjectAltName=DNS:$NAME.local" \
-  -keyout server.key -out server.csr
-sudo openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 825 \
-  -copy_extensions copy -out server.crt
-sudo chown root:mosquitto server.key
-sudo chmod 640 server.key
+sudo fiber platform apply
 ```
 
-Certifikát pojmenovává FIBER jako `fiber-a1b2c3d4.local`, takže se klienti připojují přes tento
-název. Pro klienty, kteří se připojují přes adresu, přidejte adresu, například
-`-addext "subjectAltName=DNS:$NAME.local,IP:192.168.1.50"`, a dejte zařízení FIBER pevnou adresu ve
-vašem serveru DHCP.
+Apply vytvoří certifikáty a restartuje Mosquitto. Soubor `/etc/mosquitto/conf.d/fiber.conf` patří
+platformě FIBER: měňte nastavení, ne tento soubor.
 
-`ca.key` podepisuje certifikáty: zůstává čitelný jen pro uživatele root. Uložte si jeho kopii na
-bezpečné místo, nebo ho smažte a až certifikát serveru vyprší, vytvořte novou CA.
-
-## 2. Vytvořte přihlášení {#2-make-the-login}
-
-Port s TLS má vlastní soubor s hesly. Použijte uživatelské jméno z aplikace FIBER Setup, nebo
-jakékoli jiné:
+## Zkopírujte certifikát do svého počítače {#copy-the-certificate-to-your-computer}
 
 ```sh
-sudo mosquitto_passwd -c /etc/mosquitto/tls-passwd fiber
-sudo chown mosquitto:mosquitto /etc/mosquitto/tls-passwd
-sudo chmod 600 /etc/mosquitto/tls-passwd
+scp fiber@fiber-a1b2c3d4.local:/etc/fiber/mqtt-ca.crt .
 ```
 
-`mosquitto_passwd` se na heslo zeptá dvakrát. Bez `-c` přidá do souboru dalšího uživatele.
+`mqtt-ca.crt` je certifikát vlastní certifikační autority zařízení FIBER, která podepisuje
+certifikát, jímž se Mosquitto prokazuje. Vaši klienti důvěřují tomuto souboru. Platí 10 let
+a zůstává stejný, když se certifikát Mosquitta obnoví, takže ho z každého zařízení FIBER zkopírujete
+jen jednou.
 
-## 3. Přidejte listener {#3-add-the-listener}
-
-```sh
-sudo tee /etc/mosquitto/conf.d/tls.conf > /dev/null <<'EOF'
-# MQTT over TLS on port 8883, and port 1883 on the FIBER itself as before.
-per_listener_settings true
-
-listener 1883 127.0.0.1
-allow_anonymous true
-
-listener 8883
-allow_anonymous false
-password_file /etc/mosquitto/tls-passwd
-certfile /etc/mosquitto/certs/server.crt
-keyfile /etc/mosquitto/certs/server.key
-EOF
-sudo systemctl restart mosquitto
-```
-
-Soubor je váš: platforma FIBER zapisuje jen `/etc/mosquitto/conf.d/fiber.conf` a ostatní soubory
-v této složce nechává být. Zkontrolujte, že broker běží a agent je zpět:
+## Připojení {#connect}
 
 ```sh
-systemctl status mosquitto --no-pager
-fiber status
-```
-
-`fiber status` vypíše `Agent online`. Pokud Mosquitto nenastartoval, důvod najdete
-v `/var/log/mosquitto/mosquitto.log`.
-
-## 4. Připojte se ze svého počítače {#4-connect-from-your-computer}
-
-Zkopírujte certifikát CA do svého počítače a pak se s přihlášením přihlaste k odběru:
-
-```sh
-scp fiber@fiber-a1b2c3d4.local:/etc/mosquitto/certs/ca.crt .
-mosquitto_sub -h fiber-a1b2c3d4.local -p 8883 --cafile ca.crt \
+mosquitto_sub -h fiber-a1b2c3d4.local -p 8883 --cafile mqtt-ca.crt \
   -u fiber -P '<password>' -t 'fiber/#' -v
 ```
 
-Všechny retained topicy přijdou hned: stav agenta, napájení, porty, teploměry. Broker odmítne
-klienta bez přihlášení, klienta, který mluví nešifrovaným MQTT, a klienta, který nedůvěřuje
-`ca.crt`; klient, který se připojuje přes název nebo adresu, které certifikát neobsahuje, odmítne
-broker.
+Všechny retained topicy přijdou hned: stav agenta, napájení, porty, teploměry. Požadavky
+[MQTT API](/fiber/mqtt/) fungují přes tento port stejně.
+
+**Připojujte se přes název,** `fiber-a1b2c3d4.local`: certifikát jmenuje FIBER, ne adresu, protože
+adresa se může změnit. Klient, který neumí vyhledat názvy `.local`, dostane název do svého souboru
+hosts, s adresou zařízení FIBER.
+
+Broker odmítne klienta bez přihlášení a klienta, který mluví nešifrovaným MQTT. Klient, který
+nedůvěřuje `mqtt-ca.crt` nebo se připojuje přes adresu, odmítne broker.
 
 **Node-RED** na jiném počítači: v uzlu *mqtt-broker* server `fiber-a1b2c3d4.local`, port `8883`,
-*Use TLS* s konfigurací TLS, jejímž certifikátem CA je `ca.crt`, a na záložce *Security* uživatelské
-jméno a heslo.
+*Use TLS* s konfigurací TLS, jejímž certifikátem CA je `mqtt-ca.crt`, a na záložce *Security*
+uživatelské jméno a heslo.
 
-**Python** s paho-mqtt 2:
+**Python**, s paho-mqtt 2:
 
 ```python
 import paho.mqtt.client as mqtt
@@ -137,26 +87,31 @@ def on_message(client, userdata, msg):
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.username_pw_set("fiber", "<password>")
-client.tls_set(ca_certs="ca.crt")
+client.tls_set(ca_certs="mqtt-ca.crt")
 client.on_connect = on_connect
 client.on_message = on_message
 client.connect("fiber-a1b2c3d4.local", 8883)
 client.loop_forever()
 ```
 
-Požadavky [MQTT API](/fiber/mqtt/) fungují přes tento port stejně.
+## Jak certifikát zůstává platný {#how-the-certificate-stays-valid}
 
-## Obnovení certifikátu {#renew-the-certificate}
+Certifikát Mosquitta platí 825 dní. FIBER vytvoří nový, když zbývá méně než 90 dní, nebo když
+FIBER dostane jiný název: při každém `fiber platform apply` a díky časovači 10 minut po každém startu
+a pak jednou týdně. Mosquitto se pak na okamžik restartuje a klienti se znovu připojí se souborem
+`mqtt-ca.crt`, který mají.
 
-Certifikát zařízení FIBER platí 825 dní, certifikát CA 10 let. Chcete-li certifikát zařízení FIBER
-obnovit, spusťte znovu krok 1 bez jeho prvního příkazu `openssl` (toho s `-x509`, který vytváří CA)
-a pak `sudo systemctl restart mosquitto`. Klienti si ponechají stejný `ca.crt`.
-
-## Vrácení změn {#undo}
+Kdy časovač poběží příště a do kdy certifikát platí:
 
 ```sh
-sudo rm /etc/mosquitto/conf.d/tls.conf
-sudo systemctl restart mosquitto
+systemctl list-timers fiber-mqtt-cert.timer
+openssl x509 -in /etc/mosquitto/certs/fiber-server.crt -noout -enddate
 ```
 
-Broker je zpět v nastavení platformy FIBER a *MQTT ze sítě* lze znovu zapnout.
+## Vypnutí {#turn-it-off}
+
+V `/etc/fiber/platform.yaml` nastavte `tls: false` a spusťte `sudo fiber platform apply`. Port 8883
+se zavře a časovač se zastaví. Certifikáty zůstanou, takže soubor `mqtt-ca.crt` u vašich klientů
+bude fungovat i po opětovném zapnutí.
+
+Heslo portů 1884 a 8883 je jedno: jak ho změnit, popisuje stránka [Součásti](/fiber/components/#mosquitto).

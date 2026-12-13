@@ -36,6 +36,8 @@ FIBER_SETUP_PASSWORD=... FIBER_SETUP_WIFI_PASSWORD=... \
     --ssh-key ~/.ssh/id_ed25519.pub --components agent,node-red,chirpstack --mqtt-lan
 ```
 
+- **`--mqtt-lan`** opens MQTT for the network on port 1884, **`--mqtt-tls`** over TLS on port 8883
+  ([MQTT over TLS](/fiber/mqtt-tls/)); both with the login.
 - **The passwords** come from the environment, so they do not end up in the shell's history.
 - **`--components none`** writes the system with nothing turned on.
 - **`fiber-setup-cli find fiber`** looks for `fiber.local` on your network, and says how far its first

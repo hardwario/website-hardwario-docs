@@ -99,7 +99,7 @@ and *Back* is always there.
 - **The login:** the user name (`fiber` unless you change it) and a password of at least 8
   characters, pre-filled with `hardwario`. **Choose your own** for a FIBER that others can reach: the
   same login opens SSH, `sudo`, and every component reachable from the network (Node-RED, MQTT on
-  port 1884 when you open it, and ChirpStack, whose user name is `admin`).
+  port 1884 or 8883 when you open it, and ChirpStack, whose user name is `admin`).
 - **The SSH key:** with the tick, your computer's public key from `~/.ssh` lets you log in without the
   password.
 - **The time zone:** for the display's clock and the system's logs.
@@ -110,8 +110,9 @@ and *Back* is always there.
 
   ![FIBER Setup, step 3: the components of the FIBER platform, each with a tick, and the card in the mini-PCIe slot](./images/fiber-setup-components.webp)
 
-- **MQTT from the network:** off unless you tick *Also from the network*. With it, the broker also
-  listens on port 1884, with the login.
+- **MQTT from the network:** off unless you tick it. *Also from the network* opens port 1884, with
+  the login; *Also from the network over TLS* opens port 8883, encrypted, with the same login (see
+  [MQTT over TLS](/fiber/mqtt-tls/)).
 - **The card in the mini-PCIe slot:** none, an LTE modem, or a RAK5146 LoRaWAN concentrator.
 - **Wi-Fi:** *Wi-Fi now* with your network's name, password and country; *Wi-Fi later from my phone*,
   in the HARDWARIO Manager app over Bluetooth (the FIBER's first start then needs an Ethernet cable,

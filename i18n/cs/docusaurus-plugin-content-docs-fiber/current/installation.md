@@ -100,7 +100,7 @@ a tlačítko *Zpět* je k dispozici vždy.
 - **Přihlášení:** uživatelské jméno (`fiber`, pokud ho nezměníte) a heslo o délce alespoň 8 znaků,
   předvyplněné jako `hardwario`. Pro FIBER, ke kterému mají přístup i jiní, **zvolte vlastní**:
   stejné přihlášení otevírá SSH, `sudo` a každou součást dostupnou ze sítě (Node-RED, MQTT na portu
-  1884, pokud ho otevřete, a ChirpStack, kde je uživatelské jméno `admin`).
+  1884 nebo 8883, pokud ho otevřete, a ChirpStack, kde je uživatelské jméno `admin`).
 - **Klíč SSH:** se zaškrtnutím vás veřejný klíč vašeho počítače z `~/.ssh` přihlásí bez hesla.
 - **Časové pásmo:** pro hodiny na displeji a pro systémové logy.
 - **Součásti:** co FIBER zapne při prvním startu. Co součást potřebuje, se zaškrtne s ní. Každá
@@ -110,8 +110,9 @@ a tlačítko *Zpět* je k dispozici vždy.
 
   ![FIBER Setup, krok 3: součásti platformy FIBER, každá se zaškrtávacím políčkem, a karta ve slotu mini-PCIe](../../../../fiber/images/cs/fiber-setup-components.webp)
 
-- **MQTT ze sítě:** vypnuto, dokud nezaškrtnete *I ze sítě: port 1884, s přihlášením výše*. Pak
-  broker naslouchá i na portu 1884, s přihlášením.
+- **MQTT ze sítě:** vypnuto, dokud ho nezaškrtnete. *I ze sítě: port 1884, s přihlášením výše*
+  otevře port 1884 s přihlášením; *I ze sítě přes TLS: port 8883, s přihlášením výše* otevře port
+  8883, šifrovaně, se stejným přihlášením (viz [MQTT přes TLS](/fiber/mqtt-tls/)).
 - **Karta ve slotu mini-PCIe:** žádná, modem LTE, nebo koncentrátor LoRaWAN RAK5146.
 - **Wi-Fi:** *Wi-Fi hned* s názvem, heslem a zemí vaší sítě; *Wi-Fi později z telefonu*, v aplikaci
   HARDWARIO Manager přes Bluetooth (první start zařízení FIBER pak potřebuje ethernetový kabel, aby

@@ -23,7 +23,7 @@ LoRaWAN, přes ChirpStack: viz [LoRaWAN s ChirpStack](/fiber/lorawan/).
 - **Rádio:** EU868, kanál 0 (868,1 MHz), pokud ho nezměníte; 868,3 a 868,5 MHz jsou kanály 1 a 2.
 - **Které uzly:** uzly TOWER sestavené z revize TOWER, kterou uvádí vydání vašeho zařízení FIBER.
   Rádio TOWER se mezi dvěma revizemi může změnit, takže uzel a FIBER musí odpovídat.
-  `fiber version --all` revizi vypíše (`cb3b25c` pro vydání do 1.1.3). Sestavte a nahrajte uzel
+  `fiber version --all` revizi vypíše (`cb3b25c` pro vydání do 1.2.0). Sestavte a nahrajte uzel
   z této revize [hardwario/tower](https://github.com/hardwario/tower), například jeho aplikaci
   `radio_button`.
 

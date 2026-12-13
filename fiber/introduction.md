@@ -73,7 +73,7 @@ Each one is a component you choose in FIBER Setup and can turn on or off later. 
 | **Wireless nodes** | An 868/915 MHz radio: a gateway for HARDWARIO TOWER nodes today, with support for STICKER sensors coming. |
 | **LoRaWAN** | ChirpStack on the FIBER, for gateways on your network or a RAK5146 concentrator card in the mini-PCIe slot. |
 | **Local interface** | A backlit display with five pages and a menu, three buttons, a buzzer, and a status LED per port. |
-| **Everything on MQTT** | Probes, buttons, display, buzzer, LEDs and radio nodes, through one documented API. TLS can be added. |
+| **Everything on MQTT** | Probes, buttons, display, buzzer, LEDs and radio nodes, through one documented API. Over TLS too, as a setting. |
 | **Flexible connectivity** | Gigabit Ethernet, Wi-Fi, Bluetooth Low Energy, and an LTE modem as an option. |
 | **Power over Ethernet** | IEEE 802.3af, with a Li-ion backup battery. |
 | **Industrial design** | –20 °C to +60 °C operating range, built around the Compute Module 4. |

@@ -52,9 +52,12 @@ Broker MQTT, přes který spolu komunikuje všechno ostatní: Mosquitto z Debian
 - **Ze sítě:** ve výchozím stavu vypnuto. Když v aplikaci FIBER Setup zaškrtnete *I ze sítě: port
   1884, s přihlášením výše* (nastavení `mqtt.lan`), port 1884 naslouchá na všech rozhraních
   a vyžaduje přihlášení.
-- **Šifrovaně:** můžete přidat vlastní port s TLS; viz [MQTT přes TLS](/fiber/mqtt-tls/).
+- **Šifrovaně ze sítě:** ve výchozím stavu vypnuto. Když zaškrtnete *I ze sítě přes TLS: port 8883,
+  s přihlášením výše* (nastavení `mqtt.tls`), port 8883 naslouchá na všech rozhraních, přes TLS
+  s certifikátem, který si FIBER sám vytvoří a obnovuje, a vyžaduje stejné přihlášení; viz
+  [MQTT přes TLS](/fiber/mqtt-tls/).
 
-Heslo portu 1884 později změníte takto:
+Heslo portů 1884 a 8883 později změníte takto:
 `sudo mosquitto_passwd /etc/mosquitto/fiber-passwd <user>` a pak `sudo systemctl restart mosquitto`.
 
 ## Node-RED {#node-red}
@@ -108,7 +111,7 @@ components:          # true: on, false: off (its data kept), absent: left alone
   agent: true
   node-red: true
 settings:
-  mqtt: { lan: false }
+  mqtt: { lan: false, tls: false }
   lorawan: { region: eu868 }
   hardware: { minipcie: none }       # none, lte or rak5146
 ```

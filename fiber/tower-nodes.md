@@ -24,7 +24,7 @@ LoRaWAN, through ChirpStack: see [LoRaWAN with ChirpStack](/fiber/lorawan/).
   1 and 2.
 - **Which nodes:** TOWER nodes built from the TOWER revision your FIBER's release names. TOWER's radio
   may change between two revisions, so a node and the FIBER must match. `fiber version --all` names
-  the revision (`cb3b25c` for releases up to 1.1.3). Build and flash the node from that revision of
+  the revision (`cb3b25c` for releases up to 1.2.0). Build and flash the node from that revision of
   [hardwario/tower](https://github.com/hardwario/tower), for example its `radio_button`
   application.
 

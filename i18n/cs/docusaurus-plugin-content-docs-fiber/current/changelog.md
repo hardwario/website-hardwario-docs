@@ -50,6 +50,12 @@ který už je nastavený, aktualizuje svou platformu příkazem `sudo fiber plat
 
 <TabItem value="platform" label="Platforma FIBER">
 
+### 1.2.0 (2026-12-13) {#120-2026-12-13}
+
+- **MQTT přes TLS jako nastavení,** `mqtt.tls`: port 8883 přes TLS s přihlášením, certifikát, který
+  si FIBER vytvoří pro svůj název a sám obnovuje, a funguje vedle portu 1884 i samostatně. Viz
+  [MQTT přes TLS](/fiber/mqtt-tls/).
+
 ### 1.1.3 (2026-12-12) {#113-2026-12-12}
 
 - Napětí baterie se čte správně, i když FIBER běží na baterii, a vstup PoE ukazuje asi 12,1 V.

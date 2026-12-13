@@ -16,7 +16,9 @@ published there, and your programs ask for things with requests. Node-RED, a Pyt
 - **On the FIBER itself:** `localhost`, port 1883, without a login.
 - **From your network:** port 1884, with the user name and password from FIBER Setup, when *MQTT
   from the network* is on (the setting `mqtt.lan`).
-- **Encrypted, from your network:** a TLS port you add yourself, see [MQTT over TLS](/fiber/mqtt-tls/).
+- **Encrypted, from your network:** port 8883 over TLS, with the same login, when *MQTT over TLS*
+  is on (the setting `mqtt.tls`). A client trusts the FIBER's `/etc/fiber/mqtt-ca.crt` and connects
+  by the FIBER's name; see [MQTT over TLS](/fiber/mqtt-tls/).
 
 ```sh
 mosquitto_sub -h localhost -t 'fiber/#' -v                                        # on the FIBER
@@ -53,7 +55,7 @@ mosquitto_sub -h fiber-xxxxxxxx.local -p 1884 -u <user> -P '<password>' -t 'fibe
 Examples of what they carry:
 
 ```json
-fiber/status                         {"state":"online","schema":1,"version":"1.1.3","name":"fiber-abcdef12",...}
+fiber/status                         {"state":"online","schema":1,"version":"1.2.0","name":"fiber-abcdef12",...}
 fiber/power                          {"source":"poe","input":12.07,"battery":4.11,"ts":1794952515}
 fiber/ports/3                        {"power":true,"led":"auto","thermometers":["28-0000034a5b1c"],"ts":1794952515}
 fiber/thermometers/28-0000034a5b1c   {"port":3,"temperature":21.44,"ts":1794952515}

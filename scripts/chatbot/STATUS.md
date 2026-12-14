@@ -1,8 +1,20 @@
 # Where this stands
 
-Updated 2026-10-17. **Live as Beta v2.1** on docs.hardwario.com, served from
-`docs-chatbot-beta.vercel.app` (repo `Petr-Klinger-1/docs-chatbot`).
+Updated 2026-12-14. **Live as Beta v2.2** on docs.hardwario.com, served from
+`docs-chatbot-beta.vercel.app` (repo `Petr-Klinger-1/docs-chatbot`, backend 4.0.0).
+v1.0 is planned for January 2027, after a few weeks of the dashboard log and the
+documentation fixes found while verifying the FAQ.
 
+## Beta v2.2 (2026-12-14)
+
+- **Curated FAQ**: 740 verified questions and answers (`docs-chatbot/faq/*.md`),
+  mined from the chatbot log, support e-mail and GitHub issues, each checked
+  against the docs, the website, the store and the public source code. One entry
+  is one passage; it takes a place only when it matches nearly as well as the best
+  FAQ entry, so how-to pages are not pushed out. Recall 43/48 → 45/48.
+- Replies the model declines itself are logged as `not_found` / `partial`.
+- The store dropped `sitemap-others.xml.gz` (404), which stopped the crawl at step 1.
+- Widget: ThingsBoard dashboards in the greeting and a fourth suggestion.
 ## First round of colleague feedback (2026-10-17)
 
 What colleagues hit in the first days, and what was done about each:

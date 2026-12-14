@@ -20,6 +20,14 @@ který už je nastavený, aktualizuje svou platformu příkazem `sudo fiber plat
 <Tabs groupId="changelog-category">
 <TabItem value="setup" label="FIBER Setup" default>
 
+### 1.4.0 (2026-12-14) {#140-2026-12-14}
+
+- **MQTT přes TLS jako volba:** volba *I ze sítě přes TLS* u Mosquitto v nastavení otevře port 8883
+  se stejným přihlášením jako port 1884 a s certifikátem, který si FIBER sám vytvoří a obnovuje.
+  Poslední krok ukáže odkaz `mqtts://` přes název; v příkazové řádce je to `--mqtt-tls`. Viz
+  [MQTT přes TLS](/fiber/mqtt-tls/).
+- Zapisuje platformu FIBER 1.2.0, stále na Raspberry Pi OS Lite ve vydání 2026-12-05.
+
 ### 1.3.3 (2026-12-13) {#133-2026-12-13}
 
 - Zapisuje platformu FIBER 1.1.3, na Raspberry Pi OS Lite ve vydání 2026-12-05.

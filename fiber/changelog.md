@@ -20,6 +20,14 @@ updates its platform with `sudo fiber platform update`.
 <Tabs groupId="changelog-category">
 <TabItem value="setup" label="FIBER Setup" default>
 
+### 1.4.0 (2026-12-14)
+
+- **MQTT over TLS as a choice:** under Mosquitto in the settings, *Also from the network over TLS*
+  opens port 8883 with the same login as port 1884 and a certificate the FIBER makes and renews by
+  itself. The last step shows the `mqtts://` link by name; on the command line it is `--mqtt-tls`.
+  See [MQTT over TLS](/fiber/mqtt-tls/).
+- Writes the FIBER platform 1.2.0, still on Raspberry Pi OS Lite of 2026-12-05.
+
 ### 1.3.3 (2026-12-13)
 
 - Writes the FIBER platform 1.1.3, on Raspberry Pi OS Lite of 2026-12-05.

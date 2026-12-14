@@ -1,8 +1,8 @@
 ---
 slug: chester-x5
-title: CHESTER-X5 (2kanálový izolovaný vstup 50 V)
-description: "Dvoukanálový rozšiřující modul pro CHESTER s izolovanými napěťovými vstupy, které měří ±50 V přes izolační zesilovače AMC3330."
-keywords: [CHESTER-X5, izolovaný vstup, izolované měření napětí, 50V, AMC3330, ADS122C04, 24bitový ADC, I2C, galvanické oddělení, TVS, CHESTER]
+title: CHESTER-X5 (2kanálový izolovaný vstup 50/10 V)
+description: "Dvoukanálový rozšiřující modul pro CHESTER s izolovanými napěťovými vstupy, které měří ±50 V a ±10 V přes izolační zesilovače AMC3330."
+keywords: [CHESTER-X5, izolovaný vstup, izolované měření napětí, 50V, 10V, AMC3330, ADS122C04, 24bitový ADC, I2C, galvanické oddělení, TVS, CHESTER]
 ---
 import Image from '@theme/IdealImage';
 
@@ -22,14 +22,14 @@ import Image from '@theme/IdealImage';
 
 ## Přehled modulu {#module-overview}
 
-Modul CHESTER-X5 má **dva izolované napěťové vstupy**, každý s rozsahem **−50 V až +50 V**. Každý kanál používá izolační zesilovač (**AMC3330**) s integrovaným izolovaným DC-DC převodníkem, takže je vstup **galvanicky oddělený** od elektroniky zařízení CHESTER i od druhého kanálu. Izolace je funkční a dimenzovaná nejvýš na **50 V**; na standardní základní desce CHESTER-M spojují vstupy se zemí diody TVS na svorkovnicích (viz [Ochrana a izolace vstupů](#input-protection-and-isolation)). Přesný dělič s tolerancí 0,1 % přizpůsobí vstupních ±50 V rozsahu zesilovače. Diferenciální výstup zesilovače pak digitalizuje společný 24bitový převodník ADC **ADS122C04** na sběrnici I²C: kanál 1 na vstupech AIN0/AIN1, kanál 2 na AIN2/AIN3.
+Modul CHESTER-X5 má **dva izolované napěťové vstupy**: kanál 1 s rozsahem **−50 V až +50 V** a kanál 2 s rozsahem **−10 V až +10 V**. Každý kanál používá izolační zesilovač (**AMC3330**) s integrovaným izolovaným DC-DC převodníkem, takže je vstup **galvanicky oddělený** od elektroniky zařízení CHESTER i od druhého kanálu. Izolace je funkční a dimenzovaná nejvýš na **50 V**; na standardní základní desce CHESTER-M spojují vstupy se zemí diody TVS na svorkovnicích (viz [Ochrana a izolace vstupů](#input-protection-and-isolation)). Přesný dělič s tolerancí 0,1 % přizpůsobí každý vstup rozsahu zesilovače. Diferenciální výstup zesilovače pak digitalizuje společný 24bitový převodník ADC **ADS122C04** na sběrnici I²C: kanál 1 na vstupech AIN0/AIN1, kanál 2 na AIN2/AIN3.
 
 Izolovaný zesilovač každého kanálu se napájí přes vlastní zátěžový spínač (load switch, **TPS22917**), takže firmware může kanály zapínat nezávisle a v nečinnosti je kvůli úspoře energie nechat vypnuté. Nový vzorek hlásí převodník ADC signálem data-ready, který je vyvedený na pin GP0 slotu.
 
 ## Klíčové vlastnosti {#key-features}
 
 * **Dva izolované vstupy:** Dva nezávislé napěťové kanály, každý galvanicky oddělený izolačním zesilovačem AMC3330 (funkční izolace do 50 V).
-* **Rozsah ±50 V:** Každý kanál měří −50 V až +50 V.
+* **Vstupní rozsahy:** Kanál 1 měří −50 V až +50 V, kanál 2 měří −10 V až +10 V.
 * **Přesné měření:** Izolované zesilovače AMC3330 se vstupními děliči 0,1 % a 24bitovým ADC ADS122C04.
 * **Rozhraní I²C:** ADC se čte přes I²C; data-ready se signalizuje na GP0/A0.
 * **Spínání napájení jednotlivých kanálů:** Každý kanál má vlastní zátěžový spínač (kanál 1 se zapíná přes GP2, kanál 2 přes GP1), což snižuje spotřebu.
@@ -48,8 +48,8 @@ Izolovaný zesilovač každého kanálu se napájí přes vlastní zátěžový 
 | :--- | :--- |
 | **Typ modulu** | 2kanálový izolovaný napěťový vstup |
 | **Kanály** | 2 (nezávislé), galvanicky oddělené |
-| **Vstupní rozsah** | −50 V až +50 V na kanál |
-| **Vstupní odpor** | Asi 202 kΩ mezi vstupy + a − kanálu (100 kΩ + 100 kΩ + 2 kΩ, 0,1 %) |
+| **Vstupní rozsah** | Kanál 1: −50 V až +50 V; kanál 2: −10 V až +10 V |
+| **Vstupní odpor** | Cca 200 kΩ |
 | **Izolace** | Funkční; nejvýš 50 V mezi kanály a mezi kanálem a zemí CHESTER, včetně přechodných stavů |
 | **Izolovaný zesilovač** | AMC3330DWE (integrovaný izolovaný DC-DC), jeden na kanál |
 | **ADC** | ADS122C04 (24bitový, 4kanálový, I²C) |
@@ -93,7 +93,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 | 8 | A8 / B8 | INP2 | Izolovaný vstup | Kladný vstup kanálu 2 |
 
 :::info
-Každý vstup je vyvedený na **dvě sousední svorky**, které jsou na modulu spojené: INP1 na piny 1 a 2, INM1 na piny 3 a 4, INM2 na piny 5 a 6 a INP2 na piny 7 a 8. Stačí zapojit jednu svorku z každé dvojice. Každý kanál měří **−50 V až +50 V**; izolace od elektroniky zařízení CHESTER i od druhého kanálu je funkční a dimenzovaná nejvýš na **50 V**.
+Každý vstup je vyvedený na **dvě sousední svorky**, které jsou na modulu spojené: INP1 na piny 1 a 2, INM1 na piny 3 a 4, INM2 na piny 5 a 6 a INP2 na piny 7 a 8. Stačí zapojit jednu svorku z každé dvojice. Kanál 1 měří **−50 V až +50 V** a kanál 2 **−10 V až +10 V**; izolace od elektroniky zařízení CHESTER i od druhého kanálu je funkční a dimenzovaná nejvýš na **50 V**.
 :::
 
 ### Rozhraní k hostu (I²C) {#host-interface-ic}
@@ -118,10 +118,10 @@ Adresa ADC na I²C je ve výchozím stavu **0x40**; nastavením pájecí propojk
 
 Zdroj napětí pro **kanál 1** připojte na **INP1** (pin 1 nebo 2) a **INM1** (pin 3 nebo 4), pro **kanál 2** na **INP2** (pin 7 nebo 8) a **INM2** (pin 5 nebo 6). Například kanál 1 na piny 2 (+) a 3 (−), kanál 2 na piny 7 (+) a 6 (−).
 
-Protože jsou vstupy galvanicky oddělené, měřený obvod **nemusí** mít společnou zem se zařízením CHESTER a oba kanály jsou oddělené i mezi sebou. Podmínkou je základní deska CHESTER bez diod TVS proti zemi na svorkách slotu, viz [Ochrana a izolace vstupů](#input-protection-and-isolation). Před měřením zapněte z firmwaru napájení kanálu (kanál 1 přes GP2, kanál 2 přes GP1).
+Protože jsou vstupy galvanicky oddělené, měřený obvod **nemusí** mít společnou zem se zařízením CHESTER a oba kanály jsou oddělené i mezi sebou. Podmínkou je základní deska CHESTER-M s upravenou ochranou vstupů, viz [Ochrana a izolace vstupů](#input-protection-and-isolation). Před měřením zapněte z firmwaru napájení kanálu (kanál 1 přes GP2, kanál 2 přes GP1).
 
 :::warning
-Nepřekračujte na žádném kanálu vstupní rozsah **−50 V až +50 V**, ani když je kanál vypnutý. Údaje mimo rozsah nejsou zaručené a modul přetížení nesignalizuje: diagnostický výstup AMC3330 není vyvedený na slot.
+Nepřekračujte vstupní rozsah: **−50 V až +50 V** na kanálu 1 a **−10 V až +10 V** na kanálu 2, ani když je kanál vypnutý. Údaje mimo rozsah nejsou zaručené a modul přetížení nesignalizuje: diagnostický výstup AMC3330 není vyvedený na slot.
 :::
 
 ### Průchod krabičkou {#enclosure-feed-through}
@@ -138,28 +138,28 @@ Samotný modul CHESTER-X5 nemá na vstupech diody TVS. Ochrana je na základní 
 **Standardní základní deska CHESTER-M (R3.4).** Každá svorka slotu pro rozšiřující modul má jednosměrnou diodu TVS **SMA6J28A** proti zemi (slot A: D26–D33, slot B: D34–D41). S těmito diodami vstupy CHESTER-X5 **nejsou galvanicky oddělené**:
 
 - každá vstupní svorka vede proti zemi CHESTER pod asi −0,7 V a nad asi +31 V;
-- napětí mezi svorkami jednoho kanálu se omezí asi na ±32 V, takže rozsah ±50 V nejde využít.
+- napětí mezi svorkami jednoho kanálu se omezí asi na ±32 V, takže rozsah ±50 V kanálu 1 nejde využít.
 
-**Izolované měření a plný rozsah ±50 V.** Diody TVS daného slotu odpájejte a na každý kanál osaďte jednu obousměrnou diodu TVS **SMF51CA** (SOD-123F) **mezi INP a INM**, ne proti zemi. SMF51CA se pájí přes plošky katod dvou sousedních odpájených diod (katoda je na straně proužku, blíž ke svorkovnici); plošky anod jsou všechny na zemi a musí zůstat volné.
+**CHESTER-M pro CHESTER-X5.** Aby vstupy zůstaly galvanicky oddělené a šlo využít celý vstupní rozsah, musí mít základní deska CHESTER-M s modulem CHESTER-X5 upravenou ochranu vstupů. Diody TVS daného slotu je nutné odpájet a na každý kanál osadit jednu obousměrnou diodu TVS **SMF51CA** (SOD-123F) **mezi INP a INM**, ne proti zemi. SMF51CA je osazená přes plošky katod dvou sousedních odpájených diod (katoda je na straně proužku, blíž ke svorkovnici); plošky anod jsou všechny na zemi a zůstávají volné.
 
 | Slot | Kanál | Svorky (+ / −) | SMF51CA na plošky katod |
 | :---: | :--- | :--- | :--- |
-| A | Kanál 1 | A2 (INP1) / A3 (INM1) | D32 – D31 |
-| A | Kanál 2 | A7 (INP2) / A6 (INM2) | D27 – D28 |
-| B | Kanál 1 | B2 (INP1) / B3 (INM1) | D40 – D39 |
-| B | Kanál 2 | B7 (INP2) / B6 (INM2) | D36 – D35 |
+| A | Kanál 1 (±50 V) | A2 (INP1) / A3 (INM1) | D32 – D31 |
+| A | Kanál 2 (±10 V) | A7 (INP2) / A6 (INM2) | D27 – D28 |
+| B | Kanál 1 (±50 V) | B2 (INP1) / B3 (INM1) | D40 – D39 |
+| B | Kanál 2 (±10 V) | B7 (INP2) / B6 (INM2) | D36 – D35 |
 
 <div style={{ maxWidth: '700px' }}>
 
-![Spodní strana CHESTER-M při pohledu zespodu, slot B vlevo a slot A vpravo: zelené rámečky označují pozice SMF51CA přes plošky katod D35–D36 a D39–D40 (slot B) a D27–D28 a D31–D32 (slot A)](../../../../../chester/extension-modules/images/chester-x5-tvs-modification.webp)
+![Spodní strana CHESTER-M při pohledu zespodu, slot B vlevo a slot A vpravo: červené křížky označují odpájené diody TVS D26–D41, zelené rámečky pozice SMF51CA přes plošky katod D35–D36 a D39–D40 (slot B) a D27–D28 a D31–D32 (slot A)](../../../../../chester/extension-modules/images/chester-x5-tvs-modification.webp)
 
 </div>
 
-Pájecí propojky svorek slotu (na GND, VDD nebo DQ, viz [CHESTER-M](../hardware-description/chester-m.md)) musí zůstat rozpojené. Po úpravě je odpor mezi každou vstupní svorkou a zemí CHESTER větší než 100 MΩ; měřte ho multimetrem nebo měřičem izolace s napětím nejvýš 50 V.
+Pájecí propojky svorek slotu (na GND, VDD nebo DQ, viz [CHESTER-M](../hardware-description/chester-m.md)) musí zůstat rozpojené. S upravenou ochranou je odpor mezi každou vstupní svorkou a zemí CHESTER větší než 100 MΩ; kontroluje se multimetrem nebo měřičem izolace s napětím nejvýš 50 V.
 
 Se SMF51CA platí:
 
-- SMF51CA (závěrné napětí 51 V) v rozsahu ±50 V nevede a rozdílové přepětí mezi + a − kanálu omezí asi na 82 V;
+- SMF51CA (závěrné napětí 51 V) ve vstupních rozsazích nevede a rozdílové přepětí mezi + a − kanálu omezí asi na 82 V;
 - proti souhlasnému přepětí (kanál proti zemi CHESTER) ochrana není; musí ji zajistit instalace.
 
 :::warning Dimenzování izolace

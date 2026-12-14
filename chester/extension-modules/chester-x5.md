@@ -1,8 +1,8 @@
 ---
 slug: chester-x5
-title: CHESTER-X5 (2-ch isol 50 V input)
-description: "Two-channel isolated voltage-input extension module for CHESTER that measures ±50 V per channel through AMC3330 isolated amplifiers."
-keywords: [CHESTER-X5, isolated input, isolated voltage measurement, 50V, AMC3330, ADS122C04, 24-bit ADC, I2C, galvanic isolation, TVS, CHESTER]
+title: CHESTER-X5 (2-ch isol 50/10 V input)
+description: "Two-channel isolated voltage-input extension module for CHESTER that measures ±50 V and ±10 V through AMC3330 isolated amplifiers."
+keywords: [CHESTER-X5, isolated input, isolated voltage measurement, 50V, 10V, AMC3330, ADS122C04, 24-bit ADC, I2C, galvanic isolation, TVS, CHESTER]
 ---
 import Image from '@theme/IdealImage';
 
@@ -22,14 +22,14 @@ The **CHESTER-X5** is a **2-channel isolated voltage-input** extension module fo
 
 ## Module overview
 
-CHESTER-X5 provides **two isolated voltage inputs**, each measuring **−50 V to +50 V**. Each channel uses an isolated amplifier (**AMC3330**) with an integrated isolated DC-DC converter, so the input is **galvanically isolated** from the CHESTER electronics and from the other channel. The isolation is functional and rated for at most **50 V**; on the standard CHESTER-M mainboard the TVS diodes on the terminal blocks connect the inputs to the ground (see [Input protection and isolation](#input-protection-and-isolation)). A precision 0.1 % resistor divider scales the ±50 V input to the amplifier, and its differential output is digitized by a shared 24-bit **ADS122C04** I²C ADC, channel 1 on AIN0/AIN1 and channel 2 on AIN2/AIN3.
+CHESTER-X5 provides **two isolated voltage inputs**: channel 1 measures **−50 V to +50 V** and channel 2 measures **−10 V to +10 V**. Each channel uses an isolated amplifier (**AMC3330**) with an integrated isolated DC-DC converter, so the input is **galvanically isolated** from the CHESTER electronics and from the other channel. The isolation is functional and rated for at most **50 V**; on the standard CHESTER-M mainboard the TVS diodes on the terminal blocks connect the inputs to the ground (see [Input protection and isolation](#input-protection-and-isolation)). A precision 0.1 % resistor divider scales each input to the amplifier, and its differential output is digitized by a shared 24-bit **ADS122C04** I²C ADC, channel 1 on AIN0/AIN1 and channel 2 on AIN2/AIN3.
 
 Each channel's isolated amplifier is powered through its own load switch (**TPS22917**), so firmware can enable the channels independently and keep them off when idle to save energy. The ADC signals new samples on its data-ready line, which is routed to the slot's GP0 pin.
 
 ## Key features
 
 * **Two Isolated Inputs:** Two independent voltage channels, each galvanically isolated by an AMC3330 isolated amplifier (functional isolation up to 50 V).
-* **±50 V Range:** Each channel measures −50 V to +50 V.
+* **Input Ranges:** Channel 1 measures −50 V to +50 V, channel 2 measures −10 V to +10 V.
 * **Precision Acquisition:** AMC3330 isolated amplifiers with 0.1 % input dividers and a 24-bit ADS122C04 ADC.
 * **I²C Interface:** The ADC is read over I²C; data-ready is signalled on GP0/A0.
 * **Per-Channel Power Switching:** Each channel is powered through its own load switch (enabled via GP2 for channel 1, GP1 for channel 2) for low-power operation.
@@ -48,8 +48,8 @@ Each channel's isolated amplifier is powered through its own load switch (**TPS2
 | :--- | :--- |
 | **Module type** | 2-channel isolated voltage input |
 | **Channels** | 2 (independent), galvanically isolated |
-| **Input range** | −50 V to +50 V per channel |
-| **Input resistance** | About 202 kΩ between the + and − input of a channel (100 kΩ + 100 kΩ + 2 kΩ, 0.1 %) |
+| **Input range** | Channel 1: −50 V to +50 V; channel 2: −10 V to +10 V |
+| **Input resistance** | About 200 kΩ |
 | **Isolation** | Functional; at most 50 V between the channels and between a channel and the CHESTER ground, including transients |
 | **Isolated amplifier** | AMC3330DWE (integrated isolated DC-DC), one per channel |
 | **ADC** | ADS122C04 (24-bit, 4-channel, I²C) |
@@ -93,7 +93,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 | 8 | A8 / B8 | INP2 | Isolated Input | Channel 2 positive input |
 
 :::info
-Each input is brought out to **two adjacent terminals** that are connected together on the module: INP1 on pins 1 and 2, INM1 on pins 3 and 4, INM2 on pins 5 and 6 and INP2 on pins 7 and 8. One terminal of each pair is enough. Each channel measures **−50 V to +50 V**; the isolation from the CHESTER electronics and from the other channel is functional and rated for at most **50 V**.
+Each input is brought out to **two adjacent terminals** that are connected together on the module: INP1 on pins 1 and 2, INM1 on pins 3 and 4, INM2 on pins 5 and 6 and INP2 on pins 7 and 8. One terminal of each pair is enough. Channel 1 measures **−50 V to +50 V** and channel 2 **−10 V to +10 V**; the isolation from the CHESTER electronics and from the other channel is functional and rated for at most **50 V**.
 :::
 
 ### Host interface (I²C)
@@ -118,10 +118,10 @@ The ADC's I²C address is **0x40** by default; setting solder bridge **S1** chan
 
 Connect the voltage source for **channel 1** to **INP1** (pin 1 or 2) and **INM1** (pin 3 or 4), and for **channel 2** to **INP2** (pin 7 or 8) and **INM2** (pin 5 or 6). For example, use pins 2 (+) and 3 (−) for channel 1 and pins 7 (+) and 6 (−) for channel 2.
 
-Because the inputs are galvanically isolated, the measured circuit does **not** need to share a ground with the CHESTER node, and the two channels are isolated from each other. This requires the CHESTER mainboard without the TVS diodes to the ground on the slot's terminals; see [Input protection and isolation](#input-protection-and-isolation). Enable the channel's power from firmware (channel 1 via GP2, channel 2 via GP1) before taking a measurement.
+Because the inputs are galvanically isolated, the measured circuit does **not** need to share a ground with the CHESTER node, and the two channels are isolated from each other. This requires the CHESTER-M mainboard with the modified input protection; see [Input protection and isolation](#input-protection-and-isolation). Enable the channel's power from firmware (channel 1 via GP2, channel 2 via GP1) before taking a measurement.
 
 :::warning
-Do not exceed the **−50 V to +50 V** input range on either channel, also while the channel is switched off. Readings beyond the range are not guaranteed, and the module does not signal an overload: the diagnostic output of the AMC3330 is not connected to the slot.
+Do not exceed the input range: **−50 V to +50 V** on channel 1 and **−10 V to +10 V** on channel 2, also while the channel is switched off. Readings beyond the range are not guaranteed, and the module does not signal an overload: the diagnostic output of the AMC3330 is not connected to the slot.
 :::
 
 ### Enclosure feed-through
@@ -138,28 +138,28 @@ The CHESTER-X5 module itself has no TVS diodes on its inputs. The protection is 
 **Standard CHESTER-M mainboard (R3.4).** Every terminal of an extension slot has a unidirectional TVS diode **SMA6J28A** to the ground (slot A: D26–D33, slot B: D34–D41). With these diodes, the CHESTER-X5 inputs are **not galvanically isolated**:
 
 - each input terminal conducts to the CHESTER ground below about −0.7 V and above about +31 V;
-- the voltage between the terminals of one channel is clamped at about ±32 V, so the ±50 V range cannot be used.
+- the voltage between the terminals of one channel is clamped at about ±32 V, so the ±50 V range of channel 1 cannot be used.
 
-**Isolated measurement and the full ±50 V range.** Remove the TVS diodes of the slot and fit one bidirectional TVS diode **SMF51CA** (SOD-123F) per channel **between INP and INM**, not to the ground. The SMF51CA is soldered across the cathode pads of two adjacent removed diodes (the cathode is on the stripe side, closer to the terminal block); the anode pads are all ground and must stay free.
+**CHESTER-M for CHESTER-X5.** To keep the inputs galvanically isolated and to use the full input range, the CHESTER-M mainboard with a CHESTER-X5 module must have modified input protection. The TVS diodes of the slot must be removed, and one bidirectional TVS diode **SMF51CA** (SOD-123F) must be fitted per channel **between INP and INM**, not to the ground. The SMF51CA sits across the cathode pads of two adjacent removed diodes (the cathode is on the stripe side, closer to the terminal block); the anode pads are all ground and stay free.
 
 | Slot | Channel | Terminals (+ / −) | SMF51CA on the cathode pads of |
 | :---: | :--- | :--- | :--- |
-| A | Channel 1 | A2 (INP1) / A3 (INM1) | D32 – D31 |
-| A | Channel 2 | A7 (INP2) / A6 (INM2) | D27 – D28 |
-| B | Channel 1 | B2 (INP1) / B3 (INM1) | D40 – D39 |
-| B | Channel 2 | B7 (INP2) / B6 (INM2) | D36 – D35 |
+| A | Channel 1 (±50 V) | A2 (INP1) / A3 (INM1) | D32 – D31 |
+| A | Channel 2 (±10 V) | A7 (INP2) / A6 (INM2) | D27 – D28 |
+| B | Channel 1 (±50 V) | B2 (INP1) / B3 (INM1) | D40 – D39 |
+| B | Channel 2 (±10 V) | B7 (INP2) / B6 (INM2) | D36 – D35 |
 
 <div style={{ maxWidth: '700px' }}>
 
-![CHESTER-M bottom side seen from below, slot B on the left and slot A on the right: green frames mark the SMF51CA positions across the cathode pads of D35–D36 and D39–D40 (slot B) and D27–D28 and D31–D32 (slot A)](images/chester-x5-tvs-modification.webp)
+![CHESTER-M bottom side seen from below, slot B on the left and slot A on the right: red crosses mark the removed TVS diodes D26–D41, green frames mark the SMF51CA positions across the cathode pads of D35–D36 and D39–D40 (slot B) and D27–D28 and D31–D32 (slot A)](images/chester-x5-tvs-modification.webp)
 
 </div>
 
-The terminal solder bridges of the slot (to GND, VDD or DQ, see [CHESTER-M](../hardware-description/chester-m.md)) must stay open. After the modification, the resistance between each input terminal and the CHESTER ground is above 100 MΩ; measure it with a multimeter or an insulation tester at no more than 50 V.
+The terminal solder bridges of the slot (to GND, VDD or DQ, see [CHESTER-M](../hardware-description/chester-m.md)) must stay open. With the modified protection, the resistance between each input terminal and the CHESTER ground is above 100 MΩ; check it with a multimeter or an insulation tester at no more than 50 V.
 
 With the SMF51CA:
 
-- the SMF51CA (51 V stand-off) does not conduct within the ±50 V range and clamps differential overvoltage between + and − of a channel at about 82 V;
+- the SMF51CA (51 V stand-off) does not conduct within the input ranges and clamps differential overvoltage between + and − of a channel at about 82 V;
 - there is no protection against common-mode overvoltage (a channel against the CHESTER ground); the installation must provide it.
 
 :::warning Isolation rating

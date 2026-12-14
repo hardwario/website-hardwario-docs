@@ -69,7 +69,7 @@ Je-li zařízení CHESTER v krabičce, můžete po vyjmutí baterie přes malé 
 | [**CHESTER-X3B**](chester-x3.md)  | Až 2 termočlánkové kanály (typ K; typy B/C/E/J/N/R/S/T na vyžádání)                                                                                                            |
 | [**CHESTER-X3C**](chester-x3.md)  | Až 2 kanály pro tenzometrické snímače (load cell) k měření hmotnosti                                                                                |
 | [**CHESTER-X4**](chester-x4.md)   | DC/DC měnič pro napájení z externí linky 6-28 VDC (s měřením vstupního napětí)                                                               |
-| [**CHESTER-X5**](chester-x5.md)   | Dvoukanálové izolované analogové vstupy pro měření napětí +/- 50 V                                                                                               |
+| [**CHESTER-X5**](chester-x5.md)   | Dvoukanálové izolované analogové vstupy pro měření napětí +/- 50 V a +/- 10 V                                                                                    |
 | [**CHESTER-X6**](chester-x6.md)   | Rozhraní pro náš vlastní protokol S-Wire určený pro periferie s nízkou spotřebou                                                                                |
 | [**CHESTER-X7**](chester-x7.md)   | Jednokanálový převodník s diferenciálním vstupem a softwarově řízeným zvyšujícím měničem 5 V pro proudové sondy a další průmyslové senzory                                |
 | [**CHESTER-X8**](chester-x8.md)   | Ultrapřesný akcelerometr                                                                                                                                       |

@@ -52,10 +52,12 @@ SOURCES = {
     # permutations, not content. Indexing them would bury the real pages under
     # thousands of near-identical listings that match every query weakly.
     # sitemap-advisors is a JS quiz with no extractable prose. sitemap-news
-    # was dropped from the store's sitemap index by 2026-11 (404).
+    # was dropped from the store's sitemap index by 2026-11 (404), and
+    # sitemap-others (terms, shipping and other info pages) by 2026-12 (404) —
+    # the index now lists only products, manufacturers and categories.
     "store": [
         "https://www.hardwario.store/sitemap-{}.xml.gz".format(s)
-        for s in ("products", "manufacturers", "others")
+        for s in ("products", "manufacturers")
     ],
 }
 

@@ -124,19 +124,20 @@ function normalizeSources(sources: unknown): Source[] | undefined {
 const UI = {
   en: {
     title: 'HARDWARIO Docs Assistant',
-    beta: 'Beta v2.1',
+    beta: 'Beta v2.2',
     greeting:
-      'I answer questions from the HARDWARIO documentation: devices, firmware and ' +
-      'HARDWARIO Cloud. What are you working on?',
-    // Three things the corpus genuinely answers well, spread across product,
-    // firmware and integration so the trio does not read as one question asked
-    // three ways. Each was checked against the live backend: an opener that
+      'I answer questions from the HARDWARIO documentation: devices, firmware, ' +
+      'HARDWARIO Cloud and ThingsBoard dashboards. What are you working on?',
+    // Four things the corpus genuinely answers well, spread across product,
+    // firmware, cloud and dashboards so they do not read as one question asked
+    // several ways. Each was checked against the live backend: an opener that
     // lands on rung 2 ("which product did you mean?") is a bad opener, which is
     // what ruled out the more obvious "how do I connect to HARDWARIO Cloud?".
     suggestions: [
       'What is the CHESTER platform?',
       'How to flash firmware to CHESTER or STICKER?',
       'How to get started with HARDWARIO Cloud?',
+      'How do I share a ThingsBoard dashboard?',
     ],
     placeholder: 'Type your question…',
     searching: 'Searching the documentation',
@@ -176,14 +177,15 @@ const UI = {
   },
   cs: {
     title: 'HARDWARIO Docs Assistant',
-    beta: 'Beta v2.1',
+    beta: 'Beta v2.2',
     greeting:
-      'Odpovídám na dotazy z dokumentace HARDWARIO: zařízení, firmware ' +
-      'a HARDWARIO Cloud. Na čem pracujete?',
+      'Odpovídám na dotazy z dokumentace HARDWARIO: zařízení, firmware, ' +
+      'HARDWARIO Cloud a dashboardy ThingsBoard. Na čem pracujete?',
     suggestions: [
       'Co je platforma CHESTER?',
       'Jak nahrát firmware do zařízení CHESTER nebo STICKER?',
       'Jak začít používat HARDWARIO Cloud?',
+      'Jak sdílet dashboard v ThingsBoardu?',
     ],
     placeholder: 'Napište svůj dotaz…',
     searching: 'Hledám v dokumentaci',

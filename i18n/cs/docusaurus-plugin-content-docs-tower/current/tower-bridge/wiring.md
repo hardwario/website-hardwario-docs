@@ -35,7 +35,7 @@ Každý čip I²C odpovídá na své adrese. Když jsou na jednom kanálu dva č
 - Humidity Tag R4 vedle modulu Climate Module nebo tagu Lux Meter Tag;
 - VOC Tag vedle tagu VOC-LP Tag.
 
-Dva tagy stejného druhu také patří na různé kanály. Adresy všech čipů TOWER jsou v tabulce [**Adresní prostor I²C platformy TOWER**](../hardware-interfaces/i2c-bus.md#tower-ic-address-space).
+Dva tagy stejného druhu se stejnou adresou také patří na různé kanály. Adresy všech čipů TOWER jsou v tabulce [**Adresní prostor I²C platformy TOWER**](../hardware-interfaces/i2c-bus.md#tower-ic-address-space).
 
 ## Kde je aplikace našla {#check-where-the-app-found-them}
 

@@ -93,7 +93,7 @@ Klienti, kteří server spouštějí jako místní program, například Claude D
 Telefon ve stejné síti ukáže živé hodnoty, grafy a aktivní upozornění ve webovém prohlížeči, bez instalace aplikace. Stránka jen čte.
 
 1. V **Nastavení → API a MCP** zapněte **Zapnout API server** a **Povolit přístup ze sítě**.
-2. V telefonu otevřete `http://<adresa tohoto počítače>:8180/d#t=<token>`, kde za `#t=` je **Token jen pro čtení** z nastavení.
+2. V telefonu otevřete `http://<adresa tohoto počítače>:8180/d#t=<token>`, kde za `#t=` je **Token jen pro čtení** z nastavení. Se zapnutým **HTTPS** adresa začíná `https://`.
 
 S `?ch=0` nebo `?ch=1` za `/d` ukáže stránka jen moduly na daném kanálu I²C. Otevřená může být nejvýše v šesti telefonech najednou. Stránka se řídí jazykem telefonu a jeho světlým nebo tmavým režimem.
 

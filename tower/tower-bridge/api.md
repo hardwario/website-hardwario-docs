@@ -93,7 +93,7 @@ Clients that start the server as a local program, such as Claude Desktop, run TO
 A phone on the same network shows the live values, charts and active alerts in its web browser, with no app to install. The page only reads.
 
 1. In **Settings → API & MCP**, turn on **Enable API server** and **Allow network access**.
-2. On the phone, open `http://<address of this computer>:8180/d#t=<token>`, with the **Read-only token** from the settings after `#t=`.
+2. On the phone, open `http://<address of this computer>:8180/d#t=<token>`, with the **Read-only token** from the settings after `#t=`. With **HTTPS** on, the address starts with `https://`.
 
 With `?ch=0` or `?ch=1` after `/d`, the page shows only the modules on that I²C channel. Up to six phones can have the page open at once. The page follows the phone's language and its light or dark mode.
 

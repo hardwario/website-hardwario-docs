@@ -46,8 +46,6 @@ Nástěnka potřebuje terminál o velikosti aspoň 60 × 16 znaků. S `--simulat
 | `tower-bridge-cli relay pulse --ms 3000` | Přepne relé na 3 s a pak zpět |
 | `tower-bridge-cli gps` | Ukáže polohu a stav fixu |
 | `tower-bridge-cli nfc write hardwario.com/tower` | Zapíše URL do NFC Tagu |
-| `tower-bridge-cli io vdd true` | Zapne napájení na svorce VDD modulu Sensor Module |
-| `tower-bridge-cli lcd red --blink` | Nastaví LED modulu LCD Module |
 | `tower-bridge-cli export --last 7d -o week.xlsx` | Exportuje historii za posledních 7 dní |
 | `tower-bridge-cli alerts` | Ukáže limity upozornění, aktivní upozornění a nedávný záznam upozornění |
 | `tower-bridge-cli config set mqtt.host broker.local` | Změní nastavení |

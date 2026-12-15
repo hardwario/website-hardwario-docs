@@ -44,7 +44,6 @@ On macOS, TOWER Bridge asks for permission to send notifications when it first s
 - as a notification of the operating system;
 - as a red edge on the panel of the quantity on the [**Dashboard**](dashboard.md), with the area beyond the limit shaded in the chart;
 - as the number of active alerts in the sidebar;
-- in **Recent alerts** at the bottom of the **Alerts** page;
-- as a red blinking LED on the LCD Module (see [**Module controls**](module-controls.md)).
+- in **Recent alerts** at the bottom of the **Alerts** page.
 
 Alerts work only while the app runs. Closing the window keeps the app running in the menu bar or the system tray, so alerts keep coming.

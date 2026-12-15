@@ -24,6 +24,8 @@ Server je ve výchozím stavu vypnutý. Otevřete **Nastavení → API a MCP** a
 |---|---|---|
 | **Port API serveru** | `8180` | Port serveru. |
 | **Povolit přístup ze sítě** | vypnuto | Vypnuto: server naslouchá jen na `127.0.0.1` a programy na tomto počítači token nepotřebují. Zapnuto: naslouchá na všech rozhraních a každý požadavek musí nést přístupový token. |
+| **HTTPS** | vypnuto | Se zapnutým přístupem ze sítě se ostatní počítače musí připojit přes HTTPS. Server si vytvoří certifikát podepsaný sám sebou a nastavení ukáže jeho otisk (SHA-256). |
+| **Ohlašovat v síti** | zapnuto | Se zapnutým přístupem ze sítě najdou ostatní aplikace TOWER Bridge v síti tento server pod **Nalezeno v síti**. |
 | **MCP server** | vypnuto | Nabízí nástroje pro AI asistenty na `/mcp`. |
 | **Povolit změny** | vypnuto | Klienti mohou měnit limity upozornění, přepínat relé, zapisovat do NFC Tagu a blikat LED. Vypnuto: server jen čte. |
 | **Přístupový token** | náhodný | Posílá se jako `Authorization: Bearer <token>`. |
@@ -31,7 +33,7 @@ Server je ve výchozím stavu vypnutý. Otevřete **Nastavení → API a MCP** a
 
 Změny platí hned, bez restartu. **Nový** vedle tokenu ho nahradí a požadavky se starým tokenem jsou od té chvíle odmítnuté.
 
-S přístupem ze sítě jde provoz přes nešifrované HTTP: kdo vidí do sítě, vidí token i hodnoty. Používejte ho v síti, které důvěřujete.
+S přístupem ze sítě a vypnutým **HTTPS** jde provoz přes nešifrované HTTP: kdo vidí do sítě, vidí token i hodnoty. Zapněte **HTTPS**, nebo ho používejte v síti, které důvěřujete.
 
 `tower-bridge-cli run` používá stejná nastavení: `tower-bridge-cli config set api.enabled true`, `api.mcp true` a `api.allow_control true`, viz [**Příkazová řádka**](command-line.md).
 
@@ -61,7 +63,7 @@ Z jiného počítače se zapnutým přístupem ze sítě přidejte token:
 curl -H "Authorization: Bearer <token>" http://192.168.1.20:8180/api/v1/readings/latest
 ```
 
-API také nastavuje limity upozornění, LED modulu LCD Module a výstupy modulu Sensor Module, čte GPS Module a zapisuje do NFC Tagu. Všechny koncové body s jejich poli jsou v souboru [**docs/api.md**](https://github.com/hardwario/tower-bridge/blob/main/docs/api.md) v repozitáři.
+API také nastavuje limity upozornění, čte GPS Module a zapisuje do NFC Tagu. Všechny koncové body s jejich poli jsou v souboru [**docs/api.md**](https://github.com/hardwario/tower-bridge/blob/main/docs/api.md) v repozitáři.
 
 ## Metriky pro Prometheus {#prometheus-metrics}
 
@@ -76,7 +78,7 @@ scrape_configs:
 
 ## Server MCP {#mcp-server}
 
-Zapněte **Zapnout API server** a **MCP server**. AI asistent pak čte aktuální hodnoty, historii, limity upozornění a moduly na jednotlivých kanálech. Se zapnutým **Povolit změny** může také měnit limity upozornění, přepínat relé a nastavovat LED modulu LCD Module. Token jen pro čtení k `/mcp` přístup nedává.
+Zapněte **Zapnout API server** a **MCP server**. AI asistent pak čte aktuální hodnoty, historii, limity upozornění a moduly na jednotlivých kanálech. Se zapnutým **Povolit změny** může také měnit limity upozornění, přepínat relé a bliknout LED na modulu Bridge Module. Token jen pro čtení k `/mcp` přístup nedává.
 
 Klienti, kteří se připojují přes HTTP, například Claude Code, Cursor nebo VS Code, používají adresu `http://127.0.0.1:8180/mcp`. V Claude Code:
 

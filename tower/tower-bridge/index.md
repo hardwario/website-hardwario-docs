@@ -41,7 +41,7 @@ MQTT, the REST API, Prometheus metrics and MCP are off until you switch them on.
 | You want to know whether the app works with your module or tag | [**Supported modules and tags**](supported-modules.md) |
 | You want to know where to plug the modules and tags in and which channel they are on | [**Wiring and I²C channels**](wiring.md) |
 | You want to read the values and charts on the dashboard | [**Dashboard**](dashboard.md) |
-| You want to switch the relay, write the NFC Tag or use the LCD Module or Sensor Module | [**Module controls**](module-controls.md) |
+| You want to switch the relay, follow the GPS position or write the NFC Tag | [**Module controls**](module-controls.md) |
 | You want to look back at the history or export it to CSV or XLSX | [**Data and export**](data-export.md) |
 | You want a notification when a value leaves its range | [**Alerts**](alerts.md) |
 | You want to change the language, units, I²C channels or the check for updates | [**Settings**](settings.md) |

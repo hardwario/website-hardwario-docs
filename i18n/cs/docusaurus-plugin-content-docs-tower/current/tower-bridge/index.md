@@ -41,7 +41,7 @@ MQTT, REST API, metriky pro Prometheus a MCP jsou vypnuté, dokud je nezapnete.
 | Chcete vědět, jestli aplikace funguje s vaším modulem nebo tagem | [**Podporované moduly a tagy**](supported-modules.md) |
 | Chcete vědět, kam moduly a tagy zapojit a na kterém kanálu jsou | [**Zapojení a kanály I²C**](wiring.md) |
 | Chcete číst hodnoty a grafy na nástěnce | [**Nástěnka**](dashboard.md) |
-| Chcete přepnout relé, zapsat NFC Tag nebo použít LCD Module či Sensor Module | [**Ovládání modulů**](module-controls.md) |
+| Chcete přepnout relé, sledovat polohu z GPS nebo zapsat NFC Tag | [**Ovládání modulů**](module-controls.md) |
 | Chcete se podívat do historie nebo ji exportovat do CSV či XLSX | [**Data a export**](data-export.md) |
 | Chcete oznámení, když hodnota opustí rozsah | [**Upozornění**](alerts.md) |
 | Chcete změnit jazyk, jednotky, kanály I²C nebo kontrolu aktualizací | [**Nastavení**](settings.md) |

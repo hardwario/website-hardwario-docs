@@ -21,7 +21,7 @@ The pins are described on the [**Header pinout**](../hardware-modules/header-pin
 
 ## Where each module goes
 
-- **Modules in the stack**, such as the Climate Module, CO2 Module, Relay Module, LCD Module, GPS Module and Sensor Module, use I2C0, so they are on channel 0.
+- **Modules in the stack**, such as the Climate Module, CO2 Module, Relay Module and GPS Module, use I2C0, so they are on channel 0.
 - **Tags on the Tag Module** are on the channel of their position. The schematic of the Tag Module marks the positions 1R to 3R and 1L to 3L. Positions 1R to 3R are on channel 0, positions 1L to 3L on channel 1.
 
 A good setup puts the Climate Module in the stack on channel 0 and the tags in positions 1L to 3L on channel 1. The tags then never meet the chips of the Climate Module on one channel.

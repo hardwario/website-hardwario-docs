@@ -44,7 +44,6 @@ Na macOS si TOWER Bridge při prvním spuštění vyžádá povolení k oznámen
 - jako oznámení operačního systému;
 - jako červený okraj panelu veličiny na [**nástěnce**](dashboard.md), s podbarvenou oblastí za limitem v grafu;
 - jako počet aktivních upozornění v postranním panelu;
-- v seznamu **Poslední upozornění** dole na stránce **Upozornění**;
-- jako červeně blikající LED na modulu LCD Module (viz [**Ovládání modulů**](module-controls.md)).
+- v seznamu **Poslední upozornění** dole na stránce **Upozornění**.
 
 Upozornění fungují jen tehdy, když aplikace běží. Zavřením okna aplikace neskončí, běží dál v řádku nabídek nebo v oznamovací oblasti, takže upozornění chodí dál.

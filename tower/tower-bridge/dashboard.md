@@ -14,7 +14,7 @@ The dashboard is the first page of TOWER Bridge. It shows the latest value of ea
 ## What the dashboard shows
 
 - a panel for each measured quantity, for example temperature, humidity or illuminance, with its latest value and chart;
-- a card for each connected module that you can control: Relay Module, GPS Module, NFC Tag, LCD Module and Sensor Module (see [**Module controls**](module-controls.md));
+- a card for each connected module that you can control: Relay Module, GPS Module and NFC Tag (see [**Module controls**](module-controls.md));
 - the **TOWER Bridge Module** card, always the last one.
 
 Only what is connected now has a panel or a card. The readings of a module that you unplugged stay on the [**Data**](data-export.md) page.
@@ -60,8 +60,6 @@ When the same quantity is measured on both I²C channels, for example temperatur
 - Click the name of a row, for example *Humidity Tag*, to hide its line. The row turns gray and another click brings the line back. One line always stays.
 
 Several sensors of one quantity on the same channel each get their own line too, for example a Humidity Tag next to a Climate Module. Such a line has a color that no channel uses. A hidden line of such a sensor comes back when you close the window.
-
-A button of the LCD Module can put a mark in the charts: a thin vertical line at the moment of the press, in every chart of the dashboard (see [**Module controls**](module-controls.md)).
 
 ## Bridge Module card
 

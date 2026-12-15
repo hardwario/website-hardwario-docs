@@ -83,7 +83,7 @@ V aplikaci TOWER Bridge na druhém počítači:
 2. Se zapnutým `api.tls` zapněte také **Šifrované spojení (HTTPS)** a do pole **Otisk certifikátu** vložte otisk.
 3. Bridge vyberte v nabídce nahoře v postranním panelu. **Tento počítač** tam znamená Bridge Module připojený k tomuto počítači.
 
-Místo psaní adresy lze Raspberry Pi vybrat pod **Nalezeno v síti**. Výběr smaže přístupový token, zadejte ho proto znovu.
+Místo psaní adresy lze Raspberry Pi vybrat pod **Nalezeno v síti**. Výběr ho přidá jako nový bridge s jeho IP adresou a portem, zadejte proto jeho přístupový token.
 
 Nástěnka, relé, GPS, NFC a upozornění pak fungují stejně jako s modulem Bridge Module připojeným k tomuto počítači. Grafy, stránka **Data** a oba exporty čtou historii uloženou na Raspberry Pi. Po výpadku spojení se aplikace připojí sama znovu.
 

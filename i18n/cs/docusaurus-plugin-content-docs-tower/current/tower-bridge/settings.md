@@ -18,7 +18,6 @@ Stránka **Nastavení** v postranním panelu obsahuje vše, co se nastavuje jedn
 | **Měření** | **Tlak u hladiny moře** pro odhad nadmořské výšky a **Kanály I²C**, na kterých se hledají senzory. |
 | **MQTT** | Publikování hodnot do brokeru MQTT. Viz [**MQTT**](mqtt.md). |
 | **API a MCP** | Místní server s REST API, metrikami pro Prometheus a MCP. Viz [**API a MCP**](api.md). |
-| **LCD Module** | **Signalizovat alerty LED** a akce tlačítek. Viz [**Ovládání modulů**](module-controls.md). |
 | **Data** | **Uchovávat historii** a **Složka s daty**. Viz [**Data a export**](data-export.md). |
 | **O aplikaci** | Verze a kontrola aktualizací. |
 

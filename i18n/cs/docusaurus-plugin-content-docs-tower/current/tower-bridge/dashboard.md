@@ -14,7 +14,7 @@ Nástěnka je první stránka aplikace TOWER Bridge. Ukazuje poslední hodnotu k
 ## Co nástěnka ukazuje {#what-the-dashboard-shows}
 
 - panel pro každou měřenou veličinu, například teplotu, vlhkost nebo osvětlení, s poslední hodnotou a grafem;
-- kartu pro každý připojený modul, který lze ovládat: Relay Module, GPS Module, NFC Tag, LCD Module a Sensor Module (viz [**Ovládání modulů**](module-controls.md));
+- kartu pro každý připojený modul, který lze ovládat: Relay Module, GPS Module a NFC Tag (viz [**Ovládání modulů**](module-controls.md));
 - kartu **TOWER Bridge Module**, vždy jako poslední.
 
 Panel nebo kartu má jen to, co je právě připojené. Hodnoty modulu, který jste odpojili, zůstávají na stránce [**Data**](data-export.md).
@@ -60,8 +60,6 @@ Když se stejná veličina měří na obou kanálech I²C, například teplotu m
 - Kliknutím na název řádku, například *Humidity Tag*, jeho čáru skryjete. Řádek zešedne a další kliknutí čáru vrátí. Jedna čára zůstává vždy.
 
 Vlastní čáru má také každý z více senzorů jedné veličiny na stejném kanálu, například Humidity Tag vedle modulu Climate Module. Taková čára má barvu, kterou nepoužívá žádný kanál. Skrytá čára takového senzoru se vrátí po zavření okna.
-
-Tlačítko modulu LCD Module může přidat do grafů značku: tenkou svislou čáru v okamžiku stisku, ve všech grafech nástěnky (viz [**Ovládání modulů**](module-controls.md)).
 
 ## Karta Bridge Module {#bridge-module-card}
 

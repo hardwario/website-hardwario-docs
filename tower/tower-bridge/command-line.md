@@ -46,8 +46,6 @@ The dashboard needs a terminal of at least 60 × 16 characters. With `--simulate
 | `tower-bridge-cli relay pulse --ms 3000` | Switches the relay for 3 s, then back |
 | `tower-bridge-cli gps` | Shows the position and the fix |
 | `tower-bridge-cli nfc write hardwario.com/tower` | Writes a URL to the NFC Tag |
-| `tower-bridge-cli io vdd true` | Switches on the supply on terminal VDD of the Sensor Module |
-| `tower-bridge-cli lcd red --blink` | Sets the LED of the LCD Module |
 | `tower-bridge-cli export --last 7d -o week.xlsx` | Exports the history of the last 7 days |
 | `tower-bridge-cli alerts` | Shows the alert limits, the active alerts and the recent alert log |
 | `tower-bridge-cli config set mqtt.host broker.local` | Changes a setting |

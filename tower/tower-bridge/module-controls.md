@@ -2,7 +2,7 @@
 slug: module-controls
 title: Module controls
 title_meta: "Module controls (TOWER Bridge)"
-description: How to switch the Relay Module, read CO₂ and VOC, follow the GPS position, write the NFC Tag and use the LCD Module and Sensor Module in TOWER Bridge.
+description: How to switch the Relay Module, read CO₂ and VOC, follow the GPS position and write the NFC Tag in TOWER Bridge.
 ---
 
 # Module controls
@@ -44,35 +44,3 @@ The NFC Tag holds a web address. A phone that touches the tag opens it, for exam
 - **Write dashboard link** writes the link to the [**dashboard for phones**](api.md) on the tag. Phones on the same network then open the live values from the tag. The menu next to it chooses **All channels** or one I²C channel. The button works only when **Enable API server** and **Allow network access** are on in **Settings → API & MCP**.
 
 Anyone who touches the tag can read the values while on the same network.
-
-## LCD Module
-
-TOWER Bridge uses the RGB LED, the two buttons and the light sensor of the LCD Module. The display cannot be used through the Bridge Module.
-
-<img className="app-screenshot" src="/img/tower-bridge/lcd.webp" alt="The LED card with eight buttons for the colors and Off, and the Blink switch" width="940" height="140" loading="lazy" />
-
-**The LED:** click a color on the **LED** card to light the LED, or **Off** to switch it off. **Blink** makes it blink once a second. While an alert is active, the LED blinks red instead and the card says so. The color you chose comes back when the last alert ends. To stop this, switch off **Signal alerts with the LED** in **Settings → LCD Module**. The LED goes off when the app quits.
-
-**The buttons:** each button can do one thing on a short press and another when held for a second or longer. Choose the actions in **Settings → LCD Module**, in the menus **Left button, short press** and the three below it:
-
-- **Relay: TRUE**, **Relay: FALSE**, **Relay: pulse TRUE** or **Relay: pulse FALSE** switch the Relay Module. They work even when relay control over MQTT and the API is off.
-- **Silence the LED alert signal** stops the red blinking until the alert ends or a new one starts.
-- **Mark in the charts** draws a thin vertical line at that moment in every chart of the dashboard.
-
-Every press is also published over [**MQTT**](mqtt.md). A tap shorter than 0.1 s can be missed.
-
-**The light sensor** measures illuminance, but only roughly. Next to a Climate Module or a Lux Meter Tag it is a further sensor of the channel. Alone, it gives the illuminance of the channel.
-
-## Sensor Module
-
-The **Inputs and outputs** card appears when a Sensor Module is connected.
-
-<img className="app-screenshot" src="/img/tower-bridge/io.webp" alt="The Inputs and outputs card with the VDD switch, the pull-up choices for terminals A and B and the Input C switch showing High" width="940" height="228" loading="lazy" />
-
-- **VDD** switches the supply on terminal VDD on and off.
-- **A** and **B** set the pull-up resistor of each terminal: **Off**, 4.7 kΩ or 56 Ω.
-- **Input C** reads pin P7 of the module header, the only input that the Bridge Module connects. The card then shows **High** or **Low**.
-
-Switch **Input C** on only when something drives the pin, such as a sensor with a pull-up. Unconnected, it changes at random. On Linux, the kernel driver `hid_ft260` cannot read input C. Unload it with `sudo modprobe -r hid_ft260` and plug the Bridge Module in again; this lasts until the computer restarts.
-
-The Bridge Module does not connect terminals A and B, so they cannot be read. That needs a Core Module.

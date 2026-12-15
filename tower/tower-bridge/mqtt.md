@@ -47,15 +47,14 @@ Every reading is a plain number, published as a retained message (the broker kee
 
 A Climate Module on channel 0 publishes `tower/temperature/0`, a Humidity Tag on channel 1 publishes `tower/temperature/1`. The topics name what is measured, not the module, so a tag replaced by a Climate Module on the same channel keeps its topics.
 
-When a channel carries two sensors of the same quantity, for example a Humidity Tag next to a Climate Module, the first keeps the channel's topic and the next one publishes one level lower, on `tower/temperature/0/1`.
+When a channel carries two sensors of the same quantity, for example a Humidity Tag next to a Climate Module, the first keeps the channel's topic and the next one publishes one level lower, under its sensor ID (chip and address), for example `tower/temperature/0/sht20-40`.
 
 `tower/status` is also the last will of the app: the broker sets it to `offline` when the app disappears without saying goodbye. Home Assistant can use it as the availability topic.
 
 Other modules have topics of their own:
 
 - the Relay Module publishes its state on `tower/relay/0` as `true`, `false` or `null` until it is first switched (the relay keeps its position without power and cannot be read back);
-- the GPS Module publishes `tower/gps/0/latitude`, `longitude`, `altitude` and `satellites`;
-- the LCD Module publishes each press of its buttons on `tower/button/0/left` and `tower/button/0/right` as `click` or `hold`, without the retain flag.
+- the GPS Module publishes `tower/gps/0/latitude`, `longitude`, `altitude` and `satellites`.
 
 When a module is removed, the app clears its retained topics, also when the module was removed while the app was not running.
 

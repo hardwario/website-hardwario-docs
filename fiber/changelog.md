@@ -20,6 +20,10 @@ updates its platform with `sudo fiber platform update`.
 <Tabs groupId="changelog-category">
 <TabItem value="setup" label="FIBER Setup" default>
 
+### 1.4.1 (2026-12-15)
+
+- Writes the FIBER platform 1.2.1, still on Raspberry Pi OS Lite of 2026-12-05.
+
 ### 1.4.0 (2026-12-14)
 
 - **MQTT over TLS as a choice:** under Mosquitto in the settings, *Also from the network over TLS*
@@ -59,6 +63,12 @@ updates its platform with `sudo fiber platform update`.
 </TabItem>
 
 <TabItem value="platform" label="FIBER platform">
+
+### 1.2.1 (2026-12-15)
+
+- A [RAK5146 card](/fiber/lorawan/#a-rak5146-card-in-the-fiber) that is in the slot already is taken
+  when ChirpStack is turned on, and the MQTT forwarder starts only once the concentrator daemon
+  answers, also when the FIBER starts, instead of failing.
 
 ### 1.2.0 (2026-12-13)
 

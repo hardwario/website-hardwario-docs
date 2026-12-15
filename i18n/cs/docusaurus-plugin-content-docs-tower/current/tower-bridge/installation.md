@@ -24,7 +24,7 @@ Všechny soubory jsou na stránce [**nejnovějšího vydání**](https://github.
 | Příkazová řádka, všechny systémy | `tower-bridge-cli-<version>-<target>.tar.gz` (na Windows `.zip`) | `tower-bridge-cli` pro Linux na x86_64, 64bitovém ARM a 32bitovém ARM (pro 32bitový Raspberry Pi OS), macOS a Windows. |
 | Raspberry Pi OS | `tower-bridge-cli_<version>-1_arm64.deb` (pro 32bitový systém `_armhf.deb`) | Nainstaluje `tower-bridge-cli` jako službu. |
 
-Každý soubor má vedle sebe soubor `.sha256` s kontrolním součtem.
+Každý soubor kromě pravidla udev má vedle sebe soubor `.sha256` s kontrolním součtem.
 
 ## Instalace a spuštění {#install-and-start}
 

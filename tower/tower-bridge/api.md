@@ -24,6 +24,8 @@ The server is off by default. Open **Settings → API & MCP** and turn on **Enab
 |---|---|---|
 | **API server port** | `8180` | The port of the server. |
 | **Allow network access** | off | Off: the server listens only on `127.0.0.1` and programs on this computer need no token. On: it listens on all interfaces and every request must carry the access token. |
+| **HTTPS** | off | With network access on, other computers must connect over HTTPS. The server creates a self-signed certificate and the settings show its fingerprint (SHA-256). |
+| **Announce on the network** | on | With network access on, other TOWER Bridge apps on the network find this server under **Found on the network**. |
 | **MCP server** | off | Serves the tools for AI assistants at `/mcp`. |
 | **Allow changes** | off | Lets clients change alert limits, switch the relay, write the NFC Tag and blink the LED. Off, the server only reads. |
 | **Access token** | random | Sent as `Authorization: Bearer <token>`. |
@@ -31,7 +33,7 @@ The server is off by default. Open **Settings → API & MCP** and turn on **Enab
 
 Changes apply at once, without a restart. **New** next to a token replaces it, and requests with the old one are refused from then on.
 
-With network access on, the traffic is plain HTTP: anyone who can watch the network sees the token and the readings. Use it on a network you trust.
+With network access on and **HTTPS** off, the traffic is plain HTTP: anyone who can watch the network sees the token and the readings. Turn **HTTPS** on, or use it on a network you trust.
 
 `tower-bridge-cli run` uses the same settings: `tower-bridge-cli config set api.enabled true`, `api.mcp true` and `api.allow_control true`, see [**Command line**](command-line.md).
 
@@ -61,7 +63,7 @@ From another computer, with network access on, add the token:
 curl -H "Authorization: Bearer <token>" http://192.168.1.20:8180/api/v1/readings/latest
 ```
 
-The API also sets the alert limits, the LED of the LCD Module and the outputs of the Sensor Module, reads the GPS Module and writes the NFC Tag. All endpoints with their fields are in [**docs/api.md**](https://github.com/hardwario/tower-bridge/blob/main/docs/api.md) in the repository.
+The API also sets the alert limits, reads the GPS Module and writes the NFC Tag. All endpoints with their fields are in [**docs/api.md**](https://github.com/hardwario/tower-bridge/blob/main/docs/api.md) in the repository.
 
 ## Prometheus metrics
 
@@ -76,7 +78,7 @@ scrape_configs:
 
 ## MCP server
 
-Turn on **Enable API server** and **MCP server**. An AI assistant then reads the current values, the history, the alert limits and the modules on each channel. With **Allow changes** on, it can also change alert limits, switch the relay and set the LED of the LCD Module. The read-only token does not give access to `/mcp`.
+Turn on **Enable API server** and **MCP server**. An AI assistant then reads the current values, the history, the alert limits and the modules on each channel. With **Allow changes** on, it can also change alert limits, switch the relay and blink the LED on the Bridge Module. The read-only token does not give access to `/mcp`.
 
 Clients that connect over HTTP, such as Claude Code, Cursor or VS Code, use the address `http://127.0.0.1:8180/mcp`. In Claude Code:
 

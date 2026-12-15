@@ -18,7 +18,6 @@ The **Settings** page in the sidebar holds everything you set once. Changes appl
 | **Measurement** | **Sea-level pressure** for the altitude estimate and the **I²C channels** to look for sensors on. |
 | **MQTT** | Publishing the readings to an MQTT broker. See [**MQTT**](mqtt.md). |
 | **API & MCP** | The local server with the REST API, Prometheus metrics and MCP. See [**API and MCP**](api.md). |
-| **LCD Module** | **Signal alerts with the LED** and the actions of the buttons. See [**Module controls**](module-controls.md). |
 | **Data** | **Keep history for** and the **Data folder**. See [**Data and export**](data-export.md). |
 | **About** | The version and the check for updates. |
 

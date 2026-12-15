@@ -47,15 +47,14 @@ Každá hodnota je prosté číslo publikované jako retained zpráva (broker si
 
 Climate Module na kanálu 0 publikuje `tower/temperature/0`, Humidity Tag na kanálu 1 publikuje `tower/temperature/1`. Topicy pojmenovávají měřenou veličinu, ne modul, takže když tag na stejném kanálu nahradí Climate Module, topicy zůstanou stejné.
 
-Když jsou na jednom kanálu dvě čidla stejné veličiny, například Humidity Tag vedle modulu Climate Module, první si nechá topic kanálu a další publikuje o úroveň níž, na `tower/temperature/0/1`.
+Když jsou na jednom kanálu dvě čidla stejné veličiny, například Humidity Tag vedle modulu Climate Module, první si nechá topic kanálu a další publikuje o úroveň níž, pod svým ID čidla (čip a adresa), například `tower/temperature/0/sht20-40`.
 
 `tower/status` je zároveň poslední vůle aplikace: broker ho nastaví na `offline`, když aplikace zmizí bez rozloučení. Home Assistant ho může použít jako topic dostupnosti.
 
 Další moduly mají vlastní topicy:
 
 - Relay Module publikuje svůj stav na `tower/relay/0` jako `true`, `false`, nebo `null`, dokud ho poprvé nepřepnete (relé si polohu drží i bez napájení a nedá se zpětně přečíst);
-- GPS Module publikuje `tower/gps/0/latitude`, `longitude`, `altitude` a `satellites`;
-- LCD Module publikuje každý stisk svých tlačítek na `tower/button/0/left` a `tower/button/0/right` jako `click` nebo `hold`, bez příznaku retain.
+- GPS Module publikuje `tower/gps/0/latitude`, `longitude`, `altitude` a `satellites`.
 
 Po odebrání modulu aplikace jeho retained topicy smaže, i když byl modul odebrán, zatímco aplikace neběžela.
 

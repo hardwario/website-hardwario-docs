@@ -24,7 +24,7 @@ All files are on the [**latest release**](https://github.com/hardwario/tower-bri
 | Command line, every system | `tower-bridge-cli-<version>-<target>.tar.gz` (`.zip` on Windows) | `tower-bridge-cli` for Linux on x86_64, 64-bit ARM and 32-bit ARM (for 32-bit Raspberry Pi OS), macOS and Windows. |
 | Raspberry Pi OS | `tower-bridge-cli_<version>-1_arm64.deb` (`_armhf.deb` for 32-bit) | Installs `tower-bridge-cli` as a service. |
 
-Every file has a `.sha256` file with its checksum next to it.
+Every file except the udev rule has a `.sha256` file with its checksum next to it.
 
 ## Install and start
 

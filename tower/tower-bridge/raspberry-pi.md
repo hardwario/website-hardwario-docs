@@ -83,7 +83,7 @@ In the TOWER Bridge app on the other computer:
 2. With `api.tls` on, also switch on **Encrypted connection (HTTPS)** and paste the fingerprint into **Certificate fingerprint**.
 3. Choose the bridge in the menu at the top of the sidebar. **This computer** there means the Bridge Module plugged into this computer.
 
-Instead of typing the address, you can choose the Raspberry Pi under **Found on the network**. The choice clears the access token, so enter the token again.
+Instead of typing the address, you can choose the Raspberry Pi under **Found on the network**. The choice adds it as a new bridge with its IP address and port, so enter its access token.
 
 The dashboard, the relay, GPS, NFC and the alerts then work as with a Bridge Module plugged into this computer. The charts, the **Data** page and both exports read the history stored on the Raspberry Pi. The app reconnects by itself when the connection drops.
 

@@ -21,7 +21,7 @@ Piny popisuje stránka [**Pinout konektorů**](../hardware-modules/header-pinout
 
 ## Kam patří který modul {#where-each-module-goes}
 
-- **Moduly ve stohu**, například Climate Module, CO2 Module, Relay Module, LCD Module, GPS Module a Sensor Module, používají I2C0, takže jsou na kanálu 0.
+- **Moduly ve stohu**, například Climate Module, CO2 Module, Relay Module a GPS Module, používají I2C0, takže jsou na kanálu 0.
 - **Tagy na modulu Tag Module** jsou na kanálu své pozice. Schéma modulu Tag Module označuje pozice 1R až 3R a 1L až 3L. Pozice 1R až 3R jsou na kanálu 0, pozice 1L až 3L na kanálu 1.
 
 Dobrá sestava má Climate Module ve stohu na kanálu 0 a tagy na pozicích 1L až 3L na kanálu 1. Tagy se pak nikdy nepotkají s čipy modulu Climate Module na jednom kanálu.

@@ -25,8 +25,6 @@ Tyto moduly a tagy aplikace najde sama na obou kanálech modulu Bridge Module. K
 | [**Relay Module**](../hardware-modules/about-relay-module.md) | Spíná relé a vysílá časovaný impulz. | |
 | [**GPS Module**](../hardware-modules/about-gps-module.md) | Poloha, nadmořská výška, přesnost a počet satelitů. | |
 | **NFC Tag** | Čte a zapisuje webovou adresu. | |
-| [**LCD Module**](../hardware-modules/about-lcd-module.md) | Barevná LED, obě tlačítka a senzor osvětlení. | Displej je připojený přes SPI, které Bridge Module nevede. |
-| [**Sensor Module**](../hardware-modules/about-sensor-module.md) (R1.1) | Napájení na svorce VDD, vstup C a pull-up rezistory svorek A a B. | Svorky A a B vedou na piny P4 a P5, které Bridge Module nechává nezapojené, takže je nelze číst. |
 
 ## Co nefunguje {#what-does-not-work}
 
@@ -36,9 +34,11 @@ Aplikace TOWER Bridge s moduly komunikuje přes obě sběrnice I²C konektoru TO
 |---|---|---|
 | [**Battery Module**](../hardware-modules/about-battery-module.md), [**Mini Battery Module**](../hardware-modules/about-mini-battery-module.md) | Ne | Baterie se měří analogovým vstupem modulu Core Module (pin P0), který Bridge Module nezapojuje. Bridge Module je napájený z USB. |
 | [**Power Module**](../hardware-modules/about-power-module.md) | Ne | Relé a LED pásek se ovládají piny P0 a P1, které Bridge Module nezapojuje. |
+| [**LCD Module**](../hardware-modules/about-lcd-module.md) | Ne | Displej je připojený přes SPI, které Bridge Module nevede. LED ani tlačítka TOWER Bridge také nepoužívá. |
+| [**Sensor Module**](../hardware-modules/about-sensor-module.md) | Ne | Svorky A a B vedou na piny P4 a P5, které Bridge Module nechává nezapojené. |
 | [**PIR Module**](../hardware-modules/about-pir-module.md) | Ne | Komunikuje přes piny P8 a P9, které Bridge Module nezapojuje. |
-| [**Encoder Module**](../hardware-modules/about-encoder-module.md) | Ne | Enkodér používá piny P4 a P5 a jeho tlačítko linku BUTTON a Bridge Module nezapojuje ani jedno. |
-| [**Button Module**](../hardware-modules/about-button-module.md) | Ne | Tlačítko používá linku BUTTON modulu Core Module, kterou Bridge Module nezapojuje. |
+| [**Encoder Module**](../hardware-modules/about-encoder-module.md) | Ne | Enkodér používá piny P4 a P5, které Bridge Module nezapojuje, a jeho tlačítko signál BOOT, který TOWER Bridge nečte. |
+| [**Button Module**](../hardware-modules/about-button-module.md) | Ne | Tlačítko používá signál BOOT, který TOWER Bridge nečte. |
 | [**LoRa Module**](../hardware-modules/about-lora-module.md) | Ne | Komunikuje přes UART, který aplikace TOWER Bridge nechává vypnutý. |
 | [**1-Wire Slave Module**](../hardware-modules/about-one-wire-slave-module.md), [**Soil Sensor**](../hardware-modules/about-soil-sensor.md) | Ne | Připojují se po 1-Wire přes svorky A a B modulu Sensor Module, které Bridge Module číst neumí. |
 | [**Core Module**](../hardware-modules/about-core-module.md) | Ne | Běží na něm vlastní firmware. Bridge Module zaujímá jeho místo ve stohu. |

@@ -35,7 +35,7 @@ Every I²C chip answers at its address. When two chips with the same address are
 - a Humidity Tag R4 next to a Climate Module or a Lux Meter Tag;
 - a VOC Tag next to a VOC-LP Tag.
 
-Two tags of the same kind also belong on different channels. The addresses of all TOWER chips are in the [**TOWER I²C address space**](../hardware-interfaces/i2c-bus.md#tower-ic-address-space) table.
+Two tags of the same kind with the same address also belong on different channels. The addresses of all TOWER chips are in the [**TOWER I²C address space**](../hardware-interfaces/i2c-bus.md#tower-ic-address-space) table.
 
 ## Check where the app found them
 

@@ -1,11 +1,11 @@
 ---
 slug: first-steps
-title: First Steps
+title: First steps
 description: "First steps with HARDWARIO EMBER: power the gateway, log in with Winbox and add it to your LoRaWAN server."
 title_meta: "First Steps (EMBER)"
 ---
 
-# EMBER First Steps
+# EMBER first steps
 
 This page is for an EMBER you received from HARDWARIO. It comes **already set up**: RouterOS, the iot package and the
 base configuration are on it, and its admin password is in the setup protocol that comes with it.
@@ -15,7 +15,7 @@ Setting up an EMBER that is not set up yet, for example after a reset? See [Auto
 
 ---
 
-## Step 1: Antennas, SIM and Power
+## Step 1: Antennas, SIM and power
 
 - **Antennas:** the LoRaWAN and LTE antennas are fitted inside the enclosure and connected from the factory, so there
   is nothing to attach or check. Only if you want to use an external antenna, see
@@ -40,7 +40,7 @@ For outdoor installations, **EMBER Hotspot** has to be mounted with connectors f
 
 ---
 
-## Step 2: Log In
+## Step 2: Log in
 
 1. If you don't have Winbox 4 yet, install it, see [Winbox 4 Installation](mikrotik/winbox-setup.md).
 2. Open Winbox on a computer in the same local network as EMBER (cable or Wi-Fi). If EMBER doesn't show up,
@@ -58,7 +58,7 @@ For outdoor installations, **EMBER Hotspot** has to be mounted with connectors f
 
 ## Step 3: Connect EMBER
 
-### LoRaWAN Network Server
+### LoRaWAN network server
 
 Connect EMBER to your LoRaWAN Network Server:
 
@@ -70,7 +70,7 @@ Connect EMBER to your LoRaWAN Network Server:
 If you fitted an external antenna, set `antenna-gain` to its gain, see
 [Antenna Gain & Output Power](mikrotik/antenna-gain.md).
 
-### Remote Access
+### Remote access
 
 VPN tunnels to the HARDWARIO managed service:
 
@@ -79,6 +79,6 @@ VPN tunnels to the HARDWARIO managed service:
 
 ---
 
-## Step 4: Keep It Up to Date
+## Step 4: Keep it up to date
 
 Update RouterOS and the RouterBOARD firmware from time to time, see [Gateway Update](mikrotik/gateway-update.md).

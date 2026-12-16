@@ -1,15 +1,15 @@
 ---
 slug: hotspot-configuration
-title: Hotspot Configuration
+title: Hotspot configuration
 description: "Details of the EMBER Hotspot configuration, which is defined by the RouterOS configuration script."
 ---
 import Image from '@theme/IdealImage';
 
-# Hotspot Configuration
+# Hotspot configuration
 
 In this article, you will find details on the EMBER Hotspot configuration. It is defined by the [**RouterOS configuration script**](https://help.mikrotik.com/docs/display/ROS/Getting+started).
 
-## System Concept
+## System concept
 
 There is at least one site for **EMBER** service, but you can use several network server instances and several sites.
 
@@ -29,7 +29,7 @@ The redundant site configuration comes with a minimum of two **EMBER Hotspot** u
 
 :::
 
-## IP Addresses
+## IP addresses
 
 These are the interfaces to which **IP** addresses apply:
 
@@ -67,7 +67,7 @@ The management is available through these services:
 
 The access is limited from the **LAN** IP network `172.31.255.0/24` and the managed service VPN endpoints `192.168.16.1` + `192.168.17.1`.
 
-## VPN Tunnels
+## VPN tunnels
 
 The HARDWARIO [managed service](cloud-service.md) is interconnected with all **EMBER Hotspot** units by two independent VPN tunnels over the **LTE** internet connectivity:
 
@@ -75,13 +75,13 @@ The HARDWARIO [managed service](cloud-service.md) is interconnected with all **E
 
 * **WireGuard**: UDP-based VPN for remote management of **EMBER Hotspot**
 
-## Protocol Basis
+## Protocol basis
 
 The supported **LoRaWAN** protocol is based on the [**LoRaWAN specification**](https://lora-alliance.org/about-lorawan/).
 
 The supported **LTE** connectivity is based on **3GPP** specifications.
 
-## Naming Convention
+## Naming convention
 
 The **EMBER Hotspot** name is a compound of the customer identifier + managed service index + **EMBER Hotspot** index.
 
@@ -89,7 +89,7 @@ The **EMBER Hotspot** name is a compound of the customer identifier + managed se
 /system identity set name=ember-<customer identifier>-<01>-hotspot-<01>
 ```
 
-## Configuration Pages
+## Configuration pages
 
 The configuration is split into these pages:
 

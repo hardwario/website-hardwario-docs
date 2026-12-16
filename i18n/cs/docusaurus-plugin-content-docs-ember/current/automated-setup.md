@@ -69,7 +69,7 @@ Nebo to udělejte ručně ve Winboxu:
 
 1. V levém panelu otevřete **System → Password**.
 
-   ![Winbox 4: změna hesla](../../../../ember/images/winbox-change-pass-1.png)
+   ![Winbox 4: změna hesla](../../../../ember/images/winbox-change-pass-1.webp)
 
 2. Vyplňte pole a klikněte na **Change**:
    - Old Password: to, se kterým jste se přihlásili (u zařízení EMBER s vymazanou konfigurací prázdné, u nového zařízení EMBER od HARDWARIO **ember**)
@@ -165,37 +165,30 @@ K zařízení EMBER může HARDWARIO volitelně dodat také **SIM kartu s konekt
 Tuto možnost doporučujeme, pokud chcete **rychle získat data ze zařízení** a předávat je do aplikací nebo dashboardů.
 
 #### Klíčové odkazy {#key-links}
-- Přehled a koncept služby:  
-  **https://docs.hardwario.com/ember/cloud-service/**
+- [**Přehled a koncept služby**](cloud-service.md)
 
-- Webový portál (správa služby):  
-  https://docs.hardwario.com/ember/cloud-service/#web-management
+- [Webový portál (správa služby)](cloud-service.md#web-management)
 
-- Node-RED ve spravované službě:  
-  https://docs.hardwario.com/ember/cloud-service/#node-red-application
+- [Node-RED ve spravované službě](cloud-service.md#node-red-application)
 
 ---
 
 ### ChirpStack (na vlastním serveru) {#chirpstack-self-hosted}
 
 **Dokumentace:**
-- ChirpStack (přehled síťového serveru LoRaWAN):  
-  **https://docs.hardwario.com/ember/lorawan-network-server/lorawan-chirpstack**
+- [**ChirpStack (přehled síťového serveru LoRaWAN)**](lorawan-network-server/lorawan-chirpstack.md)
 
 Další zdroje:
-- Přidání brány EMBER do ChirpStack v4 (návod HARDWARIO):  
-  https://docs.hardwario.com/apps/chirpstack/chirpstack-configuration/chirpstack-gateways/
+- [Přidání brány EMBER do ChirpStack v4 (návod HARDWARIO)](/apps/chirpstack/chirpstack-configuration/chirpstack-gateways/)
 
-- (Volitelně) Instalace ChirpStack v4 (Debian/Ubuntu):  
-  https://docs.hardwario.com/apps/chirpstack/chirpstack-installation/
+- [(Volitelně) Instalace ChirpStack v4 (Debian/Ubuntu)](/apps/chirpstack/chirpstack-installation/)
 
 ---
 
 ### The Things Stack {#the-things-stack}
 
 **Dokumentace**
-- The Things Stack (přehled síťového serveru LoRaWAN):  
-  **https://docs.hardwario.com/ember/lorawan-network-server/lorawan-tts**
+- [**The Things Stack (přehled síťového serveru LoRaWAN)**](lorawan-network-server/lorawan-tts.md)
 
 
 ---
@@ -207,7 +200,7 @@ Důležitá poznámka ze stránky Konfigurace hotspotu:
 - Pokud **nepoužíváte spravovanou službu HARDWARIO**, zadejte **IP adresu svého serveru LoRaWAN**;
   **VPN tunely pak konfigurovat nemusíte**.
 
-Viz: https://docs.hardwario.com/ember/hotspot-configuration/lorawan/
+Viz: [Konfigurace hotspotu: LoRaWAN](hotspot-configuration/lorawan.md)
 
 ---
 
@@ -232,5 +225,4 @@ Viz: https://docs.hardwario.com/ember/hotspot-configuration/lorawan/
 Odpojte napájecí kabel, stiskněte a držte tlačítko reset a kabel znovu zapojte. Asi po 5 sekundách začne LED blikat: tlačítko hned uvolněte. Kde je tlačítko reset, ukazuje obrázek [zde](hardware-setup.md#21-connect-to-ember-using-winbox-4).
 
 #### Základní konfigurace RouterOS {#want-to-understand-the-baseline-routeros-configuration}
-- Referenční konfiguraci popisuje stránka:  
-  https://docs.hardwario.com/ember/hotspot-configuration/
+- Referenční konfigurace: [Konfigurace hotspotu](hotspot-configuration.md)

@@ -55,8 +55,8 @@
     "message": "ChirpStack v4",
     "description": "The label for category 'ChirpStack v4' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Hotspot Configuration": {
+  "sidebar.docs.category.Hotspot configuration": {
     "message": "Konfigurace hotspotu",
-    "description": "The label for category 'Hotspot Configuration' in sidebar 'docs'"
+    "description": "The label for category 'Hotspot configuration' in sidebar 'docs'"
   }
 }

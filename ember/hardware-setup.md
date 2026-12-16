@@ -1,12 +1,12 @@
 ---
 slug: hardware-setup
-title: Hardware Setup
+title: Hardware setup
 description: "Hardware setup for HARDWARIO EMBER: antennas, power and outdoor mounting, connecting with Winbox, then the manual or the automated setup."
 title_meta: "Hardware Setup (EMBER)"
 ---
 import Image from '@theme/IdealImage';
 
-# EMBER Hardware Setup
+# EMBER hardware setup
 
 :::warning Which device is this for?
 
@@ -24,7 +24,7 @@ This page helps you **power up** your HARDWARIO **EMBER**, connect to it and cho
 
 #### What EMBER is 
 EMBER is an industrial **LoRaWAN gateway (IoT Hotspot)** based on **MikroTik RBM33G**, designed for outdoor deployments (IP67 enclosure).  
-Hardware description: https://docs.hardwario.com/ember/hardware-description/
+[Hardware description](hardware-description.md)
 
 #### You will need
 - EMBER gateway (Hotspot): its **LoRaWAN and LTE antennas are already fitted inside** and connected from
@@ -40,8 +40,8 @@ Hardware description: https://docs.hardwario.com/ember/hardware-description/
 
 #### Quick links
 - EMBER product page (datasheet + overview): https://www.hardwario.com/products/ember/
-- Hotspot configuration (LAN IP, login, RouterOS script): https://docs.hardwario.com/ember/hotspot-configuration/
-- Managed network server (The Things Stack + Node-RED operated by HARDWARIO): https://docs.hardwario.com/ember/cloud-service/
+- [Hotspot configuration (LAN IP, login, RouterOS script)](hotspot-configuration.md)
+- [Managed network server (The Things Stack + Node-RED operated by HARDWARIO)](cloud-service.md)
 
 ---
 
@@ -73,7 +73,7 @@ EMBER can be powered by:
 - **24 V DC power supply**
 - **24 V DC passive PoE** through the **WAN Ethernet port**
 
-More details: https://docs.hardwario.com/ember/hardware-description/#power-supply-options
+More details: [Power supply options](hardware-description.md#power-supply-options)
 
 #### 1.3 Outdoor mounting safety note
 :::danger
@@ -89,7 +89,7 @@ For outdoor installations, **EMBER Hotspot** has to be mounted with connectors f
 EMBER runs **MikroTik RouterOS**.  
 For initial access and management, use the WAN interface (leftmost RJ-45 port) and standard RouterOS tools.
 
-**If you don't already have Winbox 4 installed, follow the [Winbox 4 Installation guide](/ember/mikrotik/winbox4-installation).**
+**If you don't already have Winbox 4 installed, follow the [Winbox 4 Installation guide](mikrotik/winbox-setup.md).**
 #### 2.1 Connect to EMBER using Winbox 4
 
 After opening the application, look at the list where you should see your **EMBER**.
@@ -100,7 +100,7 @@ After opening the application, look at the list where you should see your **EMBE
 
 ---
 
-## Step 3: Initial RouterOS Configuration
+## Step 3: Initial RouterOS configuration
 
 Configure RouterOS in one of two ways. Both give the same result.
 

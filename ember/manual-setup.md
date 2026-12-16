@@ -1,11 +1,11 @@
 ---
 slug: manual-setup
-title: Manual Setup
+title: Manual setup
 description: "Set up HARDWARIO EMBER by hand in Winbox: admin password, LAN bridge, WAN DHCP client, RouterOS update, IoT package and RouterBOARD upgrade."
 title_meta: "Manual Setup (EMBER)"
 ---
 
-# EMBER Manual Setup
+# EMBER manual setup
 
 This page sets up EMBER by hand in Winbox, after [Hardware Setup](hardware-setup.md). The [Automated Setup](automated-setup.md) does the same with one script.
 
@@ -21,9 +21,9 @@ These pages set up an EMBER from scratch: after a reset, or when it did not come
 
 ---
 
-## Step 1: Initial RouterOS Configuration Script
+## Step 1: Initial RouterOS configuration script
 
-### 1.1 First Login
+### 1.1 First login
 
 **Log in.** In Winbox, log in as `admin`. The password is `admin`, or empty on an EMBER with RouterOS 6.
 
@@ -46,7 +46,7 @@ Or do it by hand in Winbox:
 
 1. In the left panel, open **System → Password**.
 
-   ![Winbox 4 Change password](images/winbox-change-pass-1.png)
+   ![Winbox 4 Change password](images/winbox-change-pass-1.webp)
 
 2. Fill in the fields and click **Change**:
    - Old Password: the one you logged in with (empty on a cleared EMBER, **ember** on a new EMBER from HARDWARIO)
@@ -57,7 +57,7 @@ Or do it by hand in Winbox:
 
 **Then** disconnect Winbox and connect again with the new password. Winbox then uses it to connect again after each restart.
 
-### 1.2 Run Base Configuration
+### 1.2 Run base configuration
 
 Open a **New Terminal** window. If it asks `Do you want to see the software license? [Y/n]`, type `n`. If it asks for **Login** and **Password**, enter `admin` and your password.
 
@@ -121,7 +121,7 @@ In the left panel, open **System → Packages** and click **Check for Updates**.
 
 ---
 
-### 1.4 Install IoT Package
+### 1.4 Install IoT package
 
 After reconnecting, open **System → Packages** in the left panel and click **Check for Updates**. If **iot** is already installed, skip this step. Otherwise find **iot** in the list and click it. In the right panel, click **Enable** and then **Apply Changes**. In the new window, click **OK** and wait a few seconds: EMBER restarts.
 
@@ -141,7 +141,7 @@ After reconnecting, open **System → Packages** in the left panel and click **C
 
 ---
 
-### 1.6 Remove Preconfigured LoRaWAN Servers
+### 1.6 Remove preconfigured LoRaWAN servers
 
 After reconnecting, paste this command in a **New Terminal**:
 
@@ -161,7 +161,7 @@ antenna in use, is set together with your backend in Step 3. See
 
 ---
 
-## Step 2: Check the Setup
+## Step 2: Check the setup
 
 Check this before you choose your backend:
 
@@ -197,49 +197,42 @@ Alongside EMBER, HARDWARIO optionally also provides a **SIM card with connectivi
 Recommended if you want to **get data from devices quickly** and forward it to applications or dashboards.
 
 #### Key links
-- Service overview and concept:  
-  **https://docs.hardwario.com/ember/cloud-service/**
+- [**Service overview and concept**](cloud-service.md)
 
-- Web portal (service management):  
-  https://docs.hardwario.com/ember/cloud-service/#web-management
+- [Web portal (service management)](cloud-service.md#web-management)
 
-- Node-RED in the managed service:  
-  https://docs.hardwario.com/ember/cloud-service/#node-red-application
+- [Node-RED in the managed service](cloud-service.md#node-red-application)
 
 ---
 
 ### ChirpStack (self-hosted)
 
 **Documentation:**
-- ChirpStack (LoRaWAN Network Server overview):  
-  **https://docs.hardwario.com/ember/lorawan-network-server/lorawan-chirpstack**
+- [**ChirpStack (LoRaWAN Network Server overview)**](lorawan-network-server/lorawan-chirpstack.md)
 
 Additional resources:
-- Add EMBER gateway to ChirpStack v4 (HARDWARIO tutorial):  
-  https://docs.hardwario.com/apps/chirpstack/chirpstack-configuration/chirpstack-gateways/
+- [Add EMBER gateway to ChirpStack v4 (HARDWARIO tutorial)](/apps/chirpstack/chirpstack-configuration/chirpstack-gateways/)
 
-- (Optional) Install ChirpStack v4 (Debian/Ubuntu):  
-  https://docs.hardwario.com/apps/chirpstack/chirpstack-installation/
+- [(Optional) Install ChirpStack v4 (Debian/Ubuntu)](/apps/chirpstack/chirpstack-installation/)
 
 ---
 
 ### The Things Stack
 
 **Documentation**
-- The Things Stack (LoRaWAN Network Server overview):  
-  **https://docs.hardwario.com/ember/lorawan-network-server/lorawan-tts**
+- [**The Things Stack (LoRaWAN Network Server overview)**](lorawan-network-server/lorawan-tts.md)
 
 
 ---
 
-### Self-Hosted LoRaWAN Server
+### Self-hosted LoRaWAN server
 If you already run another LoRaWAN server, you can set EMBER to forward packets to your server.
 
 Key note from the official Hotspot Configuration:
 - If you **do not use the HARDWARIO managed service**, use **your LoRaWAN server IP address**
   and you **don't need to configure VPN tunnels**.
 
-Reference: https://docs.hardwario.com/ember/hotspot-configuration/lorawan/
+Reference: [Hotspot configuration: LoRaWAN](hotspot-configuration/lorawan.md)
 
 ---
 
@@ -264,5 +257,4 @@ Reference: https://docs.hardwario.com/ember/hotspot-configuration/lorawan/
 Unplug the power cable, hold the reset button and plug the power cable back in. After about 5 seconds the LED starts blinking: release the button right away. The reset button location can be found in the image [here](hardware-setup.md#21-connect-to-ember-using-winbox-4).
 
 #### Want to understand the baseline RouterOS configuration
-- The reference configuration is documented here:  
-  https://docs.hardwario.com/ember/hotspot-configuration/
+- Reference configuration: [Hotspot configuration](hotspot-configuration.md)

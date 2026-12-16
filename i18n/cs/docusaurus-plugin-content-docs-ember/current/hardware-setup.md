@@ -24,7 +24,7 @@ Tato stránka vám pomůže zařízení HARDWARIO **EMBER** **zapnout**, připoj
 
 #### Co je EMBER {#what-ember-is}
 EMBER je průmyslová **brána LoRaWAN (IoT Hotspot)** postavená na platformě **MikroTik RBM33G** a určená pro venkovní nasazení (krabička IP67).  
-Popis hardwaru: https://docs.hardwario.com/ember/hardware-description/
+[Popis hardwaru](hardware-description.md)
 
 #### Budete potřebovat {#you-will-need}
 - Bránu EMBER (Hotspot): její **antény LoRaWAN a LTE jsou už namontované uvnitř** a připojené
@@ -40,8 +40,8 @@ Popis hardwaru: https://docs.hardwario.com/ember/hardware-description/
 
 #### Rychlé odkazy {#quick-links}
 - Produktová stránka EMBER (produktový list + přehled): https://www.hardwario.com/products/ember/
-- Konfigurace hotspotu (IP adresa LAN, přihlášení, skript RouterOS): https://docs.hardwario.com/ember/hotspot-configuration/
-- Spravovaný síťový server (The Things Stack + Node-RED, provozuje HARDWARIO): https://docs.hardwario.com/ember/cloud-service/
+- [Konfigurace hotspotu (IP adresa LAN, přihlášení, skript RouterOS)](hotspot-configuration.md)
+- [Spravovaný síťový server (The Things Stack + Node-RED, provozuje HARDWARIO)](cloud-service.md)
 
 ---
 
@@ -73,7 +73,7 @@ EMBER lze napájet:
 - **napájecím zdrojem 24 V DC**
 - **pasivním PoE 24 V DC** přes **ethernetový port WAN**
 
-Více informací: https://docs.hardwario.com/ember/hardware-description/#power-supply-options
+Více informací: [Možnosti napájení](hardware-description.md#power-supply-options)
 
 #### 1.3 Bezpečnostní poznámka k venkovní montáži {#13-outdoor-mounting-safety-note}
 :::danger
@@ -89,7 +89,7 @@ Při venkovní instalaci musí být **EMBER Hotspot** namontovaný konektory dol
 EMBER používá systém **MikroTik RouterOS**.  
 K prvnímu přístupu a ke správě použijte rozhraní WAN (krajní levý port RJ-45) a standardní nástroje RouterOS.
 
-**Pokud ještě nemáte nainstalovaný Winbox 4, postupujte podle [návodu k instalaci Winbox 4](/ember/mikrotik/winbox4-installation).**
+**Pokud ještě nemáte nainstalovaný Winbox 4, postupujte podle [návodu k instalaci Winbox 4](mikrotik/winbox-setup.md).**
 #### 2.1 Připojení k zařízení EMBER přes Winbox 4 {#21-connect-to-ember-using-winbox-4}
 
 Po otevření aplikace byste v seznamu měli vidět své zařízení **EMBER**.

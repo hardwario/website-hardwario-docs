@@ -1,14 +1,14 @@
 ---
-title: Securing Access
+title: Securing access
 title_meta: "Securing Access (EMBER)"
 description: "EMBER Hotspot configuration: interface lists, firewall rules and services that secure access to RouterOS."
 ---
 
-# Securing Access
+# Securing access
 
 The **EMBER Hotspot** is secured by a firewall and additional configuration options based on [**this MikroTik article**](https://help.mikrotik.com/docs/display/ROS/Securing+your+router).
 
-## Interface Lists
+## Interface lists
 
 ```
 /interface list add name=wan

@@ -1,11 +1,11 @@
 ---
 slug: cloud-service
-title: Managed Network Server
+title: Managed network server
 description: "Managed LoRaWAN network server for EMBER: HARDWARIO can host The Things Stack for you as an alternative to self-hosting."
 ---
 import Image from '@theme/IdealImage';
 
-# Managed Network Server
+# Managed network server
 
 The LoRaWAN Network Server for **EMBER** (**ChirpStack** or **The Things Stack**) can be either self-hosted on your own infrastructure (see [**ChirpStack**](lorawan-network-server/lorawan-chirpstack.md) and [**The Things Stack**](lorawan-network-server/lorawan-tts.md)) or operated by **HARDWARIO** as a managed service with **The Things Stack**. This page describes the managed service. Besides the managed network server, **HARDWARIO** optionally provides a SIM card with connectivity for the **LTE** backhaul and secure remote access via **OpenVPN**.
 
@@ -17,7 +17,7 @@ Access is secured by the **HTTPS/TLSv1.3** protocol, and the user identity is cr
 
 You do not need any specialized software on your PC/mobile to manage the service. An up-to-date web browser is sufficient.
 
-## Web Management
+## Web management
 
 The web management provides access to the **Node-RED** application through the **Teleport** service.
 
@@ -49,7 +49,7 @@ The service mentioned below is accessible through the **Applications** menu item
 
 To access the specific service, click on the **LAUNCH** button.
 
-## Node-RED Application
+## Node-RED application
 
 The **Teleport** service will bring the user to the following URL:
 
@@ -79,7 +79,7 @@ After decoding, you can further process the data: scalarizing, adding attributes
 
 To tune and troubleshoot flow, you can use the `debug` node and the console view in **Node-RED**.
 
-### Integration Examples
+### Integration examples
 
 Data can be passed to any service via the Internet for processing, e.g., visualization, data storage, and integration with business applications.
 

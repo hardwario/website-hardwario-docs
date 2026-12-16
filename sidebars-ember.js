@@ -42,7 +42,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Hotspot Configuration',
+          label: 'Hotspot configuration',
           link: {type: 'doc', id: 'hotspot-configuration'},
           collapsed: true,
           items: [

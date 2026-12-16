@@ -1,10 +1,10 @@
 ---
-title: Interface Configuration
+title: Interface configuration
 title_meta: "Interface Configuration (EMBER)"
 description: "EMBER Hotspot configuration: LAN bridge, LTE APN and SIM PIN, LTE modem firmware update, WAN DHCP client, and OpenVPN and WireGuard tunnels in RouterOS."
 ---
 
-# Interface Configuration
+# Interface configuration
 
 ## LAN
 
@@ -34,7 +34,7 @@ Replace `internet` with the **APN** provided by your mobile carrier.
 
 :::
 
-### SIM PIN Unlock
+### SIM PIN unlock
 
 If the **SIM** card requires a **PIN** code, unlock it with:
 

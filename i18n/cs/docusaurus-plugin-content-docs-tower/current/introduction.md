@@ -17,6 +17,7 @@ Používá se v průmyslu, ve výuce STEM a v hobby projektech (domácí automat
 
 ## Rychlé odkazy {#quick-links}
 
+* [**TOWER Bridge**](tower-bridge/index.md): Čtěte moduly a tagy TOWER přes USB a modul Bridge Module bez programování.
 * [**První kroky**](category/getting-started): Začněte s platformou TOWER od úplného začátku.
 * [**Programování na počítači**](category/desktop-programming): Rychlý start s platformou TOWER a první projekt.
 * [**Server na Raspberry Pi**](server-raspberry-pi): Nasaďte svůj projekt na Raspberry Pi v režimu headless.

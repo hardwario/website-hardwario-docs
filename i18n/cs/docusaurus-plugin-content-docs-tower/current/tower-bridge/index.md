@@ -36,6 +36,7 @@ MQTT, REST API, metriky pro Prometheus a MCP jsou vypnuté, dokud je nezapnete.
 
 | Situace | Stránka |
 |---|---|
+| Chcete co nejrychleji vidět první hodnoty | [**Rychlý start**](quick-start.md) |
 | Chcete aplikaci stáhnout a poprvé spustit | [**Instalace**](installation.md) |
 | Chcete vědět, jestli aplikace funguje s vaším modulem nebo tagem | [**Podporované moduly a tagy**](supported-modules.md) |
 | Chcete vědět, kam moduly a tagy zapojit a na kterém kanálu jsou | [**Zapojení a kanály I²C**](wiring.md) |
@@ -48,6 +49,7 @@ MQTT, REST API, metriky pro Prometheus a MCP jsou vypnuté, dokud je nezapnete.
 | Chcete číst hodnoty ze skriptu, z Promethea, AI asistentem nebo v telefonu | [**API a MCP**](api.md) |
 | Chcete používat TOWER Bridge v terminálu nebo ze skriptů | [**Příkazová řádka**](command-line.md) |
 | Chcete spustit `tower-bridge-cli` jako službu na Raspberry Pi a sledovat ji z jiného počítače | [**Raspberry Pi**](raspberry-pi.md) |
+| Aplikace nenajde Bridge Module ani senzory nebo hodnoty nevypadají správně | [**Řešení problémů**](troubleshooting.md) |
 
 ## Zdrojový kód a vydání {#source-code-and-releases}
 

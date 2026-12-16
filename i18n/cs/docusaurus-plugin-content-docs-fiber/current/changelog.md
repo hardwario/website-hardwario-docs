@@ -20,6 +20,10 @@ který už je nastavený, aktualizuje svou platformu příkazem `sudo fiber plat
 <Tabs groupId="changelog-category">
 <TabItem value="setup" label="FIBER Setup" default>
 
+### 1.4.1 (2026-12-15) {#141-2026-12-15}
+
+- Zapisuje platformu FIBER 1.2.1, stále na Raspberry Pi OS Lite ve vydání 2026-12-05.
+
 ### 1.4.0 (2026-12-14) {#140-2026-12-14}
 
 - **MQTT přes TLS jako volba:** volba *I ze sítě přes TLS* u Mosquitto v nastavení otevře port 8883
@@ -57,6 +61,12 @@ který už je nastavený, aktualizuje svou platformu příkazem `sudo fiber plat
 </TabItem>
 
 <TabItem value="platform" label="Platforma FIBER">
+
+### 1.2.1 (2026-12-15) {#121-2026-12-15}
+
+- [Karta RAK5146](/fiber/lorawan/#a-rak5146-card-in-the-fiber), která už je ve slotu, se převezme,
+  když se zapne ChirpStack, a MQTT forwarder se spustí, až když démon koncentrátoru odpoví, i při
+  startu zařízení FIBER, místo aby selhal.
 
 ### 1.2.0 (2026-12-13) {#120-2026-12-13}
 

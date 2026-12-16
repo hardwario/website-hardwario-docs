@@ -9,14 +9,14 @@ import Image from '@theme/IdealImage';
 
 # Generátor příkazů přes downlink {#downlink-commands-generator}
 
-Níže si sestavíte příkaz pro zařízení STICKER, který pak pošlete přes downlink. Vyberte příkaz a vyplňte jeho parametry; **JSON** i bajtový payload pro **fPort 85** (hex) se průběžně aktualizují. Kódování probíhá celé ve vašem prohlížeči pomocí kodeku `ttn.js` z firmwaru, takže se nikam nic neodesílá. Generátor kóduje protokol **firmwaru STICKER v2.0.0**. Pravidla alarmů z generátoru jsou 18bajtová pravidla v2.0.0 a pro zařízení s firmwarem v1.4.x neplatí.
+Níže si sestavíte příkaz pro zařízení STICKER, který pak pošlete přes downlink. Vyberte příkaz a vyplňte jeho parametry; **JSON** i bajtový payload pro **fPort 85** (hex) se průběžně aktualizují. Kódování probíhá celé ve vašem prohlížeči pomocí kodeku `decoder.js` z firmwaru, takže se nikam nic neodesílá. Generátor kóduje protokol **firmwaru STICKER v2.0.0**. Pravidla alarmů z generátoru jsou 18bajtová pravidla v2.0.0 a pro zařízení s firmwarem v1.4.x neplatí.
 
 <StickerDownlinkGenerator />
 
 ## Jak ho používat {#how-to-use-it}
 
 1. Vyberte příkaz. U **Nastavit pravidla alarmů** zvolte pravidlo (0 až 15), slot (deska nebo slot 1-Wire 1 až 4) a kanál, nastavte hodnoty pravidla a parametr dwell, který generátor podle druhu pravidla ukazuje jako **Hystereze**, **Prodleva** nebo **Okno počítání** (viz [**Parametr `dwell`**](../developer-access/alarm-rules.md#the-dwell-parameter)). U prahového pravidla je dwell pásmo hystereze v jednotkách kanálu, nejvýš horní − dolní mez. U stavového pravidla je to čas v sekundách a u pravidla četnosti okno počítání v sekundách (0 = interval hlášení). U **Nastavit konfigurační parametry** vyberte pole a hodnotu. Ve volbě **Vlastní JSON** napíšete libovolný příkaz ručně.
-2. Zkopírujte **JSON**, pokud máte na síťovém serveru nainstalovaný kodek STICKER jako formátovač payloadu **downlinku**, a zařaďte ho na fPort 85. Kodek `ttn.js` v2.0.0 na GitHubu neumí zakódovat **Režim bzučáku při alarmu** (`alarm_buzzer_mode`) a **Potvrzované alarmové uplinky** (`radio_alarm_ack`). Kopie kodeku v generátoru to umí, proto tyto dva parametry zařaďte jako hex.
+2. Zkopírujte **JSON**, pokud máte na síťovém serveru nainstalovaný kodek STICKER jako formátovač payloadu **downlinku**, a zařaďte ho na fPort 85. Kodek `decoder.js` v2.0.0 na GitHubu neumí zakódovat **Režim bzučáku při alarmu** (`alarm_buzzer_mode`) a **Potvrzované alarmové uplinky** (`radio_alarm_ack`). Kopie kodeku v generátoru to umí, proto tyto dva parametry zařaďte jako hex.
 3. Nebo zkopírujte **hex** a zařaďte ho přímo jako bajtový payload downlinku na fPort 85, bez kodeku.
 
 :::tip Uložení změny konfigurace

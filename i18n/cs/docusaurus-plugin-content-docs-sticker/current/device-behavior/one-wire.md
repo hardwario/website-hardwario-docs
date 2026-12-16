@@ -11,7 +11,7 @@ Tato stránka popisuje, jak zařízení STICKER Input najde své sondy 1-Wire a 
 
 ## Podporované sondy {#supported-probes}
 
-Zařízení STICKER podporuje teplotní sondy DS18B20 a sondu [**MACHINE PROBE**](../sticker-input-wiring/machine-probe.md). Pro sondy má čtyři sloty (`s1` až `s4`) a od každého typu použije nejvýš dvě sondy. V praxi to jsou 2 sondy DS18B20 a 2 sondy MACHINE PROBE. Zapojení a nastavení popisuje stránka [**Teplotní sondy 1-Wire (Dallas)**](../sticker-input-wiring/one-wire-dallas.md).
+Zařízení STICKER podporuje teplotní sondy DS18B20 a sondu [**MACHINE PROBE**](../sticker-input-wiring/machine-probe.md). Pro sondy má čtyři sloty (`s1` až `s4`) a od firmwaru v2.1.0 funguje libovolná kombinace až čtyř sond, například 4 sondy DS18B20 (do v2.0.0 dodávaly data nejvýš dvě sondy od každého typu). Zapojení a nastavení popisuje stránka [**Teplotní sondy 1-Wire (Dallas)**](../sticker-input-wiring/one-wire-dallas.md).
 
 Každý slot si pamatuje sériové číslo (ROM) své sondy a určuje, pod jakým názvem se její hodnoty objeví v telemetrii (pravidelných hlášeních s naměřenými hodnotami), v historii a v pravidlech alarmů. Na všech svých zařízeních proto dodržujte stejné pořadí slotů.
 

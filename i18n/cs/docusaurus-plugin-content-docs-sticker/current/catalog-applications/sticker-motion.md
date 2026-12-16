@@ -32,7 +32,7 @@ import Image from '@theme/IdealImage';
 
 ## Ukázková zpráva JSON {#example-json-message}
 
-Pravidelné hlášení tak, jak ho dekóduje dekodér `ttn.js` z verze v2.0.0 (fPort 2). `motion_count` počítá detekce senzoru PIR, `accel_motion_count` počítá události pohybu z akcelerometru a `orientation` je poloha hlášená akcelerometrem (1–6).
+Pravidelné hlášení tak, jak ho dekóduje dekodér `decoder.js` z verze v2.1.0 (fPort 2). `motion_count` počítá detekce senzoru PIR, `accel_motion_count` počítá události pohybu z akcelerometru a `orientation` je poloha hlášená akcelerometrem (1–6).
 
 <details>
 <summary><b>Zobrazit ukázku JSON</b></summary>

@@ -1,7 +1,7 @@
 ---
 slug: tts-otaa
 title: "The Things Stack: OTAA"
-description: "Registrace zařízení STICKER v The Things Stack přes OTAA: DevEUI, JoinEUI a AppKey, koncové zařízení, formátovač payloadu ttn.js a kontrola uplinků."
+description: "Registrace zařízení STICKER v The Things Stack přes OTAA: DevEUI, JoinEUI a AppKey, koncové zařízení, formátovač payloadu decoder.js a kontrola uplinků."
 ---
 import Image from '@theme/IdealImage';
 
@@ -12,7 +12,7 @@ Tato stránka popisuje, jak **HARDWARIO STICKER** zaregistrovat jako koncové za
 Užitečná dokumentace HARDWARIO:
 - TTS: koncová zařízení  
   https://docs.hardwario.com/apps/the-things-stack/tts-configuration/tts-end-devices
-- Dekodér STICKER: https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
+- Dekodér STICKER pro The Things Stack: `decoder.tts.js` z [vydání firmwaru STICKER](https://github.com/hardwario/sticker-firmware/releases) (minifikovaný `decoder.js`, vejde se do limitu velikosti formátovače TTS)
 
 :::info
 Než zařízení STICKER zaregistrujete, ujistěte se, že máte přístup k instanci **The Things Stack** (Cloud, Community nebo Enterprise) a že je brána LoRaWAN připojená a online.
@@ -75,7 +75,7 @@ Aby se surové bajty uplinku dekódovaly do čitelných polí JSON, přejděte n
 **Application → (VAŠE_ZAŘÍZENÍ) → Payload formatters → Uplink**
 
 Nastavte typ formátovače na **Custom Javascript formatter** a vložte dekodér STICKER z odkazu níže:
-- https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
+- https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js
 
 ![Přidání dekodéru v TTS](../../../../../sticker/connectivity/images/tts-decoder.webp)
 
@@ -84,7 +84,7 @@ Klikněte na **Save changes**.
 :::tip Generování příkazů přes downlink
 _Kódování příkazů přes downlink přinesl **firmware STICKER v1.4.0** (verze v1.3.x ho nemají). Firmware **v2.0.0** změnil formát pravidel alarmů a přidal příkazy jako `get_settings` a `get_radio_state`, proto používejte kodek z vydání, které běží ve vašich zařízeních._
 
-Tentýž kodek `ttn.js` zároveň **kóduje příkazy pro downlink** (funkcí `encodeDownlink`), takže můžete zařízení posílat příkazy, například vynutit odeslání hlášení, změnit nastavení nebo nastavit pravidlo alarmu. Přidejte stejný soubor ještě jako formátovač **Downlink** v **Application → (VAŠE_ZAŘÍZENÍ) → Payload formatters → Downlink** (Custom Javascript formatter), pak zařaďte příkaz jako objekt JSON na fPort **85** a The Things Stack ho zakóduje do bajtů. Příkaz sestavíte a jeho podobu v JSON i hex získáte v [**generátoru příkazů přes downlink**](downlink-commands-generator.mdx).
+Tentýž kodek `decoder.js` zároveň **kóduje příkazy pro downlink** (funkcí `encodeDownlink`), takže můžete zařízení posílat příkazy, například vynutit odeslání hlášení, změnit nastavení nebo nastavit pravidlo alarmu. Přidejte stejný soubor ještě jako formátovač **Downlink** v **Application → (VAŠE_ZAŘÍZENÍ) → Payload formatters → Downlink** (Custom Javascript formatter), pak zařaďte příkaz jako objekt JSON na fPort **85** a The Things Stack ho zakóduje do bajtů. Příkaz sestavíte a jeho podobu v JSON i hex získáte v [**generátoru příkazů přes downlink**](downlink-commands-generator.mdx).
 :::
 
 ---

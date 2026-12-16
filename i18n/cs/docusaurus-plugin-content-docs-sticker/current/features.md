@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 
 
 :::info Firmware v2.0.0
-Tato stránka popisuje **firmware STICKER v2.0.0**. Většinu zde popsaných funkcí přinesl firmware v1.4.0 a verze v2.0.0 je rozšířila.
+Tato stránka popisuje **firmware STICKER v2.1.0**. Většinu zde popsaných funkcí přinesl firmware v1.4.0 a verze v2.0.0 a v2.1.0 je rozšířily.
 :::
 
 # Funkce firmwaru {#firmware-features}

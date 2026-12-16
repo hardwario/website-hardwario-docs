@@ -38,7 +38,7 @@ Stránka popisuje zapojení vstupů zařízení STICKER Input včetně nastaven�
 
 ## Ukázková zpráva JSON {#example-json-message}
 
-Pravidelné hlášení tak, jak ho dekóduje dekodér `ttn.js` z verze v2.0.0 (fPort 2). V příkladu je vstup A nastavený jako `digital` i s počtem impulzů, vstup B jako `analog` (napětí ve V) a ve slotu 1-Wire č. 1 je sonda Dallas DS18B20. Vstup v režimu `pulse` posílá `input_a_count` / `input_b_count` a hodnotu `input_a_is_active` / `input_b_is_active`, která je vždy `false`; vstup v režimu `analog` posílá jen `input_a_voltage` / `input_b_voltage`.
+Pravidelné hlášení tak, jak ho dekóduje dekodér `decoder.js` z verze v2.1.0 (fPort 2). V příkladu je vstup A nastavený jako `digital` i s počtem impulzů, vstup B jako `analog` (napětí ve V) a ve slotu 1-Wire č. 1 je sonda Dallas DS18B20. Vstup v režimu `pulse` posílá `input_a_count` / `input_b_count` a hodnotu `input_a_is_active` / `input_b_is_active`, která je vždy `false`; vstup v režimu `analog` posílá jen `input_a_voltage` / `input_b_voltage`.
 
 <details>
 <summary><b>Zobrazit ukázku JSON</b></summary>

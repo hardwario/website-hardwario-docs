@@ -45,7 +45,7 @@ Každá hodnota je prosté číslo publikované jako retained zpráva (broker si
 | `tower/eco2/0` | `450` | ppm eCO<sub>2</sub> (CO<sub>2</sub> odhadnuté z VOC), z tagu VOC Tag |
 | `tower/status` | `online` | `offline`, když aplikace skončí |
 
-Climate Module na kanálu 0 publikuje `tower/temperature/0`, Humidity Tag na kanálu 1 publikuje `tower/temperature/1`. Topicy pojmenovávají měřenou veličinu, ne modul, takže když tag na stejném kanálu nahradí Climate Module, topicy zůstanou stejné.
+Climate Module na kanálu 0 publikuje `tower/temperature/0`, Humidity Tag na kanálu 1 publikuje `tower/temperature/1`. Topicy pojmenovávají měřenou veličinu, ne modul, takže když Climate Module na stejném kanálu nahradí tag, topicy zůstanou stejné.
 
 Když jsou na jednom kanálu dvě čidla stejné veličiny, například Humidity Tag vedle modulu Climate Module, první si nechá topic kanálu a další publikuje o úroveň níž, pod svým ID čidla (čip a adresa), například `tower/temperature/0/sht20-40`.
 

@@ -13,7 +13,7 @@ Služba dělá totéž co aplikace, jen bez okna: ukládá historii, hlídá lim
 
 ## Instalace balíčku Debian {#install-the-debian-package}
 
-Na stránce [**nejnovějšího vydání**](https://github.com/hardwario/tower-bridge/releases/latest) balíčky Debian pro Raspberry Pi OS:
+Na stránce [**nejnovějšího vydání**](https://github.com/hardwario/tower-bridge/releases/latest) jsou balíčky Debian pro Raspberry Pi OS:
 
 | Raspberry Pi OS | Soubor |
 |---|---|

@@ -75,7 +75,7 @@ Aby se surové bajty uplinku dekódovaly do čitelných polí JSON, přejděte n
 **Application → (VAŠE_ZAŘÍZENÍ) → Payload formatters → Uplink**
 
 Nastavte typ formátovače na **Custom Javascript formatter** a vložte dekodér STICKER z odkazu níže:
-- https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js
+- `decoder.tts.js` from https://github.com/hardwario/sticker-firmware/releases (the full `decoder.js` is over the TTS formatter size limit)
 
 ![Přidání dekodéru v TTS](../../../../../sticker/connectivity/images/tts-decoder.webp)
 

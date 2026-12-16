@@ -75,7 +75,7 @@ To decode raw uplink bytes into readable JSON fields, navigate to:
 **Application → (YOUR_DEVICE) → Payload formatters → Uplink**
 
 Set the formatter type to **Custom Javascript formatter** and paste the STICKER decoder from the link below:
-- https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js
+- `decoder.tts.js` from https://github.com/hardwario/sticker-firmware/releases (the full `decoder.js` is over the TTS formatter size limit)
 
 ![TTS add decoder](images/tts-decoder.webp)
 

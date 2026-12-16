@@ -28,6 +28,18 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'TOWER Bridge',
+          link: {
+            type: 'doc',
+            id: 'tower-bridge/index',
+          },
+          collapsed: true,
+          items: [
+            'tower-bridge/installation',
+          ],
+        },
+        {
+          type: 'category',
           label: 'Desktop programming',
           link: {
             type: 'generated-index',

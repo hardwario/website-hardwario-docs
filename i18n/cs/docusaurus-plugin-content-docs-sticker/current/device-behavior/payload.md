@@ -42,12 +42,21 @@ Dekodér je soubor `decoder.js` z repozitáře firmwaru STICKER, viz [**decoder.
 
 ## Příklady {#examples}
 
-- **Alarmový report** (fPort 3): pole `alarms` obsahuje každou změnu s údaji `slot`, `channel`, `rule` (u vestavěného alarmu `null`), `event` (`activate` nebo `deactivate`), `type`, `value` a `time`. Pole `total` udává počet všech změn, včetně těch, které se do reportu nevešly. Dokud zařízení nemá nastavené hodiny, mají všechna pole `time` hodnotu `null`.
-- **Vyčtené záznamy historie** (fPort 85): každý `history_frame` nese pole `records` se záznamy, z nichž každý má svůj čas `time` a uložené hodnoty, a také `seq` vašeho požadavku.
+Kliknutím na zprávu přejdete na její příklad. Každý příklad ukazuje surová data (hex) a JSON, který vrátí dekodér v2.1.0.
 
-Kdy zařízení tyto zprávy posílá, popisují stránky [**Alarmy**](alarms.md) a [**Historie a čítače**](history-and-counters.md).
+| Zpráva | fPort | Kdy přijde |
+|---|---|---|
+| [**Telemetrie**](#example-telemetry) | 2 | každý `interval-report`, po alarmu nebo příkazu |
+| [**Kompaktní telemetrie (v2.1.0+)**](#example-compact) | 11 | místo telemetrie, když se vejde jen 11 B (US915 DR0, AU915 / AS923 DR2) |
+| [**Hlášení alarmu**](#example-alarm) | 3 | při začátku nebo konci alarmu |
+| [**Log událostí (v2.1.0+)**](#example-event-log) | 4 | po dávkách nebo jako odpověď na `req_events` |
+| [**Info**](#example-info) | 85 | po každém startu a připojení, každých `interval-announce` hodin, na `get_info` |
+| [**Nastavení**](#example-settings) | 85 | po Info, každých `interval-announce` hodin, na `get_settings` |
+| [**Přehrání historie**](#example-history) | 85 | jako odpověď na `req_history` |
 
-<details>
+### Telemetrie {#example-telemetry}
+
+<details open>
 <summary><b>Příklad telemetrie</b></summary>
 
 Hlášení ze zařízení se zapnutým akcelerometrem a oběma Hallovými spínači (fPort 2). Baterie má 3,36 V, teplota je 23,65 °C a vlhkost 54 %. Hodnoty Hallových spínačů se posílají, i když oba čítače ukazují 0, protože jsou spínače zapnuté.
@@ -74,8 +83,133 @@ Hlášení ze zařízení se zapnutým akcelerometrem a oběma Hallovými spína
 
 </details>
 
-<details>
-<summary><b>Příklad uplinku Info</b></summary>
+### Kompaktní telemetrie (v2.1.0+) {#example-compact}
+
+<details open>
+<summary><b>Příklad kompaktní telemetrie</b></summary>
+
+Základní rámec kompaktního hlášení (fPort 11): baterie 3,0 V, 23,5 °C, 50 %, 1013,2 hPa a 294 lx. Čítače, vstupy a 1-Wire čidla následují ve vlastních rámcích, každý se svým typem `compact`.
+
+```text
+00bc133132ee2d77000000
+```
+
+```json
+{
+  "boot": false,
+  "compact": "base",
+  "voltage": 3,
+  "temperature": 23.5,
+  "humidity": 50,
+  "pressure": 1013.2,
+  "illuminance": 294
+}
+```
+
+</details>
+
+### Hlášení alarmu {#example-alarm}
+
+<details open>
+<summary><b>Příklad hlášení alarmu</b></summary>
+
+Dvě změny alarmů v jednom uplinku (fPort 3): pravidlo 7 (teplota na desce nad prahem, 26,6 °C) a pravidlo 0 (sepnutý levý Hallův senzor). `rule` je `null` u vestavěného alarmu, například vybité baterie nebo chybějících dat.
+
+```text
+010880cae2d00610021a09200a28c829380748021a08200f280248035005
+```
+
+```json
+{
+  "base_time": 1780000000,
+  "total": 2,
+  "time_synced": true,
+  "alarms": [
+    {
+      "slot": "mb",
+      "channel": "temperature",
+      "rule": 7,
+      "event": "activate",
+      "type": "high",
+      "value": 26.6,
+      "time": 1780000010
+    },
+    {
+      "slot": "mb",
+      "channel": "hall-left-state",
+      "rule": 0,
+      "event": "activate",
+      "type": "trigger",
+      "value": 1,
+      "time": 1780000015
+    }
+  ],
+  "truncated": false
+}
+```
+
+</details>
+
+### Log událostí (v2.1.0+) {#example-event-log}
+
+<details open>
+<summary><b>Příklad logu událostí</b></summary>
+
+Tři události z logu událostí (fPort 4) poslané znovu jako odpověď na `req_events` (`replay: true`). Každá událost má číslo `seq`; `oldest_seq` je nejstarší událost, kterou zařízení ještě uchovává. Běžné odeslání vypadá stejně, jen bez `replay` a `oldest_seq`.
+
+```text
+010880cae2d00610031a062802480350111a0a100120052800480350111a0a2009280248035011604d384640014803
+```
+
+```json
+{
+  "base_time": 1780000000,
+  "total": 3,
+  "time_synced": true,
+  "first_seq": 70,
+  "replay": true,
+  "oldest_seq": 3,
+  "events": [
+    {
+      "slot": "mb",
+      "channel": "accel-motion",
+      "rule": 0,
+      "event": "activate",
+      "type": "trigger",
+      "value": 1,
+      "time": 1780000000,
+      "seq": 70
+    },
+    {
+      "slot": "mb",
+      "channel": "accel-motion",
+      "rule": 0,
+      "event": "deactivate",
+      "type": "trigger",
+      "value": 0,
+      "time": 1780000005,
+      "seq": 71
+    },
+    {
+      "slot": "mb",
+      "channel": "accel-motion",
+      "rule": 0,
+      "event": "activate",
+      "type": "trigger",
+      "value": 1,
+      "time": 1780000009,
+      "seq": 77
+    }
+  ]
+}
+```
+
+</details>
+
+### Info {#example-info}
+
+<details open>
+<summary><b>Příklad Info</b></summary>
 
 Hlavní pole dekódovaného uplinku Info (fPort 85): sestavení release, doba běhu 42 s, baterie 3062 mV a žádné aktivní alarmy.
 
@@ -93,6 +227,110 @@ Hlavní pole dekódovaného uplinku Info (fPort 85): sestavení release, doba b�
     "uptime_s": 42,
     "battery": 3062,
     "active_alarms": []
+  }
+}
+```
+
+</details>
+
+### Nastavení {#example-settings}
+
+<details open>
+<summary><b>Příklad nastavení</b></summary>
+
+Uplink nastavení (fPort 85) zařízení se zapnutým jen senzorem teploty a vlhkosti na desce: hlášení každých 300 s, měření těsně před hlášením, bez historie, všechny čtyři 1-Wire sloty prázdné. Zařízení s více nastaveními uplink rozdělí na stránky.
+
+```text
+0122292207100018ac0220002a18080010002800300040004800b00101d80100e00100e801003a0400000000
+```
+
+```json
+{
+  "config_dump": {
+    "application": {
+      "interval_sample": 0,
+      "interval_report": 300,
+      "history_enable": 0
+    },
+    "sensors": {
+      "cap_hall_left": 0,
+      "cap_hall_right": 0,
+      "cap_light_sensor": 0,
+      "cap_barometer": 0,
+      "cap_w1_sensors": 0,
+      "cap_accelerometer": 0,
+      "cap_sht": 1,
+      "cap_gpio_mode": "none",
+      "cap_gpio_input_a": "none",
+      "cap_gpio_input_b": "none"
+    },
+    "w1_slot_type": [
+      "empty",
+      "empty",
+      "empty",
+      "empty"
+    ]
+  }
+}
+```
+
+</details>
+
+### Přehrání historie {#example-history}
+
+<details open>
+<summary><b>Příklad přehrání historie</b></summary>
+
+Jeden rámec přehrání historie (fPort 85), odpověď na `req_history` se `seq` 7: dva záznamy po 60 s se šesti kanály. `null` značí hodnotu, kterou zařízení v tu chvíli nemělo.
+
+```text
+0108072a3610011880cae2d006221866085af3fd01d204000085ffff7fffff7f00ffffffffff7f283f303c380152060001200f06155a0402000000
+```
+
+```json
+{
+  "seq": 7,
+  "history_frame": {
+    "records": [
+      {
+        "time": 1780000000,
+        "temperature": 21.5,
+        "humidity": 45,
+        "s1_temperature": -5.25,
+        "pir_motion": 1,
+        "hall_left_count": 1234,
+        "altitude": -123
+      },
+      {
+        "time": 1780000060,
+        "temperature": null,
+        "humidity": null,
+        "s1_temperature": null,
+        "pir_motion": 0,
+        "hall_left_count": null,
+        "altitude": null
+      }
+    ],
+    "frame_count": 1,
+    "frame_index": 0,
+    "t0_unix": 1780000000,
+    "present": 63,
+    "interval_s": 60,
+    "time_synced": true,
+    "channels": [
+      "temperature",
+      "humidity",
+      "s1_temperature",
+      "pir_motion",
+      "hall_left_count",
+      "altitude"
+    ],
+    "w1_types": [
+      2,
+      0,
+      0,
+      0
+    ]
   }
 }
 ```

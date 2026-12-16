@@ -58,36 +58,7 @@ Click a message to jump to its example. Each example shows the raw payload (hex)
 
 ### Telemetry {#example-telemetry}
 
-Pick the sensors to see which fields the decoded telemetry contains:
-
 <StickerTelemetryExample />
-
-<details open>
-<summary><b>Telemetry example</b></summary>
-
-A report from a device with the accelerometer and both Hall sensors on (fPort 2). The battery has 3.36 V, the temperature is 23.65 °C and the humidity 54 %. The Hall values are sent although both counts are 0, because the sensors are on.
-
-```text
-0108a801100018fa24206c4002900100980104a00100a80104
-```
-
-```json
-{
-  "voltage": 3.36,
-  "boot": false,
-  "alarm_status": 0,
-  "alarm_status_flags": [],
-  "temperature": 23.65,
-  "humidity": 54,
-  "orientation": 2,
-  "hall_left_count": 0,
-  "hall_left_is_active": true,
-  "hall_right_count": 0,
-  "hall_right_is_active": true
-}
-```
-
-</details>
 
 ### Compact telemetry (v2.1.0+) {#example-compact}
 

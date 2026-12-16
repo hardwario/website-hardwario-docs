@@ -1,5 +1,7 @@
 import React, {useMemo, useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import Details from '@theme/Details';
+import CodeBlock from '@theme/CodeBlock';
 import styles from './styles.module.css';
 
 // Static UI texts per locale (EN default).
@@ -16,7 +18,10 @@ const T = {
     },
     off: 'none', digital: 'digital', analog: 'analog 0–24 V', pulse: 'pulses (S0)',
     empty: 'empty', fields: 'fields', copy: 'Copy', copied: 'Copied',
-    note: 'Illustrative values; field set matches the v2.1.0 decoder output (fPort 2).',
+    summary: 'Telemetry example',
+    intro: 'Pick the onboard sensors and what is connected to the GP pins; the decoded report (fPort 2) below follows your choice.',
+    real: 'Captured uplink: accelerometer and both Hall sensors on, battery 3.36 V, 23.65 °C, 54 %. The Hall values are sent although both counts are 0, because the sensors are on.',
+    synth: 'Illustrative values for this combination; there is no captured hex payload for it. Field names match the v2.1.0 decoder.',
     s: {th: 'Temperature / humidity', baro: 'Barometer', light: 'Light', accel: 'Accelerometer', hl: 'Hall left', hr: 'Hall right'},
   },
   cs: {
@@ -31,7 +36,10 @@ const T = {
     },
     off: 'nic', digital: 'digitální', analog: 'analog 0–24 V', pulse: 'pulzy (S0)',
     empty: 'prázdný', fields: 'polí', copy: 'Kopírovat', copied: 'Zkopírováno',
-    note: 'Hodnoty jsou ilustrativní; pole odpovídají výstupu dekodéru v2.1.0 (fPort 2).',
+    summary: 'Příklad telemetrie',
+    intro: 'Vyberte čidla na desce a co je připojeno na GP piny; dekódovaný report (fPort 2) níže se podle výběru mění.',
+    real: 'Zachycený uplink: zapnutý akcelerometr a oba Hallovy senzory, baterie 3,36 V, 23,65 °C, 54 %. Hodnoty Hallů se posílají, i když jsou oba čítače 0, protože senzory jsou zapnuté.',
+    synth: 'Hodnoty pro tuto kombinaci jsou ilustrativní, zachycený hex payload k ní není. Názvy polí odpovídají dekodéru v2.1.0.',
     s: {th: 'Teplota / vlhkost', baro: 'Barometr', light: 'Světlo', accel: 'Akcelerometr', hl: 'Hall vlevo', hr: 'Hall vpravo'},
   },
 };
@@ -43,6 +51,10 @@ const PROBE = {
   units: {temperature: 'degC', humidity: '%RH', 'temperature-aux': 'degC', illuminance: 'lx', 'magnetic-field': 'mT', tilt: 'bool', 'accel-x': 'm/s2', 'accel-y': 'm/s2', 'accel-z': 'm/s2'},
 };
 
+const DEFAULT = {th: true, baro: false, light: false, accel: true, hl: true, hr: true,
+  gp: 'none', ia: 'digital', ib: 'off', w1: 'dallas', w2: 'off'};
+const HEX = '0108a801100018fa24206c4002900100980104a00100a80104';
+
 function inputFields(o, ch, mode) {
   if (mode === 'digital') { o[`input_${ch}_is_active`] = false; o[`input_${ch}_count`] = 3; }
   if (mode === 'analog') o[`input_${ch}_voltage`] = ch === 'a' ? 12.04 : 4.51;
@@ -50,13 +62,13 @@ function inputFields(o, ch, mode) {
 }
 
 function build(s) {
-  const o = {voltage: 3.05, boot: false, alarm_status: 0, alarm_status_flags: []};
-  if (s.th) { o.temperature = 22.61; o.humidity = 41.2; }
+  const o = {voltage: 3.36, boot: false, alarm_status: 0, alarm_status_flags: []};
+  if (s.th) { o.temperature = 23.65; o.humidity = 54; }
   if (s.baro) { o.pressure = 98450; o.altitude = 243.5; }
   if (s.light) o.illuminance = 312;
-  if (s.accel) { o.orientation = 1; o.accel_motion_count = 0; }
-  if (s.hl) { o.hall_left_count = 4; o.hall_left_is_active = false; }
-  if (s.hr) { o.hall_right_count = 0; o.hall_right_is_active = false; }
+  if (s.accel) { o.orientation = 2; }
+  if (s.hl) { o.hall_left_count = 0; o.hall_left_is_active = true; }
+  if (s.hr) { o.hall_right_count = 0; o.hall_right_is_active = true; }
   if (s.gp === 'inputs') { inputFields(o, 'a', s.ia); inputFields(o, 'b', s.ib); }
   if (s.gp === 'pir') o.motion_count = 7;
   if (s.gp === 'w1') {
@@ -67,25 +79,16 @@ function build(s) {
     });
     if (w.length) o.w1_sensors = w;
   }
-  o.record_seq = 1287;
   return o;
 }
 
 export default function StickerTelemetryExample() {
   const {i18n: {currentLocale}} = useDocusaurusContext();
   const t = T[currentLocale] || T.en;
-  const [s, setS] = useState({th: true, baro: false, light: true, accel: true, hl: false, hr: false,
-    gp: 'none', ia: 'digital', ib: 'off', w1: 'dallas', w2: 'off'});
-  const [copied, setCopied] = useState(false);
+  const [s, setS] = useState({...DEFAULT});
   const set = (k, v) => setS((p) => ({...p, [k]: v}));
   const json = useMemo(() => JSON.stringify(build(s), null, 2), [s]);
   const count = Object.keys(JSON.parse(json)).length;
-
-  const copy = () => {
-    navigator.clipboard?.writeText(json);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
 
   const sel = (k, opts) => (
     <select className={styles.select} value={s[k]} onChange={(e) => set(k, e.target.value)}>
@@ -95,39 +98,35 @@ export default function StickerTelemetryExample() {
   const inOpts = [['off', t.off], ['digital', t.digital], ['analog', t.analog], ['pulse', t.pulse]];
   const w1Opts = [['off', t.empty], ['dallas', 'DS18B20'], ['probe', 'MACHINE PROBE']];
 
+  const isReal = ['th', 'baro', 'light', 'accel', 'hl', 'hr', 'gp'].every((k) => s[k] === DEFAULT[k]);
+
   return (
-    <div className={styles.wrap}>
+    <Details open summary={<summary><b>{t.summary}</b></summary>}>
+      <p>{t.intro}</p>
       <div className={styles.controls}>
-        <div className={styles.label}>{t.onboard}</div>
-        {Object.keys(t.s).map((k) => (
-          <label key={k} className={styles.check}>
-            <input type="checkbox" checked={s[k]} onChange={(e) => set(k, e.target.checked)} /> {t.s[k]}
-          </label>
-        ))}
-        <div className={styles.label}>{t.gp}</div>
-        {sel('gp', [['none', t.none], ['inputs', t.inputs], ['pir', t.pir], ['w1', t.w1]])}
-        <div className={styles.hint}>{t.hint[s.gp]}</div>
-        {s.gp === 'inputs' && (
-          <div className={styles.sub}>
-            <span>Input A</span>{sel('ia', inOpts)}
-            <span>Input B</span>{sel('ib', inOpts)}
+        <div className={styles.group}>
+          <div className={styles.label}>{t.onboard}</div>
+          <div className={styles.checks}>
+            {Object.keys(t.s).map((k) => (
+              <label key={k} className={styles.check}>
+                <input type="checkbox" checked={s[k]} onChange={(e) => set(k, e.target.checked)} /> {t.s[k]}
+              </label>
+            ))}
           </div>
-        )}
-        {s.gp === 'w1' && (
-          <div className={styles.sub}>
-            <span>s1</span>{sel('w1', w1Opts)}
-            <span>s2</span>{sel('w2', w1Opts)}
-          </div>
-        )}
-      </div>
-      <div className={styles.out}>
-        <div className={styles.outHead}>
-          <span>fPort 2 · {count} {t.fields}</span>
-          <button type="button" className={styles.copy} onClick={copy}>{copied ? t.copied : t.copy}</button>
         </div>
-        <pre className={styles.pre}>{json}</pre>
-        <div className={styles.note}>{t.note}</div>
+        <div className={styles.group}>
+          <div className={styles.label}>{t.gp}</div>
+          <div className={styles.row}>
+            {sel('gp', [['none', t.none], ['inputs', t.inputs], ['pir', t.pir], ['w1', t.w1]])}
+            {s.gp === 'inputs' && (<><span>Input A</span>{sel('ia', inOpts)}<span>Input B</span>{sel('ib', inOpts)}</>)}
+            {s.gp === 'w1' && (<><span>s1</span>{sel('w1', w1Opts)}<span>s2</span>{sel('w2', w1Opts)}</>)}
+          </div>
+          <div className={styles.hint}>{t.hint[s.gp]}</div>
+        </div>
       </div>
-    </div>
+      <p>{isReal ? t.real : t.synth}</p>
+      {isReal && <CodeBlock language="text">{HEX}</CodeBlock>}
+      <CodeBlock language="json" title={`fPort 2 · ${count} ${t.fields}`}>{json}</CodeBlock>
+    </Details>
   );
 }

@@ -58,36 +58,7 @@ Kliknutím na zprávu přejdete na její příklad. Každý příklad ukazuje su
 
 ### Telemetrie {#example-telemetry}
 
-Vyberte čidla a uvidíte, která pole dekódovaná telemetrie obsahuje:
-
 <StickerTelemetryExample />
-
-<details open>
-<summary><b>Příklad telemetrie</b></summary>
-
-Hlášení ze zařízení se zapnutým akcelerometrem a oběma Hallovými spínači (fPort 2). Baterie má 3,36 V, teplota je 23,65 °C a vlhkost 54 %. Hodnoty Hallových spínačů se posílají, i když oba čítače ukazují 0, protože jsou spínače zapnuté.
-
-```text
-0108a801100018fa24206c4002900100980104a00100a80104
-```
-
-```json
-{
-  "voltage": 3.36,
-  "boot": false,
-  "alarm_status": 0,
-  "alarm_status_flags": [],
-  "temperature": 23.65,
-  "humidity": 54,
-  "orientation": 2,
-  "hall_left_count": 0,
-  "hall_left_is_active": true,
-  "hall_right_count": 0,
-  "hall_right_is_active": true
-}
-```
-
-</details>
 
 ### Kompaktní telemetrie (v2.1.0+) {#example-compact}
 

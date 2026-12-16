@@ -32,7 +32,7 @@ import Image from '@theme/IdealImage';
 
 ## Example JSON message
 
-A periodic report as decoded by the v2.0.0 `ttn.js` decoder (fPort 2). `motion_count` counts PIR detections, `accel_motion_count` counts accelerometer motion events, and `orientation` is the position reported by the accelerometer (1–6).
+A periodic report as decoded by the v2.1.0 `decoder.js` decoder (fPort 2). `motion_count` counts PIR detections, `accel_motion_count` counts accelerometer motion events, and `orientation` is the position reported by the accelerometer (1–6).
 
 <details>
 <summary><b>Show JSON Example</b></summary>

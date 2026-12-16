@@ -39,12 +39,12 @@ Read the history before you change these settings or reset the device.
 
 STICKER never sends its history by itself. You read it over the radio or over NFC.
 
-**Over the radio,** your backend sends the `req_history` command as a downlink (a message from the network to the device), with an optional time window. STICKER answers with a series of uplinks (messages from the device to the network).
+**Over the radio,** your backend sends the `req_history` command as a downlink (a message from the network to the device), with an optional time window. From firmware v2.1.0 it can also ask by record number: each telemetry message carries `record_seq`, so the backend sees a gap and asks only for the missing records (`seqs` or `ranges`). STICKER answers with a series of uplinks (messages from the device to the network).
 
 - Ask only for the time window you need. At a low data rate (the LoRaWAN speed setting) a long readout can take many hours.
-- Send the request at least one report interval after a restart, otherwise the first new record can be lost.
+- From firmware v2.1.0 the device writes its last records before every planned restart, so they are not lost.
 - One readout runs at a time. If the connection drops, send the request again.
-- Telemetry (the regular measurement messages) waits until the readout ends. Alarm reports do not wait.
+- From firmware v2.1.0 the readout uses only the airtime left after telemetry and a reserve for alarms. Telemetry (the regular measurement messages) and alarm reports go out between the history frames, so a readout at a low data rate is slower but never holds the reports. Up to v2.0.0 telemetry waited until the readout ended.
 
 **Over NFC,** HARDWARIO Manager reads the history under **Sensors → Sensor history**, even with the radio off. See [**Sensor history**](/apps/hardwario-manager/sticker/sensor-history) in the HARDWARIO Manager guide.
 

@@ -35,7 +35,7 @@ import Image from '@theme/IdealImage';
 
 ## Example JSON message
 
-A periodic report as decoded by the v2.0.0 `ttn.js` decoder (fPort 2). Temperature is in °C, humidity in %, pressure in hPa, altitude in m and illuminance in lx. An enabled sensor without a valid reading decodes to `null`; a key that is missing means that sensor is switched off.
+A periodic report as decoded by the v2.1.0 `decoder.js` decoder (fPort 2). Temperature is in °C, humidity in %, pressure in hPa, altitude in m and illuminance in lx. An enabled sensor without a valid reading decodes to `null`; a key that is missing means that sensor is switched off.
 
 <details>
 <summary><b>Show JSON Example</b></summary>

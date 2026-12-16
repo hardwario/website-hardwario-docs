@@ -35,6 +35,23 @@ The following features and hardware extensions are currently in active developme
 <Tabs groupId="changelog-category">
 <TabItem value="all" label="Firmware & Applications" default>
 
+### v2.1.0 (release candidate)
+
+- **[FW] Upgrade from v2.0.0 keeps the configuration, keys, alarm rules and history**; the new parameters start at their defaults. Use the v2.1.0 decoder, which is renamed from `ttn.js` to `decoder.js` and still decodes v2.0.0 uplinks; for The Things Stack use the minified `decoder.tts.js` attached to the release (the formatter accepts about 40 kB)
+- **[FW] Event log**: every alarm start and end is stored in flash with a sequence number and uploaded in batches on fPort 4; `req_events` sends missing events again (LoRaWAN only, off by default; `event-log-enable`, `log-split`, `event-flush-count`, `event-flush-interval`, `event-format`). `alarm-send-detail` / `alarm-send-report` can switch off the per-alarm fPort 3 and fPort 2 messages · [Event log](device-behavior/event-log.md)
+- **[FW] History by record number**: telemetry carries `record_seq`, and `req_history` can ask for single records or ranges; the last records are written before every planned restart
+- **[FW] Compact telemetry for 11 B uplinks**: at US915 DR0 and AU915 / AS923 DR2 the report is sent as bit-packed frames on fPort 11 instead of an almost empty protobuf frame
+- **[FW] Private LoRaWAN network fixed**: `lrw-network private` now also applies to the OTAA join, so the device joins through private-only gateways
+- **[FW] Airtime**: the EU868 duty cycle is kept per sub-band by the LoRaWAN stack; history readouts and event log uploads use only the airtime left after the reports and an alarm reserve, so reports and alarms go out during a readout
+- **[FW] Calibration mode**: magnets on both Hall sensors start it only with `calibration-magnets true` (default `false`, so stray magnets cannot stop a deployed device); length set by `calibration-duration` or once by `enter_calibration`; always transmits at EU868 DR5 with ADR off without changing the stored radio settings; skipped on a depleted battery
+- **[FW] 1-Wire**: up to four probes of the same type (e.g. 4 DS18B20, was 2); a probe taught to a slot keeps it whatever the scan order; a failing TMP112 in a MACHINE PROBE is retried
+- **[FW] Alarms**: a short alarm (PIR, accelerometer, a brief edge) blinks the red LED and plays the buzzer once
+- **[FW] Commands and NFC**: a rejected rule is named in `fault_field` as `400 + tag`; paged answers flag a left-out item (`partial`) and end with `NOT_READY` when the layout changes; an NFC command's follow-up action (save, restart) runs even if writing its reply fails; a corrupt settings storage shows the fault LED
+- **[FW] LoRaWAN fixes**: downlinks at high data rates (US915 DR≥2, EU868 DR6) are received again; link checks and rejoin work at the 11 B data rates; a join requested over the shell right after boot no longer crashes the device
+- **[FW] Inputs**: pulses are counted on a settled level instead of a 20 ms debounce, so short S0 pulses are no longer missed
+- **[Apps] STICKER Input**: up to four DS18B20 probes; more reliable S0 pulse counting
+- **[Apps] STICKER Motion**: short PIR and accelerometer alarms blink the LED and play the buzzer
+
 ### 2026-10-19 – v2.0.0
 
 - **[FW] Breaking release; action required when upgrading from v1.4.x**: update HARDWARIO Manager together with the firmware, switch to the v2.0.0 `ttn.js` decoder (in a mixed fleet pick the decoder by the firmware version in Info), re-provision alarm rules and the history channel selection, re-set `cap-gpio-*` and `radio-link-check-*`, and wipe the old NFC NDEF records once. Stored history starts empty after the upgrade and there is no supported downgrade · [Release notes](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/doc/version%202.0.md) · [GitHub Release](https://github.com/hardwario/sticker-firmware/releases/tag/v2.0.0)

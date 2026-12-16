@@ -4,6 +4,8 @@ title: Payload and decoder
 description: What each STICKER uplink carries, where to get the decoder and what the decoded data looks like.
 ---
 
+import StickerTelemetryExample from '@site/src/components/StickerTelemetryExample';
+
 # Payload and decoder
 
 STICKER sends its data as short binary uplinks (messages from the device), and a decoder on the network server turns them into JSON. This page shows what each uplink carries, where to get the decoder and what the decoded data looks like.
@@ -55,6 +57,10 @@ Click a message to jump to its example. Each example shows the raw payload (hex)
 | [**History replay**](#example-history) | 85 | as the answer to `req_history` |
 
 ### Telemetry {#example-telemetry}
+
+Pick the sensors to see which fields the decoded telemetry contains:
+
+<StickerTelemetryExample />
 
 <details open>
 <summary><b>Telemetry example</b></summary>

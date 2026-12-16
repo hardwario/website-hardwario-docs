@@ -4,6 +4,8 @@ title: Payload a dekodér
 description: Co nese který uplink zařízení STICKER, kde získat dekodér a jak vypadají dekódovaná data.
 ---
 
+import StickerTelemetryExample from '@site/src/components/StickerTelemetryExample';
+
 # Payload a dekodér {#payload-and-decoder}
 
 Zařízení STICKER posílá data jako krátké binární uplinky (zprávy ze zařízení) a dekodér na síťovém serveru je převádí na JSON. Na této stránce zjistíte, co který uplink nese, kde dekodér získat a jak vypadají dekódovaná data.
@@ -55,6 +57,10 @@ Kliknutím na zprávu přejdete na její příklad. Každý příklad ukazuje su
 | [**Přehrání historie**](#example-history) | 85 | jako odpověď na `req_history` |
 
 ### Telemetrie {#example-telemetry}
+
+Vyberte čidla a uvidíte, která pole dekódovaná telemetrie obsahuje:
+
+<StickerTelemetryExample />
 
 <details open>
 <summary><b>Příklad telemetrie</b></summary>

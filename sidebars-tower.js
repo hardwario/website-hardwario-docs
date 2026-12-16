@@ -38,6 +38,7 @@ const sidebars = {
             'tower-bridge/installation',
             'tower-bridge/supported-modules',
             'tower-bridge/wiring',
+            'tower-bridge/raspberry-pi',
           ],
         },
         {

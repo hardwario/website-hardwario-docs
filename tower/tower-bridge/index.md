@@ -39,6 +39,7 @@ MQTT, the REST API, Prometheus metrics and MCP are off until you switch them on.
 | You want to download the app and start it for the first time | [**Installation**](installation.md) |
 | You want to know whether the app works with your module or tag | [**Supported modules and tags**](supported-modules.md) |
 | You want to know where to plug the modules and tags in and which channel they are on | [**Wiring and I²C channels**](wiring.md) |
+| You want to run `tower-bridge-cli` as a service on a Raspberry Pi and follow it from another computer | [**Raspberry Pi**](raspberry-pi.md) |
 
 ## Source code and releases
 

@@ -4,7 +4,7 @@ title: Payload and decoder
 description: What each STICKER uplink carries, where to get the decoder and what the decoded data looks like.
 ---
 
-import StickerTelemetryExample from '@site/src/components/StickerTelemetryExample';
+import {TelemetryExample, CompactExample, AlarmExample, EventLogExample, InfoExample, SettingsExample, HistoryExample} from '@site/src/components/StickerPayload';
 
 # Payload and decoder
 
@@ -58,258 +58,28 @@ Click a message to jump to its example. Each example shows the raw payload (hex)
 
 ### Telemetry {#example-telemetry}
 
-<StickerTelemetryExample />
+<TelemetryExample />
 
 ### Compact telemetry (v2.1.0+) {#example-compact}
 
-<details open>
-<summary><b>Compact telemetry example</b></summary>
-
-The base frame of a compact report (fPort 11): battery 3.0 V, 23.5 °C, 50 %, 1013.2 hPa and 294 lx. The counters, inputs and 1-Wire probes follow in their own frames, each with its `compact` type.
-
-```text
-00bc133132ee2d77000000
-```
-
-```json
-{
-  "boot": false,
-  "compact": "base",
-  "voltage": 3,
-  "temperature": 23.5,
-  "humidity": 50,
-  "pressure": 1013.2,
-  "illuminance": 294
-}
-```
-
-</details>
+<CompactExample />
 
 ### Alarm report {#example-alarm}
 
-<details open>
-<summary><b>Alarm report example</b></summary>
-
-Two alarm changes in one uplink (fPort 3): rule 7 (onboard temperature above its threshold, 26.6 °C) and rule 0 (left Hall sensor triggered). `rule` is `null` for a built-in alarm such as low battery or missing data.
-
-```text
-010880cae2d00610021a09200a28c829380748021a08200f280248035005
-```
-
-```json
-{
-  "base_time": 1780000000,
-  "total": 2,
-  "time_synced": true,
-  "alarms": [
-    {
-      "slot": "mb",
-      "channel": "temperature",
-      "rule": 7,
-      "event": "activate",
-      "type": "high",
-      "value": 26.6,
-      "time": 1780000010
-    },
-    {
-      "slot": "mb",
-      "channel": "hall-left-state",
-      "rule": 0,
-      "event": "activate",
-      "type": "trigger",
-      "value": 1,
-      "time": 1780000015
-    }
-  ],
-  "truncated": false
-}
-```
-
-</details>
+<AlarmExample />
 
 ### Event log (v2.1.0+) {#example-event-log}
 
-<details open>
-<summary><b>Event log example</b></summary>
-
-Three events of the event log (fPort 4), sent again as the answer to `req_events` (`replay: true`). Every event has its number `seq`; `oldest_seq` is the oldest event the device still stores. A regular upload looks the same without `replay` and `oldest_seq`.
-
-```text
-010880cae2d00610031a062802480350111a0a100120052800480350111a0a2009280248035011604d384640014803
-```
-
-```json
-{
-  "base_time": 1780000000,
-  "total": 3,
-  "time_synced": true,
-  "first_seq": 70,
-  "replay": true,
-  "oldest_seq": 3,
-  "events": [
-    {
-      "slot": "mb",
-      "channel": "accel-motion",
-      "rule": 0,
-      "event": "activate",
-      "type": "trigger",
-      "value": 1,
-      "time": 1780000000,
-      "seq": 70
-    },
-    {
-      "slot": "mb",
-      "channel": "accel-motion",
-      "rule": 0,
-      "event": "deactivate",
-      "type": "trigger",
-      "value": 0,
-      "time": 1780000005,
-      "seq": 71
-    },
-    {
-      "slot": "mb",
-      "channel": "accel-motion",
-      "rule": 0,
-      "event": "activate",
-      "type": "trigger",
-      "value": 1,
-      "time": 1780000009,
-      "seq": 77
-    }
-  ]
-}
-```
-
-</details>
+<EventLogExample />
 
 ### Info {#example-info}
 
-<details open>
-<summary><b>Info example</b></summary>
-
-The main fields of a decoded Info uplink (fPort 85): a release build, uptime 42 s, battery 3062 mV and no active alarms.
-
-```text
-011a13080228d285d8cc04302a50f617580570808004
-```
-
-```json
-{
-  "info": {
-    "fw_version": "2.0.0",
-    "build_type_name": "main",
-    "debug": false,
-    "serial_number": 1234567890,
-    "uptime_s": 42,
-    "battery": 3062,
-    "active_alarms": []
-  }
-}
-```
-
-</details>
+<InfoExample />
 
 ### Settings {#example-settings}
 
-<details open>
-<summary><b>Settings example</b></summary>
-
-The settings uplink (fPort 85) of a device with only the onboard temperature and humidity sensor on: report every 300 s, sampling right before each report, no history, all four 1-Wire slots empty. A device with more settings splits the uplink into pages.
-
-```text
-0122292207100018ac0220002a18080010002800300040004800b00101d80100e00100e801003a0400000000
-```
-
-```json
-{
-  "config_dump": {
-    "application": {
-      "interval_sample": 0,
-      "interval_report": 300,
-      "history_enable": 0
-    },
-    "sensors": {
-      "cap_hall_left": 0,
-      "cap_hall_right": 0,
-      "cap_light_sensor": 0,
-      "cap_barometer": 0,
-      "cap_w1_sensors": 0,
-      "cap_accelerometer": 0,
-      "cap_sht": 1,
-      "cap_gpio_mode": "none",
-      "cap_gpio_input_a": "none",
-      "cap_gpio_input_b": "none"
-    },
-    "w1_slot_type": [
-      "empty",
-      "empty",
-      "empty",
-      "empty"
-    ]
-  }
-}
-```
-
-</details>
+<SettingsExample />
 
 ### History replay {#example-history}
 
-<details open>
-<summary><b>History replay example</b></summary>
-
-One frame of a history replay (fPort 85), the answer to `req_history` with `seq` 7: two records 60 s apart with six channels. `null` marks a value the device did not have at that time.
-
-```text
-0108072a3610011880cae2d006221866085af3fd01d204000085ffff7fffff7f00ffffffffff7f283f303c380152060001200f06155a0402000000
-```
-
-```json
-{
-  "seq": 7,
-  "history_frame": {
-    "records": [
-      {
-        "time": 1780000000,
-        "temperature": 21.5,
-        "humidity": 45,
-        "s1_temperature": -5.25,
-        "pir_motion": 1,
-        "hall_left_count": 1234,
-        "altitude": -123
-      },
-      {
-        "time": 1780000060,
-        "temperature": null,
-        "humidity": null,
-        "s1_temperature": null,
-        "pir_motion": 0,
-        "hall_left_count": null,
-        "altitude": null
-      }
-    ],
-    "frame_count": 1,
-    "frame_index": 0,
-    "t0_unix": 1780000000,
-    "present": 63,
-    "interval_s": 60,
-    "time_synced": true,
-    "channels": [
-      "temperature",
-      "humidity",
-      "s1_temperature",
-      "pir_motion",
-      "hall_left_count",
-      "altitude"
-    ],
-    "w1_types": [
-      2,
-      0,
-      0,
-      0
-    ]
-  }
-}
-```
-
-</details>
+<HistoryExample />

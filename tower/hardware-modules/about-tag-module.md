@@ -1,6 +1,6 @@
 ---
 slug: about-tag-module
-title: About Tag Module
+title: Tag Module
 ---
 import Image from '@theme/IdealImage';
 

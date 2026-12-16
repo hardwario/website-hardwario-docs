@@ -28,31 +28,6 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'TOWER Bridge',
-          link: {
-            type: 'doc',
-            id: 'tower-bridge/index',
-          },
-          collapsed: true,
-          items: [
-            'tower-bridge/quick-start',
-            'tower-bridge/installation',
-            'tower-bridge/supported-modules',
-            'tower-bridge/wiring',
-            'tower-bridge/dashboard',
-            'tower-bridge/module-controls',
-            'tower-bridge/data-export',
-            'tower-bridge/alerts',
-            'tower-bridge/settings',
-            'tower-bridge/mqtt',
-            'tower-bridge/api',
-            'tower-bridge/command-line',
-            'tower-bridge/raspberry-pi',
-            'tower-bridge/troubleshooting',
-          ],
-        },
-        {
-          type: 'category',
           label: 'Desktop programming',
           link: {
             type: 'generated-index',
@@ -103,6 +78,54 @@ const sidebars = {
           label: 'Step-by-step projects',
           href: 'https://www.hackster.io/hardwario/projects',
         },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'TOWER Bridge',
+      className: 'sidebar-section',
+      collapsible: false,
+      items: [
+        {
+          type: 'doc',
+          id: 'tower-bridge/index',
+          label: 'Overview',
+        },
+        'tower-bridge/quick-start',
+        {
+          type: 'category',
+          label: 'Set-up',
+          collapsed: true,
+          items: [
+            'tower-bridge/installation',
+            'tower-bridge/supported-modules',
+            'tower-bridge/wiring',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Using the app',
+          collapsed: true,
+          items: [
+            'tower-bridge/dashboard',
+            'tower-bridge/module-controls',
+            'tower-bridge/data-export',
+            'tower-bridge/alerts',
+            'tower-bridge/settings',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Integrations',
+          collapsed: true,
+          items: [
+            'tower-bridge/mqtt',
+            'tower-bridge/api',
+            'tower-bridge/command-line',
+            'tower-bridge/raspberry-pi',
+          ],
+        },
+        'tower-bridge/troubleshooting',
       ],
     },
     {

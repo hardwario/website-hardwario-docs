@@ -37,6 +37,8 @@ MQTT, the REST API, Prometheus metrics and MCP are off until you switch them on.
 | Situation | Page |
 |---|---|
 | You want to download the app and start it for the first time | [**Installation**](installation.md) |
+| You want to know whether the app works with your module or tag | [**Supported modules and tags**](supported-modules.md) |
+| You want to know where to plug the modules and tags in and which channel they are on | [**Wiring and I²C channels**](wiring.md) |
 
 ## Source code and releases
 

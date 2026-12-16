@@ -1,6 +1,6 @@
 ---
 slug: how-to-eeprom-twr-config
-title: "How To: Configuration"
+title: "How to: Configuration"
 ---
 import Image from '@theme/IdealImage';
 
@@ -13,7 +13,7 @@ The library will automatically initialize your configuration when:
   - The EEPROM is corrupted
 
 ## References
-- [**EEPROM Config SDK Module**](https://sdk.hardwario.com/group__twr__config.html)
+- [**EEPROM Config SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_config.h)
 - GitHub Repository Example
 
 ## Initialization

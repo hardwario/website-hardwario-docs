@@ -36,13 +36,13 @@ Návod níže ukazuje, jak nahrát aplikační firmware do zařízení CHESTER p
 - Nejprve vytvořte nový prostor (**Space**).
 Klikněte na tlačítko + NEW SPACE v pravém horním rohu.
 
-![Cloud – vytvoření nového prostoru](../../../../chester/images/cloud-0.png)
+![Cloud – vytvoření nového prostoru](../../../../chester/images/cloud-0.webp)
 
 #### 3. Vytvořte nové zařízení {#3-create-a-new-device}
 - Jakmile prostor vytvoříte, můžete do něj přidat nové zařízení.
 Klikněte na tlačítko + NEW DEVICE v pravém horním rohu.
 
-![Cloud – vytvoření nového zařízení](../../../../chester/images/cloud-2.png)
+![Cloud – vytvoření nového zařízení](../../../../chester/images/cloud-2.webp)
 
 #### 4. Zadejte údaje o zařízení {#4-enter-device-details}
 
@@ -59,7 +59,7 @@ Každý tag má **název** a **barvu**.
 :::
 
 
- ![Cloud – zadání údajů o zařízení](../../../../chester/images/cloud-3.png)
+ ![Cloud – zadání údajů o zařízení](../../../../chester/images/cloud-3.webp)
 
 #### 5. Zařízení přidáno {#5-device-added}
 Zařízení je teď **úspěšně přidané** do HARDWARIO Cloud.

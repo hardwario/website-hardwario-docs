@@ -1,6 +1,7 @@
 ---
 slug: how-to-i2c-bus
 title: "Jak na: Sběrnice I²C"
+title_meta: "Jak na: Sběrnice I²C (TOWER)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -8,7 +9,7 @@ Je to hlavní **sběrnice, přes kterou TOWER komunikuje** s většinou **senzor
 
 :::info
 
-  API pro I²C běžně nepotřebujete, protože **všechny senzory mají své knihovny** v [**SDK**](https://sdk.hardwario.com/group__twr__i2c.html), které vám naměřená data předají. API pro I²C budete potřebovat, jen pokud chcete implementovat nový senzor nebo čip s rozhraním I²C.
+  API pro I²C běžně nepotřebujete, protože **všechny senzory mají své knihovny** v [**SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_i2c.h), které vám naměřená data předají. API pro I²C budete potřebovat, jen pokud chcete implementovat nový senzor nebo čip s rozhraním I²C.
 
 :::
 
@@ -19,14 +20,14 @@ Tato kapitola na příkladech kódu ukazuje, jak API pro I²C používat. Více 
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro I²C**](https://sdk.hardwario.com/group__twr__i2c.html)
+- [**Modul SDK pro I²C**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_i2c.h)
 - Příklad v repozitáři na GitHubu
 
 :::caution
 
 Než se sběrnicí **I²C** začnete pracovat, musíte ji vždy inicializovat.
 
-Například `twr_i2c_init(TWR_I2C_I2C0, TWR_I2C_SPEED_400_KHZ);` inicializuje **I2C_0** na rychlost **400kHz**.
+Například `twr_i2c_init(TWR_I2C_I2C0, TWR_I2C_SPEED_400_KHZ);` inicializuje **I2C_0** na rychlost **400 kHz**.
 
 :::
 

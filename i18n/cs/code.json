@@ -487,7 +487,7 @@
     "message": "Platforma pro vizualizaci dat"
   },
   "home.thingsboard.description": {
-    "message": "Open-source IoT platforma pro sběr, zpracování a vizualizaci dat a správu zařízení."
+    "message": "Živé dashboardy, grafy, sdílené odkazy a upozornění pro data z vašich zařízení HARDWARIO."
   },
   "home.chirpstack.subtitle": {
     "message": "Síťový server LoRaWAN"
@@ -690,6 +690,447 @@
   "sticker.historyCalculator.noteVersion": {
     "message": "Velikosti kanálů a rozložení flash odpovídají firmwaru STICKER {version}."
   },
+  "sticker.downlinkGenerator.slot.onboard": {
+    "message": "Senzory na desce"
+  },
+  "sticker.downlinkGenerator.slot.w1": {
+    "message": "Slot 1-Wire {n} (s{n})"
+  },
+  "sticker.downlinkGenerator.sensorType.dallas": {
+    "message": "Dallas (DS18B20)"
+  },
+  "sticker.downlinkGenerator.sensorType.machineProbe": {
+    "message": "Machine Probe"
+  },
+  "sticker.downlinkGenerator.channel.temperatureChip": {
+    "message": "Teplota ({chip})"
+  },
+  "sticker.downlinkGenerator.channel.humidity": {
+    "message": "Relativní vlhkost ({chip})"
+  },
+  "sticker.downlinkGenerator.channel.illuminance": {
+    "message": "Osvětlenost (OPT3001)"
+  },
+  "sticker.downlinkGenerator.channel.inputState": {
+    "message": "Vstup {input}: stav"
+  },
+  "sticker.downlinkGenerator.channel.inputCount": {
+    "message": "Vstup {input}: počet impulzů"
+  },
+  "sticker.downlinkGenerator.channel.inputVoltage": {
+    "message": "Vstup {input}: napětí"
+  },
+  "sticker.downlinkGenerator.channel.acceleration": {
+    "message": "Zrychlení v ose {axis} (LIS2DH12)"
+  },
+  "sticker.downlinkGenerator.channel.pressure": {
+    "message": "Tlak (MPL3115A2)"
+  },
+  "sticker.downlinkGenerator.channel.hallLeftState": {
+    "message": "Levý Hallův spínač: stav"
+  },
+  "sticker.downlinkGenerator.channel.hallLeftCount": {
+    "message": "Levý Hallův spínač: počet impulzů"
+  },
+  "sticker.downlinkGenerator.channel.hallRightState": {
+    "message": "Pravý Hallův spínač: stav"
+  },
+  "sticker.downlinkGenerator.channel.hallRightCount": {
+    "message": "Pravý Hallův spínač: počet impulzů"
+  },
+  "sticker.downlinkGenerator.channel.pirMotion": {
+    "message": "PIR: pohyb"
+  },
+  "sticker.downlinkGenerator.channel.pirCount": {
+    "message": "PIR: počet pohybů"
+  },
+  "sticker.downlinkGenerator.channel.accelMotion": {
+    "message": "Akcelerometr: pohyb"
+  },
+  "sticker.downlinkGenerator.channel.accelCount": {
+    "message": "Akcelerometr: počet pohybů"
+  },
+  "sticker.downlinkGenerator.channel.temperature": {
+    "message": "Teplota"
+  },
+  "sticker.downlinkGenerator.channel.magneticField": {
+    "message": "Magnetické pole (Si7210)"
+  },
+  "sticker.downlinkGenerator.channel.tilt": {
+    "message": "Upozornění na náklon (LIS2DH12)"
+  },
+  "sticker.downlinkGenerator.error.noChannel": {
+    "message": "musí být vybraný kanál"
+  },
+  "sticker.downlinkGenerator.error.highLow": {
+    "message": "horní mez musí být větší než dolní mez"
+  },
+  "sticker.downlinkGenerator.error.hysteresis": {
+    "message": "hystereze musí být 0 až horní − dolní mez"
+  },
+  "sticker.downlinkGenerator.error.count": {
+    "message": "počet událostí v okně musí být 0 nebo víc"
+  },
+  "sticker.downlinkGenerator.error.window": {
+    "message": "okno počítání musí být 0 až {max} s"
+  },
+  "sticker.downlinkGenerator.error.dwell": {
+    "message": "prodleva musí být 0 až {max} s"
+  },
+  "sticker.downlinkGenerator.hint.threshold": {
+    "message": "Pásmo necitlivosti v jednotkách kanálu. Alarm se aktivuje, jakmile hodnota opustí rozsah mezi dolní a horní mezí, a zruší se, až hodnota klesne pod horní mez − hysterezi nebo vystoupí nad dolní mez + hysterezi (0 = zruší se hned po návratu do rozsahu)."
+  },
+  "sticker.downlinkGenerator.hint.rate": {
+    "message": "Délka okna v sekundách (0 = interval hlášení). Alarm se aktivuje, jakmile čítač během jednoho okna vzroste o zadaný počet událostí; trvale vysoká četnost zůstane jedním alarmem."
+  },
+  "sticker.downlinkGenerator.hint.motion": {
+    "message": "Stav pohybu: první událost alarm aktivuje (pohyb začal) a po zadaném počtu sekund bez události se alarm zruší (pohyb skončil)."
+  },
+  "sticker.downlinkGenerator.hint.stillness": {
+    "message": "Klid: alarm se aktivuje (pohyb ustal) po zadaném počtu sekund bez události a další událost ho zruší (pohyb se obnovil)."
+  },
+  "sticker.downlinkGenerator.hint.momentaryEdge": {
+    "message": "Pravidlo se vyvolá při každé události a pak čeká zadaný počet sekund, než se může vyvolat znovu."
+  },
+  "sticker.downlinkGenerator.hint.level": {
+    "message": "Doba v sekundách, po kterou musí linka zůstat ve stavu „Do“, než se alarm aktivuje (0 = okamžitě)."
+  },
+  "sticker.downlinkGenerator.hint.edge": {
+    "message": "Doba v sekundách, po kterou musí linka po přechodu zůstat ve stavu „Do“, než se alarm aktivuje; alarm pak zůstane stejně dlouho aktivní, než se může aktivovat znovu (0 = okamžitě)."
+  },
+  "sticker.downlinkGenerator.state.motion": {
+    "message": "pohyb začal / skončil"
+  },
+  "sticker.downlinkGenerator.state.stillness": {
+    "message": "klid (bez pohybu po dobu prodlevy)"
+  },
+  "sticker.downlinkGenerator.state.momentaryEdge": {
+    "message": "hrana (vyvolá se při každé události)"
+  },
+  "sticker.downlinkGenerator.state.level": {
+    "message": "úroveň (aktivní, dokud je linka ve stavu „Do“)"
+  },
+  "sticker.downlinkGenerator.state.edge": {
+    "message": "hrana (vyvolá se při tomto přechodu)"
+  },
+  "sticker.downlinkGenerator.option.off": {
+    "message": "Vypnuto"
+  },
+  "sticker.downlinkGenerator.option.disabled": {
+    "message": "Vypnuto"
+  },
+  "sticker.downlinkGenerator.option.digital": {
+    "message": "Digitální"
+  },
+  "sticker.downlinkGenerator.option.analog": {
+    "message": "Analogový (0–24 V)"
+  },
+  "sticker.downlinkGenerator.option.pulseCounter": {
+    "message": "Čítač impulzů"
+  },
+  "sticker.downlinkGenerator.config.intervalReport": {
+    "message": "Interval hlášení (s, 60–86400)"
+  },
+  "sticker.downlinkGenerator.config.intervalSample": {
+    "message": "Interval vzorkování (s, 5–3600, 0 = před každým hlášením)"
+  },
+  "sticker.downlinkGenerator.config.intervalAnnounce": {
+    "message": "Interval opakovaného ohlášení (h, 1–168, 0 = vypnuto)"
+  },
+  "sticker.downlinkGenerator.config.historyEnable": {
+    "message": "Zapnutí historie"
+  },
+  "sticker.downlinkGenerator.config.batteryLevel": {
+    "message": "Práh slabé baterie (mV, 1000–3600)"
+  },
+  "sticker.downlinkGenerator.config.capSht": {
+    "message": "Schopnost: SHT4x na desce"
+  },
+  "sticker.downlinkGenerator.config.capBarometer": {
+    "message": "Schopnost: barometr"
+  },
+  "sticker.downlinkGenerator.config.capLightSensor": {
+    "message": "Schopnost: senzor světla"
+  },
+  "sticker.downlinkGenerator.config.capAccelerometer": {
+    "message": "Schopnost: akcelerometr"
+  },
+  "sticker.downlinkGenerator.config.motionSensitivity": {
+    "message": "Citlivost detekce pohybu"
+  },
+  "sticker.downlinkGenerator.option.low": {
+    "message": "Nízká"
+  },
+  "sticker.downlinkGenerator.option.medium": {
+    "message": "Střední"
+  },
+  "sticker.downlinkGenerator.option.high": {
+    "message": "Vysoká"
+  },
+  "sticker.downlinkGenerator.config.capHallLeft": {
+    "message": "Schopnost: levý Hallův spínač"
+  },
+  "sticker.downlinkGenerator.config.capHallRight": {
+    "message": "Schopnost: pravý Hallův spínač"
+  },
+  "sticker.downlinkGenerator.config.capW1Sensors": {
+    "message": "Schopnost: senzory 1-Wire"
+  },
+  "sticker.downlinkGenerator.config.gpioMode": {
+    "message": "Vlastník pinů GP"
+  },
+  "sticker.downlinkGenerator.option.none": {
+    "message": "Žádný"
+  },
+  "sticker.downlinkGenerator.option.inputs": {
+    "message": "Vstupy"
+  },
+  "sticker.downlinkGenerator.option.pir": {
+    "message": "PIR"
+  },
+  "sticker.downlinkGenerator.option.buzzer": {
+    "message": "Bzučák"
+  },
+  "sticker.downlinkGenerator.config.inputMode": {
+    "message": "Režim vstupu {input}"
+  },
+  "sticker.downlinkGenerator.config.alarmLimit": {
+    "message": "Limit alarmů (s mezi alarmovými uplinky, 0–3600)"
+  },
+  "sticker.downlinkGenerator.config.alarmBuzzerMode": {
+    "message": "Režim bzučáku při alarmu"
+  },
+  "sticker.downlinkGenerator.option.once": {
+    "message": "Jednou"
+  },
+  "sticker.downlinkGenerator.option.slow": {
+    "message": "Pomalu (120 s)"
+  },
+  "sticker.downlinkGenerator.option.normal": {
+    "message": "Normálně (30 s)"
+  },
+  "sticker.downlinkGenerator.option.fast": {
+    "message": "Rychle (10 s)"
+  },
+  "sticker.downlinkGenerator.option.continuous": {
+    "message": "Nepřetržitě"
+  },
+  "sticker.downlinkGenerator.config.radioAlarmAck": {
+    "message": "Potvrzované alarmové uplinky"
+  },
+  "sticker.downlinkGenerator.command.getInfo": {
+    "message": "Vyžádat informace o zařízení"
+  },
+  "sticker.downlinkGenerator.command.getSettings": {
+    "message": "Vyžádat klíčová nastavení"
+  },
+  "sticker.downlinkGenerator.command.getRadioState": {
+    "message": "Vyžádat stav rádia"
+  },
+  "sticker.downlinkGenerator.command.getConfig": {
+    "message": "Vyžádat výpis konfigurace"
+  },
+  "sticker.downlinkGenerator.command.forceSend": {
+    "message": "Odeslat hlášení ihned"
+  },
+  "sticker.downlinkGenerator.command.sample": {
+    "message": "Změřit senzory ihned"
+  },
+  "sticker.downlinkGenerator.command.w1Scan": {
+    "message": "Prohledat sběrnici 1-Wire"
+  },
+  "sticker.downlinkGenerator.command.clockSync": {
+    "message": "Synchronizovat hodiny"
+  },
+  "sticker.downlinkGenerator.command.lrwJoin": {
+    "message": "Vynutit opětovné připojení"
+  },
+  "sticker.downlinkGenerator.command.settingsSave": {
+    "message": "Uložit konfiguraci (s restartem)"
+  },
+  "sticker.downlinkGenerator.command.reboot": {
+    "message": "Restartovat"
+  },
+  "sticker.downlinkGenerator.melody.stop": {
+    "message": "Zastavit"
+  },
+  "sticker.downlinkGenerator.melody.info": {
+    "message": "Informace"
+  },
+  "sticker.downlinkGenerator.melody.warning": {
+    "message": "Varování"
+  },
+  "sticker.downlinkGenerator.melody.alarm": {
+    "message": "Alarm"
+  },
+  "sticker.downlinkGenerator.error.encoding": {
+    "message": "Kódování selhalo: {message}"
+  },
+  "sticker.downlinkGenerator.error.json": {
+    "message": "Neplatný JSON: {message}"
+  },
+  "sticker.downlinkGenerator.error.rangeZero": {
+    "message": "Hodnota {key} musí být 0 nebo {min} až {max}, jinak ji zařízení odmítne."
+  },
+  "sticker.downlinkGenerator.error.range": {
+    "message": "Hodnota {key} musí být {min} až {max}, jinak ji zařízení odmítne."
+  },
+  "sticker.downlinkGenerator.error.rule": {
+    "message": "Pravidlo {rule}: {error}, jinak zařízení pravidlo odmítne."
+  },
+  "sticker.downlinkGenerator.error.repeat": {
+    "message": "Interval opakování musí být 0 až 999 s."
+  },
+  "sticker.downlinkGenerator.error.nothing": {
+    "message": "Není co kódovat"
+  },
+  "sticker.downlinkGenerator.button.remove": {
+    "message": "Odebrat"
+  },
+  "sticker.downlinkGenerator.label.command": {
+    "message": "Příkaz"
+  },
+  "sticker.downlinkGenerator.group.actions": {
+    "message": "Akce"
+  },
+  "sticker.downlinkGenerator.group.parameters": {
+    "message": "Parametry"
+  },
+  "sticker.downlinkGenerator.command.setConfig": {
+    "message": "Nastavit konfigurační parametry"
+  },
+  "sticker.downlinkGenerator.command.setAlarms": {
+    "message": "Nastavit pravidla alarmů"
+  },
+  "sticker.downlinkGenerator.command.resetCounters": {
+    "message": "Vynulovat čítače"
+  },
+  "sticker.downlinkGenerator.command.reqHistory": {
+    "message": "Vyžádat historii"
+  },
+  "sticker.downlinkGenerator.command.buzzerPlay": {
+    "message": "Přehrát melodii bzučáku"
+  },
+  "sticker.downlinkGenerator.group.advanced": {
+    "message": "Pokročilé"
+  },
+  "sticker.downlinkGenerator.command.custom": {
+    "message": "Vlastní JSON"
+  },
+  "sticker.downlinkGenerator.label.seq": {
+    "message": "Pořadové číslo (vrátí se v odpovědi)"
+  },
+  "sticker.downlinkGenerator.label.parameters": {
+    "message": "Parametry"
+  },
+  "sticker.downlinkGenerator.button.addParameter": {
+    "message": "+ Přidat parametr"
+  },
+  "sticker.downlinkGenerator.label.alarmRules": {
+    "message": "Pravidla alarmů"
+  },
+  "sticker.downlinkGenerator.label.rule": {
+    "message": "Pravidlo (0–15)"
+  },
+  "sticker.downlinkGenerator.label.action": {
+    "message": "Akce"
+  },
+  "sticker.downlinkGenerator.option.setRule": {
+    "message": "Nastavit pravidlo"
+  },
+  "sticker.downlinkGenerator.option.clearRule": {
+    "message": "Smazat pravidlo"
+  },
+  "sticker.downlinkGenerator.label.slot": {
+    "message": "Slot"
+  },
+  "sticker.downlinkGenerator.label.sensorType": {
+    "message": "Typ senzoru"
+  },
+  "sticker.downlinkGenerator.label.channel": {
+    "message": "Kanál"
+  },
+  "sticker.downlinkGenerator.label.enabled": {
+    "message": "Zapnuto"
+  },
+  "sticker.downlinkGenerator.label.low": {
+    "message": "Dolní mez ({unit})"
+  },
+  "sticker.downlinkGenerator.label.high": {
+    "message": "Horní mez ({unit})"
+  },
+  "sticker.downlinkGenerator.label.from": {
+    "message": "Z"
+  },
+  "sticker.downlinkGenerator.label.to": {
+    "message": "Do"
+  },
+  "sticker.downlinkGenerator.label.eventsPerWindow": {
+    "message": "Počet událostí v okně"
+  },
+  "sticker.downlinkGenerator.label.hysteresis": {
+    "message": "Hystereze ({unit})"
+  },
+  "sticker.downlinkGenerator.label.window": {
+    "message": "Okno počítání (s)"
+  },
+  "sticker.downlinkGenerator.label.dwell": {
+    "message": "Prodleva (s)"
+  },
+  "sticker.downlinkGenerator.button.addRule": {
+    "message": "+ Přidat pravidlo alarmu"
+  },
+  "sticker.downlinkGenerator.label.replaceAll": {
+    "message": "Nahradit celou tabulku alarmů: smaže všechna pravidla, která tu nejsou uvedená (přidá {code}; pokud tabulku posíláte v několika downlincích, použijte tuto volbu jen v první zprávě)"
+  },
+  "sticker.downlinkGenerator.label.counters": {
+    "message": "Čítače k vynulování"
+  },
+  "sticker.downlinkGenerator.label.hallLeft": {
+    "message": "Levý Hallův spínač"
+  },
+  "sticker.downlinkGenerator.label.hallRight": {
+    "message": "Pravý Hallův spínač"
+  },
+  "sticker.downlinkGenerator.label.input": {
+    "message": "Vstup {input}"
+  },
+  "sticker.downlinkGenerator.label.fromUnix": {
+    "message": "Od (unixový čas, s)"
+  },
+  "sticker.downlinkGenerator.label.toUnix": {
+    "message": "Do (unixový čas, s)"
+  },
+  "sticker.downlinkGenerator.label.melody": {
+    "message": "Melodie"
+  },
+  "sticker.downlinkGenerator.label.repeat": {
+    "message": "Opakovat každých (s, 0 = jednou)"
+  },
+  "sticker.downlinkGenerator.hint.buzzer": {
+    "message": "Vyžaduje variantu s bzučákem a parametr {code} nastavený na „Bzučák“. Volba „Zastavit“ zruší i opakovanou melodii."
+  },
+  "sticker.downlinkGenerator.label.jsonCommand": {
+    "message": "Příkaz JSON"
+  },
+  "sticker.downlinkGenerator.label.saveAfter": {
+    "message": "Uložit a restartovat po provedení změn (přidá {code})"
+  },
+  "sticker.downlinkGenerator.button.copyJson": {
+    "message": "Kopírovat JSON"
+  },
+  "sticker.downlinkGenerator.button.copyHex": {
+    "message": "Kopírovat hex"
+  },
+  "sticker.downlinkGenerator.emptyPayload": {
+    "message": "(prázdný payload)"
+  },
+  "sticker.downlinkGenerator.warnings": {
+    "message": "Varování: {warnings}"
+  },
+  "sticker.downlinkGenerator.note": {
+    "message": "Kódování probíhá ve vašem prohlížeči pomocí kodeku STICKER {codec} ve verzi pro firmware {version}. Hex zařaďte na fPort 85, nebo pošlete JSON, pokud máte kodek nainstalovaný jako formátovač payloadu downlinku."
+  },
   "sticker.deviceBehavior.led.red": {
     "message": "červená"
   },
@@ -839,5 +1280,462 @@
   },
   "sticker.deviceBehavior.timeline.linkLoss.back.text": {
     "message": "Data zase přicházejí"
+  },
+  "sticker.templateGenerator.group.lorawan": {
+    "message": "Základní nastavení LoRaWAN"
+  },
+  "sticker.templateGenerator.group.application": {
+    "message": "Aplikace"
+  },
+  "sticker.templateGenerator.group.sensors": {
+    "message": "Senzory"
+  },
+  "sticker.templateGenerator.group.alarms": {
+    "message": "Alarmy"
+  },
+  "sticker.templateGenerator.field.region": {
+    "message": "Region"
+  },
+  "sticker.templateGenerator.field.region.help": {
+    "message": "Rádiový region pásma LoRaWAN: EU868, US915 nebo AU915."
+  },
+  "sticker.templateGenerator.field.sub_band": {
+    "message": "Podpásmo"
+  },
+  "sticker.templateGenerator.field.sub_band.help": {
+    "message": "Podpásmo US915/AU915. 0 až 8 (výchozí 2); 0 zapne všechny kanály."
+  },
+  "sticker.templateGenerator.field.network": {
+    "message": "Síť"
+  },
+  "sticker.templateGenerator.field.network.help": {
+    "message": "Synchronizační slovo LoRaWAN: veřejná (PUBLIC) nebo privátní (PRIVATE) síť."
+  },
+  "sticker.templateGenerator.field.activation": {
+    "message": "Aktivace"
+  },
+  "sticker.templateGenerator.field.activation.help": {
+    "message": "Způsob připojení: bezdrátová aktivace (OTAA) nebo aktivace personalizací (ABP)."
+  },
+  "sticker.templateGenerator.field.interval_sample": {
+    "message": "Interval vzorkování"
+  },
+  "sticker.templateGenerator.field.interval_sample.help": {
+    "message": "Jak často zařízení měří. 5 až 3600 s, nebo 0 pro jeden vzorek těsně před každým hlášením."
+  },
+  "sticker.templateGenerator.field.interval_report": {
+    "message": "Interval hlášení"
+  },
+  "sticker.templateGenerator.field.interval_report.help": {
+    "message": "Jak často zařízení odesílá uplink. 60 až 86400 s (výchozí 900)."
+  },
+  "sticker.templateGenerator.field.history_enable": {
+    "message": "Záznam historie senzorů"
+  },
+  "sticker.templateGenerator.field.history_enable.help": {
+    "message": "Store-and-forward: ukládá naměřené hodnoty do flash paměti, aby je bylo možné odeslat později. Ve výchozím stavu vypnuto."
+  },
+  "sticker.templateGenerator.field.history_sensors.help": {
+    "message": "Které kanály se při zapnuté historii zaznamenávají (výchozí teplota a vlhkost). Kanál, jehož senzor je vypnutý, se nezaznamenává."
+  },
+  "sticker.templateGenerator.field.battery_level": {
+    "message": "Práh slabé baterie"
+  },
+  "sticker.templateGenerator.field.battery_level.help": {
+    "message": "Napětí, pod kterým se spustí alarm slabé baterie, v milivoltech (výchozí 2400 = 2,4 V)."
+  },
+  "sticker.templateGenerator.field.vendor_reset_allow": {
+    "message": "Povolit reset výrobce"
+  },
+  "sticker.templateGenerator.field.vendor_reset_allow.help": {
+    "message": "Povolí na tomto zařízení reset výrobce pomocí vendor-tokenu. Ve výchozím stavu zapnuto."
+  },
+  "sticker.templateGenerator.field.calibration": {
+    "message": "Režim kalibrace"
+  },
+  "sticker.templateGenerator.field.calibration.help": {
+    "message": "Tovární režim kalibrace. Při běžném provozu ho nechte vypnutý."
+  },
+  "sticker.templateGenerator.field.cap_hall_left": {
+    "message": "Levý Hallův senzor"
+  },
+  "sticker.templateGenerator.field.cap_hall_left.help": {
+    "message": "Zapne levý Hallův senzor."
+  },
+  "sticker.templateGenerator.field.cap_hall_right": {
+    "message": "Pravý Hallův senzor"
+  },
+  "sticker.templateGenerator.field.cap_hall_right.help": {
+    "message": "Zapne pravý Hallův senzor."
+  },
+  "sticker.templateGenerator.field.cap_input_a": {
+    "message": "Vstup A"
+  },
+  "sticker.templateGenerator.field.cap_input_a.help": {
+    "message": "Zapne vstup A."
+  },
+  "sticker.templateGenerator.field.cap_input_b": {
+    "message": "Vstup B"
+  },
+  "sticker.templateGenerator.field.cap_input_b.help": {
+    "message": "Zapne vstup B."
+  },
+  "sticker.templateGenerator.field.cap_light_sensor": {
+    "message": "Senzor světla"
+  },
+  "sticker.templateGenerator.field.cap_light_sensor.help": {
+    "message": "Zapne senzor světla."
+  },
+  "sticker.templateGenerator.field.cap_barometer": {
+    "message": "Barometr"
+  },
+  "sticker.templateGenerator.field.cap_barometer.help": {
+    "message": "Zapne barometr."
+  },
+  "sticker.templateGenerator.field.cap_pir_detector": {
+    "message": "PIR detektor"
+  },
+  "sticker.templateGenerator.field.cap_pir_detector.help": {
+    "message": "Zapne PIR detektor."
+  },
+  "sticker.templateGenerator.field.cap_w1_sensors": {
+    "message": "Sběrnice 1-Wire"
+  },
+  "sticker.templateGenerator.field.cap_w1_sensors.help": {
+    "message": "Zapne sběrnici 1-Wire a automatickou detekci sond."
+  },
+  "sticker.templateGenerator.field.cap_accelerometer": {
+    "message": "Akcelerometr"
+  },
+  "sticker.templateGenerator.field.cap_accelerometer.help": {
+    "message": "Zapne akcelerometr."
+  },
+  "sticker.templateGenerator.field.accel_motion_sensitivity": {
+    "message": "Citlivost na pohyb"
+  },
+  "sticker.templateGenerator.field.accel_motion_sensitivity.help": {
+    "message": "Detekce pohybu akcelerometrem: OFF (vypnuto), LOW, MEDIUM nebo HIGH."
+  },
+  "sticker.templateGenerator.field.hall_left_counter": {
+    "message": "Čítač levého Hallova senzoru"
+  },
+  "sticker.templateGenerator.field.hall_left_counter.help": {
+    "message": "Zapne čítání impulzů levého Hallova senzoru."
+  },
+  "sticker.templateGenerator.field.hall_right_counter": {
+    "message": "Čítač pravého Hallova senzoru"
+  },
+  "sticker.templateGenerator.field.hall_right_counter.help": {
+    "message": "Zapne čítání impulzů pravého Hallova senzoru."
+  },
+  "sticker.templateGenerator.field.input_a_counter": {
+    "message": "Čítač vstupu A"
+  },
+  "sticker.templateGenerator.field.input_a_counter.help": {
+    "message": "Zapne čítání impulzů na vstupu A."
+  },
+  "sticker.templateGenerator.field.input_b_counter": {
+    "message": "Čítač vstupu B"
+  },
+  "sticker.templateGenerator.field.input_b_counter.help": {
+    "message": "Zapne čítání impulzů na vstupu B."
+  },
+  "sticker.templateGenerator.field.alarm_limit": {
+    "message": "Limit alarmů"
+  },
+  "sticker.templateGenerator.field.alarm_limit.help": {
+    "message": "Nejkratší doba mezi dvěma uplinky s alarmem v sekundách. 0 až 3600 s; 0 limit vypne."
+  },
+  "sticker.templateGenerator.field.alarm_notif_time": {
+    "message": "Doba signalizace alarmu"
+  },
+  "sticker.templateGenerator.field.alarm_notif_time.help": {
+    "message": "Jak dlouho po spuštění alarmu svítí červená LED. 1 až 60 s (výchozí 10)."
+  },
+  "sticker.templateGenerator.channel.0": {
+    "message": "Teplota"
+  },
+  "sticker.templateGenerator.channel.1": {
+    "message": "Vlhkost"
+  },
+  "sticker.templateGenerator.channel.2": {
+    "message": "Slot 1 teplota"
+  },
+  "sticker.templateGenerator.channel.3": {
+    "message": "Slot 1 vlhkost"
+  },
+  "sticker.templateGenerator.channel.4": {
+    "message": "Slot 2 teplota"
+  },
+  "sticker.templateGenerator.channel.5": {
+    "message": "Slot 2 vlhkost"
+  },
+  "sticker.templateGenerator.channel.6": {
+    "message": "Slot 3 teplota"
+  },
+  "sticker.templateGenerator.channel.7": {
+    "message": "Slot 3 vlhkost"
+  },
+  "sticker.templateGenerator.channel.8": {
+    "message": "Slot 4 teplota"
+  },
+  "sticker.templateGenerator.channel.9": {
+    "message": "Slot 4 vlhkost"
+  },
+  "sticker.templateGenerator.channel.10": {
+    "message": "Levý Hallův senzor"
+  },
+  "sticker.templateGenerator.channel.11": {
+    "message": "Pravý Hallův senzor"
+  },
+  "sticker.templateGenerator.channel.12": {
+    "message": "Vstup A"
+  },
+  "sticker.templateGenerator.channel.13": {
+    "message": "Vstup B"
+  },
+  "sticker.templateGenerator.channel.14": {
+    "message": "Pohyb (PIR)"
+  },
+  "sticker.templateGenerator.channel.15": {
+    "message": "Tlak"
+  },
+  "sticker.templateGenerator.channel.16": {
+    "message": "Osvětlenost"
+  },
+  "sticker.templateGenerator.channel.17": {
+    "message": "Orientace"
+  },
+  "sticker.templateGenerator.channel.18": {
+    "message": "Pohyb (akcelerometr)"
+  },
+  "sticker.templateGenerator.source.onboard": {
+    "message": "Na desce"
+  },
+  "sticker.templateGenerator.source.s1": {
+    "message": "Slot 1-Wire 1"
+  },
+  "sticker.templateGenerator.source.s2": {
+    "message": "Slot 1-Wire 2"
+  },
+  "sticker.templateGenerator.source.s3": {
+    "message": "Slot 1-Wire 3"
+  },
+  "sticker.templateGenerator.source.s4": {
+    "message": "Slot 1-Wire 4"
+  },
+  "sticker.templateGenerator.source.hall-left": {
+    "message": "Levý Hallův senzor"
+  },
+  "sticker.templateGenerator.source.hall-right": {
+    "message": "Pravý Hallův senzor"
+  },
+  "sticker.templateGenerator.source.input-a": {
+    "message": "Vstup A"
+  },
+  "sticker.templateGenerator.source.input-b": {
+    "message": "Vstup B"
+  },
+  "sticker.templateGenerator.source.pir": {
+    "message": "PIR"
+  },
+  "sticker.templateGenerator.source.accel": {
+    "message": "Akcelerometr"
+  },
+  "sticker.templateGenerator.quantity.temperature": {
+    "message": "Teplota"
+  },
+  "sticker.templateGenerator.quantity.humidity": {
+    "message": "Vlhkost"
+  },
+  "sticker.templateGenerator.quantity.pressure": {
+    "message": "Tlak"
+  },
+  "sticker.templateGenerator.quantity.illuminance": {
+    "message": "Osvětlenost"
+  },
+  "sticker.templateGenerator.quantity.magnetic-field": {
+    "message": "Magnetické pole"
+  },
+  "sticker.templateGenerator.quantity.tilt": {
+    "message": "Náklon"
+  },
+  "sticker.templateGenerator.quantity.state": {
+    "message": "Stav"
+  },
+  "sticker.templateGenerator.quantity.count": {
+    "message": "Počet"
+  },
+  "sticker.templateGenerator.on": {
+    "message": "zapnuto"
+  },
+  "sticker.templateGenerator.off": {
+    "message": "vypnuto"
+  },
+  "sticker.templateGenerator.range": {
+    "message": "{min} až {max}{unit}"
+  },
+  "sticker.templateGenerator.rangeOrZero": {
+    "message": "{min} až {max}{unit}, nebo 0"
+  },
+  "sticker.templateGenerator.issue.empty": {
+    "message": "zadejte hodnotu"
+  },
+  "sticker.templateGenerator.issue.digits": {
+    "message": "jen číslice"
+  },
+  "sticker.templateGenerator.issue.range": {
+    "message": "musí být {range}"
+  },
+  "sticker.templateGenerator.toolbar.hint": {
+    "message": "Otevřete sekci a zaškrtněte nastavení, která má šablona obsahovat. Když na nastavení najedete myší nebo na něj přesunete fokus, zobrazí se, k čemu slouží a jaké hodnoty jsou povolené."
+  },
+  "sticker.templateGenerator.clearAll": {
+    "message": "Vymazat vše"
+  },
+  "sticker.templateGenerator.rules": {
+    "message": "Pravidla alarmů"
+  },
+  "sticker.templateGenerator.rules.none": {
+    "message": "Zatím žádné pravidlo alarmu. Přidejte ho a šablona ho bude obsahovat."
+  },
+  "sticker.templateGenerator.rules.add": {
+    "message": "+ Přidat pravidlo alarmu"
+  },
+  "sticker.templateGenerator.rule.slot": {
+    "message": "Slot (0–15)"
+  },
+  "sticker.templateGenerator.rule.action": {
+    "message": "Akce"
+  },
+  "sticker.templateGenerator.rule.action.set": {
+    "message": "Nastavit pravidlo"
+  },
+  "sticker.templateGenerator.rule.action.clear": {
+    "message": "Vymazat slot"
+  },
+  "sticker.templateGenerator.rule.remove": {
+    "message": "Odebrat"
+  },
+  "sticker.templateGenerator.rule.source": {
+    "message": "Zdroj"
+  },
+  "sticker.templateGenerator.rule.quantity": {
+    "message": "Veličina"
+  },
+  "sticker.templateGenerator.rule.enabled": {
+    "message": "Zapnuto"
+  },
+  "sticker.templateGenerator.rule.low": {
+    "message": "Dolní mez"
+  },
+  "sticker.templateGenerator.rule.high": {
+    "message": "Horní mez"
+  },
+  "sticker.templateGenerator.rule.from": {
+    "message": "Z"
+  },
+  "sticker.templateGenerator.rule.to": {
+    "message": "Na"
+  },
+  "sticker.templateGenerator.rule.level": {
+    "message": "úroveň (aktivní, dokud je linka ve stavu Na)"
+  },
+  "sticker.templateGenerator.rule.edge": {
+    "message": "hrana (spustí se při tomto přechodu)"
+  },
+  "sticker.templateGenerator.rule.count": {
+    "message": "Událostí za interval hlášení"
+  },
+  "sticker.templateGenerator.rule.dwell": {
+    "message": "Doba držení (s)"
+  },
+  "sticker.templateGenerator.rule.dwellRange": {
+    "message": "musí být 0 až {max} s"
+  },
+  "sticker.templateGenerator.dwell.threshold": {
+    "message": "Kolik sekund musí hodnota zůstat mimo rozsah od dolní do horní meze, než se alarm spustí (0 = okamžitě)."
+  },
+  "sticker.templateGenerator.dwell.count": {
+    "message": "Kolik sekund po spuštění musí uplynout, než se alarm může spustit znovu."
+  },
+  "sticker.templateGenerator.dwell.event": {
+    "message": "Spustí se při každé události a pak čeká tento počet sekund, než se může spustit znovu."
+  },
+  "sticker.templateGenerator.dwell.level": {
+    "message": "Kolik sekund musí linka zůstat ve stavu Na, než se alarm spustí (0 = okamžitě)."
+  },
+  "sticker.templateGenerator.dwell.edge": {
+    "message": "Kolik sekund musí linka po přechodu zůstat ve stavu Na, než se alarm spustí; stejně dlouho pak zůstane aktivní, než se může spustit znovu (0 = okamžitě)."
+  },
+  "sticker.templateGenerator.output.hex": {
+    "message": "Hex AppConfigMessage · {n} B"
+  },
+  "sticker.templateGenerator.output.copy": {
+    "message": "Kopírovat hex"
+  },
+  "sticker.templateGenerator.output.none": {
+    "message": "(není vybráno žádné nastavení)"
+  },
+  "sticker.templateGenerator.output.json": {
+    "message": "Šablona (JSON)"
+  },
+  "sticker.templateGenerator.qr.label": {
+    "message": "QR kód (obsahuje hexadecimální řetězec)"
+  },
+  "sticker.templateGenerator.qr.error": {
+    "message": "Chyba QR kódu: {reason}"
+  },
+  "sticker.templateGenerator.qr.alt": {
+    "message": "QR kód šablony"
+  },
+  "sticker.templateGenerator.qr.download": {
+    "message": "Stáhnout PNG"
+  },
+  "sticker.templateGenerator.qr.none": {
+    "message": "Vyberte alespoň jedno nastavení a vygeneruje se QR kód."
+  },
+  "sticker.templateGenerator.read.label": {
+    "message": "Načíst šablonu z hexu"
+  },
+  "sticker.templateGenerator.read.placeholder": {
+    "message": "Vložte hexadecimální řetězec AppConfigMessage a načtěte ho do formuláře výše"
+  },
+  "sticker.templateGenerator.read.hint": {
+    "message": "Nahradí aktuální výběr. Nastavení mimo tento formulář se ignorují."
+  },
+  "sticker.templateGenerator.read.load": {
+    "message": "Načíst šablonu"
+  },
+  "sticker.templateGenerator.load.ok": {
+    "message": "Načteno {n} B. Sekce s hodnotami jsou níže rozbalené."
+  },
+  "sticker.templateGenerator.load.empty": {
+    "message": "Načteno {n} B, ale formulář v nich nenašel žádné nastavení."
+  },
+  "sticker.templateGenerator.load.error": {
+    "message": "Dekódování selhalo: {reason}"
+  },
+  "sticker.templateGenerator.note": {
+    "message": "Toto je {plaintext} konfigurační šablona (protobuf {message}). Na produkčním zařízení ji aplikace HARDWARIO Manager před zápisem přes NFC zašifruje pro konkrétní zařízení."
+  },
+  "sticker.templateGenerator.note.plaintext": {
+    "message": "nešifrovaná"
+  },
+  "theme.docs.table.scrollRegion": {
+    "message": "Tabulka",
+    "description": "The accessible name of a table scroll region"
+  },
+  "theme.editCodeBlock.copy": {
+    "message": "Zkopírovat do schránky",
+    "description": "The copy button of an editable code box"
+  },
+  "theme.editCodeBlock.copied": {
+    "message": "Zkopírováno do schránky.",
+    "description": "Shown after copying an editable code box"
+  },
+  "theme.editCodeBlock.label": {
+    "message": "Upravitelný kód",
+    "description": "The accessible name of an editable code box"
   }
 }

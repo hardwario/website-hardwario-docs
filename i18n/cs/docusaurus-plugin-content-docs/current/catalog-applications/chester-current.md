@@ -273,12 +273,11 @@ app config w1-therm-interval-aggreg <1-86400>
 
 Nejnovější firmware najdete na stránce Katalogové aplikace v kapitole [Firmware aplikací](/chester/catalog-applications/catalog-applications#application-firmware).
 
-### Firmware v4.0.1 {#firmware-v401}
+### Firmware v4.1.0 {#firmware-v410}
 
 | Varianta | Verze | Odkaz |
 |---------|---------|------|
-| **CHESTER Current** | v4.0.1 | [Stáhnout](https://firmware.hardwario.com/chester/98f42b431dfb4ba681abfea1958f0ef9) |
-| **CHESTER Current Z** | v4.0.1 | [Stáhnout](https://firmware.hardwario.com/chester/bd7bf21e742f4172ae48378ae55a3d6a) |
+| **CHESTER Current** | v4.1.0 | [Stáhnout](https://firmware.hardwario.com/chester/4fa7b8226df249b987ca175a06da6ec4) |
 
 ## Ukázková zpráva JSON {#example-json-message}
 
@@ -603,14 +602,14 @@ Pro zařízení **CHESTER Current** máme v **HARDWARIO** kalibrační sadu z n�
 
 ## Seznam změn {#changelog}
 
-### v3.5.1 – 2025-12-08 {#v351--2025-12-08}
+### v3.5.1: 2025-12-08 {#v351--2025-12-08}
 
 - **Přidáno**: Příkazy shellu pro kalibraci jednotlivých kanálů v reálném čase: interaktivní nastavení nulového bodu a rozsahu
 - **Přidáno**: Downlink watchdog: detekuje ztrátu komunikace s cloudem
 - **Vylepšeno**: Spolehlivost a kódování LoRaWAN
 - **Opraveno**: Kontrola kalibračního rozsahu
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Přidáno**: Nové varianty: **CHESTER Current Z** (se záložním modulem CHESTER-Z1) a **CHESTER Current 1W** (s externími teplotními senzory DS18B20 na sběrnici 1-Wire)
 - **Přidáno**: Podpora LoRaWAN: jediný binární soubor firmwaru pro LTE i LoRaWAN; režim se volí příkazem `app config mode lte` / `app config mode lrw`

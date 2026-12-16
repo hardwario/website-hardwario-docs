@@ -6,7 +6,7 @@ const sidebars = {
     'introduction',
     {
       type: 'category',
-      label: 'User Guide',
+      label: 'User guide',
       className: 'sidebar-section',
       collapsible: false,
       items: [
@@ -22,7 +22,6 @@ const sidebars = {
             'hardwario-manager/first-steps',
             'hardwario-manager/install',
             'hardwario-manager/settings',
-            'hardwario-manager/atelos',
             {
               type: 'category',
               label: 'STICKER',
@@ -32,20 +31,6 @@ const sidebars = {
               },
               collapsed: true,
               items: [
-                {
-                  type: 'category',
-                  label: 'Saved STICKERs',
-                  link: {
-                    type: 'doc',
-                    id: 'hardwario-manager/sticker/saved-stickers',
-                  },
-                  collapsed: true,
-                  items: [
-                    'hardwario-manager/sticker/import-file',
-                    'hardwario-manager/sticker/tags',
-                    'hardwario-manager/sticker/change-log',
-                  ],
-                },
                 'hardwario-manager/sticker/device-info',
                 {
                   type: 'category',
@@ -57,23 +42,35 @@ const sidebars = {
                   },
                   collapsed: true,
                   items: [
-                    'hardwario-manager/sticker/alarms',
-                    'hardwario-manager/sticker/offline-configuration',
                     'hardwario-manager/sticker/batch-export',
+                    'hardwario-manager/sticker/batch-write',
+                    {
+                      type: 'category',
+                      label: 'Templates',
+                      link: {
+                        type: 'doc',
+                        id: 'hardwario-manager/sticker/templates',
+                      },
+                      collapsed: true,
+                      items: [
+                        'hardwario-manager/sticker/template-generator',
+                      ],
+                    },
+                    'hardwario-manager/sticker/alarms',
                   ],
                 },
                 {
                   type: 'category',
-                  label: 'Templates',
-                  link: {
-                    type: 'doc',
-                    id: 'hardwario-manager/sticker/templates',
-                  },
+                  label: 'Sensors',
+                  key: 'manager-sticker-sensors',
                   collapsed: true,
                   items: [
-                    'hardwario-manager/sticker/template-generator',
+                    'hardwario-manager/sticker/one-wire-sensors',
+                    'hardwario-manager/sticker/sample-data',
+                    'hardwario-manager/sticker/sensor-history',
                   ],
                 },
+                'hardwario-manager/sticker/radio',
                 {
                   type: 'category',
                   label: 'Tools',
@@ -84,10 +81,22 @@ const sidebars = {
                   },
                   collapsed: true,
                   items: [
-                    'hardwario-manager/sticker/one-wire-sensors',
-                    'hardwario-manager/sticker/sample-data',
-                    'hardwario-manager/sticker/sensor-history',
                     'hardwario-manager/sticker/reset',
+                  ],
+                },
+                {
+                  type: 'category',
+                  label: 'Saved STICKER devices',
+                  key: 'manager-sticker-saved',
+                  link: {
+                    type: 'doc',
+                    id: 'hardwario-manager/sticker/saved-stickers',
+                  },
+                  collapsed: true,
+                  items: [
+                    'hardwario-manager/sticker/import-file',
+                    'hardwario-manager/sticker/tags',
+                    'hardwario-manager/sticker/change-log',
                   ],
                 },
               ],
@@ -145,15 +154,53 @@ const sidebars = {
           },
           collapsed: true,
           items: [
-            'thingsboard/users',
-            'thingsboard/cloud-connection',
-            'thingsboard/creating-dashboard',
-            'thingsboard/creating-device',
-            'thingsboard/public-link',
-            'thingsboard/users-managing',
             {
               type: 'category',
-              label: 'Features',
+              label: 'Getting started',
+              key: 'thingsboard-getting-started',
+              collapsed: true,
+              items: [
+                'thingsboard/cloud-connection',
+                'thingsboard/manual-connection',
+                'thingsboard/devices',
+              ],
+            },
+            {
+              type: 'category',
+              label: 'Dashboards',
+              key: 'thingsboard-dashboards',
+              collapsed: true,
+              items: [
+                'thingsboard/creating-dashboard',
+                'thingsboard/charts',
+                'thingsboard/time-window',
+              ],
+            },
+            {
+              type: 'category',
+              label: 'Sharing',
+              key: 'thingsboard-sharing',
+              collapsed: true,
+              items: [
+                'thingsboard/public-link',
+                'thingsboard/embedding-dashboards',
+              ],
+            },
+            {
+              type: 'category',
+              label: 'Users & access',
+              key: 'thingsboard-users',
+              collapsed: true,
+              items: [
+                'thingsboard/users-managing',
+                'thingsboard/users',
+              ],
+            },
+            'thingsboard/notifications-manager',
+            {
+              type: 'category',
+              label: 'Advanced',
+              key: 'thingsboard-advanced',
               link: {
                 type: 'doc',
                 id: 'thingsboard/features',
@@ -161,30 +208,29 @@ const sidebars = {
               collapsed: true,
               items: [
                 'thingsboard/assets',
-                'thingsboard/notifications-manager',
-                'thingsboard/email-notification',
-                'thingsboard/email-reports',
+                // Hidden for now (2026-11-18), pages kept as unlisted:
+                // 'thingsboard/email-notification',
+                // 'thingsboard/email-reports',
                 'thingsboard/rule-engine',
-                'thingsboard/embedding-dashboards',
-              ],
-            },
-            {
-              type: 'category',
-              label: 'Integrations',
-              link: {
-                type: 'doc',
-                id: 'thingsboard/integrations',
-              },
-              collapsed: true,
-              items: [
-                'thingsboard/chirpstack-integration',
+                {
+                  type: 'category',
+                  label: 'Integrations',
+                  link: {
+                    type: 'doc',
+                    id: 'thingsboard/integrations',
+                  },
+                  collapsed: true,
+                  items: [
+                    'thingsboard/chirpstack-integration',
+                  ],
+                },
               ],
             },
           ],
         },
         {
           type: 'category',
-          label: 'Video Tutorials',
+          label: 'Video tutorials',
           link: {
             type: 'doc',
             id: 'videos-apps/index',

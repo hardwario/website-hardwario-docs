@@ -6,7 +6,7 @@ title_meta: "Integrations (ChirpStack)"
 ---
 import Image from '@theme/IdealImage';
 
-# ChirpStack v4 Integrations 
+# ChirpStack v4 integrations 
 
 This tutorial shows you where to access the integration endpoints within your ChirpStack application so you can route device data to external platforms.
 
@@ -17,7 +17,7 @@ Within your **Application**, go to the **Integrations** tab and choose the integ
 - External services  
 - Custom APIs  
 
-![ChirpStack v4 - Integrations](images/chirpstack-tutorial-20.png)
+![ChirpStack v4 - Integrations](images/chirpstack-tutorial-20.webp)
 
 ---
 

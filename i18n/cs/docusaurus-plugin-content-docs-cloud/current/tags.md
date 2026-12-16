@@ -21,13 +21,13 @@ S tagy můžete zprávy pružně směrovat, aniž byste kamkoli napevno zapisova
 
 1. Otevřete **Tags** v levém postranním panelu a klikněte na **+&nbsp;NEW TAG**.
 
-   ![Stránka Tags se zvýrazněným tlačítkem „+ NEW TAG“](../../../../cloud/images/tags-list.png)
+   ![Stránka Tags se zvýrazněným tlačítkem „+ NEW TAG“](../../../../cloud/images/tags-list.webp)
 
 2. Zadejte název (podle [konvencí pojmenování](/cloud/#naming-conventions)), zvolte **barvu**, podle které tag poznáte v přehledech zařízení a konektorů, a klikněte na **CREATE**.
 
    <div className="screenshot-narrow">
 
-   ![Dialog „Create new tag“ s názvem, výběrem barvy a živým náhledem](../../../../cloud/images/tag-create.png)
+   ![Dialog „Create new tag“ s názvem, výběrem barvy a živým náhledem](../../../../cloud/images/tag-create.webp)
 
    </div>
 

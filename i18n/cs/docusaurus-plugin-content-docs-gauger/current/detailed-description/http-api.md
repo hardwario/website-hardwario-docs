@@ -54,11 +54,11 @@ Spustí návrat k předchozí verzi firmwaru. Po odeslání odpovědi se zaříz
 
 Restartuje zařízení.
 
-### POST `/api/v1/factory_reset` {#post-apiv1factoryreset}
+### POST `/api/v1/factory_reset` {#post-apiv1factory_reset}
 
 Obnoví tovární konfiguraci zařízení. Po odeslání odpovědi se zařízení automaticky restartuje.
 
-### POST `/api/v1/counter_reset` {#post-apiv1counterreset}
+### POST `/api/v1/counter_reset` {#post-apiv1counter_reset}
 
 Vynuluje čítače.
 

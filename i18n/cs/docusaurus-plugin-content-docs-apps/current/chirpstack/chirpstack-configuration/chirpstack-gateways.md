@@ -37,7 +37,7 @@ Objeví se formulář pro údaje o bráně, například:
 
 Po vyplnění klikněte na **Submit**.
 
-![ChirpStack v4 – brány](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-1.png)
+![ChirpStack v4 – brány](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-1.webp)
 
 :::info
 Pokud používáte naši **bránu EMBER**, **Gateway ID** najdete v **softwaru MikroTik** pod **LoRa → Devices**.

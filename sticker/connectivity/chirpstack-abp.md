@@ -48,25 +48,25 @@ You will need:
 
 ---
 
-## 2) Create a Device Profile for STICKER (recommended)
+## 2) Create a device profile for STICKER (recommended)
 
 In ChirpStack v4:  
 **Tenant → Device Profiles → Add Device Profile**
-![Chirpstack create device profile](images/chripstack-add-profile.png)
+![Chirpstack create device profile](images/chripstack-add-profile.webp)
 
 Next, configure the following parameters:
 - Name: **STICKER-ABP** (or your chosen identifier for the device)
 - MAC Version: **LoRaWAN 1.0.4**
 - Region: **EU868** (or **US915**, **AU915** or **AS923** outside the EU; the firmware's AS923 is the AS923-1 channel plan)
 - Expected uplink interval: **X** (according to your STICKER firmware configuration)
-![Chirpstack profile general](images/chripstack-profile-general-abp.png)
+![Chirpstack profile general](images/chripstack-profile-general-abp.webp)
 
 Go to the **Join (OTAA / ABP)** tab and verify that **Device supports OTAA** is toggled off.
 ![Chirpstack profile ABP](images/chirpstack-profile-join-abp.png)
 
 As the final step, add a codec to the device profile. Switch to the Codec tab, select JavaScript functions in the Payload codec dropdown, and paste the codec linked below into the input field:
 - https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
-![Chirpstack create device codec](images/chirpstack-profile-codec.png)
+![Chirpstack create device codec](images/chirpstack-profile-codec.webp)
 
 Save the device profile by clicking **Submit**.
 
@@ -78,11 +78,11 @@ This codec also **encodes downlink commands** (via its `encodeDownlink` function
 
 ---
 
-## 3) Create an Application in ChirpStack
+## 3) Create an application in ChirpStack
 
 In ChirpStack, go to **Applications → Add Application** and fill in the fields:
 - Name: **STICKER** (or any name of your choice)
-![Chirpstack add Application](images/chirpstack-add-appliaction.png)
+![Chirpstack add Application](images/chirpstack-add-appliaction.webp)
 
 Save by clicking **Submit**.
 
@@ -99,7 +99,7 @@ Fill:
 - **Device Profile** → select the STICKER profile you created
 
 
-![Chirpstack add end device](images/chirpstack-add-device-config-abp.png)
+![Chirpstack add end device](images/chirpstack-add-device-config-abp.webp)
 
 Save by clicking **Submit**.
 
@@ -111,7 +111,7 @@ Fill:
 - **Device address (DevAddr)**
 - **Network session key (NwkSKey)**
 - **Application session key (AppSKey)**
-![Chirpstack add ABP keys](images/chirpstack-add-abp-keys.png)
+![Chirpstack add ABP keys](images/chirpstack-add-abp-keys.webp)
 
 Then click **(Re)activate device**.
 

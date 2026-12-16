@@ -1,6 +1,6 @@
 ---
 slug: chester-m
-title: CHESTER-M Mainboard
+title: CHESTER-M mainboard
 description: "CHESTER-M mainboard: block diagram, 2.0–5.25 V operating range and idle currents, terminal block solder bridges, slot A and B signals and R3.4 schematics."
 ---
 import Image from '@theme/IdealImage';
@@ -19,12 +19,12 @@ import Image from '@theme/IdealImage';
 </div>
 <br />
 
-## Block Diagram
+## Block diagram
 
-![CHESTER-M block diagram: nRF52840 MCU with BLE, LTE and LoRa modems, GNSS, sensors, power, and expansion ports](images/block-diagram.png)
+![CHESTER-M block diagram: nRF52840 MCU with BLE, LTE and LoRa modems, GNSS, sensors, power, and expansion ports](images/block-diagram.webp)
 
 
-## Basic Parameters
+## Basic parameters
 
 This article provides basic parameters of the CHESTER platform:
 
@@ -35,6 +35,7 @@ This article provides basic parameters of the CHESTER platform:
 | Extra current for BLE          | 50 μA                      | 1-second advertising interval                                 |
 | Extra current for NB-IoT/LTE-M | 100 μA                     | For ECL=0 and 30-minute transmission interval                 |
 | Extra current for LoRaWAN      | 50 μA                      | For SF12 and 30-minute transmission interval                  |
+| Extra current for GNSS         | 10 to 32 mA                | SAM-M8Q while it searches for or tracks a position; 0 when off |
 | Enclosure dimensions           | 130(w) x 175(h) x 45(d) mm | Standard enclosure                                            |
 | Enclosure dimensions           | 200(w) x 280(h) x 45(d) mm | Carrier board, low profile                                   |
 | Enclosure dimensions           | 200(w) x 280(h) x 65(d) mm | Carrier board, high profile                                  |
@@ -49,14 +50,14 @@ The parameters provided above might be affected by the specific hardware configu
 :::
 
 
-## Connector Description
+## Connector description
 
-### Terminal Blocks Description
+### Terminal blocks description
 
 The terminal block signals are defined by placing extension **X** modules on the backside of the CHESTER mainboard.
 You can find more information in the [Backside Modules](../extension-modules/index.md#backside-modules) chapter.
 
-### Terminal Block Solder Bridges
+### Terminal block solder bridges
 
 When there are no extension modules in slot A or B, the 8-pin terminal blocks can be configured using solder bridges.
 
@@ -81,7 +82,7 @@ This picture shows the terminal blocks connection:
 
 This table shows the connection of 1-Wire to terminal blocks and JST 8-pin connectors:
 
-| Terminal BLOCK Position | Signal Name | Signal Description   |
+| Terminal BLOCK position | Signal name | Signal description   |
 | :---------------------: | :---------: | :------------------- |
 |        A1 or B1         |    `GND`    | System ground signal |
 |        A2 or B2         |    `DQ`     | 1-Wire Data          |
@@ -92,7 +93,7 @@ This table shows the connection of 1-Wire to terminal blocks and JST 8-pin conne
 |        A7 or B7         | `NC or GND` | Not connected or GND |
 |        A8 or B8         | `NC or GND` | Not connected or GND |
 
-### Backside Module
+### Backside module
 
 This section provides information on signal mapping for the two backside slots (A and B) on the **CHESTER** mainboard.
 
@@ -106,7 +107,7 @@ The backside slots use two rows of signals:
 
   This signal row (with eight 2.54 mm distanced pins) directly connects to the terminal blocks, and their meaning is module-specific.
 
-#### Top Row Signals (Slot A)
+#### Top row signals (slot A)
 
 :::caution
 
@@ -114,7 +115,7 @@ The following table lists the signals in the left-to-right order when you flip t
 
 :::
 
-| Position | Signal Name | Signal Description     | Connection on nRF52840 |
+| Position | Signal name | Signal description     | Connection on nRF52840 |
 | :------: | :---------: | :--------------------- | :--------------------: |
 |    1     |    `+V`     | System positive rail   |           -            |
 |    2     |   `GP3A`    | General purpose I/O    |      `P0.31/AIN7`      |
@@ -126,7 +127,7 @@ The following table lists the signals in the left-to-right order when you flip t
 |    8     |    `VDD`    | System VDD rail        |           -            |
 |    9     |    `GND`    | System ground signal   |           -            |
 
-#### Top Row Signals (Slot B)
+#### Top row signals (slot B)
 
 :::caution
 
@@ -134,7 +135,7 @@ The following table lists the signals in the left-to-right order when you flip t
 
 :::
 
-| Position | Signal Name | Signal Description     | Connection on nRF52840 |
+| Position | Signal name | Signal description     | Connection on nRF52840 |
 | :------: | :---------: | :--------------------- | :--------------------: |
 |    1     |    `+V`     | System positive rail   |           -            |
 |    2     |   `GP3B`    | General purpose I/O    |      `P0.05/AIN3`      |
@@ -147,7 +148,7 @@ The following table lists the signals in the left-to-right order when you flip t
 |    9     |    `GND`    | System ground signal   |           -            |
 
 
-## Schematic Diagram
+## Schematic diagram
 
 A schematic diagram is useful if you program low-level hardware-related code or if you're just curious about how the system is designed.
 
@@ -155,36 +156,36 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Interactive PCB connector, part, testpoint and signal browser R3.4](pathname:///download/ibom/chester-m-r3.4.html)
 
 ### MCU
-![Schematic 1/7: MDBT50Q MCU/BLE module, SWD header, RH/T, temperature and tilt sensors, NOR flash, 1-Wire, LED](images/hio-chester-m-1.png)
+![Schematic 1/7: MDBT50Q MCU/BLE module, SWD header, RH/T, temperature and tilt sensors, NOR flash, 1-Wire, LED](images/hio-chester-m-1.webp)
 
 ### LTE
-![Schematic 2/7: nRF9160 LTE modem with SIM interfaces, RF switches, and antenna connectors](images/hio-chester-m-2.png)
+![Schematic 2/7: nRF9160 LTE modem with SIM interfaces, RF switches, and antenna connectors](images/hio-chester-m-2.webp)
 
 ### LoRaWAN
-![Schematic 3/7: Murata CMWX1ZZABZ LoRa modem, SWD header, and LED driver transistors](images/hio-chester-m-3.png)
+![Schematic 3/7: Murata CMWX1ZZABZ LoRa modem, SWD header, and LED driver transistors](images/hio-chester-m-3.webp)
 
 ### GNSS
-![Schematic 4/7: SAM-M8Q GNSS module with TPS22917 load switches, button, and LED load circuit](images/hio-chester-m-4.png)
+![Schematic 4/7: SAM-M8Q GNSS module with TPS22917 load switches, button, and LED load circuit](images/hio-chester-m-4.webp)
 
 ### Power
-![Schematic 5/7: LTC4425 charger, TPS61023 boost, LDO, battery inputs, load switching, and TLA2021 ADC](images/hio-chester-m-5.png)
+![Schematic 5/7: LTC4425 charger, TPS61023 boost, LDO, battery inputs, load switching, and TLA2021 ADC](images/hio-chester-m-5.webp)
 
 ### Terminals
-![Schematic 6/7: slot A and B module sockets wired to terminal blocks, JST connectors, and protection diodes](images/hio-chester-m-6.png)
+![Schematic 6/7: slot A and B module sockets wired to terminal blocks, JST connectors, and protection diodes](images/hio-chester-m-6.webp)
 
 ### Nets
-![Schematic 7/7: button, tamper, SYSTEM, I2C, QWIIC, and 1-Wire connectors with ESD protection](images/hio-chester-m-7.png)
+![Schematic 7/7: button, tamper, SYSTEM, I2C, QWIIC, and 1-Wire connectors with ESD protection](images/hio-chester-m-7.webp)
 
 
-## Layout Placement
+## Layout placement
 
 - [Interactive PCB connector, part, testpoint and signal browser R3.4](pathname:///download/ibom/chester-m-r3.4.html)
 
 ### Top
 
-![CHESTER-M R3.4 top layout with labeled connectors, antennas, terminal blocks, and battery holder](images/documentation-top.png)
+![CHESTER-M R3.4 top layout with labeled connectors, antennas, terminal blocks, and battery holder](images/documentation-top.webp)
 
 ### Bottom
 
-![CHESTER-M bottom layout with extension slots A and B, solder bridges, and mirrored terminal labels](images/documentation-bot.png)
+![CHESTER-M bottom layout with extension slots A and B, solder bridges, and mirrored terminal labels](images/documentation-bot.webp)
 

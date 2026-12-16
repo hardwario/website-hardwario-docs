@@ -59,7 +59,7 @@ Když kontrola v [kroku 2](#2-verify) selže, přepněte ho stejným postupem zp
 
 Pro **wss** a **mTLS** nahrajte soubory v aplikaci WinBox → **Files** → **Upload**: pro wss `ca.crt`; pro mTLS `ca.crt`, `tc.crt` a `tc.key`. **ws** žádné soubory nepotřebuje.
 
-![WinBox: Files, Upload](../../../../../ember/lorawan-network-server/images/ember-upload-file.png)
+![WinBox: Files, Upload](../../../../../ember/lorawan-network-server/images/ember-upload-file.webp)
 
 Dialog pro import certifikátu ukazuje návod [The Things Stack](./lorawan-tts.md).
 
@@ -67,7 +67,7 @@ Dialog pro import certifikátu ukazuje návod [The Things Stack](./lorawan-tts.m
 
 Na zařízení EMBER se založí záznam serveru typu LNS a karta LoRa se na něj přepne. **Kartu a její servery měňte jen při vypnuté kartě.** Po `disable` počkejte, až `/iot lora print detail` ukáže stav `Inactive`, a teprve pak zadejte další příkaz; po `enable` zkontrolujte, že se stav změní na `Active` (když zůstane `Inactive`, pošlete `enable` znovu). Stav uvidíte také v aplikaci WinBox → **IoT** → **LoRa**.
 
-![WinBox: IoT, LoRa, karta LoRa a její stav](../../../../../ember/lorawan-network-server/images/ember-disable-lrw-card.png)
+![WinBox: IoT, LoRa, karta LoRa a její stav](../../../../../ember/lorawan-network-server/images/ember-disable-lrw-card.webp)
 
 Místo `<server>` doplňte DNS jméno nebo IP adresu serveru.
 

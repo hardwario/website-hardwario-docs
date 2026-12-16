@@ -1,6 +1,6 @@
 ---
 slug: about-encoder-module
-title: O modulu Encoder Module
+title: Encoder Module
 description: "Encoder Module pro TOWER: rotační enkodér Bourns PEC12R s 12 pozicemi na otáčku a tlačítkem, tři patice pro tagy; doplňuje hlavně modul LCD Module."
 ---
 import Image from '@theme/IdealImage';
@@ -40,7 +40,7 @@ Hliníkový knoflík na fotografii není součástí modulu a prodává se samos
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/encoder-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-encoder)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__module__encoder)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_encoder.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=738388)

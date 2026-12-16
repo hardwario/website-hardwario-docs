@@ -4,7 +4,7 @@ title: "Jak na: Relay Module"
 ---
 import Image from '@theme/IdealImage';
 
-Modulem [**Relay Module**](../../hardware-modules/about-relay-module.md) snadno ovládáte **obvody s vysokým napětím nebo proudem**. Modul je navržený speciálně pro nízkou spotřebu energie.
+Modulem [**Relay Module**](../../hardware-modules/about-relay-module.md) snadno spínáte **menší stejnosměrné zátěže** (až 60 W: 12 V DC / 5 A nebo 24 V DC / 2,5 A). Modul je navržený speciálně pro nízkou spotřebu energie.
 
 :::info
 
@@ -13,7 +13,7 @@ Relé spotřebovává energii pouze při změně stavu.
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro Relay Module**](https://sdk.hardwario.com/group__twr__module__relay.html)
+- [**Modul SDK pro Relay Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
 - Příklad v repozitáři na GitHubu
 
 :::tip
@@ -67,3 +67,13 @@ Příklad kódu: přepínání relé na modulu Relay Module
   ```
 
 </details>
+
+## Pulz {#pulse}
+
+`twr_module_relay_pulse()` přepne relé na zadanou dobu do daného stavu a pak zpět, například pro stisk tlačítka pohonu garážových vrat:
+
+```c
+twr_module_relay_pulse(&relay, true, 1000); // switch on for 1 s, then off
+```
+
+Pulz je určený pro délky od 100 ms. Příkaz poslaný během pulzu se provede až po jeho skončení. Přes MQTT totéž udělá `node/{id}/relay/0:0/pulse/set` s `{"duration": 1000, "direction": true}`.

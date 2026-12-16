@@ -1,9 +1,14 @@
 ---
 title: Akustická a vizuální signalizace
-description: "Akustická a vizuální signalizace zařízení FIBER: piezoelektrický bzučák pro upozornění a diagnostiku a stavová LED u každého vstupu 1-Wire."
+description: "Akustická a vizuální signalizace zařízení FIBER: bzučák pro upozornění a stisky tlačítek, LED napájení a stavová LED u každého portu 1-Wire."
 ---
 
 # Akustická a vizuální signalizace {#acoustic--visual-signaling}
 
-* **Piezoelektrický bzučák** pro upozornění nebo diagnostickou signalizaci
-* **Stavové LED** u každého vstupu 1-Wire pro okamžitý přehled o stavu hardwaru
+* **Bzučák** pro alarmy, cvaknutí při každém stisku tlačítka a vzory, které volí vaše programy
+  (`beep`, `double`, `long`, `alarm`)
+* **Stavová LED u každého portu 1-Wire** (zelená, červená nebo jantarová), která sama ukazuje stav
+  portu, nebo ji nastavují vaše programy, a **LED napájení** (zelená nebo žlutá)
+* Při startu desky LED projdou krátkým testem, port po portu
+
+Jak je používat, popisují stránky [Přední panel](/fiber/front-panel/) a [MQTT API](/fiber/mqtt/).

@@ -1,6 +1,6 @@
 ---
 slug: about-battery-module
-title: O modulu Battery Module
+title: Battery Module
 description: "Battery Module pro TOWER: napájení ze čtyř článků AAA přes snižující měnič TPS62745 (3,1 V), externí vstup do 10 V a doplňková patice pro tag."
 ---
 import Image from '@theme/IdealImage';
@@ -45,7 +45,7 @@ Se **2 bateriemi** ovšem vydrží kratší dobu.
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/battery-module)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-battery)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__module__battery)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_battery.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73734)

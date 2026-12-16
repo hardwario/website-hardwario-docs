@@ -23,7 +23,7 @@ Pro PWM lze použít 9 pinů:
 ```
 
 ## Odkazy {#references}
-- [**Modul SDK pro PWM**](https://sdk.hardwario.com/group__twr__pwm.html)
+- [**Modul SDK pro PWM**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_pwm.h)
 - Příklad v repozitáři na GitHubu
 
 ## Duty cycle {#duty-cycle}

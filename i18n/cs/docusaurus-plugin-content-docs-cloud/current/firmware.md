@@ -29,7 +29,7 @@ identifikátor použít stejným způsobem, viz
 Otevřete detail zařízení, přepněte na záložku **Firmware** a klikněte na
 **+ DOWNLOAD FIRMWARE**.
 
-![Záložka Firmware zařízení s tlačítkem + DOWNLOAD FIRMWARE](../../../../cloud/images/fota-firmware-tab.png)
+![Záložka Firmware zařízení s tlačítkem + DOWNLOAD FIRMWARE](../../../../cloud/images/fota-firmware-tab.webp)
 
 Vložte **Identifier** firmwaru a klikněte na **ADD**.
 
@@ -44,11 +44,11 @@ normálně dál měří a odesílá data.
 Seznam **Firmware** zobrazuje každé naplánované stažení a jeho **stav** (Scheduled,
 Downloading, Swapping, Succeeded, Cancelled):
 
-![Seznam firmwaru se zobrazením každého stažení a jeho stavu](../../../../cloud/images/fota-list.png)
+![Seznam firmwaru se zobrazením každého stažení a jeho stavu](../../../../cloud/images/fota-list.webp)
 
 Když záznam otevřete, můžete celou aktualizaci sledovat krok za krokem na časové ose:
 
-![Časová osa aktualizace firmwaru: Scheduled, Downloading, Swapping, Succeeded](../../../../cloud/images/fota-timeline.png)
+![Časová osa aktualizace firmwaru: Scheduled, Downloading, Swapping, Succeeded](../../../../cloud/images/fota-timeline.webp)
 
 ## Co se děje na zařízení {#what-happens-on-the-device}
 
@@ -58,6 +58,8 @@ a červeně. Potom se zařízení CHESTER s novým firmwarem znovu připojí k H
 firmware se ověří jako _healthy_ a zařízení cloudu potvrdí úspěšnou aktualizaci.
 
 :::info Automatický návrat k předchozí verzi
-Bootloader MCUboot je chráněný: pokud nový firmware neběží správně, zařízení se
-vrátí k předchozí verzi a znovu se připojí se starým firmwarem.
+Nový firmware se potvrdí, když poprvé naváže session s HARDWARIO Cloud. Do té doby
+každý restart způsobí, že se bootloader MCUboot vrátí k předchozí verzi, která se pak
+znovu připojí ke cloudu. Nový firmware, který běží, ale do cloudu se nedostane, se tak
+vrátí při příštím restartu zařízení.
 :::

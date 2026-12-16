@@ -7,7 +7,55 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 Tento **multiplatformní** nástroj v Pythonu propojuje **rádiovou bránu** s MQTT.
-Rádiová brána komunikuje přes virtuální sériový port USB pomocí souborů JSON.
+Rádiová brána komunikuje přes virtuální sériový port USB zprávami JSON.
+
+## Instalace {#installation}
+
+### Přes uv (doporučeno) {#with-uv-recommended}
+
+[**uv**](https://docs.astral.sh/uv/) nainstaluje nástroj do vlastního prostředí i s Pythonem, který potřebuje, takže nemusíte řešit verze Pythonu ani virtuální prostředí.
+
+Nejdřív nainstalujte uv:
+
+<Tabs groupId="operating-system">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+<TabItem value="macOS" label="macOS">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+</Tabs>
+
+Potom nainstalujte nástroj:
+
+```bash
+uv tool install --python 3.11 bcg
+```
+
+:::note
+
+Vydaná verze `bcg` (1.17.0) běží na Pythonu 3.11 nebo starším. S volbou `--python 3.11` si ho uv stáhne sám.
+
+:::
+
+Na nejnovější verzi ho aktualizujete příkazem `uv tool upgrade bcg`. Pokud terminál po instalaci příkaz `bcg` nenajde, spusťte `uv tool update-shell` a otevřete nový terminál.
+
+### Přes pip {#with-pip}
 
 :::caution
 
@@ -31,7 +79,11 @@ Abyste mohli službu **Gateway Service** nainstalovat, musíte mít v počítač
 
 :::
 
-## Instalace {#installation}
+:::note
+
+`bcg` 1.17.0 potřebuje Python 3.11 nebo starší: na novějším Pythonu skončí hned po spuštění chybou `No module named 'distutils'`.
+
+:::
 
 Službu **Gateway Service** nainstalujete tak, že otevřete příkazovou řádku (**CLI**) a spustíte tento příkaz:
 
@@ -106,4 +158,50 @@ Výstup bcg --help
 
 :::
 
-## Příklad použití {#usage-example}
+## Použití {#usage}
+
+Připojte bránu (Radio Dongle) a spusťte službu s jejím sériovým portem. Dostupné porty vypíše `bcg devices`:
+
+```bash
+bcg devices
+bcg --device /dev/ttyUSB0
+```
+
+Ve Windows je to port `COM`, např. `bcg --device COM3`.
+
+## Konfigurační soubor {#configuration-file}
+
+Místo voleb můžete předat konfigurační soubor ve formátu YAML volbou `bcg -c <soubor>`:
+
+```yaml
+device: /dev/ttyUSB0
+name: usb-dongle
+mqtt:
+  host: 127.0.0.1
+  port: 1883
+```
+
+| Klíč | Výchozí hodnota | Popis |
+| :--- | :-------------- | :---- |
+| `device` | | Sériový port brány, např. `/dev/ttyUSB0` nebo `COM3` |
+| `name` | podle firmwaru (u zařízení Radio Dongle `usb-dongle`) | Jméno brány v topicích `gateway/{name}/...`. `{ip}` se nahradí IP adresou počítače a `{id}` ID brány, např. `"{ip}-ttyUSB0"` |
+| `mqtt.host` | `127.0.0.1` | Broker MQTT |
+| `mqtt.port` | `1883` | |
+| `mqtt.username`, `mqtt.password` | | Přihlášení k brokeru |
+| `mqtt.cafile`, `mqtt.certfile`, `mqtt.keyfile` | | TLS; `cafile` zapne TLS. Soubory musí existovat. |
+| `retain_node_messages` | `false` | Publikovat zprávy uzlů jako retained |
+| `qos_node_messages` | `1` | QoS zpráv uzlů (0 až 2) |
+| `base_topic_prefix` | | Předpona všech topiců, např. `home-` dá `home-node/...` |
+| `automatic_rename_nodes`, `automatic_rename_kit_nodes`, `automatic_rename_generic_nodes` | `true` | Automatické [aliasy](../mqtt-protocol/topics-reference.md#aliases) nových uzlů |
+| `automatic_remove_kit_from_names` | `true` | Vynechat z aliasů úvodní `kit-` |
+
+Topicy MQTT brány najdete v [přehledu topiců](../mqtt-protocol/topics-reference.md#gateway-topics).
+
+## Více zařízení Radio Dongle {#multiple-radio-dongles}
+
+S jedním brokerem MQTT můžete provozovat více zařízení Radio Dongle, každé s vlastní službou brány. Každé bráně dejte vlastní `name`. Uzly brány spravujete přes MQTT nebo [**nástrojem pro správu hostitele**](./host-management.md):
+
+```bash
+bch gw list
+bch --gateway <name> node list
+```

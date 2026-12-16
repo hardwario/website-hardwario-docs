@@ -3,7 +3,7 @@
     "message": "Next",
     "description": "The label for version current"
   },
-  "sidebar.docs.category.User Guide": {
+  "sidebar.docs.category.User guide": {
     "message": "Uživatelská příručka",
     "description": "The label for category 'User Guide' in sidebar 'docs'"
   },
@@ -19,9 +19,13 @@
     "message": "STICKER",
     "description": "The label for category 'STICKER' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Saved STICKERs": {
-    "message": "Saved STICKERs",
-    "description": "The label for category 'Saved STICKERs' in sidebar 'docs'"
+  "sidebar.docs.category.manager-sticker-saved": {
+    "message": "Uložená zařízení STICKER",
+    "description": "The label for category 'Saved STICKER devices' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.manager-sticker-sensors": {
+    "message": "Senzory",
+    "description": "The label for category 'Sensors' in sidebar 'docs'"
   },
   "sidebar.docs.category.manager-sticker-configuration": {
     "message": "Konfigurace",
@@ -55,9 +59,25 @@
     "message": "ThingsBoard",
     "description": "The label for category 'ThingsBoard' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Features": {
-    "message": "Funkce",
-    "description": "The label for category 'Features' in sidebar 'docs'"
+  "sidebar.docs.category.thingsboard-getting-started": {
+    "message": "Začínáme",
+    "description": "The label for category 'Getting started' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.thingsboard-dashboards": {
+    "message": "Dashboardy",
+    "description": "The label for category 'Dashboards' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.thingsboard-sharing": {
+    "message": "Sdílení",
+    "description": "The label for category 'Sharing' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.thingsboard-users": {
+    "message": "Uživatelé a přístup",
+    "description": "The label for category 'Users & access' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.thingsboard-advanced": {
+    "message": "Pokročilé",
+    "description": "The label for category 'Advanced' in sidebar 'docs'"
   },
   "sidebar.docs.category.Integrations": {
     "message": "Integrace",
@@ -79,7 +99,7 @@
     "message": "Konfigurace",
     "description": "The label for category 'Configuration' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Video Tutorials": {
+  "sidebar.docs.category.Video tutorials": {
     "message": "Videonávody",
     "description": "The label for category 'Video Tutorials' in sidebar 'docs'"
   },

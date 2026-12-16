@@ -48,11 +48,11 @@ Při venkovní instalaci musí být **EMBER Hotspot** namontovaný konektory dol
 3. Na kartě **Neighbors** vyberte své zařízení EMBER. Pokud je v seznamu více zařízení, najděte to své podle
    MAC adresy z protokolu nastavení.
 
-   ![Winbox, karta Neighbors: dvě zařízení EMBER, to své najdete podle MAC adresy z protokolu nastavení](../../../../ember/images/ember-winbox-neighbors.png)
+   ![Winbox, karta Neighbors: dvě zařízení EMBER, to své najdete podle MAC adresy z protokolu nastavení](../../../../ember/images/ember-winbox-neighbors.webp)
 
 4. Přihlaste se jako **admin** heslem z protokolu nastavení a klikněte na **Connect**.
 
-   ![Přihlášení ve Winboxu: MAC adresa zařízení EMBER v poli Connect to, admin v poli Login a heslo z protokolu nastavení](../../../../ember/images/ember-winbox-login.png)
+   ![Přihlášení ve Winboxu: MAC adresa zařízení EMBER v poli Connect to, admin v poli Login a heslo z protokolu nastavení](../../../../ember/images/ember-winbox-login.webp)
 
 ---
 

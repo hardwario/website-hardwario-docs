@@ -93,7 +93,7 @@ Do not disconnect power or interrupt the device during the firmware
 upgrade. An interrupted upgrade can leave the modem in an unusable state.
 :::
 
-![LTE update](../images/ember-update-lte.png)
+![LTE update](../images/ember-update-lte.webp)
 
 ## WAN
 

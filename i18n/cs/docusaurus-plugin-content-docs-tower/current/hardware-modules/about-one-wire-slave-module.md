@@ -1,6 +1,6 @@
 ---
 slug: about-one-wire-slave-module
-title: O modulu 1-Wire Slave Module
+title: 1-Wire Slave Module
 description: "1-Wire Slave Module pro TOWER připojí zařízení I²C na několik metrů po sběrnici 1-Wire přes most Maxim DS28E17 s 16bitovým CRC; masterem je Sensor Module."
 ---
 import Image from '@theme/IdealImage';
@@ -26,7 +26,7 @@ import Image from '@theme/IdealImage';
 
 ## Odkazy {#references}
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-1-wire)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__onewire)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_onewire.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_onewire.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_onewire.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73837)

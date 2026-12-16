@@ -18,7 +18,7 @@ s jeho zprávami.
 3. Zaregistrujte se účtem **Google** nebo **Microsoft**, případně **e-mailem a heslem** (e-mailovou adresu pak ověřte).
 4. Po ověření se **přihlaste**.
 
-![Obrazovka HARDWARIO Cloud „Create account“ s poli pro e-mail a heslo a s možnostmi registrace přes Google a Microsoft](../../../../cloud/images/create-account.png)
+![Obrazovka HARDWARIO Cloud „Create account“ s poli pro e-mail a heslo a s možnostmi registrace přes Google a Microsoft](../../../../cloud/images/create-account.webp)
 
 :::info
 Pro vyšší bezpečnost doporučujeme ověření přes **Google** nebo **Microsoft**.
@@ -45,7 +45,7 @@ Pro vyšší bezpečnost doporučujeme ověření přes **Google** nebo **Micros
 
 3. Zadejte údaje o zařízení: buď **naskenujte QR kód** (`⛶ SCAN DEVICE`) a vše se vyplní automaticky, nebo zadejte **Name**, **HARDWARIO Serial Number (HSN)** a **Claim Token** ručně.
 
-   ![Dialog „Create new device“: naskenujte QR kód, nebo vyplňte Name, Serial Number a Claim Token](../../../../cloud/images/create-new-device.png)
+   ![Dialog „Create new device“: naskenujte QR kód, nebo vyplňte Name, Serial Number a Claim Token](../../../../cloud/images/create-new-device.webp)
 
 4. Zařízení uložte. Teď je **zaregistrované v cloudu**. Co dalšího s ním můžete dělat, popisuje stránka [**Zařízení**](/cloud/devices).
 
@@ -57,7 +57,7 @@ Jakmile je zařízení napájené a připojené, jeho uplinky se objeví v cloud
 - Související zařízení seskupte a filtrujte pomocí [**tagů**](/cloud/tags).
 - Informace typu klíč–hodnota pro jednotlivá zařízení ukládejte do [**proměnných**](/cloud/variables).
 
-![Zobrazení MESSAGES s rozbalenou uplink zprávou zařízení a jejím dekódovaným JSON payloadem](../../../../cloud/images/messages.png)
+![Zobrazení MESSAGES s rozbalenou uplink zprávou zařízení a jejím dekódovaným JSON payloadem](../../../../cloud/images/messages.webp)
 
 ## Krok 5: Ovládejte svá zařízení {#step-5-act-on-your-devices}
 

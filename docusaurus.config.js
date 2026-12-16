@@ -2,8 +2,22 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 
 const { themes: prismThemes } = require('prism-react-renderer');
-const lightCodeTheme = prismThemes.github;
-const darkCodeTheme = prismThemes.dracula;
+// Code colours at WCAG AA (4.5:1 on the block background): the github and dracula themes with
+// each failing token colour darkened (light) or lightened (dark) along its own hue.
+const withColours = (theme, map) => ({
+  ...theme,
+  styles: theme.styles.map((s) => (map[s.style.color] ? { ...s, style: { ...s.style, color: map[s.style.color] } } : s)),
+});
+const lightCodeTheme = withColours(prismThemes.github, {
+  '#999988': '#717161', // comment, 2.7 → 4.7
+  '#e3116c': '#da1067', // string, 4.3 → 4.6
+  '#36acaa': '#277b7a', // number, constant, property, 2.6 → 4.7
+  '#00a4db': '#0078a0', // atrule, attr-name, 2.7 → 4.7
+  '#d73a49': '#d42d3d', // function, 4.3 → 4.7
+});
+const darkCodeTheme = withColours(prismThemes.dracula, {
+  'rgb(98, 114, 164)': '#8692b9', // comment, 3.0 → 4.6
+});
 const absoluteDocsLinks = require('./src/remark/absolute-docs-links');
 // Every YouTube embed becomes a click-to-play poster (no Google request before
 // the click); see the file.
@@ -18,7 +32,7 @@ const youtubeFacade = require('./src/remark/youtube-facade');
 const SITE_TEXT = {
   en: {
     title: 'HARDWARIO Docs',
-    tagline: 'Technical Resources for Products and Services',
+    tagline: 'Technical resources for products and services',
   },
   cs: {
     title: 'HARDWARIO Docs',
@@ -37,9 +51,18 @@ function legalLinks(locale) {
     { label: 'Terms of Sale', href: `${www}/legal/terms-of-sale/` },
     { label: 'Cookie Policy', href: `${www}/legal/cookies/` },
     { label: 'Recycling', href: `${www}/legal/take-back/` },
-    { label: 'All Legal Documents', href: `${www}/legal/` },
+    { label: 'All legal documents', href: `${www}/legal/` },
   ];
 }
+
+// The footer's copyright line per locale, with the year of the build. The Czech one lives here, not in
+// i18n/cs/docusaurus-theme-classic/footer.json: a translation file cannot compute the year, and its 2026
+// would have stayed in the Czech footer after New Year.
+const COPYRIGHT_YEAR = new Date().getFullYear();
+const COPYRIGHT = {
+  en: `<nav aria-label="Other HARDWARIO websites" style="margin-bottom:8px"><span class="footer-sites-label">Other HARDWARIO websites:</span> <a href="https://www.hardwario.com/" target="_blank" rel="noopener noreferrer">Homepage</a> · <a href="https://hardwario.engineering/" target="_blank" rel="noopener noreferrer">Engineering</a> · <a href="https://hardwario.studio/" target="_blank" rel="noopener noreferrer">Studio</a> · <a href="https://hardwario.academy/" target="_blank" rel="noopener noreferrer">Academy</a></nav>Copyright © ${COPYRIGHT_YEAR} HARDWARIO a.s.`,
+  cs: `<nav aria-label="Další weby HARDWARIO" style="margin-bottom:8px"><span class="footer-sites-label">Další weby HARDWARIO:</span> <a href="https://www.hardwario.com/cs/" target="_blank" rel="noopener noreferrer">Hlavní stránka</a> · <a href="https://hardwario.engineering/cs/" target="_blank" rel="noopener noreferrer">Engineering</a> · <a href="https://hardwario.studio/cs/" target="_blank" rel="noopener noreferrer">Studio</a> · <a href="https://hardwario.academy/cs/" target="_blank" rel="noopener noreferrer">Academy</a></nav>Copyright © ${COPYRIGHT_YEAR} HARDWARIO a.s.`,
+};
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -166,8 +189,6 @@ const config = {
           // Both spellings: the site emits trailing-slash URLs, so the crawlable path is /search/.
           ignorePatterns: [
             '/search', '/search/', '/search/**', '/cs/search', '/cs/search/', '/cs/search/**',
-            // The FIBER display guide is a stub until its MQTT API is documented (noindex in static/_headers too).
-            '/fiber/fiber-hardware-guides/using-the-display/', '/cs/fiber/fiber-hardware-guides/using-the-display/',
           ],
           filename: 'sitemap.xml',
         },
@@ -316,6 +337,8 @@ const config = {
     // WebP sources for <Image img={require('x.webp')} />: the plugin above resizes PNG and
     // JPEG only. See the file, and scripts/optimize-images.mjs for which format to use.
     require.resolve('./src/plugins/webp-image-size'),
+    // Preloads the Inter files on every page after the build (font-display: block, owner rule R3).
+    require.resolve('./src/plugins/font-preload'),
     require.resolve('docusaurus-plugin-image-zoom'),
   ],
 
@@ -332,15 +355,44 @@ const config = {
           layout: 'dagre',
           look: 'classic',
           flowchart: { wrappingWidth: 200, minNodeWidth: 0 },
+          // Edge labels are Bold (the guidelines' block diagrams), with a little air on both sides so the line
+          // and the arrowhead keep clear of the text. Both have to reach Mermaid's own stylesheet, which is in place
+          // while it measures the labels and lays out the edges; set only in src/theme/Mermaid's CSS, the Bold
+          // applied after measuring, so a label was wider than its box: clipped and touching the arrowhead.
+          themeCSS: '.edgeLabel, .edgeLabel p, .edgeLabel span { font-weight: 700; } .edgeLabel p { padding: 0 0.4em; }',
+          // Brand block-diagram style (HBG.261028.01, chapter 06): White nodes with a
+          // Hairline frame, Ink type, Gray wires, Panel zones (subgraphs) and notes.
+          // The part HARDWARIO provides takes `class X hero`: the gradient frame,
+          // drawn by src/theme/Mermaid (one per diagram, never more than two); a part HARDWARIO does not make
+          // takes `class X ext` (a dashed Gray frame). Values follow company/docs templates/mermaid.json:
+          // Panel #f7f7f7 (guidelines revision 4 and later), notes without a frame.
           themeVariables: {
             fontFamily: 'inherit',
-            primaryColor: '#e8f4ff',
-            primaryBorderColor: '#009cfa',
+            primaryColor: '#ffffff',
+            primaryBorderColor: '#dcdcdc',
             primaryTextColor: '#252532',
-            secondaryColor: '#eef0f3',
+            secondaryColor: '#f7f7f7',
             tertiaryColor: '#ffffff',
             lineColor: '#6b6a6a',
-            edgeLabelBackground: '#eef0f3',
+            textColor: '#252532',
+            edgeLabelBackground: '#ffffff',
+            clusterBkg: '#f7f7f7',
+            clusterBorder: '#f7f7f7',
+            actorBkg: '#ffffff',
+            actorBorder: '#dcdcdc',
+            actorTextColor: '#252532',
+            actorLineColor: '#dcdcdc',
+            signalColor: '#6b6a6a',
+            signalTextColor: '#252532',
+            labelBoxBkgColor: '#f7f7f7',
+            labelBoxBorderColor: '#dcdcdc',
+            labelTextColor: '#252532',
+            loopTextColor: '#252532',
+            noteBkgColor: '#f7f7f7',
+            noteBorderColor: '#f7f7f7',
+            noteTextColor: '#252532',
+            activationBkgColor: '#f7f7f7',
+            activationBorderColor: '#dcdcdc',
           },
           // Dark mode replaces these colours: src/theme/Mermaid/index.js.
           // Notes over two actors are as wide as the span between them; a longer
@@ -371,7 +423,7 @@ const config = {
           },
           // 2) SMART DEVICES (podmenu)
           {
-            label: 'Smart Devices',
+            label: 'Smart devices',
             position: 'left',
             items: [
               { to: '/smart-devices/milesight', label: 'Milesight', activeBaseRegex: `/smart-devices/milesight` },
@@ -399,7 +451,7 @@ const config = {
               { to: '/apps/thingsboard/index', label: 'ThingsBoard', activeBaseRegex: `/apps/thingsboard/` },
               { to: '/apps/chirpstack/index', label: 'ChirpStack', activeBaseRegex: `/apps/chirpstack/` },
               { to: '/apps/the-things-stack/index', label: 'The Things Stack', activeBaseRegex: `/apps/the-things-stack/` },
-              { to: '/apps/videos-apps/videos-apps', label: 'Video Tutorials', activeBaseRegex: `/apps/videos-apps/` },
+              { to: '/apps/videos-apps/videos-apps', label: 'Video tutorials', activeBaseRegex: `/apps/videos-apps/` },
             ],
           },
           {
@@ -435,23 +487,27 @@ const config = {
       },
       footer: {
         style: 'dark',
+        // The Reversed HARDWARIO Docs lockup (Red and White), the version the Brand Guidelines give for
+        // dark grounds (HBG.261028.01, chapter 02); each site shows its own lockup (owner, 2026-11-28).
+        // Without href the logo links to the locale's home page.
+        logo: { alt: 'HARDWARIO Docs', src: 'img/hardwario-docs-logo-reversed.svg', width: 255, height: 40 },
         links: [
           {
             title: 'Branches',
             items: [
-              { label: 'HARDWARIO a.s. – Czech Republic', href: 'https://maps.app.goo.gl/uwNsT2fuUmTaoXc48' },
-              { label: 'HARDWARIO LLC – United States', href: 'https://www.google.com/maps/search/?api=1&query=440+N+Wolfe+Rd%2C+Sunnyvale%2C+CA+94085' },
-              { label: 'HARDWARIO LTD – United Kingdom', href: 'https://maps.app.goo.gl/BPVS4T61Ao1h5HVJ9' },
+              { label: 'HARDWARIO a.s., Czech Republic', href: 'https://maps.app.goo.gl/uwNsT2fuUmTaoXc48' },
+              { label: 'HARDWARIO LLC, United States', href: 'https://www.google.com/maps/search/?api=1&query=440+N+Wolfe+Rd%2C+Sunnyvale%2C+CA+94085' },
+              { label: 'HARDWARIO LTD, United Kingdom', href: 'https://maps.app.goo.gl/BPVS4T61Ao1h5HVJ9' },
             ],
           },
           {
             title: 'Navigation',
             items: [
               { label: 'Products', href: 'https://www.hardwario.com/products/' },
-              { label: 'Solutions', href: 'https://www.hardwario.com/solutions/' },
-              { label: 'Customers', href: 'https://www.hardwario.com/customers/' },
+              { label: 'Solutions', href: 'https://www.hardwario.com/applications/' },
+              { label: 'Customers', href: 'https://www.hardwario.com/cases/' },
               { label: 'Resources', href: 'https://www.hardwario.com/resources/' },
-              { label: 'Online Store', href: 'https://www.hardwario.store/' },
+              { label: 'HARDWARIO Store', href: 'https://www.hardwario.store/' },
             ],
           },
           {
@@ -462,7 +518,6 @@ const config = {
               { label: 'Instagram', href: 'https://www.instagram.com/hardwario/' },
               { label: 'YouTube', href: 'https://www.youtube.com/c/hardwario' },
               { label: 'GitHub', href: 'https://github.com/hardwario' },
-              { label: 'Forum', href: 'https://forum.hardwario.com' },
             ],
           },
           {
@@ -483,7 +538,7 @@ const config = {
             items: legalLinks('en'),
           },
         ],
-        copyright: `<nav aria-label="Other HARDWARIO websites" style="margin-bottom:8px"><span class="footer-sites-label">Other HARDWARIO websites:</span> <a href="https://www.hardwario.com/" target="_blank" rel="noopener noreferrer">HARDWARIO.com</a> · <a href="https://hardwario.engineering/" target="_blank" rel="noopener noreferrer">Engineering</a> · <a href="https://hardwario.studio/" target="_blank" rel="noopener noreferrer">Studio</a> · <a href="https://hardwario.academy/" target="_blank" rel="noopener noreferrer">Academy</a> · <a href="https://stem.hardwario.com/" target="_blank" rel="noopener noreferrer">STEM</a></nav>Copyright © ${new Date().getFullYear()} HARDWARIO a.s. | Designed and built in Europe.`,
+        copyright: COPYRIGHT.en,
       },
       docs: {
         sidebar: { hideable: true },
@@ -507,7 +562,20 @@ module.exports = () => {
       ...config.themeConfig,
       footer: {
         ...footer,
-        links: footer.links.map((column) => (column.title === 'Legal' ? { ...column, items: legalLinks(locale) } : column)),
+        copyright: COPYRIGHT[locale],
+        links: footer.links.map((column) => {
+          if (column.title === 'Legal') return { ...column, items: legalLinks(locale) };
+          // The Navigation and Company columns in the visitor's language: www serves Czech under /cs/ (every page
+          // linked here has a Czech version), the store under /cz/.
+          if ((column.title === 'Navigation' || column.title === 'Company') && locale === 'cs') {
+            const czech = (href) =>
+              href
+                .replace(/^https:\/\/www\.hardwario\.com\//, 'https://www.hardwario.com/cs/')
+                .replace(/^https:\/\/www\.hardwario\.store\/$/, 'https://www.hardwario.store/cz/');
+            return { ...column, items: column.items.map((item) => ({ ...item, href: czech(item.href) })) };
+          }
+          return column;
+        }),
       },
     },
   };

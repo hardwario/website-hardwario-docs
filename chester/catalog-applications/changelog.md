@@ -12,7 +12,7 @@ This page tracks all notable changes in CHESTER catalog application firmware sin
 
 :::tip Latest Release
 
-**SDK v4.0.1** (2026-09-07): [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.0.1) · [Firmware Downloads](/chester/catalog-applications/catalog-applications/#application-firmware)
+**SDK v4.1.0** (2026-12-08): [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.1.0) · [Compatibility notes](/chester/sdk-v4-1-compatibility-notes) · [Firmware Downloads](/chester/catalog-applications/catalog-applications/#application-firmware)
 
 :::
 
@@ -24,13 +24,83 @@ This changelog covers **SDK version releases** and catalog application changes. 
 
 ---
 
+## v4.1.0 (2026-12-08) {#v410}
+
+**NCS:** 3.4.2 · **Zephyr:** 4.4.2 · [Full commit log](https://github.com/hardwario/chester-sdk/compare/v4.0.1...v4.1.0) · [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.1.0)
+
+This release adds the `ctr_power` subsystem, LTE network diagnostics and secure boot firmware builds, and makes the LTE and cloud connection more robust. Some changes affect the cloud data format and the published firmware variants; see the [v4.1.0 compatibility notes](/chester/sdk-v4-1-compatibility-notes).
+
+### SDK / Common {#v410-sdk-common}
+
+- Updated NCS to v3.4.2.
+- Added the `ctr_power` subsystem: detects the external power source (CHESTER-Z, X4, X10) and reports system and backup voltages and line events. The separate `Z` firmware variants are no longer needed.
+- Enabled link time optimization in all catalog applications, saving about 21–24 kB of flash each.
+- Enabled the cloud message spool in all catalog applications except CHESTER wM-Bus.
+- Doubled the SPI flash clock to 16 MHz.
+- Added `-h` help for all shell commands and config parameters.
+- Fixed the event report rate limit allowing one extra report per hour.
+- Added security hardened (`-sb`) variants of all firmware to the release; see [Firmware hardening](/chester/firmware-sdk/firmware-hardening).
+- Added CHESTER-X1 channels to devicetree.
+- Added generic 1-Wire master support for machine probes.
+- Added support for LoRaWAN downlinks (Class C) in `ctr_lrw`.
+- Added a `$include` directive to the codec schemas.
+
+### BLE Tags {#v410-ble-tags}
+
+- Tag slots are now config items (`tag config slot-N`), configurable up to 32 (`CONFIG_CTR_BLE_TAG_SLOTS`).
+- Added `tag list`, `tag discovery` and `tag apply` (applies changes without a reboot).
+
+### LTE and Cloud {#v410-lte-cloud}
+
+- Added `lte scan` and `lte ncellmeas` network diagnostics, and `lte history` with registration rejects and their causes.
+- Improved connection reliability: failed transfers and cloud init steps are retried, and the modem recovers from network loss without a reset.
+- RSRP and RSRQ are now calculated like Nordic's `modem_info` (RSRP is 1 dB lower).
+
+### CHESTER Control {#v410-chester-control}
+
+- Added a pluggable sensor layer with support for the Jablotron LD-81 flood detector.
+- CHESTER-Z support is built in; the variants are now CHESTER Control and CHESTER Control 8Ch.
+- Added LoRaWAN output control by downlink (set, toggle, pulse, status request).
+- Added LoRaWAN status report, an alternative to regular report.
+- Added LoRaWAN trigger events (fPort 3).
+- Counter values now persist across reboots.
+
+### CHESTER Current, Meteo, Range, Scale {#v410-chester-current-meteo-range-scale}
+
+- CHESTER-Z support is built in; the `Z` variants were removed.
+
+### CHESTER Motion {#v410-chester-motion}
+
+- Added passage reporting: direction and time between the two sensors.
+
+### CHESTER Push {#v410-chester-push}
+
+- Merged CHESTER Push FM into CHESTER Push (`led-mode single`); LED colours and timeout are configurable and LEDs can be set by downlink.
+
+### CHESTER Serial {#v410-chester-serial}
+
+- New drivers: Seeed SenseCAP S1000 / S700 / S500, Cubic 6303, Piketronic RPP-U (new `uart` serial mode).
+- Each device keeps its own data; large reports are split instead of failing.
+- LoRaWAN payload v4 packs several devices into one uplink and sends energies as 32-bit Wh.
+
+### CHESTER Clime {#v410-chester-clime}
+
+- Fixed the radon sensor locking up the application after a read error.
+- Added the external power line data to the LoRaWAN uplink.
+
+### Update Guide {#v410-update-guide}
+
+This release introduces various breaking changes, both to the SDK API and to the catalog applications. Please refer to the [v4.1.0 compatibility notes](/chester/sdk-v4-1-compatibility-notes) to see if you are affected.
+
+---
+
 ## v4.0.1 (2026-09-07)
 
 **NCS:** 3.4.1 · **Zephyr:** 4.4.2 · [Full commit log](https://github.com/hardwario/chester-sdk/compare/v4.0.0...v4.0.1) · [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.0.1)
 
 This version fixes a bug affecting the `ctr_adc` subsystem. The bug applies to any v4.0.0 firmware that reads CHESTER X0 analog inputs, namely CHESTER **Control** and **Meteo**. Updating to v4.0.1 fixes the issue; no configuration changes are required.
 
-### SDK / Common
+### SDK / common
 
 - Fixed CHESTER-X0 analog input regression introduced in v4.0.0: an off-by-one in the channel mapping made every channel sample its neighbouring pin
 - Reduced RAM usage by about 500 bytes
@@ -44,7 +114,7 @@ This version fixes a bug affecting the `ctr_adc` subsystem. The bug applies to a
 
 This breaking release brings all the improvements and fixes from the latest versions of Zephyr and nRF Connect SDK as well as other minor improvements in the SDK itself.
 
-### SDK / Common
+### SDK / common
 
 - Updated NCS to v3.4.
   - Switched from Partition Manager to **sysbuild + DTS partitions**.
@@ -55,7 +125,7 @@ This breaking release brings all the improvements and fixes from the latest vers
 - Optimized RAM usage, saving about 17 kB.
 - Added `tag read all [timeout]` shell command
 
-### Cloud Subsystem {#chester-cloud}
+### Cloud subsystem {#chester-cloud}
 
 - Added **message spool** (`CONFIG_CTR_CLOUD_SPOOL`), a store-and-forward queue backed by LittleFS, so messages survive uplink failures and reboots.
 
@@ -67,7 +137,7 @@ This breaking release brings all the improvements and fixes from the latest vers
 
 - New drivers: SolaX X3-Hybrid G3 inverter; Piketronic RPP-R radon probe.
 
-### Update Guide
+### Update guide
 
 This release is not backwards compatible and may require code changes to work. The [v4.0.0 migration guide](/chester/sdk-v4-migration-guide) is the complete procedure. It covers updating `west.yml` and the toolchain, converting the application to sysbuild, and all required source and Kconfig changes, and ends with a checklist.
 
@@ -79,7 +149,7 @@ We recommend starting from a working v3.5.5 workspace rather than jumping an old
 
 *NCS **2.9.0** · Zephyr **3.7.99** · [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v3.5.5)*
 
-### SDK / Common
+### SDK / common
 - LED blink changed to non-blocking, rate-limited approach: prevents blocking during blink sequences
 - LoRaWAN payload for 8-channel X0 variant split into two messages to comply with 51-byte payload limit
 - Added RTC sync status API: `ctr_rtc_is_synced()`, `ctr_rtc_get_ts_ms()`, `ctr_rtc_set_event_cb()`
@@ -98,7 +168,7 @@ We recommend starting from a working v3.5.5 workspace rather than jumping an old
 
 ## v3.5.4 (2026-04-14)
 
-### SDK / Common
+### SDK / common
 - Added runtime CHESTER-Z detection: single firmware works with or without Z module
 - Added shell command for 1-Wire (W1) bus scanning
 - Deploy script updated with CLI arguments and complete app list
@@ -114,7 +184,7 @@ We recommend starting from a working v3.5.5 workspace rather than jumping an old
 
 ## v3.5.3 (2026-03-10)
 
-### SDK / Common
+### SDK / common
 - Added I2C, MCUboot, and GPIO shell commands to all applications
 - Changed default LTE mode to `lte-m,nb-iot` (automatic NB-IoT fallback)
 - Moved CHESTER Counter and CHESTER Signal to `_legacy` folder
@@ -134,7 +204,7 @@ We recommend starting from a working v3.5.5 workspace rather than jumping an old
 
 ## v3.5.1 (2025-12-08)
 
-### SDK / Common
+### SDK / common
 - Cloud metrics API added: exposes uplink/downlink counters, errors, and diagnostics
 - Soft timeout support for cloud send/downlink operations
 - Dangerous config commands filtered from cloud downloads
@@ -145,7 +215,7 @@ We recommend starting from a working v3.5.5 workspace rather than jumping an old
 ### CHESTER Clime
 - New variants: SPS30 (particulate matter), Radon, TC (thermocouple)
 - Enabled DS18B20 (1-Wire) temperature sensors for all variants
-- Removed legacy Clime 1W and Clime 1WH variants (merged into base)
+- Removed legacy Clime 1 W and Clime 1WH variants (merged into base)
 - Merged Radon application into Clime as a variant
 - Added soil sensor LoRaWAN encoding
 - Added downlink watchdog
@@ -185,7 +255,7 @@ We recommend starting from a working v3.5.5 workspace rather than jumping an old
 
 ## v3.3.0 (2025-07-14)
 
-### SDK / Common
+### SDK / common
 - Updated all catalog apps to v3.3.0
 - BLE tag subsystem improvements: increased tag slots to 32, reduced RAM impact, improved enroll behavior
 - Configuration subsystem: added factory reset, HEX config item, per-item parse callback
@@ -215,14 +285,14 @@ We recommend starting from a working v3.5.5 workspace rather than jumping an old
 ### CHESTER Scale
 - Ported to HARDWARIO Cloud
 
-### CHESTER Demo
+### CHESTER demo
 - Added network parameters and BLE support
 
 ---
 
 ## v3.0.0 (2024-07-17)
 
-### SDK / Common
+### SDK / common
 - **Major release**: Migration from the Cloud Legacy protocol to the HARDWARIO Cloud protocol
 - Introduced project generator (`west chester-update`) for variant management
 - Added LTE v2 subsystem with state machine architecture

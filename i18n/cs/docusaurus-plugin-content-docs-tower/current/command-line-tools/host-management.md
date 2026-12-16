@@ -41,6 +41,48 @@ Dále potřebujete [**nainstalovanou a spuštěnou službu Gateway Service**](./
 
 Tento **multiplatformní** nástroj v Pythonu slouží k ovládání **rádia** a **uzlů**.
 
+## Instalace {#installation}
+
+### Přes uv (doporučeno) {#with-uv-recommended}
+
+[**uv**](https://docs.astral.sh/uv/) nainstaluje nástroj do vlastního prostředí i s Pythonem, který potřebuje, takže nemusíte řešit verze Pythonu ani virtuální prostředí.
+
+Nejdřív nainstalujte uv:
+
+<Tabs groupId="operating-system">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+<TabItem value="macOS" label="macOS">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+</Tabs>
+
+Potom nainstalujte nástroj:
+
+```bash
+uv tool install bch
+```
+
+Na nejnovější verzi ho aktualizujete příkazem `uv tool upgrade bch`. Pokud terminál po instalaci příkaz `bch` nenajde, spusťte `uv tool update-shell` a otevřete nový terminál.
+
+### Přes pip {#with-pip}
+
 :::caution
 
 <Tabs groupId="operating-system">
@@ -62,8 +104,6 @@ Abyste mohli nástroj **Host Management Tool** nainstalovat, musíte mít v poč
 </Tabs>
 
 :::
-
-## Instalace {#installation}
 
 Nástroj **Host Management Tool** nainstalujete tak, že otevřete příkazovou řádku (**CLI**) a spustíte tento příkaz:
 

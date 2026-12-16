@@ -50,13 +50,13 @@ EMBER se sám jednou nebo dvakrát restartuje a po každém restartu pokračuje.
 
 **Odstraňte výchozí konfiguraci MikroTik.** Po prvním spuštění Winbox nejdřív zobrazí okno **RouterOS Default Configuration**. Klikněte na **Remove Configuration**, aby EMBER začal s prázdnou konfigurací. EMBER se restartuje: připojte se znovu ze seznamu **Neighbors** (podle MAC adresy) a přihlaste se jako `admin` s prázdným heslem.
 
-![EMBER: okno výchozí konfigurace](../../../../ember/images/ember-auto-default-config.png)
+![EMBER: okno výchozí konfigurace](../../../../ember/images/ember-auto-default-config.webp)
 
 Pokud se vám toto okno nezobrazí nebo jste klikli na **OK**, nevadí: konfigurační skript výchozí konfiguraci MikroTik odstraní.
 
 **Nastavte nové heslo.** Po přihlášení vás Winbox požádá o změnu hesla. Vyplňte staré heslo (to, se kterým jste se přihlásili), dvakrát nové heslo a klikněte na **Change Now**. Konfigurační skript ho později nahradí náhodným heslem (viz 1.3).
 
-![EMBER: změna hesla](../../../../ember/images/ember-auto-change-password.png)
+![EMBER: změna hesla](../../../../ember/images/ember-auto-change-password.webp)
 
 Pokud se vám toto okno nezobrazí, nastavte heslo ručně. Otevřete **nové okno terminálu** (**New Terminal**; pokud se
 zeptá na softwarovou licenci, napište `n`; pokud se zeptá na **Login** a **Password**, zadejte `admin` a své heslo; u zařízení EMBER s vymazanou konfigurací je heslo prázdné, stačí stisknout **Enter**) a vložte:
@@ -84,17 +84,17 @@ Nebo to udělejte ručně ve Winboxu:
 
 V levém panelu otevřete **Files**:
 
-![Winbox 4: Files v levém panelu](../../../../ember/images/ember-auto-files-open.png)
+![Winbox 4: Files v levém panelu](../../../../ember/images/ember-auto-files-open.webp)
 
 Přetáhněte do okna soubor `ember-first-steps.rsc` ze svého počítače, nebo klikněte na **Upload...** a soubor vyberte:
 
-![EMBER: nahraný skript ve Files](../../../../ember/images/ember-auto-files-upload.png)
+![EMBER: nahraný skript ve Files](../../../../ember/images/ember-auto-files-upload.webp)
 
 ### 1.3 Spuštění skriptu {#13-run-the-script}
 
 1. Otevřete **nové okno terminálu** (**New Terminal**). Pokud se terminál zeptá `Do you want to see the software license? [Y/n]`, napište `n`. Pokud se zeptá na **Login** a **Password**, zadejte `admin` a své heslo.
 
-   ![Winbox 4: otevření nového terminálu](../../../../ember/images/winbox-open-terminal.png)
+   ![Winbox 4: otevření nového terminálu](../../../../ember/images/winbox-open-terminal.webp)
 
 2. Vložte tento příkaz a stiskněte **Enter**:
 

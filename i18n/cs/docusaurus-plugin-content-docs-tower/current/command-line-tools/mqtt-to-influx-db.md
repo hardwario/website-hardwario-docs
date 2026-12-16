@@ -1,13 +1,61 @@
 ---
 slug: mqtt-to-influx-db
 title: Ukládání zpráv MQTT
-description: "Instalace nástroje mqtt2influxdb, který ukládá data senzorů TOWER z topiců MQTT do InfluxDB: konfigurace v YAML, test a spuštění jako služby v PM2."
+description: "Instalace nástroje mqtt2influxdb, který ukládá data senzorů TOWER z MQTT do InfluxDB 3 (pro InfluxDB 1.x verze 1.5.2): konfigurace, test a spuštění jako služby."
 ---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 K ukládání dat z našich senzorů rádi používáme **InfluxDB, databázi pro časové řady**. Jako most mezi **MQTT** a **InfluxDB** jsme vytvořili nástroj `mqtt2influxdb`. Připojí se k **InfluxDB** i k **brokeru MQTT**, podle uživatelské konfigurace odebírá topicy MQTT a ukládá data ze zpráv.
+
+:::info
+
+Aktuální `mqtt2influxdb` (2.x) ukládá data do **InfluxDB 3**. Pro **InfluxDB 1.x** nainstalujte verzi 1.5.2, viz [**InfluxDB 1.x**](#influxdb-1x).
+
+:::
+
+## Instalace {#installation}
+
+### Přes uv (doporučeno) {#with-uv-recommended}
+
+[**uv**](https://docs.astral.sh/uv/) nainstaluje nástroj do vlastního prostředí i s Pythonem, který potřebuje, takže nemusíte řešit verze Pythonu ani virtuální prostředí.
+
+Nejdřív nainstalujte uv:
+
+<Tabs groupId="operating-system">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+<TabItem value="macOS" label="macOS">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+</Tabs>
+
+Potom nainstalujte nástroj:
+
+```bash
+uv tool install mqtt2influxdb
+```
+
+Na nejnovější verzi ho aktualizujete příkazem `uv tool upgrade mqtt2influxdb`. Pokud terminál po instalaci příkaz `mqtt2influxdb` nenajde, spusťte `uv tool update-shell` a otevřete nový terminál.
+
+### Přes pip {#with-pip}
 
 :::caution
 
@@ -31,15 +79,13 @@ Abyste mohli nástroj **mqtt2influxdb** nainstalovat, musíte mít v počítači
 
 :::
 
-## Nastavení přenosu z MQTT do InfluxDB {#set-up-mqtt-to-influxdb}
-
-Nástroj `mqtt2influxdb` nainstalujete tímto příkazem:
-
 ```bash
-sudo pip3 install --upgrade mqtt2influxdb
+pip install --upgrade mqtt2influxdb
 ```
 
-Dále vytvořte adresář, do kterého budete ukládat konfigurační soubory. Stačí spustit příkaz:
+## Konfigurace {#configuration}
+
+Vytvořte adresář pro konfigurační soubor:
 
 ```
 sudo mkdir /etc/hardwario
@@ -57,6 +103,8 @@ V editoru `nano` uložíte změny klávesovou zkratkou `Ctrl + O` a editor ukon�
 
 :::
 
+V sekci `influxdb` vyplňte adresu své InfluxDB 3, její API token, organizaci a bucket pro data. Sekce `points` určuje, které topicy MQTT se ukládají do kterých měření.
+
 <details>
 <summary>
 <b>
@@ -64,82 +112,84 @@ Ukázka konfiguračního souboru
 </b>
 </summary>
 
-```bash
-mqtt:
-  host: 127.0.0.1
-  port: 1883
+  ```yaml
+  mqtt:
+    host: 127.0.0.1
+    port: 1883
 
-influxdb:
-  host: 127.0.0.1
-  port: 8086
-  database: node
+  influxdb:
+    host: localhost
+    port: 8181
+    token: your-api-token
+    org: your-organization
+    bucket: node
 
-points:
-  - measurement: temperature
-    topic: node/+/thermometer/+/temperature
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
-      channel: $.topic[3]
+  points:
+    - measurement: temperature
+      topic: node/+/thermometer/+/temperature
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
+        channel: $.topic[3]
 
-  - measurement: relative-humidity
-    topic: node/+/hygrometer/+/relative-humidity
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
-      channel: $.topic[3]
+    - measurement: relative-humidity
+      topic: node/+/hygrometer/+/relative-humidity
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
+        channel: $.topic[3]
 
-  - measurement: illuminance
-    topic: node/+/lux-meter/0:0/illuminance
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
+    - measurement: illuminance
+      topic: node/+/lux-meter/0:0/illuminance
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
 
-  - measurement: pressure
-    topic: node/+/barometer/0:0/pressure
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
+    - measurement: pressure
+      topic: node/+/barometer/0:0/pressure
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
 
-  - measurement: co2
-    topic: node/+/co2-meter/-/concentration
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
+    - measurement: co2
+      topic: node/+/co2-meter/-/concentration
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
 
-  - measurement: voltage
-    topic: node/+/battery/+/voltage
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
+    - measurement: voltage
+      topic: node/+/battery/+/voltage
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
 
-  - measurement: button
-    topic: node/+/push-button/+/event-count
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
-      channel: $.topic[3]
+    - measurement: button
+      topic: node/+/push-button/+/event-count
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
+        channel: $.topic[3]
 
-  - measurement: tvoc
-    topic: node/+/voc-lp-sensor/0:0/tvoc
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
+    - measurement: tvoc
+      topic: node/+/voc-lp-sensor/0:0/tvoc
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
 
-  - measurement: tvoc
-    topic: node/+/voc-sensor/0:0/tvoc
-    fields:
-      value: $.payload
-    tags:
-      id: $.topic[1]
+    - measurement: tvoc
+      topic: node/+/voc-sensor/0:0/tvoc
+      fields:
+        value: $.payload
+      tags:
+        id: $.topic[1]
   ```
 
 </details>
@@ -156,12 +206,30 @@ Jestli konfigurační soubor funguje, otestujete tímto příkazem:
 mqtt2influxdb -c /etc/hardwario/mqtt2influxdb.yml --test
 ```
 
-Pokud je vše v pořádku, můžete nástroj mqtt2influxdb spustit také jako službu, která poběží na pozadí a spustí se i po restartu:
+Když je konfigurace v pořádku, vypíše `Configuration file is valid.`
+
+## Spuštění jako služby {#running-as-a-service}
+
+Aby `mqtt2influxdb` běžel na pozadí i po restartu, můžete použít PM2. S volbou `-d` nástroj při chybě spojení počká a zkusí to znovu, místo aby skončil:
 
 ```
-pm2 start `which python3` --name "mqtt2influxdb" -- `which mqtt2influxdb` -c /etc/hardwario/mqtt2influxdb.yml
+pm2 start "$(which mqtt2influxdb)" --name "mqtt2influxdb" --interpreter none -- -c /etc/hardwario/mqtt2influxdb.yml -d
 pm2 save
 ```
 
+## InfluxDB 1.x {#influxdb-1x}
 
-{/* TODO (maintainer note, hidden from rendered page): document the mqtt2influxdb.yml config file. */}
+Pro InfluxDB 1.x nainstalujte verzi 1.5.2 (přes pip: `pip install mqtt2influxdb==1.5.2`):
+
+```bash
+uv tool install mqtt2influxdb==1.5.2
+```
+
+Její konfigurace má místo tokenu, organizace a bucketu název databáze; sekce `mqtt` a `points` jsou stejné:
+
+```yaml
+influxdb:
+  host: 127.0.0.1
+  port: 8086
+  database: node
+```

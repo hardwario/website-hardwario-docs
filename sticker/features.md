@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 This page describes **STICKER firmware v2.0.0**. Most of these features were introduced in v1.4.0 and extended in v2.0.0.
 :::
 
-# Firmware Features
+# Firmware features
 
 This page describes notable behaviors of the STICKER firmware: how the device manages power, keeps its radio connection (LoRaWAN or P2P) healthy, and protects stored data. For the shell commands and configuration parameters that control these behaviors, see [**Developer Access**](developer-mode.md).
 
@@ -21,7 +21,7 @@ This page describes notable behaviors of the STICKER firmware: how the device ma
 
 ### The reset ladder – identity preserved by tier
 
-A reset or firmware update must never un-provision a field device beyond the tier you explicitly ask for. STICKER's resets form a **severity ladder**; each tier keeps a strict subset of the one above it:
+A reset or firmware update must never un-provision a field device beyond the tier you explicitly ask for. The STICKER resets form a **severity ladder**; each tier keeps a strict subset of the one above it:
 
 | Reset | What it keeps |
 |---|---|
@@ -40,7 +40,7 @@ Alongside the secret key, each device holds a **vendor token**, a privileged, pe
 - The **secret key** secures the everyday encrypted NFC channel used to read and write configuration.
 - The **vendor token** authorizes the privileged operations the secret key cannot: **setting a new secret key without knowing the current one** (for example when the key is lost; with the current key, the key can also be changed over the normal channel) and the **vendor reset** tier above, which wipes the device back to its serial number and vendor token, setting a new secret key in the process.
 
-Because it unlocks re-keying and the deepest reset, the vendor token is never needed for routine configuration and is held only by the device owner. In [**HARDWARIO Manager**](/apps/hardwario-manager/sticker/saved-stickers) it is stored per device under **Saved STICKERs** and used under **Tools → Vendor changes**; see the [**Reset guide**](/apps/hardwario-manager/sticker/reset).
+Because it unlocks re-keying and the deepest reset, the vendor token is never needed for routine configuration and is held only by the device owner. In [**HARDWARIO Manager**](/apps/hardwario-manager/sticker/saved-stickers) it is stored per device under **Saved STICKER devices** and used under **Tools → Vendor changes**; see the [**Reset guide**](/apps/hardwario-manager/sticker/reset).
 
 ### Pulse counters persist across power loss
 

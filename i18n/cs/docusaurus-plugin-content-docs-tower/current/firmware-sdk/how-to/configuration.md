@@ -13,7 +13,7 @@ Knihovna konfiguraci automaticky inicializuje, když:
   - EEPROM je poškozená
 
 ## Odkazy {#references}
-- [**Modul SDK pro konfiguraci v EEPROM**](https://sdk.hardwario.com/group__twr__config.html)
+- [**Modul SDK pro konfiguraci v EEPROM**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_config.h)
 - Příklad v repozitáři na GitHubu
 
 ## Inicializace {#initialization}

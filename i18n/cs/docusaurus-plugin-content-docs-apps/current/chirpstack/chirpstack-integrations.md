@@ -17,6 +17,6 @@ Ve své aplikaci (**Application**) otevřete záložku **Integrations** a zvolte
 - Externí služby  
 - Vlastní API  
 
-![ChirpStack v4 – Integrace](../../../../../apps/chirpstack/images/chirpstack-tutorial-20.png)
+![ChirpStack v4 – Integrace](../../../../../apps/chirpstack/images/chirpstack-tutorial-20.webp)
 
 ---

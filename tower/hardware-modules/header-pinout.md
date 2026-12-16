@@ -1,6 +1,6 @@
 ---
 slug: header-pinout
-title: Header Pinout
+title: Header pinout
 ---
 import Image from '@theme/IdealImage';
 
@@ -16,7 +16,7 @@ TOWER sticks to a well-known and widely accepted standard, the so-called headers
 
 :::tip
 
-You can visit the separate chapter to learn more [**About Core Module**](./about-core-module.md).
+You can visit the separate chapter to learn more [**Core Module**](./about-core-module.md).
 
 :::
 
@@ -30,13 +30,13 @@ You can visit the separate chapter to learn more [**About Core Module**](./about
   </div>
 </div>
 
-## Eagle Footprint Library
+## Eagle footprint library
 
 You can download the [**TOWER library for Eagle EDA**](https://github.com/hardwario/twr-hardware/tree/master/lbr) software which contains **Standard Module** and **Cloony** format.
 
-## Module Drawing And Pinout
+## Module drawing and pinout
 
-### Module Format
+### Module format
 
 Format **Module** defines
 
@@ -69,7 +69,7 @@ Format **Module** defines
   </div>
 </div>
 
-### Module Signals
+### Module signals
 
 This is a summary of basic peripherals available on the module header
 
@@ -91,7 +91,7 @@ The following table defines signal assignment on the module header
 | 4    | P3<br/>A3<br/>RXD1                                 | GPIO channel 3<br/>ADC channel 3<br/>UART channel 1 (RXD signal)                             | PA3        |
 | 5    | P4<br/>A4<br/>DAC0<br/>A                           | GPIO channel 4<br/>ADC channel 4<br/>DAC channel 0<br/>Sensor Module Channel A               | PA4        |
 | 6    | P5<br/>A5<br/>DAC1<br/>B                           | GPIO channel 5<br/>ADC channel 5<br/>DAC channel 1<br/>Sensor Module Channel B               | PA5        |
-| 7    | P6<br/>RST1                                        | GPIO channel 6<br/>UART channel 1 (RTS signal)                                               | PB1        |
+| 7    | P6<br/>RTS1                                        | GPIO channel 6<br/>UART channel 1 (RTS signal)                                               | PB1        |
 | 8    | P7<br/>A6<br/>CTS1<br/>C                           | GPIO channel 7<br/>ADC channel 6<br/>UART channel 1 (CTS signal)<br/>Sensor Module Channel C | PA6        |
 | 9    | P8                                                 | GPIO channel 8                                                                               | PB0        |
 | 10   | P9                                                 | GPIO channel 9                                                                               | PB2        |
@@ -120,9 +120,9 @@ Do not connect anything on the **VDD_OFF** and **BAT_OFF** signals unless you ar
 
 :::
 
-## Tag Drawing And Pinout
+## Tag drawing and pinout
 
-### Tag Format
+### Tag format
 
 The primary purpose of **tag format** is to provide signal break-out for [**I²C peripheral**](../hardware-interfaces/i2c-bus.md) in a compact form factor.
 It can be anything I²C-related, e.g. **sensors**, **memories**, **RTCs**, etc.
@@ -143,7 +143,7 @@ Format **Tag** defines
   </div>
 </div>
 
-### Tag Signals
+### Tag signals
 
 The following table defines signal assignment on the tag header:
 

@@ -1,12 +1,12 @@
 ---
 slug: videos-apps
-title: Video Tutorials
+title: Video tutorials
 description: "Video tutorials and step-by-step guides for deploying HARDWARIO devices with HARDWARIO Manager, ThingsBoard and LoRaWAN network servers."
 ---
 
 import Image from '@theme/IdealImage';
 
-# Video Tutorials
+# Video tutorials
 
 On this page, you will find a comprehensive repository of technical guides and video tutorials designed to assist with the end-to-end deployment of HARDWARIO solutions, from low-level device provisioning and gateway configuration to secure data integration with external IoT platforms and visualization dashboards.
 
@@ -18,7 +18,7 @@ Here you can find step-by-step guides and video tutorials that will help you set
 
 | Tutorial                                   | Step-by-step guide                     | Video tutorial                         |
 |--------------------------------------------|-----------------------------------------|-----------------------------------------|
-| **How to Create a New Device**     | [Guide](/apps/thingsboard/creating-device) | [Video](/apps/videos-apps/thingsboard-new-device) |
+| **How to Create a New Device**     | [Guide](/apps/thingsboard/devices) | [Video](/apps/videos-apps/thingsboard-new-device) |
 | **How to Connect to the HARDWARIO Cloud**           | [Guide](/apps/thingsboard/cloud-connection) | [Video](/apps/videos-apps/thingsboard-cloud-connection) |
 | **How to Create a Basic Dashboard**     | [Guide](/apps/thingsboard/creating-dashboard) | [Video](/apps/videos-apps/thingsboard-dashboard) |
 

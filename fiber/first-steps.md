@@ -1,129 +1,88 @@
 ---
 slug: first-steps
-title: Quick Start Guide
-description: "Quick start guide for FIBER: bring up the gateway, install the LoRaWAN stack and join your first LoRaWAN device."
-title_meta: "Quick Start Guide (FIBER)"
+title: Quick start guide
+description: "Quick start guide for FIBER: set it up from your computer with FIBER Setup, log in, and see your first temperature reading in Node-RED."
+title_meta: "Quick start guide (FIBER)"
 ---
 
-# FIBER Quick Start Guide
+# FIBER quick start guide
 
 Thank you for choosing FIBER.
 
-Follow these steps to bring it up and get your first LoRaWAN device joined.
+These steps take a FIBER from the box to its first reading in about 15 minutes. Each step of the
+app shows what to do, with drawings of the FIBER. For the details, see
+[Installation](/fiber/installation/).
 
-For more detailed information, see [**Installation**](/fiber/installation/) for the full walkthrough
-with screenshots, and [**Hardware Description**](/fiber/category/hardware-description/) for the platform specs.
+## What you need
 
----
-
-## Step 1: Flash Raspberry Pi OS
-
-:::tip
-
-**Have a FIBER Lite (Raspberry Pi 5)?** The 4 steps below are for the CM4-based FIBER and don't
-apply to you: no BOOT jumper, no `rpiboot`, no PoE adapter on your board. Skip straight to the
-[FIBER Lite Variant](#fiber-lite-variant) chapter at the end of this guide instead.
-
-:::
-
-1. Open the top cover (four screws under the rubber feet), put the jumper to the **BOOT**
-   position, connect the PoE adapter and a USB-B cable HOST↔TARGET, see
-   [Flash Raspberry Pi OS](/fiber/installation/flash/) for the full walkthrough.
-1. Install and run **rpiboot** ([raspberrypi/usbboot](https://github.com/raspberrypi/usbboot))
-   to switch the TARGET into bootloader mode. It then appears as a USB mass-storage device on
-   your HOST.
-1. Flash it with Raspberry Pi Imager (Device: **Raspberry Pi 4**, Storage:
-   **RPi-MSD-0001 Media**), setting a hostname, username/password, and enabling SSH in the
-   Customisation step.
-1. Press **RESET** on the TARGET, wait for it to boot, and find its IP address from your DHCP
-   server's leases.
+- A FIBER and its PoE injector (IEEE 802.3af).
+- A USB cable with a USB-B plug: a data cable, not a charging-only one.
+- A small screwdriver to open the cover.
+- An Ethernet cable to your network, or your Wi-Fi name and password.
+- A computer with Windows 10 or 11, macOS 11 or newer, or Linux (x86_64), with the internet for the
+  first download.
 
 ---
 
-## Step 2: Install the Software Stack
+## Step 1: Get FIBER Setup
 
-```sh
-ssh fiber@<TARGET IP ADDRESS>
-```
-
-Then, in order (see [Installation](/fiber/installation/) for the full commands and configs):
-
-1. [Update System](/fiber/installation/update-system/)
-1. [Configure Hardware](/fiber/installation/configure-hardware/): I2C bus + RTC
-1. [Install ChirpStack](/fiber/installation/chirpstack/)
-1. [Install ChirpStack Concentratord](/fiber/installation/concentratord/): USB-connected RAK5146
-1. [Install ChirpStack MQTT Forwarder](/fiber/installation/mqtt-forwarder/)
-1. [Install Node-RED](/fiber/installation/node-red/)
-1. [Install InfluxDB](/fiber/installation/influxdb/)
-1. [Install Grafana](/fiber/installation/grafana/)
-1. [Dashboard](/fiber/installation/dashboard/)
+Download the newest release from
+[**github.com/hardwario/fiber-setup/releases**](https://github.com/hardwario/fiber-setup/releases/latest)
+and start it: the installer on Windows, the dmg on macOS, the AppImage or the deb on Linux.
 
 ---
 
-## Step 3: Register a Gateway and a Device
+## Step 2: Prepare and enter the settings
 
-Nothing joins the network until a gateway and a device are registered in ChirpStack. See
-[Register a Gateway and a Device](/fiber/installation/register-device/) for the full UI
-walkthrough: add the gateway using the ID from the Concentratord logs, create a device profile
-and application, then add your STICKER or CHESTER's DevEUI and OTAA keys.
-
----
-
-## Step 4: Power On Your Test Device
-
-Power on the physical LoRaWAN device. Watch ChirpStack's **LoRaWAN frames** tab (live view). A
-join-request followed by a join-accept should appear within seconds if the gateway is in range
-and everything above is configured correctly.
-
-If nothing appears at all, check the gateway's **Last seen at** timestamp first, because no traffic
-reaching the gateway means the problem is on the radio/concentrator side, not the device
-registration.
+1. **Get the software:** the app downloads Raspberry Pi OS with the FIBER platform in it and checks
+   it. This happens once; it is kept for the next FIBER.
+2. **Enter the settings:** the user name and a password of at least 8 characters, the time zone,
+   the Wi-Fi if you want it, and the components. Leave the components as they are for a first try:
+   the FIBER agent, Mosquitto and Node-RED.
 
 ---
 
-## Step 5: Access Your Services
+## Step 3: Write the FIBER
 
-| Service | URL |
-|---|---|
-| ChirpStack | `http://[TARGET IP ADDRESS]:8080/` |
-| Node-RED | `http://[TARGET IP ADDRESS]:1880/` |
-| InfluxDB | `http://[TARGET IP ADDRESS]:8086/` |
-| Grafana | `http://[TARGET IP ADDRESS]:3000/` |
-| Dashboard | `http://[TARGET IP ADDRESS]/` |
-
-:::danger
-
-Change **ChirpStack's default `admin`/`admin` login** before exposing the device on any shared
-network. Nothing in the install steps rotates it automatically.
-
-:::
+1. **Activate boot mode:** remove the four screws under the rubber feet, lift the cover and move the
+   jumper to `BOOT`.
+2. **Connect the FIBER:** the USB-B cable to your computer, the PoE injector, then press `RESET`. The
+   app finds the FIBER by itself.
+3. **Write the software:** about 5 minutes. The app writes the system with your settings and reads
+   it all back to check.
 
 ---
 
-✅ **That's it!**
-Your FIBER is flashed, running ChirpStack, and receiving real LoRaWAN uplinks.
+## Step 4: Start the FIBER
+
+1. Move the jumper off `BOOT`, press `RESET`, and put the cover back on.
+2. Plug the FIBER into your network with an Ethernet cable (the PoE injector's LAN port), unless it
+   has your Wi-Fi.
+3. The app follows the first start step by step. It takes about 4 minutes and needs no internet.
 
 ---
 
-## FIBER Lite Variant
+## Step 5: Log in and see a reading
 
-**FIBER Lite** (Raspberry Pi 5) runs the exact same software stack as FIBER: ChirpStack,
-Node-RED, InfluxDB, Grafana, and the Dashboard are all installed the same way, no extra steps.
-The only differences are hardware:
+The last step of the app shows the FIBER's name, for example `fiber-a1b2c3d4`, and its address.
 
-- **Flashing**: no BOOT jumper, no `rpiboot`, no bootloader activation at all. Flash a plain
-  microSD card directly with Raspberry Pi Imager and insert it. See
-  [Flash Raspberry Pi OS](/fiber/installation/flash/) (FIBER Lite tab) for IP-discovery
-  methods, a static-IP recipe, and the SSH-in step.
-- **Configure Hardware**: skip the RTC overlay line entirely, because the Pi 5 has a built-in RTC.
-- **Concentratord**: the RAK5146 connects via **SPI** through a RAK2287 HAT, not USB, a
-  different config and install procedure (see the FIBER Lite tab in
-  [Install ChirpStack Concentratord](/fiber/installation/concentratord/)). Follow that tab exactly: the
-  channel plan and the two service-permission lines are both mandatory, and omitting either one
-  fails silently rather than reporting an error.
-- FIBER Lite has no display or 1-Wire sensors: full FIBER Lite specifics (BOM, hardware
-  differences): see [FIBER Lite Introduction](/fiber/fiber-lite/introduction/) in the sidebar. Have a
-  classic FIBER instead? See [**FIBER Hardware Guides**](/fiber/category/fiber-hardware-guides/) in the
-  sidebar for what to do with its display and 1-Wire sensors.
+1. Plug a DS18B20 temperature probe into one of the eight ports. Within about 10 s its
+   temperature is on the display's **Thermometers** page.
+2. Open Node-RED at `http://fiber-a1b2c3d4.local:1880` and log in with your user name and password.
+   The flow already there shows every reading; the dashboard is at
+   `http://fiber-a1b2c3d4.local:1880/dashboard/thermometers`.
+3. Log in to the system with the command the app shows:
 
-If anything doesn't behave as expected, see **Troubleshooting** under FIBER Lite in the sidebar.
+   ```sh
+   ssh fiber@fiber-a1b2c3d4.local
+   fiber status
+   ```
+
+---
+
+✅ **Done.**
+Your FIBER is set up and sends every reading over MQTT.
+
+**Next:** [Thermometers](/fiber/thermometers/) for the probes, [Front panel](/fiber/front-panel/)
+for the display and the buttons, and [MQTT API](/fiber/mqtt/) to bring the readings into your own
+programs.

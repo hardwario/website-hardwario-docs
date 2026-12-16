@@ -29,11 +29,11 @@ These pages set up an EMBER from scratch: after a reset, or when it did not come
 
 **Remove the MikroTik default configuration.** After the first boot, Winbox first shows the **RouterOS Default Configuration** window. Click **Remove Configuration** (not **OK**), so that EMBER starts from an empty configuration. EMBER restarts: connect again from the **Neighbors** list (by its MAC address) and log in as `admin` with an empty password.
 
-![EMBER default configuration window](images/ember-auto-default-config.png)
+![EMBER default configuration window](images/ember-auto-default-config.webp)
 
 **Set a new password.** When you log in, Winbox asks you to change the password. Fill in the old password (the one you logged in with) and the new one twice, and click **Change Now**.
 
-![EMBER change password](images/ember-auto-change-password.png)
+![EMBER change password](images/ember-auto-change-password.webp)
 
 If this window does not appear for you, set the password manually. Open a **New Terminal** (type `n` if it asks about
 the software license; if it asks for **Login** and **Password**, enter `admin` and your password; on a cleared EMBER the password is empty, just press **Enter**) and paste:
@@ -61,7 +61,7 @@ Or do it by hand in Winbox:
 
 Open a **New Terminal** window. If it asks `Do you want to see the software license? [Y/n]`, type `n`. If it asks for **Login** and **Password**, enter `admin` and your password.
 
-![Winbox 4 Open new Terminal](images/winbox-open-terminal.png)
+![Winbox 4 Open new Terminal](images/winbox-open-terminal.webp)
 
 Then paste the following script, or do the same by hand in Winbox (see below).
 
@@ -82,34 +82,34 @@ If you pasted the script, go on with [1.3 Update RouterOS](#13-update-routeros).
 
 1. Sets the system identity to "ember". In **System → Identity**, change your identity to **ember** and click **OK**.
 
-   ![EMBER change identity](images/ember-change-identity.png)
+   ![EMBER change identity](images/ember-change-identity.webp)
 
 2. Creates a bridge interface (bridge0). In **Bridge → New**, change name to **bridge0** and click **OK**.
 
-   ![EMBER create bridge0](images/ember-bridge-add.png)
+   ![EMBER create bridge0](images/ember-bridge-add.webp)
 
 3. Assigns IP address 172.31.255.1/24 to the bridge for LAN access. In **IP → Addresses → New**, fill **Address**, **Network** and select **Interface**, then confirm it by clicking **OK**:
    - Address: **172.31.255.1/24**
    - Network: **172.31.255.0**
    - Interface: **bridge0**
 
-   ![EMBER bridge0 IP address](images/ember-bridge-add-ip.png)
+   ![EMBER bridge0 IP address](images/ember-bridge-add-ip.webp)
 
 4. Adds ether2 to the bridge. In the Bridge window go to **Ports → New**, select interface **ether2**. Make sure that **bridge0** is selected and click **OK**.
 
-   ![EMBER ether2 add to bridge0](images/ember-bridge-ether2.png)
+   ![EMBER ether2 add to bridge0](images/ember-bridge-ether2.webp)
 
 5. Adds ether3 to the bridge. In the Bridge window go to **Ports → New**, select interface **ether3**. Make sure that **bridge0** is selected and click **OK**.
 
-   ![EMBER ether3 add to bridge0](images/ember-bridge-ether3.png)
+   ![EMBER ether3 add to bridge0](images/ember-bridge-ether3.webp)
 
 6. Enables the DHCP client on ether1 (WAN) for internet connectivity. In the left panel **IP → DHCP Client → New**, select **ether1** as interface and click **OK**.
 
-   ![EMBER ether1 dhcp client](images/ember-ether1-dhcp-client.png)
+   ![EMBER ether1 dhcp client](images/ember-ether1-dhcp-client.webp)
 
 7. Turns off the login note. In the left panel **System → Note**, uncheck **Show At Login** and click **OK**.
 
-   ![EMBER login note](images/ember-note.png)
+   ![EMBER login note](images/ember-note.webp)
 
 ---
 
@@ -125,7 +125,7 @@ In the left panel, open **System → Packages** and click **Check for Updates**.
 
 After reconnecting, open **System → Packages** in the left panel and click **Check for Updates**. If **iot** is already installed, skip this step. Otherwise find **iot** in the list and click it. In the right panel, click **Enable** and then **Apply Changes**. In the new window, click **OK** and wait a few seconds: EMBER restarts.
 
-![EMBER IoT package install](images/ember-install-iot-package.png)
+![EMBER IoT package install](images/ember-install-iot-package.webp)
 
 ---
 
@@ -133,11 +133,11 @@ After reconnecting, open **System → Packages** in the left panel and click **C
 
 1. In the left panel, go to **System → RouterBOARD** and click **Upgrade**. In the new window, click **OK**.
 
-   ![EMBER upgrade RouterBOARD](images/ember-upgrade-routerboard.png)
+   ![EMBER upgrade RouterBOARD](images/ember-upgrade-routerboard.webp)
 
 2. After the upgrade, restart EMBER: in the left panel, go to **System → Reboot** and click **OK** in the new window.
 
-   ![EMBER reboot](images/ember-reboot.png)
+   ![EMBER reboot](images/ember-reboot.webp)
 
 ---
 

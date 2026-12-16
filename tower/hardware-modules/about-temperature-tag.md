@@ -1,6 +1,6 @@
 ---
 slug: about-temperature-tag
-title: About Temperature Tag
+title: Temperature Tag
 description: "TOWER Temperature Tag with the TI TMP112 sensor on the I²C bus: ±0.1 °C typical accuracy at 25 °C, 12-bit resolution and 7 µA active current."
 ---
 import Image from '@theme/IdealImage';
@@ -37,7 +37,7 @@ import Image from '@theme/IdealImage';
 ## References
 - [**Store**](https://www.hardwario.store/p/temperature-tag)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-temperature)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__tag__temperature)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_temperature.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_temperature.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_tag_temperature.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=108577)

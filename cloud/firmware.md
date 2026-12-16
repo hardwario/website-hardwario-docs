@@ -1,16 +1,16 @@
 ---
 slug: firmware
 title: Firmware
-description: "You can update a CHESTER's firmware remotely from the Cloud, over the air, with no physical access to the device."
+description: "You can update the CHESTER firmware remotely from the Cloud, over the air, with no physical access to the device."
 ---
 
-# Firmware Updates
+# Firmware updates
 
-You can update a CHESTER's firmware remotely from the Cloud, over the air, with no
+You can update the CHESTER firmware remotely from the Cloud, over the air, with no
 physical access to the device. Such updates are also called **FOTA** (Firmware
 Over-The-Air).
 
-## 1. Get the firmware Identifier
+## 1. Get the firmware identifier
 
 Most updates use a **ready-made catalog firmware**, so you don't have to build
 anything yourself. Open the CHESTER
@@ -29,7 +29,7 @@ Identifier the same way, see
 Open the device's detail, switch to the **Firmware** tab, and click
 **+ DOWNLOAD FIRMWARE**.
 
-![The device's Firmware tab with the + DOWNLOAD FIRMWARE button](images/fota-firmware-tab.png)
+![The device's Firmware tab with the + DOWNLOAD FIRMWARE button](images/fota-firmware-tab.webp)
 
 Paste the firmware **Identifier** and click **ADD**.
 
@@ -44,11 +44,11 @@ minutes**, so the device keeps measuring and sending data normally.
 The **Firmware** list shows each scheduled download with its **state** (Scheduled,
 Downloading, Swapping, Succeeded, Cancelled):
 
-![The firmware list showing each download and its state](images/fota-list.png)
+![The firmware list showing each download and its state](images/fota-list.webp)
 
 Open an entry to follow the whole update step by step on its timeline:
 
-![A firmware update timeline: Scheduled, Downloading, Swapping, Succeeded](images/fota-timeline.png)
+![A firmware update timeline: Scheduled, Downloading, Swapping, Succeeded](images/fota-timeline.webp)
 
 ## What happens on the device
 
@@ -59,6 +59,8 @@ the new firmware, which is validated as _healthy_ and confirmed to the Cloud as 
 successful update.
 
 :::info Automatic rollback
-The MCUboot bootloader is protected: if the new firmware doesn't run correctly, the
-device swaps back to the previous version and reconnects with the old firmware.
+The new firmware is confirmed when it first opens a session with the HARDWARIO Cloud.
+Until then, every restart makes the MCUboot bootloader swap back to the previous
+version, which then reconnects to the Cloud. A new firmware that runs but cannot reach
+the Cloud is therefore reverted at the next restart of the device.
 :::

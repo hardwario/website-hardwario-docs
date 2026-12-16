@@ -97,7 +97,7 @@ Poznámky:
 
 ---
 
-## 4) ChirpStack – Device Profile pro zařízení CHESTER {#4-chirpstack--device-profile-for-chester}
+## 4) ChirpStack: Device Profile pro zařízení CHESTER {#4-chirpstack--device-profile-for-chester}
 
 Vytvořte **Device Profile** s následujícím doporučeným nastavením:
 
@@ -114,7 +114,7 @@ Tyto hodnoty odpovídají firmwaru [lora-modem](https://github.com/hardwario/lor
 
 ---
 
-## 5) ChirpStack – aplikace a registrace zařízení {#5-chirpstack--application-and-device-registration}
+## 5) ChirpStack: aplikace a registrace zařízení {#5-chirpstack--application-and-device-registration}
 
 ### 5.1 Vytvoření aplikace {#51-create-an-application}
 

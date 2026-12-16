@@ -1,6 +1,6 @@
 ---
 slug: about-lcd-module
-title: O modulu LCD Module
+title: LCD Module
 description: "LCD Module pro TOWER: úsporný paměťový displej Sharp 1,28 palce s rozlišením 128 x 128 pixelů, dvě tlačítka, senzor gest APDS-9960 a šest LED RGB."
 ---
 import Image from '@theme/IdealImage';
@@ -46,7 +46,7 @@ Modul **LCD Module** můžete použít například pro bezdrátový termostat ne
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/lcd-module-bg)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-lcd)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__module__lcd)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_lcd.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73740)

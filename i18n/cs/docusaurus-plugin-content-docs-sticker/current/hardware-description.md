@@ -102,9 +102,9 @@ Za provozu zařízení signalizuje svůj stav každé **3 sekundy**. Zobrazuje s
 | Priorita | Stav zařízení | Vzor LED |
 |---|---|---|
 | 1 | Probíhá výměna přes NFC | LED ukazuje [vzory pro NFC](#nfc-interaction) popsané níže |
-| 2 | **Konfiguraci se nepodařilo načíst**: uložené nastavení je poškozené | Červená a žlutá střídavě, dvakrát, po ~60 ms |
-| 3 | **Připojování nebo opětovné připojování** k síti (LoRaWAN nebo P2P) | Jedno žluté bliknutí a po ~200 ms jedno červené |
-| 4 | **Zhoršené spojení** (LoRaWAN nebo P2P): kontroly spojení selhávají, ale relace stále trvá | Dvě žlutá bliknutí ~200 ms po sobě |
+| 2 | **Konfiguraci se nepodařilo načíst**: uložené nastavení je poškozené | Červená a žlutá střídavě, dvakrát, po přibližně 60 ms |
+| 3 | **Připojování nebo opětovné připojování** k síti (LoRaWAN nebo P2P) | Jedno žluté bliknutí a po přibližně 200 ms jedno červené |
+| 4 | **Zhoršené spojení** (LoRaWAN nebo P2P): kontroly spojení selhávají, ale relace stále trvá | Dvě žlutá bliknutí přibližně 200 ms po sobě |
 | 5 | **Rádio vypnuté**: `radio-mode off`, P2P bez klíčů nebo nepodporovaný region LoRaWAN | Jedno žluté bliknutí |
 | 6 | **Je aktivní alarm** | Jedno červené bliknutí |
 | 7 | Normální provoz | Jedno zelené bliknutí |
@@ -128,7 +128,7 @@ Dokud je telefon přiložený k zařízení, LED krok za krokem ukazuje průběh
 | Co se děje | LED |
 |---|---|
 | Telefon je v poli NFC, relace ještě nezačala | Zelená, svítí (nejvýš 5 s) |
-| Probíhá relace: výměna příkazů | Zelená, bliká (~90 ms) |
+| Probíhá relace: výměna příkazů | Zelená, bliká (přibližně 90 ms) |
 | Relace skončila, poslední výměna dat se povedla | Zelená **a** žlutá, 2 s |
 | Relace skončila, poslední výměna dat **selhala**: požadavek odmítnut ještě před provedením (špatný klíč nebo token, zopakovaný nebo poškozený rámec; v tom případě se nic nezapíše), nebo se odpověď nedostala do telefonu | Červená, 2 s |
 | Výměna dat skončila | Zhasnuto |
@@ -173,15 +173,15 @@ LED lze ovládat přímo z vývojářské konzole příkazy `ats led`, což se h
 
 ## Přehled {#overview}
 
-#### STICKER Clime - krabička, základní deska a držák baterií {#sticker-clime---enclosure-mainboard-and-battery-holder}
+#### STICKER Clime: krabička, základní deska a držák baterií {#sticker-clime---enclosure-mainboard-and-battery-holder}
 
 ![STICKER Clime](../../../../sticker/images/sticker-clime-overview.png)
 
-#### STICKER Input - krabička, základní deska a držák baterií {#sticker-input---enclosure-mainboard-and-battery-holder}
+#### STICKER Input: krabička, základní deska a držák baterií {#sticker-input---enclosure-mainboard-and-battery-holder}
 
 ![STICKER Input](../../../../sticker/images/sticker-input-overview.png)
 
-#### STICKER Motion - krabička, základní deska a držák baterií {#sticker-motion---enclosure-mainboard-and-battery-holder}
+#### STICKER Motion: krabička, základní deska a držák baterií {#sticker-motion---enclosure-mainboard-and-battery-holder}
 
 ![STICKER Motion](../../../../sticker/images/sticker-motion-overview.png)
 
@@ -192,27 +192,27 @@ LED lze ovládat přímo z vývojářské konzole příkazy `ats led`, což se h
 ### Napájení {#power}
 
 **[Stáhnout schéma napájení (PDF)](pathname:///sticker/hardware-diagrams/power.pdf)**
-![STICKER - napájení](../../../../sticker/images/power.png)
+![STICKER - napájení](../../../../sticker/images/power.webp)
 
 ### Anténa {#antenna}
 
 **[Stáhnout schéma antény (PDF)](pathname:///sticker/hardware-diagrams/antenna.pdf)**
-![STICKER - anténa](../../../../sticker/images/antenna.png)
+![STICKER - anténa](../../../../sticker/images/antenna.webp)
 
 ### MCU {#mcu}
 
 **[Stáhnout schéma MCU (PDF)](pathname:///sticker/hardware-diagrams/mcu.pdf)**
-![STICKER - MCU](../../../../sticker/images/mcu.png)
+![STICKER - MCU](../../../../sticker/images/mcu.webp)
 
 ### Senzory {#sensors}
 
 **[Stáhnout schéma senzorů (PDF)](pathname:///sticker/hardware-diagrams/sensors.pdf)**
-![STICKER - senzory](../../../../sticker/images/sensors.png)
+![STICKER - senzory](../../../../sticker/images/sensors.webp)
 
 ### NFC {#nfc}
 
 **[Stáhnout schéma NFC (PDF)](pathname:///sticker/hardware-diagrams/nfc.pdf)**
-![STICKER - NFC](../../../../sticker/images/nfc.png)
+![STICKER - NFC](../../../../sticker/images/nfc.webp)
 
 ---
 
@@ -237,4 +237,4 @@ LED lze ovládat přímo z vývojářské konzole příkazy `ats led`, což se h
 |                   | PIR: dosah detekce     | 5 m                                |
 |                   | PIR: zorný úhel       | ≥ 50°                              |
 
-![Varianty zařízení STICKER](../../../../sticker/images/sticker.png)
+![Varianty zařízení STICKER](../../../../sticker/images/sticker.webp)

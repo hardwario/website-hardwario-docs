@@ -40,7 +40,7 @@ Modul CHESTER-X3C má 2 vstupy pro tenzometrické snímače (load cell) k měře
 
 ## Schéma zapojení pinů zařízení CHESTER {#chester-pin-configuration-diagram}
 
-![Piny svorkovnice 1–8 přiřazené k signálům CH1P, CH1A, CH1B, CH1M, CH2P, CH2A, CH2B, CH2M](../../../../../chester/extension-modules/images/tb-chester-x3.png)
+![Piny svorkovnice 1–8 přiřazené k signálům CH1P, CH1A, CH1B, CH1M, CH2P, CH2A, CH2B, CH2M](../../../../../chester/extension-modules/images/tb-chester-x3.webp)
 
 ## Zapojení pinů a jejich funkce {#pin-configuration-and-functions}
 
@@ -62,8 +62,8 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 - [Schéma (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x3-r3.2.pdf)
 - [Interaktivní prohlížeč konektorů, součástek, testovacích bodů a signálů na PCB](pathname:///download/ibom/hio-chester-x3-r3.2.html)
 
-![Schéma CHESTER-X3 R3.2: dva kanály ADC ADS122C04 s filtrací vstupů a rozhraním I2C](../../../../../chester/extension-modules/images/hio-chester-x3-r3.2-1.png)
+![Schéma CHESTER-X3 R3.2: dva kanály ADC ADS122C04 s filtrací vstupů a rozhraním I2C](../../../../../chester/extension-modules/images/hio-chester-x3-r3.2-1.webp)
 
 ## Výkres modulu {#module-drawing}
 
-![Výkres rozmístění CHESTER-X3 se signály slotu nahoře a svorkami kanálů CH1P–CH2M dole](../../../../../chester/extension-modules/images/pc-chester-x3.png)
+![Výkres rozmístění CHESTER-X3 se signály slotu nahoře a svorkami kanálů CH1P–CH2M dole](../../../../../chester/extension-modules/images/pc-chester-x3.webp)

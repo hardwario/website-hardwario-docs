@@ -6,7 +6,7 @@ description: "Videonávod k vytvoření nového zařízení v ThingsBoard, vypln
 
 import Image from '@theme/IdealImage';
 
-# ThingsBoard – jak vytvořit nové zařízení {#thingsboard--how-to-create-a-new-device}
+# ThingsBoard: jak vytvořit nové zařízení {#thingsboard--how-to-create-a-new-device}
 
 ## Přehled návodu {#tutorial-overview}
 
@@ -32,4 +32,4 @@ V tomto návodu se naučíte, jak v platformě ThingsBoard vytvořit nové zař�
 </div>
 
 
-👉 **Textový návod krok za krokem: https://docs.hardwario.com/apps/thingsboard/creating-device**
+👉 **Textový návod krok za krokem: https://docs.hardwario.com/apps/thingsboard/devices**

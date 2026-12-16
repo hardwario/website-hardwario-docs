@@ -1,6 +1,6 @@
 ---
 slug: about-encoder-module
-title: About Encoder Module
+title: Encoder Module
 description: "TOWER Encoder Module: Bourns PEC12R rotary encoder with 12 positions per revolution and a push button, three tag sockets, made to pair with the LCD Module."
 ---
 import Image from '@theme/IdealImage';
@@ -34,13 +34,13 @@ The aluminum knob on the photo is not a part of the module and is sold as an [**
 - Integrated **push-button switch**
 - 3x connector for TOWER Tags
 - Operating temperature range: -20 to 70 °C
-- Minimum lifetime: **30,000 revolution cycles**
+- Minimum lifetime: **30 000 revolution cycles**
 - Dimensions: 88 x 55 mm
 
 ## References
 - [**Store**](https://www.hardwario.store/p/encoder-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-encoder)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__module__encoder)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_encoder.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=738388)

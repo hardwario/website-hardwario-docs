@@ -1,6 +1,6 @@
 ---
 slug: index
-title: Milesight – Pomocná zařízení
+title: "Milesight: Pomocná zařízení"
 description: "Pomocná zařízení Milesight otestovaná v HARDWARIO, s odkazy na podklady ke každému z nich."
 ---
 

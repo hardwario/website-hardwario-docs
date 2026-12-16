@@ -32,9 +32,17 @@ Jediný Radio Dongle nebo Core Module také pokryje třípodlažní dům i celou
 
 :::note
 
-Pokud by dosah rádiové komunikace nestačil, lze síť rozšířit na úrovni IP díky replikaci zpráv MQTT na hlavní server.
+Pro pokrytí většího prostoru přidejte další Radio Dongle s vlastní [**službou brány**](../command-line-tools/gateway-service.md#multiple-radio-dongles) a oba připojte ke stejnému brokeru MQTT.
 
 :::
+
+### Jak zlepšit dosah {#improving-the-range}
+
+- Radio Dongle umístěte svisle anténou nahoru, například na prodlužovací kabel USB, a dál od kovových předmětů, jako jsou okenní rámy nebo radiátory.
+- Uzly umístěte, kde to jde, výš nad zem.
+- Varianty **EA** zařízení [**Radio Dongle**](https://www.hardwario.store/p/radio-dongle-ea) a modulu [**Core Module**](https://www.hardwario.store/p/core-module-ea) mají konektor pro externí anténu, která dosah dál prodlouží.
+
+Ve firmwaru vrátí `twr_radio_get_peer_device(id)->rssi` sílu signálu (RSSI) posledního paketu od spárovaného zařízení. Blízko Radio Dongle je kolem −50 dBm.
 
 ## Topologie rádiové sítě {#radio-topology}
 
@@ -67,7 +75,7 @@ Pokud je modul [**Power Module**](../hardware-modules/about-power-module.md) neb
 
 :::note
 
-Funguje to jen díky trvalému napájení. Pro zařízení na baterie se tento režim na delší dobu nehodí.
+Funguje to jen díky trvalému napájení: naslouchající rádio odebírá asi 10 mA, takže tento režim je určený pro napájené uzly.
 
 :::
 
@@ -108,14 +116,16 @@ Příklad kódu: naslouchání spícího uzlu
  * and allow the Core Module to switch to Listening mode for 400ms            */
 void tmp112_event_handler(twr_tmp112_t *self, twr_tmp112_event_t event, void *event_param)
 {
-    float value;
-    event_param_t *param = (event_param_t *)event_param;
+    (void) event_param;
 
     if (event == TWR_TMP112_EVENT_UPDATE)
     {
-        twr_radio_pub_temperature(param->channel, &value);
-        param->value = value;
-        values.temperature = value;
+        float value;
+
+        if (twr_tmp112_get_temperature_celsius(self, &value))
+        {
+            twr_radio_pub_temperature(TWR_RADIO_PUB_CHANNEL_R1_I2C0_ADDRESS_ALTERNATE, &value);
+        }
     }
 }
 
@@ -125,15 +135,28 @@ void application_init(void)
     static twr_tmp112_t temperature;
     twr_tmp112_init(&temperature, TWR_I2C_I2C0, 0x49);
     twr_tmp112_set_event_handler(&temperature, tmp112_event_handler, NULL);
-    twr_tmp112_set_update_interval(&temperature, 60 * 1000);               // Update every 10 minutes
+    twr_tmp112_set_update_interval(&temperature, 10 * 60 * 1000);          // Update every 10 minutes
 
     twr_radio_init(TWR_RADIO_MODE_NODE_SLEEPING);
-    twr_radio_pairing_request("relay", VERSION);
+    twr_radio_pairing_request("relay", FW_VERSION);
     twr_radio_set_rx_timeout_for_sleeping_node(400);
 }
 ```
 
 </details>
+
+- Okno naslouchání začíná ve chvíli, kdy brána potvrdí zprávu uzlu.
+- `twr_radio_listen(timeout)` otevře okno naslouchání spícího uzlu kdykoli, bez odeslání zprávy.
+- `twr_radio_init()` volejte jen jednou.
+- Po restartu Radio Dongle uzel s [**vlastními topicy**](../firmware-sdk/how-to/custom-mqtt-topics.md) zaregistruje své topicy znovu se svou další zprávou.
+
+## Spolehlivost a limity {#reliability-and-limits}
+
+Každou zprávu uzlu brána potvrzuje; bez potvrzení ji uzel pošle znovu, celkem nejvýš 6 pokusů. Rádio pak ohlásí `TWR_RADIO_EVENT_TX_DONE` nebo `TWR_RADIO_EVENT_TX_ERROR` obsluze nastavené funkcí `twr_radio_set_event_handler()`.
+
+- **Dávky zpráv:** do fronty pro odesílání se vejde asi 16 krátkých zpráv; když je plná, `twr_radio_pub_*` vrátí `false`. Větší dávky posílejte postupně, například další zprávu až po `TWR_RADIO_EVENT_TX_DONE`.
+- **Velikost zprávy:** viz [**limity rádiových zpráv**](../firmware-sdk/how-to/custom-mqtt-topics.md#limits).
+- **Střída vysílání (duty cycle):** v pásmu 868 MHz smí zařízení vysílat asi 1 % času (36 sekund za hodinu), což krátkým zprávám vyhovuje.
 
 ## Parametry rádia {#radio-parameters}
 
@@ -146,6 +169,8 @@ void application_init(void)
 | Frekvenční zdvih vysílače         | 20 kHz    |
 | Vysílací výkon                    | 11,6 dBm  |
 | Šířka pásma přijímacího filtru    | 100 kHz   |
+
+Varianta pro 915 MHz je jiný hardware; firmware pro ni se překládá s `BAND=915` (výchozí je 868 MHz).
 
 
 ## Struktura paketu {#packet-structure}

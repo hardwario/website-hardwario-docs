@@ -1,6 +1,6 @@
 ---
 slug: index
-title: RAKwireless - Gateways
+title: RAKwireless - gateways
 description: "RAKwireless LoRaWAN gateways tested by HARDWARIO, with reference resources for each device."
 ---
 
@@ -15,7 +15,7 @@ Here is a list of **RAKwireless gateways** tested by HARDWARIO, with reference r
 
 ---
 
-## LoRaWAN Network Options
+## LoRaWAN network options
 
 To operate your LoRaWAN device, you can choose between two supported network server platforms. Both solutions allow you to manage gateways, register end devices, configure profiles, and process payload data.
 
@@ -23,14 +23,14 @@ To operate your LoRaWAN device, you can choose between two supported network ser
 
 A cloud-based LoRaWAN Network Server suitable for both small and large deployments.
 
-#### Gateway Registration on TTS
+#### Gateway registration on TTS
 
 1. Log in to your TTS Console (e.g., `hardwario-com.eu1.cloud.thethings.industries`).
 2. Go to **Gateways → Register gateway**.
-![TTS Register Gateway](images/tts-register-geteway.png)
+![TTS Register Gateway](images/tts-register-geteway.webp)
 
 3. Paste your **Gateway EUI** (16 characters, found in the gateway Dashboard) and click **Confirm**.
-![TTS Gateway EUI](images/tts-geteway-eui.png)
+![TTS Gateway EUI](images/tts-geteway-eui.webp)
 
 
 
@@ -48,11 +48,11 @@ Enable the following:
 
 Click **Register gateway** and **download both API keys** (CUPS + LNS).
 
-![TTS Gateway Config](images/tts-geteway-config.png)
+![TTS Gateway Config](images/tts-geteway-config.webp)
 
 5. A new window will appear. Click **Download LNS key**, then **Download CUPS key** to save both API keys to your device. Once both files are downloaded, click **I have downloaded the keys**.
-![TTS Download API Keys](images/tts-api-keys.png)
-#### Gateway Configuration
+![TTS Download API Keys](images/tts-api-keys.webp)
+#### Gateway configuration
 
 On your RAK gateway, navigate to **LoRa → Configuration** and select **Basics Station** as **Work mode**.
 - Make sure the **Frequency Plan** and **Country** match your regional settings.
@@ -66,7 +66,7 @@ Click on **Configure Basics Station server setup** and fill in the following fie
 - Confirm by clicking **Save changes**.
 
 
-![Rak TTS Server Setup](images/rak-cofigure-tts-server.png)
+![Rak TTS Server Setup](images/rak-cofigure-tts-server.webp)
 
 ---
 
@@ -74,18 +74,18 @@ Click on **Configure Basics Station server setup** and fill in the following fie
 
 An open-source LoRaWAN Network Server ideal for on-premise or private network installations.
 
-#### Gateway Registration on ChirpStack
+#### Gateway registration on ChirpStack
 1. In **ChirpStack v4**, open **Tenant → Gateways**.
 2. Click **Add Gateway**.
-![Rak ChirpStack add Gateway](images/chirpstack-add-gateway.png)
+![Rak ChirpStack add Gateway](images/chirpstack-add-gateway.webp)
 3. Fill in:
    - Name: **Rak-gate** (Or your preferred name)
    - Gateway ID: **GATEWAY_ID**
    - Stats Interval: **YOUR_PREFERENCE**
 4. Click **Submit**.
-![Rak ChirpStack config](images/chirpstack-config-gateway.png)
+![Rak ChirpStack config](images/chirpstack-config-gateway.webp)
 
-#### Gateway Configuration
+#### Gateway configuration
 On your RAK gateway, navigate to **LoRa → Configuration** and select **Packet forwarder** as **Work mode**.
 - Make sure the **Frequency Plan** and **Country** match your regional settings.
 Select **Semtech UDP GWMP Protocol** as Protocol.
@@ -95,22 +95,22 @@ In **UDP Protocol parameters** category fill in the following fields:
 - Server port down: **1700**
 - Confirm by clicking **Save changes**.
 
-![Rak select ChirpStack](images/rak-chirpstack.png)
+![Rak select ChirpStack](images/rak-chirpstack.webp)
 
 ---
 
-## OpenVPN Configuration
+## OpenVPN configuration
 
 To configure a secure OpenVPN connection on your RAK gateway, follow these steps:
 
 1. Click on the **Extensions** icon (puzzle piece) in the left navigation menu. Open the **Extension gallery** tab and install the **RAK OpenVPN Client** extension if it is not already installed.
-![OpenVPN Extension Gallery](images/OpenVPN-certificate-1.png)
+![OpenVPN Extension Gallery](images/OpenVPN-certificate-1.webp)
 
 2. Switch to the **Installed** tab, find **RAK OpenVPN Client**, and click **Launch**.
-![Launch OpenVPN Extension](images/OpenVPN-certificate-2.png)
+![Launch OpenVPN Extension](images/OpenVPN-certificate-2.webp)
 
 3. On the OpenVPN Client dashboard, click **Configure** under the **VPN Tunnel** overview.
-![Configure VPN Tunnel](images/OpenVPN-certificate-3.png)
+![Configure VPN Tunnel](images/OpenVPN-certificate-3.webp)
 
 4. Go to the **Configuration** tab, toggle **Enable Connection**, upload your `.ovpn` configuration file, and click **Save changes**.
-![Upload OpenVPN Certificate](images/OpenVPN-certificate-4.png)
+![Upload OpenVPN Certificate](images/OpenVPN-certificate-4.webp)

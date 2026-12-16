@@ -1,6 +1,6 @@
 ---
 slug: about-gps-module
-title: About GPS Module
+title: GPS Module
 description: "TOWER GPS Module with the u-blox SAM-M8Q receiver for GPS, Galileo and GLONASS, 2.5 m CEP position accuracy, an I²C interface and an embedded antenna."
 ---
 import Image from '@theme/IdealImage';
@@ -23,15 +23,17 @@ import Image from '@theme/IdealImage';
 - Position accuracy 2.5m CEP
 - Communication over **I²C bus**
 - Embedded antenna
-- Current consumption 26mA in operation
+- Current consumption 26 mA in operation
 - Integrated power switch for **low power operation**
 - Cold start 26s, Aided start 2s
-- Operating voltage range: 2.7V to 3.6V
+- Operating voltage range: 2.7 V to 3.6 V
 - Operating temperature range: -40 to 85 °C
+
+The module needs no backup battery: the SDK keeps the backup supply of the receiver on through the I/O expander of the module, so the receiver keeps its data between `twr_module_gps_stop()` and the next start.
 
 ## References
 - [**Store**](https://www.hardwario.store/p/gps-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-gps)
-- [**SDK Library**](https://sdk.hardwario.com/group__twr__module__gps.html)
+- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_gps.c)

@@ -1060,19 +1060,19 @@ Při této konfiguraci obsahuje každá struktura šest agregovaných hodnot. Ka
 
 ## Seznam změn {#changelog}
 
-### v3.5.4 – 2026-04-14 {#v354--2026-04-14}
+### v3.5.4: 2026-04-14 {#v354--2026-04-14}
 
 - **Změněno**: Detekce modulu CHESTER-Z za běhu, jeden firmware tak nyní funguje s modulem CHESTER-Z i bez něj; samostatná varianta **CHESTER Clime Z** byla odstraněna
 - **Opraveno**: Selhání sestavení varianty IAQ při současně zapnutých funkcích CHESTER-Z a CHESTER-X10
 
-### v3.5.1 – 2025-12-08 {#v351--2025-12-08}
+### v3.5.1: 2025-12-08 {#v351--2025-12-08}
 
 - **Přidáno**: Nové varianty: **CHESTER Clime SPS30** (prachové částice: PM1/PM2.5/PM10) a **CHESTER Clime Radon** (koncentrace radonu)
 - **Přidáno**: Nová varianta: **CHESTER Clime TC** pro dva externí termočlánky typu K (přes CHESTER-X3B)
 - **Vylepšeno**: Podpora teploměrů DS18B20 1-Wire, vyšší spolehlivost a čistší obsluha více senzorů
 - **Změněno**: Přechod na protokol HARDWARIO Cloud (kódování CBOR, nové endpointy API); varianty pro Cloud Legacy zůstávají dostupné v samostatné tabulce firmwaru
 - **Změněno**: Jediný společný binární soubor firmwaru pro LTE i LoRaWAN; síť se volí příkazem `app config mode lte` / `app config mode lrw`
-- **Odstraněno**: Varianty Clime 1W a Clime 1WH byly vypuštěny ze sestavení firmwaru pro HARDWARIO Cloud (pro Cloud Legacy zůstávají dostupné)
+- **Odstraněno**: Varianty Clime 1 W a Clime 1WH byly vypuštěny ze sestavení firmwaru pro HARDWARIO Cloud (pro Cloud Legacy zůstávají dostupné)
 
 :::info
 

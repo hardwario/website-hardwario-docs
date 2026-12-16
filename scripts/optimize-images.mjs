@@ -29,6 +29,8 @@
  *   node scripts/optimize-images.mjs --write         convert, rewrite references, remove the PNGs
  *   node scripts/optimize-images.mjs --json out.json also write the plan as JSON
  *   --ideal-min-kb 150   --md-min-kb 280             thresholds (defaults shown)
+ *   --md-lossless                                    Markdown images: lossless WebP only, so the
+ *                                                    pixels stay as they are (for a low --md-min-kb)
  *
  * New pages: save a photograph as JPEG and a transparent cut-out as WebP in the first place, or
  * run this script; a dry run that lists nothing means no image is over the thresholds.
@@ -58,6 +60,7 @@ const WRITE = flag('--write');
 const JSON_OUT = option('--json', null);
 const IDEAL_MIN = Number(option('--ideal-min-kb', 150)) * 1024;
 const MD_MIN = Number(option('--md-min-kb', 280)) * 1024;
+const MD_LOSSLESS = flag('--md-lossless');
 
 // The widths the ideal-image plugin emits (min, max and steps in docusaurus.config.js).
 const IDEAL_WIDTHS = [640, 1200];
@@ -216,7 +219,7 @@ async function plan(image) {
   if (choice) {
     // decided above
   } else if (kind === 'md') {
-    const lossy = await size(sharp(image).webp(WEBP_MD));
+    const lossy = MD_LOSSLESS ? Infinity : await size(sharp(image).webp(WEBP_MD));
     choice =
       lossless <= lossy * LOSSLESS_RATIO_MD
         ? { ext: 'webp', how: 'WebP lossless', encode: () => sharp(image).webp(WEBP_LOSSLESS), after: lossless }

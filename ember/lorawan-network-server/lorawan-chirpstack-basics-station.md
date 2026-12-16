@@ -59,7 +59,7 @@ If the check in [step 2](#2-verify) fails, switch back the same way, with the ca
 
 For **wss** and **mTLS**, upload the files in WinBox → **Files** → **Upload**: `ca.crt` for wss; `ca.crt`, `tc.crt` and `tc.key` for mTLS. **ws** needs no files.
 
-![WinBox: Files, Upload](images/ember-upload-file.png)
+![WinBox: Files, Upload](images/ember-upload-file.webp)
 
 The certificate import dialog is shown in [The Things Stack](./lorawan-tts.md).
 
@@ -67,7 +67,7 @@ The certificate import dialog is shown in [The Things Stack](./lorawan-tts.md).
 
 EMBER gets a server entry of the LNS type, and the LoRa card is switched to it. **Change the card and its servers only while the card is disabled.** After `disable`, wait until `/iot lora print detail` shows the status `Inactive` before the next command; after `enable`, check that it changes to `Active` (send `enable` again if it stays `Inactive`). You can also see the status in WinBox → **IoT** → **LoRa**.
 
-![WinBox: IoT, LoRa, the LoRa card with its status](images/ember-disable-lrw-card.png)
+![WinBox: IoT, LoRa, the LoRa card with its status](images/ember-disable-lrw-card.webp)
 
 Replace `<server>` with the DNS name or IP address of the server.
 

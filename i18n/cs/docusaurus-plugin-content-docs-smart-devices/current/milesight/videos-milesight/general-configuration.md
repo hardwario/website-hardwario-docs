@@ -6,7 +6,7 @@ description: "Videonávod ke konfiguraci zařízení Milesight přes NFC z mobil
 import Image from '@theme/IdealImage';
 import Link from '@docusaurus/Link';
 
-# Milesight – obecná konfigurace {#milesight---general-configuration}
+# Milesight: obecná konfigurace {#milesight---general-configuration}
 
 Toto video se věnuje **konfiguraci zařízení přes NFC pomocí mobilního telefonu** a aplikace [**Milesight ToolBox**](/smart-devices/milesight/sensors/index/#general-configuration).
 

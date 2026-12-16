@@ -17,7 +17,7 @@ Omezeného počtu cyklů W/E se nebojte. Za standardních podmínek čip zaruču
 
 
 ## Odkazy {#references}
-- [**Modul SDK pro EEPROM**](https://sdk.hardwario.com/group__twr__eeprom.html)
+- [**Modul SDK pro EEPROM**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_eeprom.h)
 - Příklad v repozitáři na GitHubu
 
 ### Velikost EEPROM {#eeprom-size}

@@ -114,13 +114,19 @@ You can install **HARDWARIO Command Line Tools** with these steps:
    hardwario.hardwario v1.2.0
    ```
 
-## Flashing Procedure
+## Flashing procedure
 
 Before you start, check that you have the application HEX file downloaded to your system; or have the firmware 128-bit unique ID available.
 
 :::tip
 
 Usually, the firmware application is distributed via the **HARDWARIO Cloud** and a feature called **Shareable Firmware Link** from which you can get both the HEX file and the 128-bit unique ID. With the unique ID, you don't have to send any attachments. Just provide the identifier, and the tool will download it automatically.
+
+:::
+
+:::note
+
+Catalog application units that run a secure boot build (the firmware bundle ends in `.sb`) have a locked debug port, and J-Link cannot program them. See [**Firmware Hardening**](../firmware-sdk/firmware-hardening.md#catalog-application-units).
 
 :::
 

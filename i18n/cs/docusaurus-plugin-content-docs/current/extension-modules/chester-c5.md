@@ -10,7 +10,7 @@ Tento článek popisuje nosnou desku **CHESTER-C5**.
 
 ## Přehled modulu {#module-overview}
 
-**CHESTER-C5** je zakázková nosná deska pro modul **CHESTER-U1**, navržená jako brána **NB-IoT / LTE-M** pro připojení většího počtu **senzorů 1-Wire** (např. DS18B20). Má záložní baterii Li-Ion a snižující měnič DC/DC, který ji napájí z externí linky 6-28 VDC (VIN) nebo z 12V solárního panelu. Deska měří vstupní stejnosměrné napětí a přes rozhraní QWIIC k ní lze připojit displej OLED.
+**CHESTER-C5** je zakázková nosná deska pro modul **CHESTER-U1**, navržená jako brána **NB-IoT / LTE-M** pro připojení většího počtu **senzorů 1-Wire** (např. DS18B20). Má záložní baterii Li-Ion a snižující měnič DC/DC, který ji napájí z externí linky 6-28 VDC (VIN) nebo z 12 V solárního panelu. Deska měří vstupní stejnosměrné napětí a přes rozhraní QWIIC k ní lze připojit displej OLED.
 
 Obvod Maxim DS2482S-800+ na desce poskytuje 8 nezávislých kanálů 1-Wire ve slotu CHESTER-X A. Do slotu B lze osadit modul CHESTER-X1 s dalšími 8 kanály 1-Wire nebo jakýkoli jiný modul CHESTER-X.
 
@@ -41,11 +41,11 @@ Chcete-li zařízení poprvé spustit z baterie bez stejnosměrného napájení,
 
 ## Výkres modulu: horní strana {#module-drawing-top}
 
-![Výkres horní strany CHESTER-C5: držák baterie 18650 BT1, dva konektory RJ-45 pro 1-Wire, tlačítka a řady svorek A1-A8/B1-B8](../../../../../chester/extension-modules/images/chester-c5-top.png)
+![Výkres horní strany CHESTER-C5: držák baterie 18650 BT1, dva konektory RJ-45 pro 1-Wire, tlačítka a řady svorek A1-A8/B1-B8](../../../../../chester/extension-modules/images/chester-c5-top.webp)
 
 ## Výkres modulu: spodní strana {#module-drawing-bottom}
 
-![Výkres spodní strany CHESTER-C5 s pájecími sloty CHESTER-X A2/A3 a napájecími obvody](../../../../../chester/extension-modules/images/chester-c5-bot.png)
+![Výkres spodní strany CHESTER-C5 s pájecími sloty CHESTER-X A2/A3 a napájecími obvody](../../../../../chester/extension-modules/images/chester-c5-bot.webp)
 
 ## Popis výkresu modulu {#module-drawing-description}
 
@@ -86,11 +86,11 @@ _\** Tlačítkem BYPASS spustíte zařízení z baterie, i když není připojen
 
 ### Konektor BT/LED {#btled-connector}
 
-![Zapojení konektoru BT/LED, piny 1-4: VDD, LED EXT, GND, BTN EXT](../../../../../chester/extension-modules/images/btn-ext.png)
+![Zapojení konektoru BT/LED, piny 1-4: VDD, LED EXT, GND, BTN EXT](../../../../../chester/extension-modules/images/btn-ext.webp)
 
 ### Konektor SYSTEM {#system-connector}
 
-![Zapojení konektoru SYSTEM, piny 1-7: NC, +V, GND, VDD, SCL, SDA, INT](../../../../../chester/extension-modules/images/system.png)
+![Zapojení konektoru SYSTEM, piny 1-7: NC, +V, GND, VDD, SCL, SDA, INT](../../../../../chester/extension-modules/images/system.webp)
 
 ### Konektor BATTERY {#battery-connector}
 
@@ -98,7 +98,7 @@ _\** Tlačítkem BYPASS spustíte zařízení z baterie, i když není připojen
 
 ### Konektory 1-Wire RJ-45 {#1-wire-rj-45-connectors}
 
-![Zapojení konektorů RJ-45: JP12 vede kanály 1-Wire A1-A4, JP13 kanály A5-A8, vždy střídavě s GND](../../../../../chester/extension-modules/images/rj-45.png)
+![Zapojení konektorů RJ-45: JP12 vede kanály 1-Wire A1-A4, JP13 kanály A5-A8, vždy střídavě s GND](../../../../../chester/extension-modules/images/rj-45.webp)
 
 ## Schéma zapojení {#schematic-diagram}
 
@@ -110,8 +110,8 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 - [TODO Interactive PCB connector, part, testpoint and signal browser]
 -->
 
-![Schéma CHESTER-C5, list 1: modul CHESTER-U1, dva sloty CHESTER-X a ladicí konektory APP/NET SWD](../../../../../chester/extension-modules/images/hio-chester-c5-r1.1-1.png)
-![Schéma CHESTER-C5, list 2: svorkovnice bloků A/B, konektory 1-Wire RJ-45, I2C, QWIIC, tlačítka, tamper a RGY LED](../../../../../chester/extension-modules/images/hio-chester-c5-r1.1-2.png)
+![Schéma CHESTER-C5, list 1: modul CHESTER-U1, dva sloty CHESTER-X a ladicí konektory APP/NET SWD](../../../../../chester/extension-modules/images/hio-chester-c5-r1.1-1.webp)
+![Schéma CHESTER-C5, list 2: svorkovnice bloků A/B, konektory 1-Wire RJ-45, I2C, QWIIC, tlačítka, tamper a RGY LED](../../../../../chester/extension-modules/images/hio-chester-c5-r1.1-2.webp)
 ![Schéma CHESTER-C5, list 3: vstup externí baterie, vstup 6-28 V DC a snižující měnič TPS62933](../../../../../chester/extension-modules/images/hio-chester-c5-r1.1-3.png)
-![Schéma CHESTER-C5, list 4: nabíječka MCP73833, ochrana baterie AP9101C s tlačítkem bypass, expandér GPIO a ADC](../../../../../chester/extension-modules/images/hio-chester-c5-r1.1-4.png)
+![Schéma CHESTER-C5, list 4: nabíječka MCP73833, ochrana baterie AP9101C s tlačítkem bypass, expandér GPIO a ADC](../../../../../chester/extension-modules/images/hio-chester-c5-r1.1-4.webp)
 ![Schéma CHESTER-C5, list 5: napájecí větve 6 V (zvyšující měnič) a 5,5 V (LDO) a 8kanálový master 1-Wire DS2482S-800](../../../../../chester/extension-modules/images/hio-chester-c5-r1.1-5.png)

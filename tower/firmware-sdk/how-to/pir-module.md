@@ -1,13 +1,13 @@
 ---
 slug: how-to-pir-module
-title: "How To: PIR Module"
+title: "How to: PIR Module"
 ---
 import Image from '@theme/IdealImage';
 
 The [**PIR module**](../../hardware-modules/about-pir-module.md) is mostly used as a **motion detector**. Thanks to its low power consumption it can safely be used with **batteries acting as the only power source**.
 
 ## References
-- [**PIR SDK Module**](https://sdk.hardwario.com/group__twr__module__pir.html)
+- [**PIR SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
 - [**GitHub Repository Example**](https://github.com/hardwario/twr-sdk/blob/master/_examples/pir/application.c)
 
 ## Sensitivity

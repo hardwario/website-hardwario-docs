@@ -24,7 +24,7 @@ Modul [**Core Module**](../hardware-modules/about-core-module.md) má integrovan
 
 :::note
 
-Podívejte se také na [**modul SDK twr_log**](https://sdk.hardwario.com/group__twr__log.html).
+Podívejte se také na [**modul SDK twr_log**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_log.h).
 
 :::
 
@@ -151,6 +151,20 @@ Více o této konzoli se dozvíte v kapitole [**Konzole TOWER**](./hardwario-tow
 
 <Image img={require('../../../../../tower/firmware-development/images/code-console-debug-example.webp')} alt="Záložka konzole TOWER ve VS Code streamující řádky logu aplikace s časovými značkami a naměřenou teplotou" />
 <br />
+
+## Blikání SOS {#sos-blinking}
+
+Když červená LED na Core Module bliká SOS (tři krátká, tři dlouhá a tři krátká bliknutí, pak 2 sekundy pauza), SDK se zastavilo na chybě. Připojte konzoli (`bcf log` nebo **Attach Console**): každé třetí bliknutí vypíše kód chyby.
+
+| Chyba                           | Příčina                                                                                  |
+| :------------------------------ | :--------------------------------------------------------------------------------------- |
+| `TWR_ERROR_NOT_ENOUGH_TASKS`    | Víc úloh, než má [**scheduler**](../firmware-sdk/task-scheduler.md) slotů, například opakovaně volaná inicializační funkce |
+| `TWR_ERROR_LOG_NOT_INITIALIZED` | Logování bez `twr_log_init()` v `application_init()`                                     |
+| `TWR_ERROR_INVALID_PARAMETER`   | Funkce scheduleru volaná s neplatným ID úlohy                                            |
+| `TWR_ERROR_ERROR_UNLOCK`        | Odemčení bez zamčení v ovladači (1-Wire, časovač, napájení Sensor Module)                |
+| `TWR_ERROR_CALLBACK`            | Chybějící funkce v ovladači 1-Wire                                                       |
+
+Firmware sestavený jako release místo blikání Core Module restartuje. Core Module restartujete ze svého firmwaru voláním `twr_system_reset()`.
 
 :::tip
 

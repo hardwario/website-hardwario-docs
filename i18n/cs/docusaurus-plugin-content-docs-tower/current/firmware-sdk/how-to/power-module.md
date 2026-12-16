@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 Modul Power Module nabízí dvě funkce:
 
 - Ovládání výkonných spotřebičů robustním relé (230 V / 16 A)
-- Připojení 5V adresovatelných LED (**WS2812B**) a jejich ovládání.
+- Připojení 5 V adresovatelných LED (**WS2812B**) a jejich ovládání.
 
 :::note
 
@@ -17,7 +17,7 @@ Tento návod popisuje **ovládání relé**. Ovládání LED pásku popisuje sam
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro Power Module**](https://sdk.hardwario.com/group__twr__module__power.html)
+- [**Modul SDK pro Power Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-power-controller/blob/main/src/application.c)
 
 :::info

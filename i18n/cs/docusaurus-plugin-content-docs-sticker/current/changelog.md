@@ -35,7 +35,7 @@ Na následujících funkcích a hardwarových rozšířeních se pro příští 
 <Tabs groupId="changelog-category">
 <TabItem value="all" label="Firmware a aplikace" default>
 
-### 2026-10-19 – v2.0.0 {#2026-10-19--v200}
+### 2026-10-19: v2.0.0 {#2026-10-19--v200}
 
 - **[FW] Vydání s nekompatibilními změnami; při přechodu z v1.4.x je potřeba zasáhnout**: spolu s firmwarem aktualizujte HARDWARIO Manager, přejděte na dekodér `ttn.js` z verze v2.0.0 (ve smíšené flotile volte dekodér podle verze firmwaru v Info), znovu nahrajte pravidla alarmů a výběr kanálů historie, znovu nastavte `cap-gpio-*` a `radio-link-check-*` a jednou smažte staré záznamy NDEF v NFC. Uložená historie je po aktualizaci prázdná a návrat na starší verzi není podporovaný · [Poznámky k vydání](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/doc/version%202.0.md) · [vydání na GitHubu](https://github.com/hardwario/sticker-firmware/releases/tag/v2.0.0)
 - **[FW] Rádiový režim LoRa P2P**: `radio-mode p2p` propojí STICKER s modemem HARDWARIO FIBER / zařízením ProXimos Hub přes rádiový protokol HARDWARIO TOWER (AES-CCM, odesílání potvrzované bránou, párování vzduchem) bez sítě LoRaWAN; telemetrie, alarmy, příkazy, historie i síťový čas fungují stejně jako přes LoRaWAN. Oba rádiové režimy zvládá jeden obraz firmwaru
@@ -54,7 +54,7 @@ Na následujících funkcích a hardwarových rozšířeních se pro příští 
 - **[Apps] STICKER Motion**: pravidla alarmů pro začátek/konec pohybu a klid
 - **[Apps] STICKER Clime**: na všechny vestavěné hodnoty (včetně teploty z barometru) lze nastavit alarm a zaznamenávat je; vestavěný SHT4x lze vypnout
 
-### 2026-08-18 – v1.4.0 {#2026-08-18--v140}
+### 2026-08-18: v1.4.0 {#2026-08-18--v140}
 
 - **[FW] Ovládání na dálku přes LoRaWAN**: Plná konfigurace, dotazování na stav a řídicí příkazy přes fPort 85 (`set_param`, `get_param`, `get_config`, `get_info`, reset/rejoin) bez fyzického přístupu i bez NFC
 - **[FW] Device Info on Join**: Automatický diagnostický uplink (sériové číslo, verze FW, příčina resetu, claim token, režim rádia, napětí baterie) odeslaný při každém připojení k síti a při synchronizaci hodin
@@ -68,25 +68,25 @@ Na následujících funkcích a hardwarových rozšířeních se pro příští 
 - **[FW] Sada diagnostického CLI (`ats`)**: Diagnostické nástroje přejmenovány z `tester` na `ats`; přidány `ats lrw reset`, `ats lrw compose`, `ats lrw lc` a vkládání surových protobuf rámců (`ats cmd lrw|nfc`)
 - **[FW] Neměnný bezpečnostní model firmwaru**: Záměrně odstraněné aktualizace přes DFU (`enter_dfu`), takže zařízení nemá žádnou vzdálenou útočnou plochu (firmware lze nahrát výhradně přes pady SWD)
 
-### 2026-05-25 – v1.3.4 {#2026-05-25--v134}
+### 2026-05-25: v1.3.4 {#2026-05-25--v134}
 
 - **[FW]** Jednotné doručování alarmů a událostí: okamžité odeslání přes LoRaWAN a centralizovaná obsluha LED
 - **[FW]** Opravený výběr sub-bandu pro US915/AU915 a načítání pole `sub_band` z NFC
 - **[FW]** Opravené OTAA pro LoRaWAN 1.0.x, AppKey se nyní správně vkládá do slotu NwkKey
 - **[FW]** Časovač vzorkování senzorů aplikace se spustí i při částečném selhání inicializace senzorů
 
-### 2026-05-15 – v1.3.2 / v1.3.3 {#2026-05-15--v132--v133}
+### 2026-05-15: v1.3.2 / v1.3.3 {#2026-05-15--v132--v133}
 
 - **[FW]** Sync word LoRaWAN se přepíná na privátní jen při výslovné konfiguraci
 - **[FW]** Kalibrační režim vynucuje veřejnou síť LoRaWAN
 - **[FW]** Přidán wrapper pro kompatibilitu dekodéru s ChirpStack v3 (`ttn.js`)
 
-### 2026-05-14 – v1.3.1 {#2026-05-14--v131}
+### 2026-05-14: v1.3.1 {#2026-05-14--v131}
 
 - **[FW]** Opravený kalibrační režim: aktivuje se při nastavení `config calibration true` přes shell nebo NFC, ne jen při detekci dvou magnetů při startu
 - **[FW]** Příznak kalibrace se maže na začátku inicializace kalibrace, běh je tak jednorázový (po 2hodinové lhůtě nebo dřívějším resetu se zařízení vrací k normálnímu OTAA)
 
-### 2026-05-04 – v1.3.0 {#2026-05-04--v130}
+### 2026-05-04: v1.3.0 {#2026-05-04--v130}
 
 - **[FW]** Kalibrační režim s detekcí dvou magnetů Hallovými spínači (viz 2026-04-21)
 - **[FW]** Souhrnné vydání s opravami chyb: stavový automat LoRaWAN, DS28E17, inicializace senzorů, načítání konfigurace z NFC (úplné detaily viz 2026-02-17 a 2026-04-01)
@@ -114,15 +114,15 @@ Na následujících funkcích a hardwarových rozšířeních se pro příští 
 - **[FW]** Přidáno průběžné obnovování watchdogu během inicializace při startu
 - **[FW]** Přidána kontrola CRC16 nad daty čtenými z DS28E17
 
-### 2026-01-30 – v1.2.0 {#2026-01-30--v120}
+### 2026-01-30: v1.2.0 {#2026-01-30--v120}
 
 - **[FW]** Opravená sekvence LED v režimu debug: zelené bliknutí nyní správně předchází žlutému
 
-### 2025-12-15 – v1.1.0 {#2025-12-15--v110}
+### 2025-12-15: v1.1.0 {#2025-12-15--v110}
 
 - **[FW]** Mechanismus opakování JOIN v LoRaWAN: zařízení se po neúspěšných pokusech zkouší připojit znovu
 
-### 2025-11-23 – v1.0.0 {#2025-11-23--v100}
+### 2025-11-23: v1.0.0 {#2025-11-23--v100}
 
 - **[FW]** První veřejné vydání firmwaru STICKER
 - **[FW]** Konektivita LoRaWAN (Class A)

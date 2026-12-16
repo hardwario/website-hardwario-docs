@@ -8,27 +8,27 @@ import Image from '@theme/IdealImage';
 # CHESTER-C5
 This article describes the **CHESTER-C5** carrier board.
 
-## Module Overview
+## Module overview
 
-**CHESTER-C5** is a custom carrier board for **CHESTER-U1** designed as an **NB-IoT / LTE-M** gateway for connecting arrays of **1-Wire sensors** (e.g. DS18B20). It is equipped with a Lithium-Ion battery backup and implements a step-down DC/DC converter providing power from an external 6-28 VDC line (VIN) or a 12V solar panel. It can measure the input DC voltage, and the QWIIC interface can be used for connecting an OLED display.
+**CHESTER-C5** is a custom carrier board for **CHESTER-U1** designed as an **NB-IoT / LTE-M** gateway for connecting arrays of **1-Wire sensors** (e.g. DS18B20). It is equipped with a Lithium-Ion battery backup and implements a step-down DC/DC converter providing power from an external 6-28 VDC line (VIN) or a 12 V solar panel. It can measure the input DC voltage, and the QWIIC interface can be used for connecting an OLED display.
 
 The board implements the Maxim DS2482S-800+ providing 8 independent 1-Wire channels on CHESTER-X slot A. Slot B can be extended with the CHESTER-X1 providing another 8-ch 1-Wire or any other CHESTER-X module.
 
 **CHESTER-C5** fits with the Polycase WH-04-02 enclosure.
 
-## Technical Specification
+## Technical specification
 
-* Input DC voltage range (VIN): **6-28 VDC**, suitable also for **12-18V solar panels\***
+* Input DC voltage range (VIN): **6-28 VDC**, suitable also for **12-18 V solar panels\***
 * Nominal battery voltage: **3.7 V**
 * Battery charging current: **200 mA**
 * Battery idle current consumption **&lt;10 μA** (without CHESTER-M)
 * Recommended battery type for outdoor use: Samsung ICR18650-22P**
-* Operating temperature: **-40 to +70°C** (without Li-Ion Battery)
-* Storage temperature: **-40 to +85°C** (without Li-Ion Battery)
+* Operating temperature: **-40 to +70 °C** (without Li-Ion Battery)
+* Storage temperature: **-40 to +85 °C** (without Li-Ion Battery)
 
 _\*Optimal photovoltaic solar panel for CHESTER: 12 V / 10 W_
 
-_\**Appropriate for solar panel application, charging temperature range -20 to +45°C, discharging -20 to +70°C_
+_\**Appropriate for solar panel application, charging temperature range -20 to +45 °C, discharging -20 to +70°C_
 
 ## Battery charger and protection circuit
 **CHESTER-C5** implements the MCP73833 charger IC and the AP9101C protection IC protecting the battery by detecting overcharge voltage, overdischarge voltage, overcharge/discharge current.
@@ -41,15 +41,15 @@ For the initial start powered from the battery without a DC input power supply, 
 
 ## Module drawing: top
 
-![CHESTER-C5 top drawing: 18650 battery holder BT1, two 1-Wire RJ-45 jacks, buttons, and terminal rows A1-A8/B1-B8](images/chester-c5-top.png)
+![CHESTER-C5 top drawing: 18650 battery holder BT1, two 1-Wire RJ-45 jacks, buttons, and terminal rows A1-A8/B1-B8](images/chester-c5-top.webp)
 
 ## Module drawing: bottom
 
-![CHESTER-C5 bottom drawing with CHESTER-X soldering slots A2/A3 and the power-supply circuitry](images/chester-c5-bot.png)
+![CHESTER-C5 bottom drawing with CHESTER-X soldering slots A2/A3 and the power-supply circuitry](images/chester-c5-bot.webp)
 
 ## Module drawing description
 
-| Position | Name        | Signal Description                        |
+| Position | Name        | Signal description                        |
 | -------- | ----------- | ----------------------------------------- |
 | A1       | CHESTER-U1  | CHESTER-U1 soldering slot                 |
 | A2       | CHESTER-X A | CHESTER-X soldering slot A*               |
@@ -82,23 +82,23 @@ _\* CHESTER-X SLOT A is by default occupied with integrated module CHESTER-X1_
 
 _\** Use the BYPASS BUTTON to initiate start from the battery without DC input power_
 
-## Pinout Description
+## Pinout description
 
-### BT/LED Connector
+### BT/LED connector
 
-![BT/LED connector pinout, pins 1-4: VDD, LED EXT, GND, BTN EXT](images/btn-ext.png)
+![BT/LED connector pinout, pins 1-4: VDD, LED EXT, GND, BTN EXT](images/btn-ext.webp)
 
-### SYSTEM Connector
+### SYSTEM connector
 
-![SYSTEM connector pinout, pins 1-7: NC, +V, GND, VDD, SCL, SDA, INT](images/system.png)
+![SYSTEM connector pinout, pins 1-7: NC, +V, GND, VDD, SCL, SDA, INT](images/system.webp)
 
-### BATTERY Connector
+### BATTERY connector
 
 ![BATTERY connector pinout, pins 1-2: +BATT EXT, GND](images/batt.png)
 
-### 1-Wire RJ-45 Connectors
+### 1-Wire RJ-45 connectors
 
-![RJ-45 pinouts: JP12 carries 1-Wire channels A1-A4, JP13 carries A5-A8, each alternating with GND](images/rj-45.png)
+![RJ-45 pinouts: JP12 carries 1-Wire channels A1-A4, JP13 carries A5-A8, each alternating with GND](images/rj-45.webp)
 
 ## Schematic diagram
 
@@ -110,9 +110,9 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [TODO Interactive PCB connector, part, testpoint and signal browser]
 -->
 
-![CHESTER-C5 schematic sheet 1: CHESTER-U1 module, two CHESTER-X slots, and APP/NET SWD debug headers](images/hio-chester-c5-r1.1-1.png)
-![CHESTER-C5 schematic sheet 2: Block A/B terminals, 1-Wire RJ-45 jacks, I2C, QWIIC, buttons, tamper, and RGY LED](images/hio-chester-c5-r1.1-2.png)
+![CHESTER-C5 schematic sheet 1: CHESTER-U1 module, two CHESTER-X slots, and APP/NET SWD debug headers](images/hio-chester-c5-r1.1-1.webp)
+![CHESTER-C5 schematic sheet 2: Block A/B terminals, 1-Wire RJ-45 jacks, I2C, QWIIC, buttons, tamper, and RGY LED](images/hio-chester-c5-r1.1-2.webp)
 ![CHESTER-C5 schematic sheet 3: external battery input, 6-28 V DC input, and TPS62933 step-down converter](images/hio-chester-c5-r1.1-3.png)
-![CHESTER-C5 schematic sheet 4: MCP73833 charger, AP9101C battery protection with bypass button, GPIO expander, and ADC](images/hio-chester-c5-r1.1-4.png)
+![CHESTER-C5 schematic sheet 4: MCP73833 charger, AP9101C battery protection with bypass button, GPIO expander, and ADC](images/hio-chester-c5-r1.1-4.webp)
 ![CHESTER-C5 schematic sheet 5: 6 V boost and 5.5 V LDO rails plus the DS2482S-800 8-channel 1-Wire master](images/hio-chester-c5-r1.1-5.png)
 

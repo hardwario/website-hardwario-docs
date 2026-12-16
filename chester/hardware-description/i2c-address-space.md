@@ -1,11 +1,11 @@
 ---
 slug: i2c-address-space
-title: I²C Address Space
+title: I²C address space
 description: "7-bit I²C address map of the CHESTER mainboard, extension modules and accessories, with slot A and B addresses, to check new peripherals for collisions."
 ---
 import Image from '@theme/IdealImage';
 
-# I²C Address Space
+# I²C address space
 
 This article provides an overview of the 7-bit address allocation on the I²C bus.
 
@@ -17,7 +17,7 @@ Typically, you will not need to search for the I²C addresses while working with
 
 :::
 
-## Allocation Table
+## Allocation table
 
 | Block          | Address | Device          | Remark                             |
 | :------------- | :-----: | :-------------- | :--------------------------------- |
@@ -59,10 +59,14 @@ Typically, you will not need to search for the I²C addresses while working with
 | CHESTER-X4     | `0x49`  | TLA2021         |                                    |
 | CHESTER-X10    | `0x49`  | TLA2024         |                                    |
 | CHESTER-X12    | `0x49`  | TLA2021         |                                    |
+| CHESTER-X16    | `0x49`  | ADS1013         | Solder bridge S2 cut               |
+| CHESTER-X17    | `0x49`  | ADS1013         | Solder bridge S1 cut               |
 | CHESTER-X99    | `0x49`  | TLA2021         |                                    |
 | CHESTER-C5     | `0x49`  | TLA2024         |                                    |
 | CHESTER-C6     | `0x49`  | TLA2021         |                                    |
 | CHESTER-X3     | `0x4a`  | ADS122C04 (CH1) | Address in slot B                  |
+| CHESTER-X16    | `0x4a`  | ADS1013         | Default (solder bridge S2 closed)  |
+| CHESTER-X17    | `0x4a`  | ADS1013         | Default (solder bridge S1 closed)  |
 | CHESTER-M      | `0x4b`  | TLA2021         |                                    |
 | CHESTER-V1     | `0x4c`  | SC16IS740       |                                    |
 | CHESTER-X6     | `0x4d`  | SC16IS740       |                                    |

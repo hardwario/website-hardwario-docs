@@ -10,7 +10,7 @@ Vlastní plánovač (scheduler) jsme vyvinuli, protože jsme potřebovali jednod
 Je důležité **úlohu neblokovat**: potřebnou operaci proveďte rychle a nechte **plánovač spustit další úlohy**. Pokud potřebujete prodlevu, můžete například vytvořit stavový automat a volání úlohy naplánovat na později.
 
 ## Odkazy {#references}
-- [**Modul Scheduler v SDK**](https://sdk.hardwario.com/group__twr__scheduler.html)
+- [**Modul Scheduler v SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_scheduler.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/scheduler-advanced/application.c)
 
 ## Registrace úlohy {#registering-a-task}
@@ -188,3 +188,15 @@ void application_init(void) {
 ```
 
 </details>
+
+## Jak scheduler funguje {#how-the-scheduler-works}
+
+- Scheduler běží ve smyčce. Na začátku každého průchodu přečte aktuální tick a pak jednu po druhé spustí všechny úlohy, jejichž naplánovaný čas nastal. Úloha se nepřerušuje: dlouhá úloha zdrží všechny ostatní.
+- Před spuštěním úlohy se její plán zruší, takže proběhne jednou, pokud se sama znovu nenaplánuje. Funkce `relative` počítají od začátku aktuálního průchodu, funkce `from_now` od okamžiku volání; `twr_scheduler_plan_current_relative()` proto drží periodu opakované úlohy stálou bez ohledu na to, jak dlouho úloha běží.
+- Úloha, která proběhla, zůstává registrovaná až do `twr_scheduler_unregister()`. Slotů pro úlohy je 32 (`TWR_SCHEDULER_MAX_TASKS`) a sdílí je i úlohy ovladačů SDK (senzory, rádio, tlačítka atd.).
+
+:::caution
+
+Čas scheduleru není přesný. Tick (`twr_tick_get()`) přičte při každém probuzení RTC 10 ms, probuzení ale přichází každých 10,25 ms, takže čas scheduleru běží asi o 2,5 % pomaleji než skutečný čas: úloha naplánovaná za hodinu proběhne asi po 61,5 minutách. Na denní čas nebo dlouhé intervaly použijte [RTC](./how-to/rtc-clock.md).
+
+:::

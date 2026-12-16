@@ -1,6 +1,6 @@
 ---
 slug: index
-title: Milesight – Senzory
+title: "Milesight: Senzory"
 description: "Senzory LoRaWAN od Milesight otestované v HARDWARIO, s odkazy na podklady ke každému zařízení."
 ---
 
@@ -31,7 +31,7 @@ Ke konfiguraci senzorů použijte mobilní aplikaci **Milesight ToolBox**, kter�
 - Apple App Store: https://apps.apple.com/us/app/milesight-toolbox/id1518748039  
 - Google Play Store: https://play.google.com/store/apps/details?id=com.ursalinknfc&hl=en&pli=1  
 
-#### QR kód – Milesight ToolBox {#qr-code--milesight-toolbox}
+#### QR kód: Milesight ToolBox {#qr-code--milesight-toolbox}
 <div class="container">
   <div class="row">
     <div class="col col--8">

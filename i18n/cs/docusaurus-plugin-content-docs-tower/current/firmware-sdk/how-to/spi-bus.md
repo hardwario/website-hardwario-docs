@@ -11,7 +11,7 @@ Tato kapitola popisuje, jak používat modul SDK pro SPI. O samotné sběrnici s
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro SPI**](https://sdk.hardwario.com/group__twr__spi.html)
+- [**Modul SDK pro SPI**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_spi.h)
 - Příklad v repozitáři na GitHubu
 
 ## Rychlost SPI {#spi-speed}

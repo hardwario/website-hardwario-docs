@@ -1,6 +1,6 @@
 ---
 slug: tower-vscode-extension
-title: TOWER VSCode Extension
+title: TOWER VSCode extension
 description: "Install the HARDWARIO TOWER extension for Visual Studio Code and the tools it needs: CMake, Ninja, arm-none-eabi-gcc 12.2 or newer and git."
 ---
 import Image from '@theme/IdealImage';
@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 :::caution
 
-If you experience some issues or difficulties with the extension or portable version, please let us know on [**our forum**](https://forum.hardwario.com/) or directly on [**GitHub**](https://github.com/hardwario/hardwario-tower-vscode-extension/issues).
+If you experience some issues or difficulties with the extension or portable version, please let us know on [**GitHub**](https://github.com/hardwario/hardwario-tower-vscode-extension/issues).
 
 :::
 
@@ -35,7 +35,7 @@ After a while, the extension should be installed and ready to use.
   </div>
 </div>
 
-### Tools Setup
+### Tools setup
 
 You will need some dependencies for the extension to work as intended:
 

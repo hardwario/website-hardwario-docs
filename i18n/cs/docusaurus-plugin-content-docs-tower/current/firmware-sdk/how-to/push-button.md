@@ -15,7 +15,7 @@ Tento návod ukazuje, jak pracovat s integrovaným tlačítkem nebo s modulem Bu
 :::
 
 ## Odkazy {#references}
-- [**Modul SDK pro tlačítko**](https://sdk.hardwario.com/group__twr__button.html)
+- [**Modul SDK pro tlačítko**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/button/application.c)
 
 

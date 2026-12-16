@@ -10,7 +10,7 @@ Modul automaticky rozpozná, že je připojeno externí napájení (AC modul, US
 S tímto modulem můžete kontrolovat napětí baterií (**ručně**, nebo **pravidelně**) a při určitých úrovních napětí spustit vhodné akce.
 
 ## Odkazy {#references}
-- [**Modul SDK pro Battery Module**](https://sdk.hardwario.com/group__twr__module__battery.html)
+- [**Modul SDK pro Battery Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - Příklad v repozitáři na GitHubu
 
 ## Prahové hodnoty modulu Battery Module {#battery-module-thresholds}
@@ -21,6 +21,15 @@ SDK nabízí dvě **prahové hodnoty** úrovně napětí:
 TWR_MODULE_BATTERY_EVENT_LEVEL_LOW
 TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL
 ```
+
+| Událost                                   | Battery Module (4 × AAA) | Mini Battery Module (2 × AAA) |
+| :---------------------------------------- | :----------------------- | :---------------------------- |
+| `TWR_MODULE_BATTERY_EVENT_LEVEL_LOW`      | 4,8 V (1,2 V na článek)  | 2,4 V (1,2 V na článek)       |
+| `TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL` | 4,0 V (1,0 V na článek)  | 2,0 V (1,0 V na článek)       |
+
+Baterie vyměňte nejpozději při kritické úrovni. Uzlům s modulem CO₂ Module nebo LoRa Module, které odebírají vyšší proudové špičky, je nejlepší dát nové baterie už při nízké úrovni.
+
+`twr_module_battery_get_charge_level()` počítá 0 % při 1,0 V a 100 % při 1,5 V na článek, což odpovídá alkalickým článkům. Nabíjecí články NiMH mají nižší napětí, u nich se proto řiďte napětím.
 
 :::tip
 
@@ -117,7 +126,7 @@ Příklad kódu: napětí periodicky přes rádio
       }
       if(event == TWR_MODULE_BATTERY_EVENT_LEVEL_CRITICAL)
       {
-          twr_radio_pub_string("battery/level", "CRITICAL")
+          twr_radio_pub_string("battery/level", "CRITICAL");
       }
   }
 
@@ -129,7 +138,7 @@ Příklad kódu: napětí periodicky přes rádio
 
       // Initialize radio
       twr_radio_init(TWR_RADIO_MODE_NODE_SLEEPING);
-      twr_radio_pairing_request("battery-example", VERSION);
+      twr_radio_pairing_request("battery-example", FW_VERSION);
   }
 
   ```

@@ -17,13 +17,13 @@ Tento návod vás provede přidáním a nastavením brány v The Things Stack.
 1. Na záložce **Home** klikněte na **Register gateway**.  
    - Pokud jste na jiné záložce, klikněte vpravo nahoře na modré tlačítko **+ Add** a zvolte **Add new gateway**.
 
-![Dashboard Home v The Things Stack s tlačítkem Register gateway v řádku rychlých akcí](../../../../../../apps/the-things-stack/tts-configuration/images/tts-gateways-0.png)
+![Dashboard Home v The Things Stack s tlačítkem Register gateway v řádku rychlých akcí](../../../../../../apps/the-things-stack/tts-configuration/images/tts-gateways-0.webp)
 
 2. Budete přesměrováni na stránku registrace brány.
    - TTS si nejprve vyžádá **Gateway EUI** (použijte **Gateway ID** z RouterOS).
    - Gateway EUI je vytištěné přímo na bráně.
 
-![Stránka Register gateway s dotazem na Gateway EUI a možností Continue without EUI](../../../../../../apps/the-things-stack/tts-configuration/images/tts-gateways-1.png)
+![Stránka Register gateway s dotazem na Gateway EUI a možností Continue without EUI](../../../../../../apps/the-things-stack/tts-configuration/images/tts-gateways-1.webp)
 
 3. Po zadání Gateway EUI vyplňte tato pole:
    - **Gateway ID** (identifikátor zařízení podle vaší volby → například **test-gateway-001**)
@@ -39,7 +39,7 @@ Tento návod vás provede přidáním a nastavením brány v The Things Stack.
 
 6. Klikněte na **Register gateway**.
 
-![Formulář Register gateway s Gateway ID, jménem, evropským frekvenčním plánem, autentizovaným připojením a zaškrtávacími políčky pro API klíče CUPS/LNS](../../../../../../apps/the-things-stack/tts-configuration/images/tts-gateways-2.png)
+![Formulář Register gateway s Gateway ID, jménem, evropským frekvenčním plánem, autentizovaným připojením a zaškrtávacími políčky pro API klíče CUPS/LNS](../../../../../../apps/the-things-stack/tts-configuration/images/tts-gateways-2.webp)
 
 ---
 
@@ -59,7 +59,7 @@ Po stažení:
 - Okno se zavře automaticky, nebo
 - Klikněte na **I have downloaded the keys**.
 
-![Dialog Download gateway API keys s tlačítky Download LNS key a Download CUPS key a potvrzovacím zaškrtávacím políčkem](../../../../../../apps/the-things-stack/tts-configuration/images/tts-gateways-3.png)
+![Dialog Download gateway API keys s tlačítky Download LNS key a Download CUPS key a potvrzovacím zaškrtávacím políčkem](../../../../../../apps/the-things-stack/tts-configuration/images/tts-gateways-3.webp)
 
 ---
 

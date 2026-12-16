@@ -480,12 +480,12 @@ Kvůli omezené velikosti payloadu v LoRaWAN se hodnoty zařízení kódují ve 
 
 ## Seznam změn {#changelog}
 
-### v4.0.0 – 2026-08-10 {#v400--2026-08-10}
+### v4.0.0: 2026-08-10 {#v400--2026-08-10}
 
 - **Přidáno**: Ovladač pro střídač **SolaX X3-Hybrid G3**
 - **Přidáno**: Ovladač pro radonovou sondu [**Piketronic RPP-R**](../supported-devices/modbus/piketronic-rpp-r.md) (typ `piketronic`)
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Přidáno**: Podpora LoRaWAN: optimalizované binární kódování se sdružováním dat více zařízení pro úsporu přenosového pásma
 - **Přidáno**: Podpora rozhraní RS-232 přes rozšiřující modul CHESTER-X12 (vedle stávajícího RS-485/CHESTER-X2)

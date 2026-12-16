@@ -65,6 +65,12 @@ Budete potřebovat tento hardware a software:
 
   :::
 
+  :::note
+
+  Fungují i J-Link EDU a EDU mini. Pokud připojení selže s chybou `-6 UNKNOWN_DEVICE`, zkuste to znovu a aktualizujte firmware J-Linku v J-Link Configuratoru.
+
+  :::
+
 * Kabel Micro-USB s konektorem odpovídajícím vašemu počítači
 
   :::danger

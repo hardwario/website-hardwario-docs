@@ -9,7 +9,7 @@ import Image from '@theme/IdealImage';
 
 **STICKER Motion** je kompaktní bezdrátový detektor pohybu LoRaWAN s extrémně nízkou spotřebou. Napájejí ho dvě baterie AA; přesným senzorem PIR detekuje pohyb a odesílá události, takže se hodí pro zabezpečení, sledování objektů, analytiku v maloobchodě a sledování logistiky.
 
-![STICKER Motion](../../../../../sticker/catalog-applications/images/sticker-motion-top.png)
+![STICKER Motion](../../../../../sticker/catalog-applications/images/sticker-motion-top.webp)
 
 ## Rychlé odkazy {#quick-links}
 
@@ -67,13 +67,13 @@ Blikání při událostech pohybu je pomůcka pro uvádění do provozu a **hodi
 
 ## Seznam změn {#changelog}
 
-### 2026-10-19 – v2.0.0 {#2026-10-19--v200}
+### 2026-10-19: v2.0.0 {#2026-10-19--v200}
 
 - Detektor PIR se zapíná parametrem `cap-gpio-mode pir`, který nahrazuje dřívější přepínač `cap-pir-detector`; jeho hodnota se při aktualizaci nepřenáší
 - Nové stavy pravidel alarmů pro PIR a akcelerometr: `from 1 to 1` vyvolá jeden alarm za celou epizodu pohybu (*začátek pohybu*, potom *konec pohybu*, jakmile uplyne `dwell` sekund bez události), `from 0 to 0` hlásí *klid*, jakmile uplyne `dwell` sekund bez události (například u stroje, který musí ohlásit, že přestal vibrovat)
 - Pravidlo RATE na čítači nově počítá v okně `dwell` sekund a spustí se hned, jakmile počet dosáhne limitu
 
-### 2025-11-23 – v1.0.0 {#2025-11-23--v100}
+### 2025-11-23: v1.0.0 {#2025-11-23--v100}
 
 - První vydání: detekce pohybu PIR s akcelerometrem a hlášením orientace přes LoRaWAN
 

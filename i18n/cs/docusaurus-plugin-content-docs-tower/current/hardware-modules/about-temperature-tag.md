@@ -1,6 +1,6 @@
 ---
 slug: about-temperature-tag
-title: O tagu Temperature Tag
+title: Temperature Tag
 description: "Temperature Tag pro TOWER se senzorem TI TMP112 na sběrnici I²C: typická přesnost ±0,1 °C při 25 °C, 12bitové rozlišení a aktivní proud 7 µA."
 ---
 import Image from '@theme/IdealImage';
@@ -37,7 +37,7 @@ import Image from '@theme/IdealImage';
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/p/temperature-tag)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-temperature)
-- [**Knihovna SDK**](https://sdk.hardwario.com/group__twr__tag__temperature)
+- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_temperature.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_temperature.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_tag_temperature.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=108577)

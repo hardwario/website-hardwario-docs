@@ -1,23 +1,23 @@
 ---
 slug: tts-end-devices
-title: End Devices
+title: End devices
 description: "Create an application in The Things Stack and register LoRaWAN end devices from the Device Repository or manually with DevEUI, JoinEUI and AppKey."
 title_meta: "End Devices (The Things Stack)"
 ---
 import Image from '@theme/IdealImage';
 
-# End Devices Configuration Guide
+# End devices configuration guide
 
 This tutorial guides you through the process of creating device profiles and adding end devices in The Things Stack.
 
 ---
 
-## Creating an Application
+## Creating an application
 
 1. On the **Home** tab, click **Create application**.  
    - If you are on a different tab, click the blue **+ Add** button in the top right and choose **Add application**.
 
-![The Things Stack Home dashboard with the Create application button in the quick-action row](images/tts-end-device-0.png)
+![The Things Stack Home dashboard with the Create application button in the quick-action row](images/tts-end-device-0.webp)
 
 2. You will be taken to the application creation page. Fill in the following fields:
    - **Application ID (app id)**
@@ -27,11 +27,11 @@ This tutorial guides you through the process of creating device profiles and add
 
 3. Click the blue **Create application** button.
 
-![Create application form with Application ID, name, description, labels, and the Create application button](images/tts-end-device-1.png)
+![Create application form with Application ID, name, description, labels, and the Create application button](images/tts-end-device-1.webp)
 
 ---
 
-## Registering End Devices
+## Registering end devices
 
 In The Things Stack, end devices can be registered in two ways:
 - Using a predefined device from the LoRaWAN Device Repository
@@ -39,12 +39,12 @@ In The Things Stack, end devices can be registered in two ways:
 
 ---
 
-### Predefined Devices
+### Predefined devices
 
 1. Inside the application, click the blue **+ Register end device** button.  
    - Alternatively, click **+ Add** and choose **Register end device in an application**.
 
-![Application overview page of an empty application with the Register end device button](images/tts-end-device-2.png)
+![Application overview page of an empty application with the Register end device button](images/tts-end-device-2.webp)
 
 2. Select **Select the end device in the LoRaWAN Device Repository**.
 
@@ -69,11 +69,11 @@ This method is recommended whenever the device is available in the LoRaWAN Devic
 
 6. Click the blue **Register end device** button.
 
-![Provisioning information form with JoinEUI, DevEUI, AppKey, and End device ID fields and the Register end device button](images/tts-end-device-4.png)
+![Provisioning information form with JoinEUI, DevEUI, AppKey, and End device ID fields and the Register end device button](images/tts-end-device-4.webp)
 
 ---
 
-### Manual Configuration
+### Manual configuration
 
 This method is used when the device is **not available** in the LoRaWAN Device Repository or when **full manual control** over device parameters is required.
 
@@ -83,7 +83,7 @@ This method is used when the device is **not available** in the LoRaWAN Device R
 
 ---
 
-#### End Device Type
+#### End device type
 
 3. Configure the basic LoRaWAN parameters:
 
@@ -96,11 +96,11 @@ This method is used when the device is **not available** in the LoRaWAN Device R
      - Select the matching regional parameters version  
        (e.g. **RP002 Regional Parameters 1.0.4**).
 
-![Manual end device registration with frequency plan, LoRaWAN version, and Regional Parameters version selectors](images/tts-end-device-5.png)
+![Manual end device registration with frequency plan, LoRaWAN version, and Regional Parameters version selectors](images/tts-end-device-5.webp)
 
 ---
 
-#### Provisioning Information
+#### Provisioning information
 
 4. Enter the **JoinEUI (AppEUI)** of the device.
 
@@ -109,7 +109,7 @@ This method is used when the device is **not available** in the LoRaWAN Device R
 
 ---
 
-#### Device Identifiers
+#### Device identifiers
 
 6. Fill in the remaining required identifiers:
 
@@ -124,15 +124,15 @@ This method is used when the device is **not available** in the LoRaWAN Device R
 
 8. Click the blue **Register end device** button.
 
-![Completed provisioning form with DevEUI, AppKey, and End device ID filled in, ready to register the end device](images/tts-end-device-6.png)
+![Completed provisioning form with DevEUI, AppKey, and End device ID filled in, ready to register the end device](images/tts-end-device-6.webp)
 
 ---
 
-## End Device Ready
+## End device ready
 
 Your end device is now registered and ready to communicate with The Things Stack.
 
-## Video Tutorial
+## Video tutorial
 
 :::tip
 If you need **further assistance** or a visual walkthrough, consult the  

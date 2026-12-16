@@ -22,11 +22,11 @@ This guide shows how to connect the **HARDWARIO EMBER** LoRaWAN gateway (MikroTi
 
 ---
 
-## 1) Get the Gateway EUI (EUI-64)
+## 1) Get the gateway EUI (EUI-64)
 On MikroTik RouterOS, the gateway EUI is shown as **Gateway ID**:
 
 - **IoT → LoRa → Devices → Gateway ID**
-![EMBER Gateway ID](images/ember-geteway-id.png)
+![EMBER Gateway ID](images/ember-geteway-id.webp)
 ---
 
 ## 2) Register the gateway in The Things Stack
@@ -48,11 +48,11 @@ On MikroTik RouterOS, the gateway EUI is shown as **Gateway ID**:
 > RouterOS typically requires the LoRa card to be **Disabled** while you change LoRa settings.
 
 In the left panel, open **IoT**→ **LoRa**. Click the line in the list and choose Disable. 
-![EMBER disable lrw card](images/ember-disable-lrw-card.png)
+![EMBER disable lrw card](images/ember-disable-lrw-card.webp)
 You’ll use the downloaded keys in RouterOS.
 
 
-### CUPS (Configuration & Update Server)
+### CUPS (configuration & update server)
 - Protocol: **CUPS**
 - Port: **443**
 - Set the CUPS key (from the downloaded `cups.key` file)
@@ -63,7 +63,7 @@ In the left panel, open **IoT**→ **LoRa**→ **Servers**. Select **New** and f
 - Address: **hardwario-com.eu1.cloud.thethings.industries**
 - Port: **443**
 - Auth Key: (Value of file **"cups.key"**)
-![EMBER add TTS server](images/ember-tts-server.png)
+![EMBER add TTS server](images/ember-tts-server.webp)
 
 ### Root certificates (required for SSL/TLS)
 
@@ -73,20 +73,20 @@ To establish a secure TLS connection to **The Things Stack (LNS / CUPS)**, impor
   https://www.thethingsindustries.com/docs/reference/root-certificates/
   
 In the left panel, open **Files**→ **Upload** and choose file "ca.pem".
-![EMBER add TTS certificate](images/ember-upload-file.png)
+![EMBER add TTS certificate](images/ember-upload-file.webp)
 
 In the left panel, open **System**→ **Certificates**→ **Import**. Click on dropdown arrow, select file "ca.pem" and click at **Import**.
 ![EMBER import TTS certificate](images/ember-import-certificate.png)
 
-### Select Network server
+### Select network server
 You need to select a network server.
 
 - In the left panel, open **IoT → LoRa** click on the device. A new window will show, click **+** to select TTS server, after that click **OK**.
-![EMBER add TTS server](images/ember-add-select-network-server.png)
+![EMBER add TTS server](images/ember-add-select-network-server.webp)
 ---
 ## 4) Enable and verify
 1. In RouterOS: **IoT → LoRa → Devices → Enable**
-![EMBER enable lrw card](images/ember-enable-lrw.png)
+![EMBER enable lrw card](images/ember-enable-lrw.webp)
 2. In TTS Console, open the gateway and confirm **Live data** updates.
 
 ---

@@ -9,7 +9,7 @@ Platforma TOWER podporuje stále víc typů LCD, a proto jsme vyvinuli **univerz
 Funguje s naším modulem [**LCD Module**](../../hardware-modules/about-lcd-module.md), s displeji **SSD1306**, **ST7735** a **MAX7219**, a dokonce i s digitálním LED páskem [**WS2812B**](./smart-led-strip.md) zapojeným do matice jako displej.
 
 ## Odkazy {#references}
-- [**Modul SDK pro GFX**](https://sdk.hardwario.com/group__twr__gfx.html)
+- [**Modul SDK pro GFX**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_gfx.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-infra-grid-lcd-mirror/blob/main/src/application.c)
 
 

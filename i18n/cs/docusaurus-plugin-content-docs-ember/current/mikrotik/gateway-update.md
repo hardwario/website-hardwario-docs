@@ -19,7 +19,7 @@ Tento návod popisuje, jak v aplikaci Winbox 4 aktualizovat balíčky RouterOS a
 ## 1. Aktualizace softwaru RouterOS {#1-update-routeros-software}
 
 V levém panelu otevřete **System → Packages → Check for Updates**. V novém okně zkontrolujte, zda se verze shodují. Pokud ne, klikněte na **Download&Install** a několik minut počkejte.
-![Aktualizace RouterOS v zařízení EMBER](../../../../../ember/mikrotik/images/ember-update-routeros.png)
+![Aktualizace RouterOS v zařízení EMBER](../../../../../ember/mikrotik/images/ember-update-routeros.webp)
 
 ---
 
@@ -28,7 +28,7 @@ V levém panelu otevřete **System → Packages → Check for Updates**. V nové
 1. V levém menu otevřete **System → RouterBOARD**.
 2. Porovnejte **Current Firmware** s **Upgrade Firmware**.
 3. Pokud je aktualizace dostupná, klikněte na **Upgrade**.
-![Aktualizace RouterBOARD v zařízení EMBER](../../../../../ember/mikrotik/images/ember-upgrade-routerboard.png)
+![Aktualizace RouterBOARD v zařízení EMBER](../../../../../ember/mikrotik/images/ember-upgrade-routerboard.webp)
 
 
 ---
@@ -38,7 +38,7 @@ V levém panelu otevřete **System → Packages → Check for Updates**. V nové
 1. V levém menu otevřete **System → Reboot**.
 2. Potvrďte restart, aby se aktualizace firmwaru RouterBOARD projevila.
 
-![Restart zařízení EMBER](../../../../../ember/mikrotik/images/ember-reboot.png)
+![Restart zařízení EMBER](../../../../../ember/mikrotik/images/ember-reboot.webp)
 
 3. Počkejte, až bude zařízení znovu online, a přihlaste se.
 

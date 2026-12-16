@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 Modul GPS Module určí **polohu**, **čas**, **datum** a **nadmořskou výšku**.
 
 ## Odkazy {#references}
-- [**Modul SDK pro GPS Module**](https://sdk.hardwario.com/group__twr__module__gps.html)
+- [**Modul SDK pro GPS Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-sdk/blob/master/_examples/gps/application.c)
 
 Díky **SDK** je nastavení a používání modulu GPS Module **velmi jednoduché**. Stačí udělat dvě věci:
@@ -122,3 +122,14 @@ Příklad kódu: modul GPS Module
   ```
 
 </details>
+
+## Sledování s nízkou spotřebou {#low-power-tracking}
+
+Při sledování odebírá GPS Module asi 26 mA; `twr_module_gps_stop()` jeho napájení vypne. Pro úsporu baterie:
+
+- Volejte `twr_module_gps_start()` na začátku sledování a `twr_module_gps_stop()` na jeho konci, ne kolem každé jednotlivé polohy.
+- Sledování spouštějte alarmem [**akcelerometru**](./accelerometer.md) na Core Module a po nějaké době bez pohybu, třeba po 5 minutách, ho automaticky ukončete.
+
+## Řešení potíží {#troubleshooting}
+
+Chyba inicializace skoro vždy znamená, že Core Module nedosáhne na I/O expandér modulu GPS Module na sběrnici I2C0 (adresa 0x21). Zkontrolujte, že jsou moduly správně spojené, a sběrnici I²C vyzkoušejte s jiným senzorem, třeba s teploměrem v Core Module.

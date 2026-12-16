@@ -44,7 +44,7 @@ Běží na systému **WisGateOS 2** a k internetu se může připojit několika 
 | **Model** | RAK7289V2 |
 | **Kanály LoRa** | 8 nebo 16 kanálů |
 | **Frekvence** | EU868 (podporuje i další regiony) |
-| **Napájení** | **PoE (802.3af/at)** (48V) |
+| **Napájení** | **PoE (802.3af/at)** (48 V) |
 | **Příkon** | max. 12 W |
 | **Konektivita** | Ethernet, Wi-Fi, LTE Cat 4 |
 | **Antény** | Externí konektory typu N (LoRa, LTE, GPS) |
@@ -99,7 +99,7 @@ Aby brána mohla komunikovat se síťovým serverem, potřebuje připojení k in
 * **Mobilní síť (modely s LTE):** Pokud používáte SIM kartu, nastavte APN v sekci **Cellular**.
 
 Pokud SIM karta vyžaduje PIN, zadejte ho v nastavení. Přejděte do **Network → WAN → Cellular → General**, zapněte LTE Network, do pole **PIN code** zadejte PIN SIM karty a klikněte na **Save**.
-![PIN kód](../../../../../../smart-devices/rakwireless/gateways/images/sim-pin.png)
+![PIN kód](../../../../../../smart-devices/rakwireless/gateways/images/sim-pin.webp)
 :::warning Mobilní síť
 Pokud SIM kartu nepoužíváte, vypněte mobilní rozhraní, jinak log zahltí zprávy `SIM_ABSENT`.
 :::

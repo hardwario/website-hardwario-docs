@@ -70,7 +70,7 @@ Senzor připojte k **levé svorkovnici A**:
 | A3 (GND)                                                            | černá                | GND    |
 | A4 (CH2)                                                            | žlutá                | Impulz |
 
-![Rozložení svorek CHESTER-X0: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](../../../../../chester/catalog-applications/../extension-modules/images/tb-chester-x0.png)
+![Rozložení svorek CHESTER-X0: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](../../../../../chester/catalog-applications/../extension-modules/images/tb-chester-x0.webp)
 
 
 ## Výchozí konfigurace {#default-configuration}
@@ -267,7 +267,7 @@ Zařízení **CHESTER Range** kóduje zprávy pro LoRaWAN ve formátu CBOR. Dek�
 
 ## Seznam změn {#changelog}
 
-### v3.5.0 – 2025-12-03 {#v350--2025-12-03}
+### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
 - **Přidáno**: Podpora LoRaWAN: jediný binární soubor firmwaru pro LTE i LoRaWAN; režim se volí příkazem `app config mode lte` / `app config mode lrw`
 - **Přidáno**: Nová varianta: **CHESTER Range Z** s podporou záložního modulu CHESTER-Z1

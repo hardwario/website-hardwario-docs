@@ -1,32 +1,49 @@
+/* The homepage header: white ground, Ink title, Gray lead, the short gradient bar (Red to Sky; light red to
+   Sky in dark mode, D44). Aligned with the product grid's container, as www aligns its page headers. */
 .heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+  padding: 4.5rem 0 2.5rem;
+  background: var(--ifm-background-color);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5.2vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ifm-heading-color);
+  hyphens: none;
+}
+
+.bar {
+  display: block;
+  width: 5rem;
+  height: 4px;
+  margin: 1.5rem 0 1.25rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e30427, #009cfa);
+}
+
+.lead {
+  margin: 0;
+  max-width: 40rem;
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  line-height: 1.5;
+  color: #6b6a6a;
+  hyphens: none;
+}
+
+[data-theme='dark'] .bar {
+  background: linear-gradient(90deg, #f43f5e, #009cfa);
+}
+
+[data-theme='dark'] .lead {
+  color: #d1d5db;
 }
 
 @media screen and (max-width: 966px) {
   .heroBanner {
-    padding: 2.5rem 1.5rem;
+    padding: 2.5rem 0 1.5rem;
   }
 }
 
-/* ─── Prevent character-level word breaking on mobile ─────── */
-.heroBanner :global(.hero__title),
-.heroBanner :global(.hero__subtitle) {
-  word-break: normal;
-  overflow-wrap: normal;
-  -webkit-hyphens: none;
-  hyphens: none;
-}
-
-/* Scale title with viewport so it never needs to break mid-word */
-.heroBanner :global(.hero__title) {
-  font-size: clamp(1.6rem, 5.5vw, 3rem);
-  line-height: 1.2;
-}
-
-.heroBanner :global(.hero__subtitle) {
-  font-size: clamp(0.95rem, 2.8vw, 1.5rem);
-  line-height: 1.4;
-}

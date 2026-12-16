@@ -35,7 +35,7 @@ https://docs.hardwario.com/apps/chirpstack/chirpstack-installation
 V systému MikroTik RouterOS se EUI brány zobrazuje jako **Gateway ID**:
 
 - **IoT → LoRa → Devices → Gateway ID**
-![Gateway ID zařízení EMBER](../../../../../ember/lorawan-network-server/images/ember-geteway-id.png)
+![Gateway ID zařízení EMBER](../../../../../ember/lorawan-network-server/images/ember-geteway-id.webp)
 
 ---
 
@@ -43,20 +43,20 @@ V systému MikroTik RouterOS se EUI brány zobrazuje jako **Gateway ID**:
 > RouterOS obvykle vyžaduje, aby byla karta LoRa při změně nastavení LoRa **vypnutá** (Disabled).
 
 1. V levém panelu otevřete **IoT**→ **LoRa**. Klikněte na řádek v seznamu a zvolte Disable. 
-![EMBER: vypnutí karty LoRaWAN](../../../../../ember/lorawan-network-server/images/ember-disable-lrw-card.png)
+![EMBER: vypnutí karty LoRaWAN](../../../../../ember/lorawan-network-server/images/ember-disable-lrw-card.webp)
 
 2. V levém panelu otevřete **IoT**→ **LoRa**→ **Servers**. Zvolte **New** a vyplňte pole:
 - Name: **Chirpstack**
 - Address: **ENTER_ADDRESS_OF_CHIRPSTACK_SERVER**
 - Protocol: **UDP**
 - Up/Down porty: **1700** (nebo vlastní port)
-![EMBER: přidání serveru ChirpStack](../../../../../ember/lorawan-network-server/images/ember-add-chirpstack-server.png)
+![EMBER: přidání serveru ChirpStack](../../../../../ember/lorawan-network-server/images/ember-add-chirpstack-server.webp)
 
 3. Přejděte na **IoT → LoRa → Devices** a poklepejte na zařízení. V poli Network Servers zkontrolujte, že je vybrán ChirpStack. Pokud ne, klikněte na **+** a přidejte ho.
-![EMBER: kontrola síťového serveru](../../../../../ember/lorawan-network-server/images/ember-check-chirpstack-net-ser.png)
+![EMBER: kontrola síťového serveru](../../../../../ember/lorawan-network-server/images/ember-check-chirpstack-net-ser.webp)
 
 4. Zapněte kartu LoRa. Přejděte na **IoT → LoRa → Devices → Enable**
-![EMBER: zapnutí karty LoRaWAN](../../../../../ember/lorawan-network-server/images/ember-enable-lrw.png)
+![EMBER: zapnutí karty LoRaWAN](../../../../../ember/lorawan-network-server/images/ember-enable-lrw.webp)
 
 ---
 
@@ -69,7 +69,7 @@ V systému MikroTik RouterOS se EUI brány zobrazuje jako **Gateway ID**:
    - Stats Interval: **YOUR_PREFERENCE**
 4. Klikněte na **Submit**.
 
-![ChirpStack v4: Gateways](../../../../../ember/lorawan-network-server/images/chirpstack-add-geteway.png)
+![ChirpStack v4: Gateways](../../../../../ember/lorawan-network-server/images/chirpstack-add-geteway.webp)
 
 ---
 

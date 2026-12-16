@@ -97,7 +97,7 @@
 
 .unit {
   font-size: 0.85rem;
-  color: var(--ifm-color-emphasis-600);
+  color: var(--ifm-color-emphasis-700); /* 4.5:1 at small sizes (emphasis-600 was 3.1:1) */
 }
 
 /* On-demand help: an overlay tooltip, so showing it never shifts the layout. */
@@ -180,7 +180,7 @@
 
 .hint {
   font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-600);
+  color: var(--ifm-color-emphasis-700); /* 4.5:1 at small sizes (emphasis-600 was 3.1:1) */
 }
 
 /* Stays beside the dwell field and wraps, instead of dropping below it. */
@@ -329,4 +329,16 @@
   margin-bottom: 0;
   font-size: 0.85rem;
   color: var(--ifm-color-emphasis-700);
+}
+
+/* Dark mode: Sky, the brand's dark-mode colour for buttons and links (D35), on the dark card; the light
+   Red was 4.2:1. */
+:global([data-theme='dark']) .button {
+  border-color: var(--ifm-link-color);
+  color: var(--ifm-link-color);
+}
+
+:global([data-theme='dark']) .button:hover {
+  background: var(--ifm-link-color);
+  color: var(--ifm-background-color);
 }

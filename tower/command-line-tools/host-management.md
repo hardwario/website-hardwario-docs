@@ -1,6 +1,6 @@
 ---
 slug: host-management
-title: Host Management
+title: Host management
 ---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
@@ -41,6 +41,48 @@ Also you will need our [**Gateway Service installed and running**](./gateway-ser
 
 This **multi-platform** Python tool is used to control the **radio** and **nodes**.
 
+## Installation
+
+### With uv (recommended)
+
+[**uv**](https://docs.astral.sh/uv/) installs the tool into its own environment together with the Python it needs, so you don't have to deal with Python versions or virtual environments.
+
+First install uv:
+
+<Tabs groupId="operating-system">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+<TabItem value="macOS" label="macOS">
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+</TabItem>
+</Tabs>
+
+Then install the tool:
+
+```bash
+uv tool install bch
+```
+
+To upgrade to the latest version, run `uv tool upgrade bch`. If your terminal does not find the `bch` command after installation, run `uv tool update-shell` and open a new terminal.
+
+### With pip
+
 :::caution
 
 <Tabs groupId="operating-system">
@@ -62,8 +104,6 @@ You need [**Python**](https://www.python.org/downloads/) and [**pip**](https://w
 </Tabs>
 
 :::
-
-## Installation
 
 To install the **Host Management Tool** you just need to open your systems **CLI** and run the following command:
 
@@ -138,7 +178,7 @@ bch --help output
 
 :::
 
-## Usage Example
+## Usage example
 
 :::info
 
@@ -152,7 +192,7 @@ You need to run `mosquitto` and `bcg --device YOUR_RADIO_DONGLE` in another term
 bch sub
 ```
 
-#### If you have [your own server](../server-raspberry-pi/index.md), you can run following command with a server hostname or IP Address (example is `hub.local`)
+#### If you have [your own server](../server-raspberry-pi/index.md), you can run following command with a server hostname or IP address (example is `hub.local`)
 
 ```
 bch -H hub.local sub

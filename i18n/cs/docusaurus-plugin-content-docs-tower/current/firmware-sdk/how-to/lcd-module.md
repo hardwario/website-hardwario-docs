@@ -8,7 +8,7 @@ import Image from '@theme/IdealImage';
 Modul LCD Module **jednoduše zobrazí potřebné informace** bez připojení k počítači nebo k jakékoli síti. Má **ultranízkou spotřebu**, takže s ním nebudete mít potíže ani při napájení z baterií.
 
 ## Odkazy {#references}
-- [**Modul SDK pro LCD Module**](https://sdk.hardwario.com/group__twr__module__lcd.html)
+- [**Modul SDK pro LCD Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-lcd-clock-with-stopwatch/blob/main/src/application.c)
 
 :::info

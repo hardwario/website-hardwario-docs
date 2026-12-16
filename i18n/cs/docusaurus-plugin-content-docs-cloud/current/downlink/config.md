@@ -1,5 +1,6 @@
 ---
 title: Konfigurace
+title_meta: "Konfigurace downlinkem (HARDWARIO Cloud)"
 description: "Konfigurace zařízení CHESTER z HARDWARIO Cloud downlinkem config: příkazy app config v textu nebo JSON platí od příštího uplinku, bez config save."
 ---
 import Tabs from '@theme/Tabs';
@@ -14,7 +15,7 @@ cloudu.
 Otevřete u zařízení **Messages** → **+&nbsp;SCHEDULE DOWNLINK**, nastavte **Message type** na **config**,
 zadejte příkazy do pole **Body** jako obyčejný **text** nebo **JSON** a klikněte na **SEND**.
 
-![Dialog „Schedule downlink“ s typem zprávy „config“ a příkazy app config v poli Body](../../../../../cloud/downlink/images/downlink-config.png)
+![Dialog „Schedule downlink“ s typem zprávy „config“ a příkazy app config v poli Body](../../../../../cloud/downlink/images/downlink-config.webp)
 
 <Tabs>
   <TabItem value="text" label="Text" default>

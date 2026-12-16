@@ -11,6 +11,8 @@ Pokud chcete platformu TOWER jen začít používat, připojit zařízení k don
 
 Playground je naše aplikace pro **všechny hlavní operační systémy**. Stačí si ji **stáhnout** nebo **nainstalovat** do počítače a můžete s ní spravovat zařízení TOWER.
 
+HARDWARIO Playground je starší cesta pro rádiové sestavy s donglem Radio Dongle; pro čtení modulů přes USB a modul Bridge Module slouží aplikace [**TOWER Bridge**](../tower-bridge/index.md).
+
 :::tip
 
 Více o aplikaci HARDWARIO Playground najdete v [**sekci Programování na počítači**](../desktop-programming/about-playground.md).

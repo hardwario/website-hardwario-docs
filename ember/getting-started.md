@@ -48,11 +48,11 @@ For outdoor installations, **EMBER Hotspot** has to be mounted with connectors f
 3. In the **Neighbors** tab, select your EMBER. If there is more than one device, find yours by the MAC address
    in the setup protocol.
 
-   ![Winbox Neighbors tab: two EMBER units, find yours by the MAC address from the setup protocol](images/ember-winbox-neighbors.png)
+   ![Winbox Neighbors tab: two EMBER units, find yours by the MAC address from the setup protocol](images/ember-winbox-neighbors.webp)
 
 4. Log in as **admin** with the password from the setup protocol and click **Connect**.
 
-   ![Winbox login: the MAC address of EMBER in Connect to, admin in Login and the password from the setup protocol](images/ember-winbox-login.png)
+   ![Winbox login: the MAC address of EMBER in Connect to, admin in Login and the password from the setup protocol](images/ember-winbox-login.webp)
 
 ---
 

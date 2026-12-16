@@ -177,8 +177,8 @@ Odpověď může mít tyto payloady:
 
 |               Výsledek               |                              Payload                               |
 | :--------------------------------: | :----------------------------------------------------------------: |
-| <font color="green">Úspěch</font> |       `{"timestamp": float, "id": int, "result": "success"}`       |
-|   <font color="red">Chyba</font>   | `{"timestamp": float, "id": int, "result": "error", "error": str}` |
+| Úspěch |       `{"timestamp": float, "id": int, "result": "success"}`       |
+|   Chyba   | `{"timestamp": float, "id": int, "result": "error", "error": str}` |
 
 ### Příklad {#example-1}
 

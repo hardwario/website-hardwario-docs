@@ -1,11 +1,11 @@
 ---
 slug: tts-abp
-title: The Things Stack – ABP
+title: "The Things Stack: ABP"
 description: "Registrace zařízení STICKER v The Things Stack přes ABP: DevAddr, NwkSKey a AppSKey, koncové zařízení, formátovač payloadu ttn.js a kontrola uplinků."
 ---
 import Image from '@theme/IdealImage';
 
-# The Things Stack – ABP {#the-things-stack--abp}
+# The Things Stack: ABP {#the-things-stack--abp}
 
 Tato stránka popisuje, jak **HARDWARIO STICKER** zaregistrovat jako koncové zařízení LoRaWAN v **The Things Stack (TTS)** pomocí **ABP (aktivace personalizací)** a jak přidat formátovač payloadu (dekodér).
 
@@ -45,7 +45,7 @@ Budete potřebovat:
 
 Ve své aplikaci:  
 **Application → + Register end device**
-![Tlačítko registrace koncového zařízení v TTS](../../../../../sticker/connectivity/images/tts-register-end-device.png)
+![Tlačítko registrace koncového zařízení v TTS](../../../../../sticker/connectivity/images/tts-register-end-device.webp)
 
 Zvolte **Enter end device specifics manually**.
 
@@ -65,7 +65,7 @@ V části **Activation Information** vyplňte:
 - Network session key (NwkSKey): **NETWORK_SESSION_KEY**
 - Application session key (AppSKey): **APPLICATION_SESSION_KEY**
 
-![Identifikátory zařízení ABP v TTS](../../../../../sticker/connectivity/images/tts-create-end-device-abp.png)
+![Identifikátory zařízení ABP v TTS](../../../../../sticker/connectivity/images/tts-create-end-device-abp.webp)
 
 Klikněte na **Register end device**.
 
@@ -81,7 +81,7 @@ Aby se surové bajty uplinku dekódovaly do čitelných polí JSON, přejděte n
 Nastavte typ formátovače na **Custom Javascript formatter** a vložte dekodér STICKER z odkazu níže:
 - https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
 
-![Přidání dekodéru v TTS](../../../../../sticker/connectivity/images/tts-decoder.png)
+![Přidání dekodéru v TTS](../../../../../sticker/connectivity/images/tts-decoder.webp)
 
 Klikněte na **Save changes**.
 

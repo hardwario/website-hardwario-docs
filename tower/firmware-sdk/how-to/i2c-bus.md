@@ -1,6 +1,7 @@
 ---
 slug: how-to-i2c-bus
-title: "How To: I²C Bus"
+title: "How to: I²C bus"
+title_meta: "How to: I²C bus (TOWER)"
 ---
 import Image from '@theme/IdealImage';
 
@@ -8,7 +9,7 @@ This is the main **bus TOWER uses** to communicate with most of the **sensors an
 
 :::info
 
-  Normally you don’t need to use I²C API, because **all the sensors have their libraries** in the [**SDK**](https://sdk.hardwario.com/group__twr__i2c.html) that gives you the measured data. You will need I²C APIs in case you want to implement a new I²C sensor or chip.
+  Normally you don’t need to use I²C API, because **all the sensors have their libraries** in the [**SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_i2c.h) that gives you the measured data. You will need I²C APIs in case you want to implement a new I²C sensor or chip.
 
 :::
 
@@ -19,14 +20,14 @@ This chapter goes over some code examples of how to use I²C API. To read more a
 :::
 
 ## References
-- [**I²C SDK Module**](https://sdk.hardwario.com/group__twr__i2c.html)
+- [**I²C SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_i2c.h)
 - GitHub Repository Example
 
 :::caution
 
 To start working with **I²C** you always have to initialize it before you start working with it.
 
-For example `twr_i2c_init(TWR_I2C_I2C0, TWR_I2C_SPEED_400_KHZ);` will initialize **I2C_0** with the speed of **400kHz**.
+For example `twr_i2c_init(TWR_I2C_I2C0, TWR_I2C_SPEED_400_KHZ);` will initialize **I2C_0** with the speed of **400 kHz**.
 
 :::
 

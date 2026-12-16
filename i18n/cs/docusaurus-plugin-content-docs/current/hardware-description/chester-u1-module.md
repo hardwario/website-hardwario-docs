@@ -14,6 +14,7 @@ Místo abyste do zařízení **CHESTER-M** vkládali rozšiřující moduly, nav
 **CHESTER-U1** má tyto vlastnosti:
 
 - Elektricky shodný s deskou **CHESTER-M** (poběží na něm stejný binární soubor firmwaru beze změn)
+- GNSS integrované v nRF9160, kde má CHESTER-M u-blox SAM-M8Q; CHESTER SDK volí backend GNSS podle produktové řady
 - Cenově optimalizovaný
 - Nosná deska může být jen **dvouvrstvá**
 - Obsahuje stejný **aplikační MCU** (APP/BLE nRF52840) a modem **LTE** (nRF9160)
@@ -33,7 +34,7 @@ Pro integraci do vašeho návrhu vám HARDWARIO poskytne footprinty ECAD.
 
 ## Rozložení {#layout}
 
-![Rozložení CHESTER-U1](../../../../../chester/hardware-description/images/chester-u1-layout.png)
+![Rozložení CHESTER-U1](../../../../../chester/hardware-description/images/chester-u1-layout.webp)
 
 ## Schémata {#schematics}
 
@@ -45,16 +46,16 @@ Pro integraci do vašeho návrhu vám HARDWARIO poskytne footprinty ECAD.
 
 Signály jsou v tomto zobrazení rozmístěné přesně tak, jak modul vidíte shora. Rozmístění je navržené tak, abyste spoje snadno vedli i na dvouvrstvé desce plošných spojů.
 
-![Schéma 1/4: rozmístění vývodů rozhraní CHESTER-U1 se signály JP1–JP38 při pohledu na modul shora](../../../../../chester/hardware-description/images/hio-chester-u1-r1.1-1.png)
+![Schéma 1/4: rozmístění vývodů rozhraní CHESTER-U1 se signály JP1–JP38 při pohledu na modul shora](../../../../../chester/hardware-description/images/hio-chester-u1-r1.1-1.webp)
 
 ### MCU {#mcu}
-![Schéma 2/4: MCU/BLE MDBT50Q, senzory teploty a náklonu, NOR flash, 1-Wire master a budiče LED](../../../../../chester/hardware-description/images/hio-chester-u1-r1.1-2.png)
+![Schéma 2/4: MCU/BLE MDBT50Q, senzory teploty a náklonu, NOR flash, 1-Wire master a budiče LED](../../../../../chester/hardware-description/images/hio-chester-u1-r1.1-2.webp)
 
 ### LTE {#lte}
-![Schéma 3/4: modem LTE nRF9160, rozhraní SIM, anténní konektory a spínač napájení GPS](../../../../../chester/hardware-description/images/hio-chester-u1-r1.1-3.png)
+![Schéma 3/4: modem LTE nRF9160, rozhraní SIM, anténní konektory a spínač napájení GPS](../../../../../chester/hardware-description/images/hio-chester-u1-r1.1-3.webp)
 
 ### Napájení {#power}
-![Schéma 4/4: zvyšující měnič TPS61023, LDO, LED napájení, spínání zátěže a ADC TLA2021](../../../../../chester/hardware-description/images/hio-chester-u1-r1.1-4.png)
+![Schéma 4/4: zvyšující měnič TPS61023, LDO, LED napájení, spínání zátěže a ADC TLA2021](../../../../../chester/hardware-description/images/hio-chester-u1-r1.1-4.webp)
 
 ## Nosná deska CHESTER-C4 {#chester-c4-carrier-board}
 

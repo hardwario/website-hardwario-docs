@@ -1,6 +1,6 @@
 ---
 slug: about-maxi-base-module
-title: O modulu Maxi Base Module
+title: Maxi Base Module
 ---
 import Image from '@theme/IdealImage';
 

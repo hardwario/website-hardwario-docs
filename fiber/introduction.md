@@ -2,36 +2,59 @@
 slug: /
 title: FIBER
 sidebar_label: Introduction
-description: "FIBER is a robust industrial IoT device built on an embedded Linux platform and designed for Industrial IoT applications."
+description: "FIBER is an industrial IoT gateway on a Raspberry Pi Compute Module 4, with eight 1-Wire ports, a sub-GHz radio, a display and the open FIBER platform."
 ---
-import Image from '@theme/IdealImage';
+import ProductSpin from '@site/src/components/ProductSpin';
 
 # FIBER
 
-:::info Have a FIBER Lite?
+**FIBER** is an industrial IoT gateway built on a **Raspberry Pi Compute Module 4**. It has **eight
+1-Wire ports** for wired temperature probes, an **868/915 MHz radio** for wireless nodes, a display
+with three buttons and a buzzer, and **Power over Ethernet** with a backup battery.
 
-**FIBER Lite** is a Raspberry Pi 5 based bench-test variant of FIBER. Everything on this page
-describes the industrial CM4-based FIBER, but [**Installation**](installation) (or the
-[**Quick Start Guide**](first-steps)) below is the **same procedure for both variants**, with
-tabs at the few points where it diverges, including the full ChirpStack, Node-RED, InfluxDB,
-Grafana, and Dashboard stack. The only real differences are hardware (no display, no 1-Wire
-sensors on FIBER Lite), see [**FIBER Lite**](fiber-lite/introduction) in the sidebar.
+It runs **Raspberry Pi OS** with the open-source **FIBER platform**. You set it up from your
+computer with **FIBER Setup**, tick the components you want (an MQTT broker, Node-RED, ChirpStack),
+and build your application on a system that is already wired together: every probe, button and
+radio node is on MQTT, and you keep full root access to plain Linux.
 
-:::
+<ProductSpin product="fiber" variants={[{id: "basic", label: "FIBER"}]} width={446} ratio={1157 / 960} caption="Shown: FIBER" />
 
-**FIBER** is a robust industrial IoT device built on an **embedded Linux** platform and designed for **Industrial IoT applications**. It integrates both **wireless 868/915 MHz radio** and **8-channel 1-Wire sensor/actuator** hub.
+## Quick links
 
-Thanks to its modular and open architecture, **FIBER** supports standard **Raspberry Pi OS** distributions as well as **custom Linux images built with Yocto**, making it usable as a preconfigured measurement appliance or as a development platform. Designed for deployment in industrial and commercial environments, the device provides wireless and wired communication channels for reliable sensor acquisition, local visualization on its integrated display, and robust network connectivity through **Ethernet**, **Wi-Fi**, or optional **LTE**.
+* [**Quick start guide**](/fiber/first-steps/): from the box to your first reading in about 15 minutes.
+* [**Installation**](/fiber/installation/): FIBER Setup step by step, its settings, and what to do after the first start.
+* [**Components**](/fiber/components/): what the FIBER platform brings, and how to turn each part on or off.
+* [**MQTT API**](/fiber/mqtt/): the topics and requests your own programs use.
+* [**Hardware description**](/fiber/category/hardware-description/): the board, its interfaces and the technical specifications.
+* [**Changelog**](/fiber/changelog/): releases of FIBER Setup and the FIBER platform.
 
-<img src="/img/fiber.webp" data-zoom-src="/img/fiber.webp" width="540" alt="FIBER" />
+## How it fits together
 
-## Quick Links
+```mermaid
+flowchart LR
+  P[1-Wire probes] --> A
+  T[TOWER nodes] -->|868 MHz| A
+  G[LoRaWAN gateways] -->|UDP 1700| C
+  subgraph FIBER
+    A[FIBER agent] <--> M[Mosquitto]
+    C[ChirpStack] --> M
+    N[Node-RED and its dashboard] <--> M
+  end
+  M <-->|MQTT| Y[Your systems]
+```
 
-* [**Installation**](installation): Bootstrap and configure the Linux system on FIBER.
-* [**Hardware Description**](category/hardware-description): Processing platform, sensor interfaces, connectivity, and full technical specifications.
-* [**Changelog**](changelog): Latest firmware and platform changes.
+- **The FIBER agent** owns the board: it reads the probes, drives the display, the buttons, the
+  buzzer and the status LEDs, runs the radio, and shows all of it on MQTT under `fiber/`.
+- **Mosquitto** is the broker everything talks through, on the FIBER and, when you allow it, from
+  your network.
+- **Node-RED** comes with a dashboard and a flow that already shows the thermometers.
+- **ChirpStack** is a LoRaWAN network server for gateways on your network, and the gateway itself
+  with a concentrator card in the FIBER.
 
-## Typical Use Cases
+Each one is a component you choose in FIBER Setup and can turn on or off later. See
+[Components](/fiber/components/).
+
+## Typical use cases
 
 - Hospital environmental monitoring across wards, pharmacies, and storage
 - Pharmaceutical cold-chain monitoring with logged temperature history and excursion alerts
@@ -40,16 +63,26 @@ Thanks to its modular and open architecture, **FIBER** supports standard **Raspb
 - Energy infrastructure temperature monitoring (transformers, switchgear)
 - Manufacturing: multi-point process temperature monitoring across production lines
 
-## Key Features
+## Key features
 
 | Feature | Description |
 |---|---|
-| **Embedded Linux Platform** | Compatible with Raspberry Pi OS or custom Yocto-based images. |
-| **Hybrid Sensor Integration** | Wireless sensors in the 868/915 MHz ISM bands plus 8 fully independent 1-Wire ports for wired sensors. |
-| **Industrial-Grade Design** | –20 °C to +60 °C operating range, built around the Compute Module 4 for long-term reliability. |
-| **Flexible Connectivity** | Ethernet, Wi-Fi, BLE, or optional LTE Cat 4 module. |
-| **Local Visualization & Diagnostics** | Backlit LCD, per-channel status LEDs, and an integrated acoustic buzzer. |
-| **Power-over-Ethernet** | PoE powered, with an onboard Li-Ion backup battery. |
-| **Full Root Linux Access** | Docker support for custom firmware and application development. |
-| **Secure MQTT** | MQTT protocol with TLS encryption for secure data transmission. |
-| **Open Data Destinations** | Data streams to your own systems. The open Linux platform can run essentially any protocol your project needs. |
+| **Set up from your computer** | FIBER Setup for Windows, macOS and Linux writes the system over USB, up to eight FIBERs at once. The first start needs no internet. |
+| **Open software** | Raspberry Pi OS Lite (64-bit) with the FIBER platform, MIT licensed. Full root access, no containers in the way. |
+| **Wired probes** | Eight independent 1-Wire ports for DS18B20 probes, each with its own switchable power and a status LED. |
+| **Wireless nodes** | An 868/915 MHz radio: a gateway for HARDWARIO TOWER nodes today, with support for STICKER sensors coming. |
+| **LoRaWAN** | ChirpStack on the FIBER, for gateways on your network or a RAK5146 concentrator card in the mini-PCIe slot. |
+| **Local interface** | A backlit display with five pages and a menu, three buttons, a buzzer, and a status LED per port. |
+| **Everything on MQTT** | Probes, buttons, display, buzzer, LEDs and radio nodes, through one documented API. Over TLS too, as a setting. |
+| **Flexible connectivity** | Gigabit Ethernet, Wi-Fi, Bluetooth Low Energy, and an LTE modem as an option. |
+| **Power over Ethernet** | IEEE 802.3af, with a Li-ion backup battery. |
+| **Industrial design** | –20 °C to +60 °C operating range, built around the Compute Module 4. |
+
+## Open source
+
+Both pieces of software are on GitHub under the MIT licence:
+
+- [**hardwario/fiber-setup**](https://github.com/hardwario/fiber-setup): FIBER Setup, the desktop app and its command line.
+- [**hardwario/fiber-platform**](https://github.com/hardwario/fiber-platform): everything that runs on the FIBER, from the components to the agent and the firmware of the board's two microcontrollers.
+
+Issues and pull requests are welcome in both.

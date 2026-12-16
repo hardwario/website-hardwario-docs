@@ -18,7 +18,7 @@ import Image from '@theme/IdealImage';
 </div>
 <br />
 
-## CHESTER Pin Configuration Diagram
+## CHESTER pin configuration diagram
 
 <Image img={require('./images/tb-chester-k1.webp')} alt="CHESTER-K1 terminal blocks: slot A carries GND, INP1, INM1, VOUT1, GND, INP2, INM2, VOUT2; slot B the same for channels 3 and 4" />
 
@@ -26,7 +26,7 @@ import Image from '@theme/IdealImage';
 
 The extension module **CHESTER-K1** uses both slots **A** and **B**. So you use the corresponding terminals **A1** to **A8** (left terminal block in the picture above) and **B1** to **B8** (right terminal block in the picture above).
 
-## Current Transformer Signals
+## Current transformer signals
 
 | Signal | Wire color |
 | ------ | ---------- |
@@ -42,6 +42,6 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-k1-r1.4.pdf)
 - [Interactive PCB connector, part, testpoint and signal browser](pathname:///download/ibom/hio-chester-k1-r1.4.html)
 
-![CHESTER-K1 schematic sheet 1: TCA9534A expander, step-up and LDO supply, and four TPS22917 load switches](images/hio-chester-k1-r1.4-1.png)
-![CHESTER-K1 schematic sheet 2: differential amplifier circuits for input channels 1 and 2](images/hio-chester-k1-r1.4-2.png)
-![CHESTER-K1 schematic sheet 3: differential amplifier circuits for input channels 3 and 4](images/hio-chester-k1-r1.4-3.png)
+![CHESTER-K1 schematic sheet 1: TCA9534A expander, step-up and LDO supply, and four TPS22917 load switches](images/hio-chester-k1-r1.4-1.webp)
+![CHESTER-K1 schematic sheet 2: differential amplifier circuits for input channels 1 and 2](images/hio-chester-k1-r1.4-2.webp)
+![CHESTER-K1 schematic sheet 3: differential amplifier circuits for input channels 3 and 4](images/hio-chester-k1-r1.4-3.webp)

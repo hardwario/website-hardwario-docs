@@ -3,9 +3,9 @@
     "message": "Next",
     "description": "The label for version current"
   },
-  "sidebar.docs.category.User Guide": {
+  "sidebar.docs.category.User guide": {
     "message": "Uživatelská příručka",
-    "description": "The label for category 'User Guide' in sidebar 'docs'"
+    "description": "The label for category 'User guide' in sidebar 'docs'"
   },
   "sidebar.docs.category.Advanced": {
     "message": "Pokročilé",
@@ -15,45 +15,25 @@
     "message": "Ostatní",
     "description": "The label for category 'Other' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Installation": {
-    "message": "Instalace",
-    "description": "The label for category 'Installation' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.FIBER Lite": {
-    "message": "FIBER Lite",
-    "description": "The label for category 'FIBER Lite' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Troubleshooting": {
-    "message": "Řešení problémů",
-    "description": "The label for category 'Troubleshooting' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Troubleshooting.link.generated-index.title": {
-    "message": "Řešení problémů FIBER Lite",
-    "description": "The generated-index page title for category 'Troubleshooting' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Troubleshooting.link.generated-index.description": {
-    "message": "Řešení problémů zařízení FIBER Lite: odmítnuté nebo zamítnuté připojení SSH, chyba RTC EREMOTEIO a koncentrátor, který nezobrazí ID brány.",
-    "description": "The generated-index page description for category 'Troubleshooting' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.FIBER Hardware Guides": {
-    "message": "Návody k hardwaru FIBER",
-    "description": "The label for category 'FIBER Hardware Guides' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.FIBER Hardware Guides.link.generated-index.description": {
-    "message": "Návody k hardwaru, který má jen FIBER (CM4): displej a senzory 1-Wire.",
-    "description": "The generated-index page description for category 'FIBER Hardware Guides' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Hardware Description": {
+  "sidebar.docs.category.Hardware description": {
     "message": "Popis hardwaru",
-    "description": "The label for category 'Hardware Description' in sidebar 'docs'"
+    "description": "The label for category 'Hardware description' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Hardware Description.link.generated-index.description": {
-    "message": "Výpočetní platforma FIBER, rozhraní pro senzory, konektivita a technické parametry.",
-    "description": "The generated-index page description for category 'Hardware Description' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Hardware Description.link.generated-index.title": {
+  "sidebar.docs.category.Hardware description.link.generated-index.title": {
     "message": "Popis hardwaru FIBER",
-    "description": "The generated-index page title for category 'Hardware Description' in sidebar 'docs'"
+    "description": "The generated-index page title for category 'Hardware description' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Hardware description.link.generated-index.description": {
+    "message": "Výpočetní platforma FIBER, rozhraní pro senzory, konektivita a technické specifikace.",
+    "description": "The generated-index page description for category 'Hardware description' in sidebar 'docs'"
+  },
+  "sidebar.docs.link.FIBER Setup on GitHub": {
+    "message": "FIBER Setup na GitHubu",
+    "description": "The label for link 'FIBER Setup on GitHub' in sidebar 'docs', linking to 'https://github.com/hardwario/fiber-setup'"
+  },
+  "sidebar.docs.link.FIBER platform on GitHub": {
+    "message": "Platforma FIBER na GitHubu",
+    "description": "The label for link 'FIBER platform on GitHub' in sidebar 'docs', linking to 'https://github.com/hardwario/fiber-platform'"
   },
   "sidebar.docs.doc.Changelog": {
     "message": "Seznam změn",

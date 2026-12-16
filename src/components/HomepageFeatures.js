@@ -75,7 +75,7 @@ const OurProducts = [
     title: 'TAPPER',
     subtitle: translate({ id: 'home.tapper.subtitle', message: 'NFC Tag Reader' }),
     link: '/tapper/',
-    src: '/img/tapper.webp',
+    src: '/img/tapper-product.webp',
     description: translate({
       id: 'home.tapper.description',
       message: 'NFC tag reader using Raspberry Pi Zero 2 W and PN532 for secure tag verification over MQTT.',
@@ -203,7 +203,7 @@ const CloudAndApps = [
     icon: true,
     description: translate({
       id: 'home.thingsboard.description',
-      message: 'Open-source IoT platform for data collection, processing, visualization, and device management.',
+      message: 'Live dashboards, charts, shared links and alerts for the data from your HARDWARIO devices.',
     }),
   },
   {

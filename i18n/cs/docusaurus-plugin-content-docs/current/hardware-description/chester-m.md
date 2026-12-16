@@ -21,7 +21,7 @@ import Image from '@theme/IdealImage';
 
 ## Blokové schéma {#block-diagram}
 
-![Blokové schéma CHESTER-M: MCU nRF52840 s modemy BLE, LTE a LoRa, GNSS, senzory, napájení a rozšiřující porty](../../../../../chester/hardware-description/images/block-diagram.png)
+![Blokové schéma CHESTER-M: MCU nRF52840 s modemy BLE, LTE a LoRa, GNSS, senzory, napájení a rozšiřující porty](../../../../../chester/hardware-description/images/block-diagram.webp)
 
 
 ## Základní parametry {#basic-parameters}
@@ -35,6 +35,7 @@ Tento článek uvádí základní parametry platformy CHESTER:
 | Přídavný proud pro BLE         | 50 μA                      | Interval advertisingu 1 s                                     |
 | Přídavný proud pro NB-IoT/LTE-M | 100 μA                    | Pro ECL=0 a 30minutový interval vysílání                      |
 | Přídavný proud pro LoRaWAN     | 50 μA                      | Pro SF12 a 30minutový interval vysílání                       |
+| Přídavný proud pro GNSS        | 10 až 32 mA                | SAM-M8Q při hledání nebo sledování polohy; 0, když je vypnutý |
 | Rozměry krabičky               | 130(š) x 175(v) x 45(h) mm | Standardní krabička                                           |
 | Rozměry krabičky               | 200(š) x 280(v) x 45(h) mm | Nosná deska, nízký profil                                     |
 | Rozměry krabičky               | 200(š) x 280(v) x 65(h) mm | Nosná deska, vysoký profil                                    |
@@ -155,25 +156,25 @@ Schéma zapojení se hodí, pokud píšete nízkoúrovňový kód pracující p�
 - [Interaktivní prohlížeč konektorů, součástek, testovacích bodů a signálů PCB R3.4](pathname:///download/ibom/chester-m-r3.4.html)
 
 ### MCU {#mcu}
-![Schéma 1/7: modul MCU/BLE MDBT50Q, konektor SWD, senzory RH/T, teploty a náklonu, NOR flash, 1-Wire, LED](../../../../../chester/hardware-description/images/hio-chester-m-1.png)
+![Schéma 1/7: modul MCU/BLE MDBT50Q, konektor SWD, senzory RH/T, teploty a náklonu, NOR flash, 1-Wire, LED](../../../../../chester/hardware-description/images/hio-chester-m-1.webp)
 
 ### LTE {#lte}
-![Schéma 2/7: modem LTE nRF9160 s rozhraními SIM, RF přepínači a konektory antén](../../../../../chester/hardware-description/images/hio-chester-m-2.png)
+![Schéma 2/7: modem LTE nRF9160 s rozhraními SIM, RF přepínači a konektory antén](../../../../../chester/hardware-description/images/hio-chester-m-2.webp)
 
 ### LoRaWAN {#lorawan}
-![Schéma 3/7: modem LoRa Murata CMWX1ZZABZ, konektor SWD a budicí tranzistory LED](../../../../../chester/hardware-description/images/hio-chester-m-3.png)
+![Schéma 3/7: modem LoRa Murata CMWX1ZZABZ, konektor SWD a budicí tranzistory LED](../../../../../chester/hardware-description/images/hio-chester-m-3.webp)
 
 ### GNSS {#gnss}
-![Schéma 4/7: modul GNSS SAM-M8Q se zátěžovými spínači TPS22917, tlačítkem a zátěžovým obvodem LED](../../../../../chester/hardware-description/images/hio-chester-m-4.png)
+![Schéma 4/7: modul GNSS SAM-M8Q se zátěžovými spínači TPS22917, tlačítkem a zátěžovým obvodem LED](../../../../../chester/hardware-description/images/hio-chester-m-4.webp)
 
 ### Napájení {#power}
-![Schéma 5/7: nabíjecí obvod LTC4425, zvyšující měnič TPS61023, LDO, vstupy baterie, spínání zátěže a ADC TLA2021](../../../../../chester/hardware-description/images/hio-chester-m-5.png)
+![Schéma 5/7: nabíjecí obvod LTC4425, zvyšující měnič TPS61023, LDO, vstupy baterie, spínání zátěže a ADC TLA2021](../../../../../chester/hardware-description/images/hio-chester-m-5.webp)
 
 ### Svorky {#terminals}
-![Schéma 6/7: patice modulů slotů A a B propojené se svorkovnicemi, konektory JST a ochrannými diodami](../../../../../chester/hardware-description/images/hio-chester-m-6.png)
+![Schéma 6/7: patice modulů slotů A a B propojené se svorkovnicemi, konektory JST a ochrannými diodami](../../../../../chester/hardware-description/images/hio-chester-m-6.webp)
 
 ### Spoje {#nets}
-![Schéma 7/7: tlačítko, tamper, konektory SYSTEM, I2C, QWIIC a 1-Wire s ochranou ESD](../../../../../chester/hardware-description/images/hio-chester-m-7.png)
+![Schéma 7/7: tlačítko, tamper, konektory SYSTEM, I2C, QWIIC a 1-Wire s ochranou ESD](../../../../../chester/hardware-description/images/hio-chester-m-7.webp)
 
 
 ## Rozmístění na desce {#layout-placement}
@@ -182,8 +183,8 @@ Schéma zapojení se hodí, pokud píšete nízkoúrovňový kód pracující p�
 
 ### Horní strana {#top}
 
-![Horní strana desky CHESTER-M R3.4 s popisky konektorů, antén, svorkovnic a držáku baterie](../../../../../chester/hardware-description/images/documentation-top.png)
+![Horní strana desky CHESTER-M R3.4 s popisky konektorů, antén, svorkovnic a držáku baterie](../../../../../chester/hardware-description/images/documentation-top.webp)
 
 ### Spodní strana {#bottom}
 
-![Spodní strana desky CHESTER-M s rozšiřujícími sloty A a B, pájenými propojkami a zrcadlenými popisky svorek](../../../../../chester/hardware-description/images/documentation-bot.png)
+![Spodní strana desky CHESTER-M s rozšiřujícími sloty A a B, pájenými propojkami a zrcadlenými popisky svorek](../../../../../chester/hardware-description/images/documentation-bot.webp)

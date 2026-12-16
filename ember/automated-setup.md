@@ -50,13 +50,13 @@ EMBER restarts by itself once or twice and continues after each restart. The who
 
 **Remove the MikroTik default configuration.** After the first boot, Winbox first shows the **RouterOS Default Configuration** window. Click **Remove Configuration**, so that EMBER starts from an empty configuration. EMBER restarts: connect again from the **Neighbors** list (by its MAC address) and log in as `admin` with an empty password.
 
-![EMBER default configuration window](images/ember-auto-default-config.png)
+![EMBER default configuration window](images/ember-auto-default-config.webp)
 
 If this window does not appear for you, or you clicked **OK**, that is fine: the setup script removes the MikroTik default configuration.
 
 **Set a new password.** When you log in, Winbox asks you to change the password. Fill in the old password (the one you logged in with) and the new one twice, and click **Change Now**. The setup script later replaces it with a random password (see 1.3).
 
-![EMBER change password](images/ember-auto-change-password.png)
+![EMBER change password](images/ember-auto-change-password.webp)
 
 If this window does not appear for you, set the password manually. Open a **New Terminal** (type `n` if it asks about
 the software license; if it asks for **Login** and **Password**, enter `admin` and your password; on a cleared EMBER the password is empty, just press **Enter**) and paste:
@@ -84,17 +84,17 @@ Or do it by hand in Winbox:
 
 In the left panel, open **Files**:
 
-![Winbox 4 Files in the left panel](images/ember-auto-files-open.png)
+![Winbox 4 Files in the left panel](images/ember-auto-files-open.webp)
 
 Drag `ember-first-steps.rsc` from your computer into the window, or click **Upload...** and select the file:
 
-![EMBER script uploaded in Files](images/ember-auto-files-upload.png)
+![EMBER script uploaded in Files](images/ember-auto-files-upload.webp)
 
 ### 1.3 Run the Script
 
 1. Open a **New Terminal**. If it asks `Do you want to see the software license? [Y/n]`, type `n`. If it asks for **Login** and **Password**, enter `admin` and your password.
 
-   ![Winbox 4 Open new Terminal](images/winbox-open-terminal.png)
+   ![Winbox 4 Open new Terminal](images/winbox-open-terminal.webp)
 
 2. Paste this command and press **Enter**:
 

@@ -52,14 +52,14 @@ sudo -u tower-bridge tower-bridge-cli --data-dir /var/lib/tower-bridge status
 
 ## Allow access from the network
 
-To follow the Raspberry Pi from another computer, its API server must accept connections from the network. With the service stopped, set these keys the same way as above:
+To follow the Raspberry Pi from another computer, its API server must accept connections from the network. With the service stopped, set these keys to `true` the same way as above:
 
-| Key | Value | What it does |
-|---|---|---|
-| `api.enabled` | `true` | Switches the API server on. Its port is 8180. |
-| `api.allow_lan` | `true` | Listens on the network. Every request from another computer must carry the access token. |
-| `api.allow_control` | `true` | Optional. Lets the other computer switch the relay, write the NFC Tag and change alert limits. |
-| `api.tls` | `true` | Optional. Encrypts the connection with HTTPS. |
+| Key | What it does |
+|---|---|
+| `api.enabled` | Switches the API server on. Its port is 8180. |
+| `api.allow_lan` | Listens on the network. Every request from another computer must carry the access token. |
+| `api.allow_control` | Optional. Lets the other computer switch the relay, write the NFC Tag and change alert limits. |
+| `api.tls` | Optional. Encrypts the connection with HTTPS. |
 
 Print the access token:
 

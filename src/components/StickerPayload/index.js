@@ -232,7 +232,8 @@ export function AlarmLogExample() {
       evs.push({slot, edge, rel: i * 30, raw: value, rule: 3, type, ch, stype, seq: 70 + i});
     }
     const n = evs.length;
-    if (s.lowbat) evs.push({slot: 0, edge: 0, rel: n * 30, rule: raw ? 126 : 254, type: 3, ch: 255, seq: 70 + n});
+    // Low-battery watchdog (app_alarm.c alarm_collect_battery): slot 0, battery-voltage channel 20, type low, value in mV.
+    if (s.lowbat) evs.push({slot: 0, edge: 0, rel: n * 30, raw: 2310, rule: raw ? 126 : 254, type: 1, ch: 20, seq: 70 + n});
     const h = {base: s.synced ? 1780000000 : 10, synced: s.synced, first_seq: 70, replay: false};
     return E.encodeEventFrames(s.fmt, h, evs, dr.budget);
   }, [s, dr.budget]);

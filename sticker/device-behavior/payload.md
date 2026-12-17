@@ -44,7 +44,7 @@ The decoder is the file `decoder.js` from the STICKER firmware repository, see [
 
 ## Examples {#examples}
 
-Pick a message in the table or with the buttons below. Each example shows the raw payload (hex) and the JSON the v2.1.0 decoder returns.
+Pick a message in the table or in the list in the example. Each example shows the raw payload (hex) and the JSON the v2.1.0 decoder returns.
 
 | Message | fPort | Sent |
 |---|---|---|

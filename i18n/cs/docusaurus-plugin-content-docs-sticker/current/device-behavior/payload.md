@@ -44,7 +44,7 @@ Dekodér je soubor `decoder.js` z repozitáře firmwaru STICKER, viz [**decoder.
 
 ## Příklady {#examples}
 
-Zprávu vyberte v tabulce nebo tlačítky pod ní. Každý příklad ukazuje surová data (hex) a JSON, který vrátí dekodér v2.1.0.
+Zprávu vyberte v tabulce nebo v seznamu v příkladu. Každý příklad ukazuje surová data (hex) a JSON, který vrátí dekodér v2.1.0.
 
 | Zpráva | fPort | Kdy přijde |
 |---|---|---|

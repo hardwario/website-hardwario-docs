@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {createContext, useContext, useEffect, useMemo, useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import Details from '@theme/Details';
@@ -36,7 +36,8 @@ const T = {
     info_o: {boot: 'Just booted (reset cause)', fault: 'Last fault', alarm: 'Active alarm', w1: '1-Wire slots', debug: 'Debug build', time: 'Time known'},
     set_o: {lorawan: 'Radio (region, ADR, DR)', app: 'Application (intervals)', sens: 'Sensors (cap-*)', ev: 'Event log', w1: '1-Wire slots'},
     hist_o: {temperature: 'Temperature', humidity: 'Humidity', pressure: 'Pressure', illuminance: 'Light', hall: 'Hall left count', s1: '1-Wire s1 (DS18B20)'},
-    records: 'Records', msg: 'Message',
+    records: 'Records', msg: 'Message', payload: 'Payload example',
+    names: {telemetry: 'Telemetry (fPort 2)', compact: 'Compact telemetry (fPort 11)', alarm: 'Alarm report (fPort 3)', events: 'Event log (fPort 4)', info: 'Info (fPort 85)', settings: 'Settings (fPort 85)', history: 'History replay (fPort 85)'},
     region: 'Region', dr: 'DR', budget: 'max payload', alarms: 'Alarms',
     nofit: 'Nothing fits this budget: the frame is not sent (alarm state rides in the telemetry flags).',
     nofit_ev: 'No event fits this budget: the upload waits for a higher DR.',
@@ -66,7 +67,8 @@ const T = {
     info_o: {boot: 'Po bootu (reset cause)', fault: 'Poslední fault', alarm: 'Aktivní alarm', w1: '1-Wire sloty', debug: 'Debug build', time: 'Čas známý'},
     set_o: {lorawan: 'Rádio (region, ADR, DR)', app: 'Aplikace (intervaly)', sens: 'Senzory (cap-*)', ev: 'Event log', w1: '1-Wire sloty'},
     hist_o: {temperature: 'Teplota', humidity: 'Vlhkost', pressure: 'Tlak', illuminance: 'Světlo', hall: 'Hall vlevo – čítač', s1: '1-Wire s1 (DS18B20)'},
-    records: 'Záznamů', msg: 'Zpráva',
+    records: 'Záznamů', msg: 'Zpráva', payload: 'Příklad payloadu',
+    names: {telemetry: 'Telemetrie (fPort 2)', compact: 'Kompaktní telemetrie (fPort 11)', alarm: 'Hlášení alarmu (fPort 3)', events: 'Log událostí (fPort 4)', info: 'Info (fPort 85)', settings: 'Nastavení (fPort 85)', history: 'Přehrání historie (fPort 85)'},
     region: 'Region', dr: 'DR', budget: 'max. payload', alarms: 'Alarmů',
     nofit: 'Do tohoto budgetu se nic nevejde: rámec se neodešle (stav alarmu nese telemetrie ve flags).',
     nofit_ev: 'Do tohoto budgetu se nevejde ani jedna událost: odeslání počká na vyšší DR.',
@@ -103,11 +105,14 @@ function DrControls({t, d}) {
     </div>
   );
 }
+const PickerCtx = createContext(null);
 function Shell({t, kind, children, frames, dr, empty}) {
+  const picker = useContext(PickerCtx);
   const total = frames.reduce((n, f) => n + f.bytes.length, 0);
   const n = frames.length;
   return (
-    <Details open summary={<summary><b>{t.sum[kind]}</b></summary>}>
+    <Details open summary={<summary><b>{picker ? t.payload : t.sum[kind]}</b></summary>}>
+      {picker}
       <p>{t.intro[kind]}</p>
       <div className={styles.controls}>{children}{dr && <DrControls t={t} d={dr} />}</div>
       {dr && <p className={styles.hint}>{t.split} {t.budget}: {dr.budget} {t.bytes}</p>}
@@ -367,20 +372,16 @@ export function PayloadExplorer() {
     return () => window.removeEventListener('hashchange', pick);
   }, []);
   const Cur = EXAMPLES.find(([k]) => k === kind)[2];
+  const picker = (
+    <div className={styles.row}>
+      <span><b>{t.msg}</b></span>
+      <Select value={kind} onChange={setKind} opts={EXAMPLES.map(([k]) => [k, t.names[k]])} />
+    </div>
+  );
   return (
     <div>
       {EXAMPLES.map(([, id]) => <span key={id} id={id} />)}
-      <div className={styles.row}>
-        <span>{t.msg}</span>
-        <div className={styles.seg}>
-          {EXAMPLES.map(([k]) => (
-            <button key={k} type="button" className={kind === k ? styles.on : ''} onClick={() => setKind(k)}>
-              {t.sum[k].replace(/ example$|^Příklad /, '').replace(/^./, (c) => c.toUpperCase())}
-            </button>
-          ))}
-        </div>
-      </div>
-      <Cur key={kind} />
+      <PickerCtx.Provider value={picker}><Cur key={kind} /></PickerCtx.Provider>
     </div>
   );
 }

@@ -1,5 +1,6 @@
-import React, {useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import Details from '@theme/Details';
 import CodeBlock from '@theme/CodeBlock';
 import decoderModule from './decoder';
@@ -35,7 +36,7 @@ const T = {
     info_o: {boot: 'Just booted (reset cause)', fault: 'Last fault', alarm: 'Active alarm', w1: '1-Wire slots', debug: 'Debug build', time: 'Time known'},
     set_o: {lorawan: 'Radio (region, ADR, DR)', app: 'Application (intervals)', sens: 'Sensors (cap-*)', ev: 'Event log', w1: '1-Wire slots'},
     hist_o: {temperature: 'Temperature', humidity: 'Humidity', pressure: 'Pressure', illuminance: 'Light', hall: 'Hall left count', s1: '1-Wire s1 (DS18B20)'},
-    records: 'Records',
+    records: 'Records', msg: 'Message',
     region: 'Region', dr: 'DR', budget: 'max payload', alarms: 'Alarms',
     nofit: 'Nothing fits this budget: the frame is not sent (alarm state rides in the telemetry flags).',
     nofit_ev: 'No event fits this budget: the upload waits for a higher DR.',
@@ -65,7 +66,7 @@ const T = {
     info_o: {boot: 'Po bootu (reset cause)', fault: 'Poslední fault', alarm: 'Aktivní alarm', w1: '1-Wire sloty', debug: 'Debug build', time: 'Čas známý'},
     set_o: {lorawan: 'Rádio (region, ADR, DR)', app: 'Aplikace (intervaly)', sens: 'Senzory (cap-*)', ev: 'Event log', w1: '1-Wire sloty'},
     hist_o: {temperature: 'Teplota', humidity: 'Vlhkost', pressure: 'Tlak', illuminance: 'Světlo', hall: 'Hall vlevo – čítač', s1: '1-Wire s1 (DS18B20)'},
-    records: 'Záznamů',
+    records: 'Záznamů', msg: 'Zpráva',
     region: 'Region', dr: 'DR', budget: 'max. payload', alarms: 'Alarmů',
     nofit: 'Do tohoto budgetu se nic nevejde: rámec se neodešle (stav alarmu nese telemetrie ve flags).',
     nofit_ev: 'Do tohoto budgetu se nevejde ani jedna událost: odeslání počká na vyšší DR.',
@@ -337,5 +338,49 @@ export function HistoryExample() {
         <Check label={t.synced} checked={s.synced} onChange={set('synced')} />
       </div>
     </Shell>
+  );
+}
+
+// ---------- one explorer for all message types ----------
+const EXAMPLES = [
+  ['telemetry', 'example-telemetry', TelemetryExample],
+  ['compact', 'example-compact', CompactExample],
+  ['alarm', 'example-alarm', AlarmExample],
+  ['events', 'example-event-log', EventLogExample],
+  ['info', 'example-info', InfoExample],
+  ['settings', 'example-settings', SettingsExample],
+  ['history', 'example-history', HistoryExample],
+];
+export function PayloadExplorer() {
+  const t = useT();
+  const links = useBrokenLinks();
+  EXAMPLES.forEach(([, id]) => links.collectAnchor(id));
+  const [kind, setKind] = useState('telemetry');
+  useEffect(() => {
+    // Links like #example-alarm (the message table) pick the example.
+    const pick = () => {
+      const e = EXAMPLES.find(([, id]) => '#' + id === window.location.hash);
+      if (e) setKind(e[0]);
+    };
+    pick();
+    window.addEventListener('hashchange', pick);
+    return () => window.removeEventListener('hashchange', pick);
+  }, []);
+  const Cur = EXAMPLES.find(([k]) => k === kind)[2];
+  return (
+    <div>
+      {EXAMPLES.map(([, id]) => <span key={id} id={id} />)}
+      <div className={styles.row}>
+        <span>{t.msg}</span>
+        <div className={styles.seg}>
+          {EXAMPLES.map(([k]) => (
+            <button key={k} type="button" className={kind === k ? styles.on : ''} onClick={() => setKind(k)}>
+              {t.sum[k].replace(/ example$|^Příklad /, '').replace(/^./, (c) => c.toUpperCase())}
+            </button>
+          ))}
+        </div>
+      </div>
+      <Cur key={kind} />
+    </div>
   );
 }

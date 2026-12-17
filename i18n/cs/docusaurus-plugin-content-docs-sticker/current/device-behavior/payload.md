@@ -4,7 +4,7 @@ title: Payload a dekodér
 description: Co nese který uplink zařízení STICKER, kde získat dekodér a jak vypadají dekódovaná data.
 ---
 
-import {TelemetryExample, CompactExample, AlarmExample, EventLogExample, InfoExample, SettingsExample, HistoryExample} from '@site/src/components/StickerPayload';
+import {PayloadExplorer} from '@site/src/components/StickerPayload';
 
 # Payload a dekodér {#payload-and-decoder}
 
@@ -44,7 +44,7 @@ Dekodér je soubor `decoder.js` z repozitáře firmwaru STICKER, viz [**decoder.
 
 ## Příklady {#examples}
 
-Kliknutím na zprávu přejdete na její příklad. Každý příklad ukazuje surová data (hex) a JSON, který vrátí dekodér v2.1.0.
+Zprávu vyberte v tabulce nebo tlačítky pod ní. Každý příklad ukazuje surová data (hex) a JSON, který vrátí dekodér v2.1.0.
 
 | Zpráva | fPort | Kdy přijde |
 |---|---|---|
@@ -56,30 +56,5 @@ Kliknutím na zprávu přejdete na její příklad. Každý příklad ukazuje su
 | [**Nastavení**](#example-settings) | 85 | po Info, každých `interval-announce` hodin, na `get_settings` |
 | [**Přehrání historie**](#example-history) | 85 | jako odpověď na `req_history` |
 
-### Telemetrie {#example-telemetry}
 
-<TelemetryExample />
-
-### Kompaktní telemetrie (v2.1.0+) {#example-compact}
-
-<CompactExample />
-
-### Hlášení alarmu {#example-alarm}
-
-<AlarmExample />
-
-### Log událostí (v2.1.0+) {#example-event-log}
-
-<EventLogExample />
-
-### Info {#example-info}
-
-<InfoExample />
-
-### Nastavení {#example-settings}
-
-<SettingsExample />
-
-### Přehrání historie {#example-history}
-
-<HistoryExample />
+<PayloadExplorer />

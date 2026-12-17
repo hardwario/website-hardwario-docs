@@ -4,7 +4,7 @@ title: Payload and decoder
 description: What each STICKER uplink carries, where to get the decoder and what the decoded data looks like.
 ---
 
-import {TelemetryExample, CompactExample, AlarmExample, EventLogExample, InfoExample, SettingsExample, HistoryExample} from '@site/src/components/StickerPayload';
+import {PayloadExplorer} from '@site/src/components/StickerPayload';
 
 # Payload and decoder
 
@@ -44,7 +44,7 @@ The decoder is the file `decoder.js` from the STICKER firmware repository, see [
 
 ## Examples {#examples}
 
-Click a message to jump to its example. Each example shows the raw payload (hex) and the JSON the v2.1.0 decoder returns.
+Pick a message in the table or with the buttons below. Each example shows the raw payload (hex) and the JSON the v2.1.0 decoder returns.
 
 | Message | fPort | Sent |
 |---|---|---|
@@ -56,30 +56,5 @@ Click a message to jump to its example. Each example shows the raw payload (hex)
 | [**Settings**](#example-settings) | 85 | after the Info, every `interval-announce` hours, on `get_settings` |
 | [**History replay**](#example-history) | 85 | as the answer to `req_history` |
 
-### Telemetry {#example-telemetry}
 
-<TelemetryExample />
-
-### Compact telemetry (v2.1.0+) {#example-compact}
-
-<CompactExample />
-
-### Alarm report {#example-alarm}
-
-<AlarmExample />
-
-### Event log (v2.1.0+) {#example-event-log}
-
-<EventLogExample />
-
-### Info {#example-info}
-
-<InfoExample />
-
-### Settings {#example-settings}
-
-<SettingsExample />
-
-### History replay {#example-history}
-
-<HistoryExample />
+<PayloadExplorer />

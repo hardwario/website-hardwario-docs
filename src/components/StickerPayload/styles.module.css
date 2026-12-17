@@ -12,3 +12,4 @@
 .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--ifm-color-emphasis-400); border-radius: 4px; overflow: hidden; }
 .seg button { border: 0; background: transparent; color: inherit; padding: 0.15rem 0.7rem; cursor: pointer; }
 .seg button.on { background: var(--ifm-color-emphasis-200); font-weight: 600; }
+.msgSelect { font-size: 1.15rem; font-weight: 600; padding: 0.3rem 0.6rem; border-radius: 4px; border: 1px solid var(--ifm-color-emphasis-400); background: var(--ifm-background-color); color: inherit; }

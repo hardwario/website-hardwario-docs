@@ -361,7 +361,9 @@ export function PayloadExplorer() {
   const picker = (
     <div className={styles.row}>
       <span><b>{t.msg}</b></span>
-      <Select value={kind} onChange={setKind} opts={EXAMPLES.map(([k]) => [k, t.names[k]])} />
+      <select className={styles.msgSelect} value={kind} onChange={(e) => setKind(e.target.value)}>
+        {EXAMPLES.map(([k]) => <option key={k} value={k}>{t.names[k]}</option>)}
+      </select>
     </div>
   );
   return (

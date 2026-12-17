@@ -20,12 +20,11 @@ const T = {
     hint: {none: 'GP pins unused.', inputs: 'Inputs share the GP pins – 1-Wire is not available in this mode.', pir: 'PIR motion detector on the GP pins.', w1: 'Up to 4 probes per family share the bus; two slots are shown here.'},
     off: 'none', digital: 'digital', analog: 'analog 0–24 V', pulse: 'pulses (S0)', empty: 'empty',
     s: {th: 'Temperature / humidity', baro: 'Barometer', light: 'Light', accel: 'Accelerometer', hl: 'Hall left', hr: 'Hall right'},
-    sum: {telemetry: 'Telemetry example', compact: 'Compact telemetry example', alarm: 'Alarm report example', events: 'Event log example', info: 'Info example', settings: 'Settings example', history: 'History replay example'},
+    sum: {telemetry: 'Telemetry example', compact: 'Compact telemetry example', alarm: 'Alarm log example', info: 'Info example', settings: 'Settings example', history: 'History replay example'},
     intro: {
       telemetry: 'Pick the onboard sensors and what is connected to the GP pins; the report (fPort 2) follows your choice.',
       compact: 'The same report at the 11 B budget (fPort 11): every group goes in its own frame.',
-      alarm: 'One alarm change (fPort 3). Pick the source, the rule and the edge.',
-      events: 'A live event log upload (fPort 4) in the format set by event-format.',
+      alarm: 'Alarm edges from the alarm log (fPort 3) in the format set by event-format. Edges alternate activate / deactivate.',
       info: 'The answer to get_info (fPort 85). Tick what the device has to report.',
       settings: 'The answer to get_settings (fPort 85). Tick the configuration groups to include.',
       history: 'One frame of the answer to req_history (fPort 85). Pick the stored channels and the number of records.',
@@ -37,10 +36,10 @@ const T = {
     set_o: {lorawan: 'Radio (region, ADR, DR)', app: 'Application (intervals)', sens: 'Sensors (cap-*)', ev: 'Event log', w1: '1-Wire slots'},
     hist_o: {temperature: 'Temperature', humidity: 'Humidity', pressure: 'Pressure', illuminance: 'Light', hall: 'Hall left count', s1: '1-Wire s1 (DS18B20)'},
     records: 'Records', msg: 'Message', payload: 'Payload example',
-    names: {telemetry: 'Telemetry (fPort 2)', compact: 'Compact telemetry (fPort 11)', alarm: 'Alarm report (fPort 3)', events: 'Event log (fPort 4)', info: 'Info (fPort 85)', settings: 'Settings (fPort 85)', history: 'History replay (fPort 85)'},
+    names: {telemetry: 'Telemetry (fPort 2)', compact: 'Compact telemetry (fPort 11)', alarm: 'Alarm log (fPort 3)', info: 'Info (fPort 85)', settings: 'Settings (fPort 85)', history: 'History replay (fPort 85)'},
     region: 'Region', dr: 'DR', budget: 'max payload', alarms: 'Alarms',
     nofit: 'Nothing fits this budget: the frame is not sent (alarm state rides in the telemetry flags).',
-    nofit_ev: 'No event fits this budget: the upload waits for a higher DR.',
+    nofit_ev: 'No event fits this budget: the batch is retried after 60 s.',
     split: 'Split by the payload budget of the chosen DR (no MAC commands in FOpts).',
   },
   cs: {
@@ -51,12 +50,11 @@ const T = {
     hint: {none: 'GP piny nejsou využity.', inputs: 'Vstupy sdílí GP piny – 1-Wire v tomto režimu není k dispozici.', pir: 'PIR detektor pohybu na GP pinech.', w1: 'Sběrnice unese až 4 sondy na rodinu; zde jsou zobrazeny dva sloty.'},
     off: 'nic', digital: 'digitální', analog: 'analog 0–24 V', pulse: 'pulzy (S0)', empty: 'prázdný',
     s: {th: 'Teplota / vlhkost', baro: 'Barometr', light: 'Světlo', accel: 'Akcelerometr', hl: 'Hall vlevo', hr: 'Hall vpravo'},
-    sum: {telemetry: 'Příklad telemetrie', compact: 'Příklad kompaktní telemetrie', alarm: 'Příklad alarmu', events: 'Příklad event logu', info: 'Příklad Info', settings: 'Příklad Settings', history: 'Příklad historie'},
+    sum: {telemetry: 'Příklad telemetrie', compact: 'Příklad kompaktní telemetrie', alarm: 'Příklad logu alarmů', info: 'Příklad Info', settings: 'Příklad Settings', history: 'Příklad historie'},
     intro: {
       telemetry: 'Vyberte čidla na desce a co je připojeno na GP piny; report (fPort 2) se podle výběru mění.',
       compact: 'Stejný report při budgetu 11 B (fPort 11): každá skupina jde ve vlastním rámci.',
-      alarm: 'Jedna změna alarmu (fPort 3). Vyberte zdroj, pravidlo a hranu.',
-      events: 'Živé odeslání event logu (fPort 4) ve formátu podle event-format.',
+      alarm: 'Hrany alarmů z logu alarmů (fPort 3) ve formátu podle event-format. Hrany se střídají activate / deactivate.',
       info: 'Odpověď na get_info (fPort 85). Zaškrtněte, co má zařízení hlásit.',
       settings: 'Odpověď na get_settings (fPort 85). Zaškrtněte skupiny konfigurace.',
       history: 'Jeden rámec odpovědi na req_history (fPort 85). Vyberte ukládané kanály a počet záznamů.',
@@ -68,10 +66,10 @@ const T = {
     set_o: {lorawan: 'Rádio (region, ADR, DR)', app: 'Aplikace (intervaly)', sens: 'Senzory (cap-*)', ev: 'Event log', w1: '1-Wire sloty'},
     hist_o: {temperature: 'Teplota', humidity: 'Vlhkost', pressure: 'Tlak', illuminance: 'Světlo', hall: 'Hall vlevo – čítač', s1: '1-Wire s1 (DS18B20)'},
     records: 'Záznamů', msg: 'Zpráva', payload: 'Příklad payloadu',
-    names: {telemetry: 'Telemetrie (fPort 2)', compact: 'Kompaktní telemetrie (fPort 11)', alarm: 'Hlášení alarmu (fPort 3)', events: 'Log událostí (fPort 4)', info: 'Info (fPort 85)', settings: 'Nastavení (fPort 85)', history: 'Přehrání historie (fPort 85)'},
+    names: {telemetry: 'Telemetrie (fPort 2)', compact: 'Kompaktní telemetrie (fPort 11)', alarm: 'Log alarmů (fPort 3)', info: 'Info (fPort 85)', settings: 'Nastavení (fPort 85)', history: 'Přehrání historie (fPort 85)'},
     region: 'Region', dr: 'DR', budget: 'max. payload', alarms: 'Alarmů',
     nofit: 'Do tohoto budgetu se nic nevejde: rámec se neodešle (stav alarmu nese telemetrie ve flags).',
-    nofit_ev: 'Do tohoto budgetu se nevejde ani jedna událost: odeslání počká na vyšší DR.',
+    nofit_ev: 'Do tohoto budgetu se nevejde ani jedna událost: dávka se zkusí znovu za 60 s.',
     split: 'Rozdělení podle payload budgetu zvoleného DR (bez MAC příkazů ve FOpts).',
   },
 };
@@ -211,52 +209,35 @@ export function CompactExample() {
   return <Shell t={t} kind="compact" frames={frames}><SensorControls t={t} s={s} set={set} /></Shell>;
 }
 
-// ---------- alarm (fPort 3) ----------
-// [slot, channel index, sensor type, scale, value high, value low, state?]
+// ---------- alarm log (fPort 3) ----------
+// [slot, channel index, sensor type, value high, value low, state?]
 const ALARM_SRC = {
-  temperature: [0, 0, null, 100, 2660, 1850, false], humidity: [0, 1, null, 2, 163, 40, false],
-  hall: [0, 5, null, 1, 1, 1, true], ina: [0, 11, null, 1000, 18200, 2100, false],
-  accel: [0, 17, null, 1, 1, 1, true], w1: [1, 0, 2, 100, 3120, -450, false],
+  temperature: [0, 0, null, 2660, 1850, false], humidity: [0, 1, null, 163, 40, false],
+  hall: [0, 5, null, 1, 1, true], ina: [0, 11, null, 18200, 2100, false],
+  accel: [0, 17, null, 1, 1, true], w1: [1, 0, 2, 3120, -450, false],
 };
-export function AlarmExample() {
-  const t = useT(); const [s, set] = useState2({src: 'temperature', type: 'high', edge: 'activate', n: '1'});
+export function AlarmLogExample() {
+  const t = useT();
+  const [s, set] = useState2({fmt: 'full', src: 'temperature', type: 'high', n: '1', synced: true, lowbat: false});
   const dr = useDr();
+  const state = ALARM_SRC[s.src][5];
   const frames = useMemo(() => {
-    const [slot, ch, stype, , hi, lo, state] = ALARM_SRC[s.src];
-    const deact = s.edge === 'deactivate';
-    const type = state ? 3 : s.type === 'high' ? 2 : 1;
-    const raw = state ? (deact ? 0 : 1) : s.type === 'high' ? hi : lo;
+    const [slot, ch, stype, hi, lo, st] = ALARM_SRC[s.src];
+    const raw = s.fmt === 'raw';
+    const type = st ? 3 : s.type === 'high' ? 2 : 1;
     const evs = [];
-    for (let i = 0; i < +s.n; i++) evs.push({slot, edge: deact ? 1 : 0, rel: 10 + i * 30, raw, rule: 3 + i, type, ch, stype});
-    return E.encodeAlarmFrames({base: 1780000000, synced: true}, evs, dr.budget);
-  }, [s, dr.budget]);
-  const state = ALARM_SRC[s.src][6];
-  return (
-    <Shell t={t} kind="alarm" frames={frames} dr={dr}>
-      <div className={styles.row}>
-        <span>{t.src}</span><Select value={s.src} onChange={set('src')} opts={Object.entries(t.srcs)} />
-        {!state && <><span>{t.rule}</span><Select value={s.type} onChange={set('type')} opts={[['high', t.high], ['low', t.low]]} /></>}
-        <span>{t.edge}</span><Select value={s.edge} onChange={set('edge')} opts={[['activate', 'activate'], ['deactivate', 'deactivate']]} />
-        <span>{t.alarms}</span><Select value={s.n} onChange={set('n')} opts={[['1', '1'], ['2', '2'], ['4', '4']]} />
-      </div>
-    </Shell>
-  );
-}
-
-// ---------- event log (fPort 4, live) ----------
-export function EventLogExample() {
-  const t = useT(); const [s, set] = useState2({fmt: 'full', n: '3', synced: true, lowbat: false});
-  const dr = useDr();
-  const frames = useMemo(() => {
-    const n = +s.n; const raw = s.fmt === 'raw';
-    const evs = [];
-    for (let i = 0; i < n; i++) evs.push({slot: 0, edge: i % 2, rel: i * 5, raw: i % 2 ? 0 : 1, rule: 0, type: 3, ch: 17, seq: 70 + i});
-    if (s.lowbat) evs.push({slot: 0, edge: 0, rel: n * 5, rule: raw ? 126 : 254, type: 3, ch: 255, seq: 70 + n});
+    for (let i = 0; i < +s.n; i++) {
+      const edge = i % 2; // activate, deactivate, ...
+      const value = st ? (edge ? 0 : 1) : edge ? (s.type === 'high' ? hi - 150 : lo + 150) : s.type === 'high' ? hi : lo;
+      evs.push({slot, edge, rel: i * 30, raw: value, rule: 3, type, ch, stype, seq: 70 + i});
+    }
+    const n = evs.length;
+    if (s.lowbat) evs.push({slot: 0, edge: 0, rel: n * 30, rule: raw ? 126 : 254, type: 3, ch: 255, seq: 70 + n});
     const h = {base: s.synced ? 1780000000 : 10, synced: s.synced, first_seq: 70, replay: false};
     return E.encodeEventFrames(s.fmt, h, evs, dr.budget);
   }, [s, dr.budget]);
   return (
-    <Shell t={t} kind="events" frames={frames} dr={dr} empty={t.nofit_ev}>
+    <Shell t={t} kind="alarm" frames={frames} dr={dr} empty={t.nofit_ev}>
       <div className={styles.row}>
         <span>{t.format}</span>
         <div className={styles.seg}>
@@ -264,7 +245,13 @@ export function EventLogExample() {
             <button key={f} type="button" className={s.fmt === f ? styles.on : ''} onClick={() => set('fmt')(f)}>{f}</button>
           ))}
         </div>
-        <span>{t.count}</span><Select value={s.n} onChange={set('n')} opts={[['1', '1'], ['2', '2'], ['3', '3'], ['5', '5'], ['10', '10'], ['20', '20']]} />
+      </div>
+      <div className={styles.row}>
+        <span>{t.src}</span><Select value={s.src} onChange={set('src')} opts={Object.entries(t.srcs)} />
+        {!state && <><span>{t.rule}</span><Select value={s.type} onChange={set('type')} opts={[['high', t.high], ['low', t.low]]} /></>}
+        <span>{t.count}</span><Select value={s.n} onChange={set('n')} opts={[['1', '1'], ['2', '2'], ['4', '4'], ['10', '10'], ['20', '20']]} />
+      </div>
+      <div className={styles.row}>
         <Check label={t.synced} checked={s.synced} onChange={set('synced')} />
         <Check label={t.lowbat} checked={s.lowbat} onChange={set('lowbat')} />
       </div>
@@ -350,8 +337,7 @@ export function HistoryExample() {
 const EXAMPLES = [
   ['telemetry', 'example-telemetry', TelemetryExample],
   ['compact', 'example-compact', CompactExample],
-  ['alarm', 'example-alarm', AlarmExample],
-  ['events', 'example-event-log', EventLogExample],
+  ['alarm', 'example-alarm', AlarmLogExample],
   ['info', 'example-info', InfoExample],
   ['settings', 'example-settings', SettingsExample],
   ['history', 'example-history', HistoryExample],

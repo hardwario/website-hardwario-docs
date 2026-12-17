@@ -135,7 +135,7 @@ export function encodeEventFrames(mode, h, evs, budget = 242) {
     const c = mode === 'compact';
     p = splitEvents(evs, cap, 8, (e, pi, pc) => [c ? 2 : 1, ...batch({ synced: false, ...h, total: evs.length }, e, c, pi, pc)]) || [];
   }
-  return p.map((b) => ({ port: 4, bytes: b }));
+  return p.map((b) => ({ port: 3, bytes: b }));
 }
 
 // fPort 4 raw: 0x03, base u32le, flags, first_seq u32le, {rel u16le, rule|edge<<7, [delta]}

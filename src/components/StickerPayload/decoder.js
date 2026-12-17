@@ -1,7 +1,8 @@
-// Vendored copy of hardwario/sticker-firmware app/decoder/decoder.js (v2.1, origin/main snapshot).
+// Vendored copy of hardwario/sticker-firmware app/decoder/decoder.js (v2.1, PR #600 branch hynek/595-decoder-split @ 21d265b4).
 // Used by the docs payload examples to decode the generated hex. Do not edit; replace with a newer copy.
 /* eslint-disable */
-// STICKER LoRaWAN payload codec (TTN / TTS / ChirpStack). Docs: app/decoder/README.md.
+// STICKER LoRaWAN payload codec (TTN / TTS / ChirpStack), FW >= 2.0; v1.x is
+// decoder-v1.js (#595). Docs: app/decoder/README.md.
 // Upload decoder.tts.js (npm run build); the regions between BEGIN/END GENERATED
 // are written by west configen / west sensorgen.
 function Decode(fPort, bytes, variables) {
@@ -83,17 +84,6 @@ var _RESET_CAUSES = [
   [1 << 6, "security"],
   [1 << 7, "low_power_wake"],
 ];
-var _FAULT_REASONS = {
-  0: "cpu_exception", 1: "spurious_irq", 2: "stack_check_fail", 3: "kernel_oops",
-  4: "kernel_panic",
-  16: "mem_fault", 17: "mem_stacking", 18: "mem_unstacking", 19: "mem_data_access",
-  20: "mem_instruction_access", 21: "mem_fp_lazy_state",
-  22: "bus_fault", 23: "bus_stacking", 24: "bus_unstacking", 25: "bus_precise_data",
-  26: "bus_imprecise_data", 27: "bus_instruction", 28: "bus_fp_lazy_state",
-  29: "usage_fault", 30: "div_0", 31: "unaligned_access", 32: "stack_overflow",
-  33: "no_coprocessor", 34: "illegal_exc_return", 35: "illegal_epsr",
-  36: "undefined_instruction"
-};
 var _APP_NAMES = {
   1: "calibration", 2: "interval_sample", 3: "interval_report",
   4: "history_enable", 6: "battery_level",
@@ -123,9 +113,8 @@ var _SEN_FLOAT = {};
 var _SEN_HEX = { 11: "sensor1_rom", 12: "sensor2_rom", 13: "sensor3_rom", 14: "sensor4_rom" };
 var _SEN_HEX_ENC = { sensor1_rom: 11, sensor2_rom: 12, sensor3_rom: 13, sensor4_rom: 14 };
 var _ALM_NAMES = {
-  1: "alarm_limit", 20: "alarm_buzzer_mode", 21: "radio_alarm_ack",
-  22: "event_log_enable", 23: "alarm_send_detail", 24: "alarm_send_report", 27: "log_split", 28: "event_format",
-  25: "event_flush_count", 26: "event_flush_interval"
+  20: "alarm_buzzer_mode", 21: "radio_alarm_ack", 25: "alarm_send_count", 26: "alarm_send_interval",
+  27: "log_split", 28: "event_format"
 };
 var _ALM_ENUMS = {
   20: ["off", "once", "slow", "normal", "fast", "continuous", "reserved6", "reserved7"],
@@ -154,6 +143,9 @@ var _LRW_ENUM = {
   radio_mode: { OFF: 0, LORAWAN: 1, P2P: 2 },
   datarate: { AUTO: 0, DR0: 1, DR1: 2, DR2: 3, DR3: 4, DR4: 5, DR5: 6, DR6: 7, DR7: 8 }
 };
+function _flags(v, table) {
+  return table.filter(function (f) { return (v & f[0]) !== 0; }).map(function (f) { return f[1]; });
+}
 function _invert(map) {
   var out = {};
   for (var k in map) { if (map.hasOwnProperty(k)) out[map[k]] = +k; }
@@ -336,7 +328,8 @@ function _decodeConfigDump(bytes, start, end) {
   return cd;
 }
 function _decodeInfo(bytes, start, end) {
-  var info = { fw_major: 0, fw_minor: 0, fw_patch: 0, build_type: 0, debug: false, device_status: 0, active_alarms: [] };
+  var fw = [0, 0, 0], bt = 0, ds = 0;
+  var info = { debug: false, active_alarms: [] };
   var seen = {};
   var pos = start;
   while (pos < end && pos < bytes.length) {
@@ -346,17 +339,15 @@ function _decodeInfo(bytes, start, end) {
     seen[field] = true;
     if (wire === 0) {
       var v = _pbReadVarint(bytes, pos); pos = v.next;
-      if (field === 1) info.fw_major = v.value;
-      else if (field === 2) info.fw_minor = v.value;
-      else if (field === 3) info.fw_patch = v.value;
-      else if (field === 4) info.build_type = v.value;
+      if (field >= 1 && field <= 3) fw[field - 1] = v.value;
+      else if (field === 4) bt = v.value;
       else if (field === 5) info.serial_number = v.value;
       else if (field === 6) info.uptime_s = v.value;
       else if (field === 7) info.unix_time = v.value;
       else if (field === 8) info.debug = v.value !== 0;
       else if (field === 10) info.battery = v.value;
-      else if (field === 11) info.reset_cause = v.value;
-      else if (field === 14) info.device_status = v.value;
+      else if (field === 11) info.reset_cause = _flags(v.value, _RESET_CAUSES);
+      else if (field === 14) ds = v.value;
       else if (field === 20) info.fault_reason = v.value;
       else if (field === 21) info.fault_pc = "0x" + ("0000000" + (v.value >>> 0).toString(16)).slice(-8);
       else if (field === 22) info.fault_lr = "0x" + ("0000000" + (v.value >>> 0).toString(16)).slice(-8);
@@ -378,28 +369,19 @@ function _decodeInfo(bytes, start, end) {
       break;
     }
   }
-  info.fw_version = info.fw_major + "." + info.fw_minor + "." + info.fw_patch;
-  info.build_type_name = _BUILD_TYPES[info.build_type] || "unknown";
-  info.device_status_flags = _DEVICE_STATUS
-    .filter(function (f) { return (info.device_status & f[0]) !== 0; })
-    .map(function (f) { return f[1]; });
-  if (info.reset_cause !== undefined) {
-    info.reset_cause_flags = _RESET_CAUSES
-      .filter(function (f) { return (info.reset_cause & f[0]) !== 0; })
-      .map(function (f) { return f[1]; });
-  }
-  if (info.fault_reason !== undefined) {
-    info.fault_reason_name = _FAULT_REASONS[info.fault_reason] || ("reason" + info.fault_reason);
-  }
+  // #595: one readable form per value (no numeric twins)
+  info.fw_version = fw.join(".");
+  info.build_type = _BUILD_TYPES[bt] || "unknown";
+  info.device_status = _flags(ds, _DEVICE_STATUS);
   Object.defineProperty(info, "_seen", { value: seen, enumerable: false, configurable: true });
   return info;
 }
 var _INFO_FIELD_KEYS = {
-  1: ["fw_major"], 2: ["fw_minor"], 3: ["fw_patch"], 4: ["build_type", "build_type_name"],
+  1: ["fw_version"], 2: ["fw_version"], 3: ["fw_version"], 4: ["build_type"],
   5: ["serial_number"], 6: ["uptime_s"], 7: ["unix_time"], 8: ["debug"], 9: ["claim_token"],
-  10: ["battery"], 11: ["reset_cause", "reset_cause_flags"],
-  13: ["dev_eui"], 14: ["device_status", "device_status_flags"], 15: ["active_alarms"],
-  20: ["fault_reason", "fault_reason_name"], 21: ["fault_pc"], 22: ["fault_lr"],
+  10: ["battery"], 11: ["reset_cause"],
+  13: ["dev_eui"], 14: ["device_status"], 15: ["active_alarms"],
+  20: ["fault_reason"], 21: ["fault_pc"], 22: ["fault_lr"],
   19: ["w1_slot_state"]
 };
 function _pruneInfoPage(info) {
@@ -408,7 +390,6 @@ function _pruneInfoPage(info) {
   for (var f in _INFO_FIELD_KEYS) {
     if (seen[f]) _INFO_FIELD_KEYS[f].forEach(function (k) { keep[k] = true; });
   }
-  if (seen[1] || seen[2] || seen[3]) keep.fw_version = true;
   var out = {};
   for (var k in info) { if (info.hasOwnProperty(k) && keep[k]) out[k] = info[k]; }
   return out;
@@ -440,8 +421,8 @@ function _decodeRadioState(bytes, start, end) {
       break;
     }
   }
-  if (rs.state !== undefined) rs.state_name = _LRW_STATES[rs.state] || "unknown";
-  if (rs.dev_addr !== undefined) rs.dev_addr_hex = ("0000000" + rs.dev_addr.toString(16)).slice(-8);
+  if (rs.state !== undefined) rs.state = _LRW_STATES[rs.state] || "unknown";
+  if (rs.dev_addr !== undefined) rs.dev_addr = ("0000000" + rs.dev_addr.toString(16)).slice(-8);
   return rs;
 }
 function _decodeError(bytes, start, end) {
@@ -485,74 +466,6 @@ function _decodeW1Scan(bytes, start, end) {
   }
   return { rom: roms };
 }
-var _HIST_SENSORS = [
-  { name: "temperature", enc: "temp" },
-  { name: "humidity", enc: "hum" },
-  { name: "s1_temperature", enc: "temp" },
-  { name: "s1_humidity", enc: "hum" },
-  { name: "s2_temperature", enc: "temp" },
-  { name: "s2_humidity", enc: "hum" },
-  { name: "s3_temperature", enc: "temp" },
-  { name: "s3_humidity", enc: "hum" },
-  { name: "s4_temperature", enc: "temp" },
-  { name: "s4_humidity", enc: "hum" },
-  { name: "hall_left_count", enc: "count" },
-  { name: "hall_right_count", enc: "count" },
-  { name: "input_a_count", enc: "count" },
-  { name: "input_b_count", enc: "count" },
-  { name: "motion_count", enc: "count" },
-  { name: "pressure", enc: "pressure" },
-  { name: "illuminance", enc: "lux" },
-  { name: "orientation", enc: "orient" },
-  { name: "accel_motion_count", enc: "count" }
-];
-var _HIST_TEMP_SENTINEL = 0x7fff;
-var _HIST_HUM_SENTINEL = 0xff;
-var _HIST_PRESSURE_SENTINEL = 0xffff;
-var _HIST_LUX_SENTINEL = 0xffff;
-var _HIST_ORIENT_SENTINEL = 0xff;
-function _decodeHistorySamples(bytes, t0, present, interval, synced) {
-  var out = [];
-  var recSize = 0;
-  for (var s = 0; s < _HIST_SENSORS.length; s++) {
-    if (!(present & (1 << s))) continue;
-    var e = _HIST_SENSORS[s].enc;
-    recSize += (e === "temp" || e === "pressure" || e === "lux") ? 2
-      : (e === "hum" || e === "orient") ? 1 : 4;
-  }
-  if (recSize === 0) return out;
-  var p = 0, j = 0;
-  while (p + recSize <= bytes.length) {
-    var rec = { time: synced ? ((t0 + j * interval) >>> 0) : null };
-    for (var k = 0; k < _HIST_SENSORS.length; k++) {
-      if (!(present & (1 << k))) continue;
-      var d = _HIST_SENSORS[k];
-      if (d.enc === "temp") {
-        var raw = bytes[p] | (bytes[p + 1] << 8); p += 2;
-        rec[d.name] = raw === _HIST_TEMP_SENTINEL ? null
-          : (raw > 0x7fff ? raw - 0x10000 : raw) / 100;
-      } else if (d.enc === "hum") {
-        var hv = bytes[p]; p += 1;
-        rec[d.name] = hv === _HIST_HUM_SENTINEL ? null : hv / 2;
-      } else if (d.enc === "pressure") {
-        var pv = bytes[p] | (bytes[p + 1] << 8); p += 2;
-        rec[d.name] = pv === _HIST_PRESSURE_SENTINEL ? null : pv / 10;
-      } else if (d.enc === "lux") {
-        var lv = bytes[p] | (bytes[p + 1] << 8); p += 2;
-        rec[d.name] = lv === _HIST_LUX_SENTINEL ? null : lv * 2;
-      } else if (d.enc === "orient") {
-        var ov = bytes[p]; p += 1;
-        rec[d.name] = ov === _HIST_ORIENT_SENTINEL ? null : ov;
-      } else {
-        rec[d.name] = (bytes[p] | (bytes[p + 1] << 8) | (bytes[p + 2] << 16) |
-                       (bytes[p + 3] << 24)) >>> 0; p += 4;
-      }
-    }
-    out.push(rec);
-    j++;
-  }
-  return out;
-}
 function _historyColumns(channels, w1Types) {
   var cols = [];
   for (var i = 0; i < channels.length; i++) {
@@ -594,7 +507,7 @@ function _decodeHistoryColumns(bytes, t0, cols, interval, synced) {
 }
 function _decodeHistoryFrame(bytes, start, end) {
   var hf = { records: [] };
-  var t0 = 0, present = 0, interval = 0;
+  var t0 = 0, interval = 0;
   var synced = true;
   var samples = null, channels = null, w1Types = null;
   var pos = start;
@@ -606,7 +519,6 @@ function _decodeHistoryFrame(bytes, start, end) {
       if (f === 1) hf.frame_index = v.value;
       else if (f === 2) hf.frame_count = v.value;
       else if (f === 3) t0 = v.value;
-      else if (f === 5) present = v.value;
       else if (f === 6) interval = v.value;
       else if (f === 7) synced = v.value !== 0;
       else if (f === 8) hf.next_ord = v.value;
@@ -624,17 +536,13 @@ function _decodeHistoryFrame(bytes, start, end) {
   }
   if (hf.frame_count !== undefined && hf.frame_index === undefined) hf.frame_index = 0;
   else if (hf.frame_count === undefined) delete hf.frame_index;
-  hf.t0_unix = t0;
-  hf.present = present;
   hf.interval_s = interval;
   hf.time_synced = synced;
   if (channels) {
     var cols = _historyColumns(channels, w1Types);
     hf.channels = cols ? cols.map(function (c) { return c.key; }) : null;
-    if (w1Types) hf.w1_types = Array.prototype.slice.call(w1Types);
+    if (w1Types) hf.w1_types = Array.prototype.map.call(w1Types, function (t) { return _W1_SLOT_TYPES[t] || ("type" + t); });
     if (samples && cols) hf.records = _decodeHistoryColumns(samples, t0, cols, interval, synced);
-  } else if (samples) {
-    hf.records = _decodeHistorySamples(samples, t0, present, interval, synced);
   }
   // #554: record j is ordinal first_ord + j; record_seq = its low 7 bits, the
   // value the live report carried (Telemetry.record_seq).
@@ -697,7 +605,6 @@ function _applyPages(resp) {
   }
   if (resp.page_count > 1) {
     if (resp.page_index === undefined) resp.page_index = 0;
-    resp.pages = (resp.page_index + 1) + "/" + resp.page_count;
     if (resp.info) resp.info = _pruneInfoPage(resp.info);
   }
   if (resp.info) delete resp.info._seen;
@@ -735,15 +642,15 @@ function _decodeSensorReading(bytes, start, end) {
     var v = _pbReadVarint(bytes, pos); pos = v.next;
     switch (field) {
       case 1: sr.slot = v.value; break;
-      case 2: sr.type = v.value; sr.type_name = _W1_SLOT_TYPES[v.value] || "unknown"; break;
+      case 2: sr.type = v.value; break;
       case 11: valid = v.value; break;
       case 12: raw.push(_pbZigzag(v.value)); break;
       default: break;
     }
   }
   var t = _SENSOR_TYPES[sr.type];
+  sr.type = _W1_SLOT_TYPES[sr.type] || ("type" + sr.type);
   sr.values = {};
-  sr.units = {};
   var k = 0;
   for (var ch = 0; ch < 32; ch++) {
     var c = t ? t.ch[ch] : undefined;
@@ -755,7 +662,6 @@ function _decodeSensorReading(bytes, start, end) {
     }
     if (c.r) continue;
     sr.values[c.n] = (r === undefined) ? null : r / c.s;
-    sr.units[c.n] = c.u;
   }
   return sr;
 }
@@ -787,10 +693,7 @@ function decodeTelemetry(bytes) {
       case 1:  d.voltage = (v.value === 0) ? null : v.value / 50; break;
       case 2:
         d.boot = (v.value & (1 << 0)) !== 0;
-        d.alarm_status = (v.value >>> 1) & 0xff;
-        d.alarm_status_flags = _DEVICE_STATUS
-          .filter(function (f) { return f[0] < (1 << 8) && (d.alarm_status & f[0]) !== 0; })
-          .map(function (f) { return f[1]; });
+        d.alarm_status = _flags((v.value >>> 1) & 0xff, _DEVICE_STATUS);
         break;
       case 3:  { var _t = _pbZigzag(v.value); d.temperature = (_t === _TM_S32_NA) ? null : _t / 100; break; }
       case 4:  d.humidity = (v.value === _TM_U32_NA) ? null : v.value / 2; break;
@@ -826,8 +729,8 @@ function decodeTelemetry(bytes) {
       case 26: d.accel_motion_count = v.value; break;
       case 28: d.page_index = v.value; break;
       case 29: d.page_count = v.value; break;
-      case 30: d.input_a_voltage = (v.value === _TM_U32_NA) ? null : v.value / 1000; break;
-      case 31: d.input_b_voltage = (v.value === _TM_U32_NA) ? null : v.value / 1000; break;
+      case 30: d.input_a_voltage = (v.value === _TM_U32_NA) ? null : v.value / 1000; if (v.value === 30000) d.input_a_over_range = true; break;
+      case 31: d.input_b_voltage = (v.value === _TM_U32_NA) ? null : v.value / 1000; if (v.value === 30000) d.input_b_over_range = true; break;
       // #554: low 7 bits of the history record ordinal; a jump = lost reports
       case 32: d.record_seq = v.value; break;
       case 33: d.event_seq = v.value; break;
@@ -839,10 +742,7 @@ function decodeTelemetry(bytes) {
   return d;
 }
 function _applyTelemetryPages(d) {
-  if (d.page_count > 1) {
-    if (d.page_index === undefined) d.page_index = 0;
-    d.pages = (d.page_index + 1) + "/" + d.page_count;
-  }
+  if (d.page_count > 1 && d.page_index === undefined) d.page_index = 0;
 }
 function _encVarint(value) {
   var out = [];
@@ -1290,16 +1190,16 @@ function _decodeAlarmEvent(bytes, start, end) {
   return ev;
 }
 function decodeAlarmBatch(bytes) {
-  var out = { base_time: 0, total: 0, time_synced: true, alarms: [] };
-  var rels = [], seqs = [];
+  var out = { format: "full", time_synced: true, alarms: [] };
+  var base = 0, total = 0, rels = [], seqs = [];
   var pos = 0;
   while (pos < bytes.length) {
     var tag = _pbReadVarint(bytes, pos); pos = tag.next;
     var field = tag.value >>> 3, wire = tag.value & 0x7;
     if (wire === 0) {
       var v = _pbReadVarint(bytes, pos); pos = v.next;
-      if (field === 1) out.base_time = v.value >>> 0;
-      else if (field === 2) out.total = v.value;
+      if (field === 1) base = v.value >>> 0;
+      else if (field === 2) total = v.value;
       else if (field === 4) out.time_synced = v.value !== 0;
       else if (field === 5) out.page_index = v.value;
       else if (field === 6) out.page_count = v.value;
@@ -1332,7 +1232,7 @@ function decodeAlarmBatch(bytes) {
     } else { break; }
   }
   for (var i = 0; i < out.alarms.length; i++) {
-    out.alarms[i].time = out.time_synced ? ((out.base_time + rels[i]) >>> 0) : null;
+    out.alarms[i].time = out.time_synced ? ((base + rels[i]) >>> 0) : null;
   }
   if (out.first_seq !== undefined) {
     var sq = out.first_seq;
@@ -1341,11 +1241,11 @@ function decodeAlarmBatch(bytes) {
       out.alarms[j].seq = sq;
     }
   }
+  // #595: base_time is in every `time`, total only reported as `truncated`
   if (out.page_count > 1) {
     if (out.page_index === undefined) out.page_index = 0;
-    out.pages = (out.page_index + 1) + "/" + out.page_count;
-  } else {
-    out.truncated = out.alarms.length < out.total;
+  } else if (out.alarms.length < total) {
+    out.truncated = true;
   }
   return out;
 }
@@ -1361,13 +1261,13 @@ function _u32le(b, i) {
   return (b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)) >>> 0;
 }
 function _decodeEventsRaw(bytes, warnings) {
-  var out = { format: "raw", base_time: 0, time_synced: true, events: [] };
+  var out = { format: "raw", time_synced: true, alarms: [] };
   if (bytes.length < 10) {
     warnings.push("raw event batch too short");
     return out;
   }
   var fl = bytes[5];
-  out.base_time = _u32le(bytes, 1);
+  var base = _u32le(bytes, 1);
   out.time_synced = (fl & 0x01) !== 0;
   out.first_seq = _u32le(bytes, 6);
   var i = 10;
@@ -1392,15 +1292,13 @@ function _decodeEventsRaw(bytes, warnings) {
       seq: sq,
       rule: r < _ALARM_RULE_COUNT ? r : null,
       event: (b & 0x80) ? "deactivate" : "activate",
-      time: out.time_synced ? out.base_time + rel : null,
-      rel_s: rel
+      time: out.time_synced ? base + rel : null
     };
-    if (!out.time_synced) ev.uptime_s = out.base_time + rel;
+    if (!out.time_synced) ev.uptime_s = base + rel;
     if (r === 127) ev.source = "watchdog";
     else if (r === 126) ev.source = "low_battery";
-    out.events.push(ev);
+    out.alarms.push(ev);
   }
-  out.total = out.events.length;
   return out;
 }
 function _stripProtoVersion(bytes, warnings) {
@@ -1456,8 +1354,8 @@ function _ctRound(v) { return v === null ? null : Math.round(v * 1000) / 1000; }
 
 function _ctMpReading(slot) {
   var t = _SENSOR_TYPES[3];
-  var sr = { slot: slot, type: 3, type_name: _W1_SLOT_TYPES[3] || "machine-probe", values: {}, units: {} };
-  return { sr: sr, put: function (ch, v) { var c = t.ch[ch]; sr.values[c.n] = v; sr.units[c.n] = c.u; } };
+  var sr = { slot: slot, type: t.name, values: {} };
+  return { sr: sr, put: function (ch, v) { sr.values[t.ch[ch].n] = v; } };
 }
 
 function decodeCompact(bytes) {
@@ -1499,6 +1397,8 @@ function decodeCompact(bytes) {
       var vm = r.u(2), ua = r.u(12), ub = r.u(12);
       if (vm & 1) d.input_a_voltage = _ctNa(ua, 12) ? null : ua / 100;
       if (vm & 2) d.input_b_voltage = _ctNa(ub, 12) ? null : ub / 100;
+      if (d.input_a_voltage === 30) d.input_a_over_range = true;
+      if (d.input_b_voltage === 30) d.input_b_over_range = true;
       break;
     }
     case 3: {
@@ -1507,8 +1407,7 @@ function decodeCompact(bytes) {
       for (var s = 0; s < 4; s++) {
         var tc = r.u(11);
         if (dm & (1 << s)) {
-          d.w1_sensors.push({ slot: s + 1, type: 2, type_name: _W1_SLOT_TYPES[2] || "dallas",
-            values: { temperature: _ctTemp(tc) }, units: { temperature: "degC" } });
+          d.w1_sensors.push({ slot: s + 1, type: _SENSOR_TYPES[2].name, values: { temperature: _ctTemp(tc) } });
         }
       }
       break;
@@ -1547,8 +1446,19 @@ function decodeUplink(input) {
       errors: []
     };
   }
+  // fPort 3: the alarm log (#597), version-prefixed: 0x03 raw, 0x02 compact,
+  // else the full AlarmReport. Every format lists its events in `alarms`.
   if (input.fPort === 3) {
     var w3 = [];
+    if (input.bytes && input.bytes.length > 0 && input.bytes[0] === 0x03) {
+      return { data: _decodeEventsRaw(input.bytes, w3), warnings: w3, errors: [] };
+    }
+    if (input.bytes && input.bytes.length > 0 && input.bytes[0] === 0x02) {
+      var dc = decodeAlarmBatch(input.bytes.slice(1));
+      dc.format = "compact";
+      dc.alarms = dc.alarms.map(_eventCompact);
+      return { data: dc, warnings: w3, errors: [] };
+    }
     var b3 = _stripProtoVersion(input.bytes, w3);
     return { data: decodeAlarmBatch(b3), warnings: w3, errors: [] };
   }
@@ -1558,28 +1468,7 @@ function decodeUplink(input) {
     return { data: decodeCompact(input.bytes), warnings: [], errors: [] };
   }
 
-  // fPort 2: protobuf Telemetry (new format). fPort 1 stays the legacy bitmap.
-  if (input.fPort === 4) {
-    var w4 = [];
-    if (input.bytes && input.bytes.length > 0 && input.bytes[0] === 0x03) {
-      return { data: _decodeEventsRaw(input.bytes, w4), warnings: w4, errors: [] };
-    }
-    if (input.bytes && input.bytes.length > 0 && input.bytes[0] === 0x02) {
-      var dc = decodeAlarmBatch(input.bytes.slice(1));
-      dc.format = "compact";
-      dc.events = dc.alarms.map(_eventCompact);
-      delete dc.alarms;
-      delete dc.truncated;
-      return { data: dc, warnings: w4, errors: [] };
-    }
-    var b4 = _stripProtoVersion(input.bytes, w4);
-    var d4 = decodeAlarmBatch(b4);
-    d4.events = d4.alarms;
-    delete d4.alarms;
-    delete d4.truncated;
-    return { data: d4, warnings: w4, errors: [] };
-  }
-  if (input.fPort === 2) {
+    if (input.fPort === 2) {
     var w2 = [];
     var b2 = _stripProtoVersion(input.bytes, w2);
     return {
@@ -1588,189 +1477,9 @@ function decodeUplink(input) {
       errors: []
     };
   }
-  function toSignedInt16(value) {
-    return value > 0x7fff ? value - 0x10000 : value;
-  }
-  var data = {};
-  var bytes = input.bytes;
-  var index = 0;
-  function readOrNull(width) {
-    if (index + width > bytes.length) {
-      index += width;
-      return null;
-    }
-    var v = bytes[index];
-    for (var i = 1; i < width; i++) {
-      v = (v << 8) | bytes[index + i];
-    }
-    index += width;
-    return v;
-  }
-  var isExtendedPacket = false;
-  var header = 0;
-  if (bytes.length >= 4) {
-    header = (bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3];
-    if (header & (1 << 20)) {
-      isExtendedPacket = true;
-      index = 4;
-    }
-  }
-  if (!isExtendedPacket) {
-    header = (bytes[0] << 8) | bytes[1];
-    index = 2;
-  }
-  var orientation = header & 0xf;
-  if (isExtendedPacket ? (header & (1 << 31)) : (header & (1 << 15))) {
-    data.boot = true;
-  } else {
-    data.boot = false;
-  }
-  if (isExtendedPacket ? (header & (1 << 30)) : (header & (1 << 14))) {
-    data.orientation = orientation === 0xf ? null : orientation;
-  } else {
-    data.orientation = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 29)) : (header & (1 << 13))) {
-    var voltage = readOrNull(1);
-    data.voltage = (voltage === null || voltage === 0xff) ? null : voltage / 50;
-  } else {
-    data.voltage = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 28)) : (header & (1 << 12))) {
-    var temperature = readOrNull(2);
-    data.temperature = (temperature === null || temperature === 0x7fff) ? null : toSignedInt16(temperature) / 100;
-  } else {
-    data.temperature = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 27)) : (header & (1 << 11))) {
-    var humidity = readOrNull(1);
-    data.humidity = (humidity === null || humidity === 0xff) ? null : humidity / 2;
-  } else {
-    data.humidity = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 26)) : (header & (1 << 10))) {
-    var illuminance = readOrNull(2);
-    data.illuminance = (illuminance === null || illuminance === 0xffff) ? null : illuminance * 2;
-  } else {
-    data.illuminance = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 25)) : (header & (1 << 9))) {
-    var ext_temperature_1 = readOrNull(2);
-    data.ext_temperature_1 = (ext_temperature_1 === null || ext_temperature_1 === 0x7fff) ? null : toSignedInt16(ext_temperature_1) / 100;
-  } else {
-    data.ext_temperature_1 = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 24)) : (header & (1 << 8))) {
-    var ext_temperature_2 = readOrNull(2);
-    data.ext_temperature_2 = (ext_temperature_2 === null || ext_temperature_2 === 0x7fff) ? null : toSignedInt16(ext_temperature_2) / 100;
-  } else {
-    data.ext_temperature_2 = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 23)) : (header & (1 << 7))) {
-    var motion_count = readOrNull(4);
-    data.motion_count = (motion_count === null || motion_count === 0xffffffff) ? null : motion_count;
-  } else {
-    data.motion_count = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 22)) : (header & (1 << 6))) {
-    var altitude = readOrNull(2);
-    data.altitude = (altitude === null || altitude === 0x7fff) ? null : toSignedInt16(altitude) / 10;
-  } else {
-    data.altitude = null;
-  }
-  if (isExtendedPacket ? (header & (1 << 21)) : (header & (1 << 5))) {
-    var pressure = readOrNull(4);
-    data.pressure = (pressure === null || pressure === 0xffffffff) ? null : pressure;
-  } else {
-    data.pressure = null;
-  }
-  if (isExtendedPacket) {
-    if (header & (1 << 19)) {
-      var machine_probe_temperature_1 = readOrNull(2);
-      data.machine_probe_temperature_1 =
-        (machine_probe_temperature_1 === null || machine_probe_temperature_1 === 0x7fff)
-          ? null
-          : toSignedInt16(machine_probe_temperature_1) / 100;
-    } else {
-      data.machine_probe_temperature_1 = null;
-    }
-    if (header & (1 << 18)) {
-      var machine_probe_temperature_2 = readOrNull(2);
-      data.machine_probe_temperature_2 =
-        (machine_probe_temperature_2 === null || machine_probe_temperature_2 === 0x7fff)
-          ? null
-          : toSignedInt16(machine_probe_temperature_2) / 100;
-    } else {
-      data.machine_probe_temperature_2 = null;
-    }
-    if (header & (1 << 17)) {
-      var machine_probe_humidity_1 = readOrNull(1);
-      data.machine_probe_humidity_1 = (machine_probe_humidity_1 === null || machine_probe_humidity_1 === 0xff) ? null : machine_probe_humidity_1 / 2;
-    } else {
-      data.machine_probe_humidity_1 = null;
-    }
-    if (header & (1 << 16)) {
-      var machine_probe_humidity_2 = readOrNull(1);
-      data.machine_probe_humidity_2 = (machine_probe_humidity_2 === null || machine_probe_humidity_2 === 0xff) ? null : machine_probe_humidity_2 / 2;
-    } else {
-      data.machine_probe_humidity_2 = null;
-    }
-    if (header & (1 << 15)) {
-      data.machine_probe_tilt_alert_1 = true;
-    } else {
-      data.machine_probe_tilt_alert_1 = false;
-    }
-    if (header & (1 << 14)) {
-      data.machine_probe_tilt_alert_2 = true;
-    } else {
-      data.machine_probe_tilt_alert_2 = false;
-    }
-    if (header & (1 << 13)) {
-      data.hall_left_count = readOrNull(4);
-    } else {
-      data.hall_left_count = null;
-    }
-    if (header & (1 << 12)) {
-      data.hall_right_count = readOrNull(4);
-    } else {
-      data.hall_right_count = null;
-    }
-    data.hall_left_notify_act = (header & (1 << 11)) ? true : false;
-    data.hall_left_notify_deact = (header & (1 << 10)) ? true : false;
-    data.hall_right_notify_act = (header & (1 << 9)) ? true : false;
-    data.hall_right_notify_deact = (header & (1 << 8)) ? true : false;
-    data.hall_left_is_active = (header & (1 << 7)) ? true : false;
-    data.hall_right_is_active = (header & (1 << 6)) ? true : false;
-    if (header & (1 << 5)) {
-      data.input_a_count = readOrNull(4);
-      var status_a = readOrNull(1);
-      data.input_a_notify_act = (status_a & (1 << 3)) ? true : false;
-      data.input_a_notify_deact = (status_a & (1 << 2)) ? true : false;
-      data.input_a_is_active = (status_a & (1 << 0)) ? true : false;
-    } else {
-      data.input_a_count = null;
-      data.input_a_notify_act = false;
-      data.input_a_notify_deact = false;
-      data.input_a_is_active = false;
-    }
-    if (header & (1 << 4)) {
-      data.input_b_count = readOrNull(4);
-      var status_b = readOrNull(1);
-      data.input_b_notify_act = (status_b & (1 << 3)) ? true : false;
-      data.input_b_notify_deact = (status_b & (1 << 2)) ? true : false;
-      data.input_b_is_active = (status_b & (1 << 0)) ? true : false;
-    } else {
-      data.input_b_count = null;
-      data.input_b_notify_act = false;
-      data.input_b_notify_deact = false;
-      data.input_b_is_active = false;
-    }
-  }
-  return {
-    data: data,
-    warnings: [],
-    errors: []
-  };
+  // FW >= 2.0 only (#595): fPort 1 (v1.3 bitmap) is decoder-v1.js; any other
+  // port (10 = calibration, decoded by calibration.js) is not ours.
+  return { data: {}, warnings: [], errors: ["unsupported fPort " + input.fPort] };
 }
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {

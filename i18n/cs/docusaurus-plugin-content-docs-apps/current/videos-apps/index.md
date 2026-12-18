@@ -12,6 +12,17 @@ Na této stránce najdete technické návody a videonávody k celému nasazení 
 
 ---
 
+## HARDWARIO Manager {#hardwario-manager}
+
+Pětiminutové videonávody (anglicky), které vás mobilní aplikací HARDWARIO Manager provedou krok za krokem, kapitolu po kapitole.
+
+| Návod | Podrobný postup | Videonávod |
+|-----------|--------------------|----------------|
+| **HARDWARIO Manager pro CHESTER** | [Návod](/apps/hardwario-manager/chester) | [Video](/apps/videos-apps/hardwario-manager-chester) |
+| **HARDWARIO Manager pro STICKER** | [Návod](/apps/hardwario-manager/sticker) | [Video](/apps/videos-apps/hardwario-manager-sticker) |
+
+---
+
 ## ThingsBoard {#thingsboard}
 
 Zde najdete podrobné návody a videonávody, které vám pomohou nastavit zařízení v ThingsBoard, propojit je s HARDWARIO Cloud a vytvořit dashboardy, ve kterých svá IoT data zobrazíte.

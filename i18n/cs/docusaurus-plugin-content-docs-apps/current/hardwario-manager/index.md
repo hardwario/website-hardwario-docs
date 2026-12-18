@@ -14,6 +14,12 @@ přiřadíte mu senzorové tagy BLE a aktualizujete firmware.
 
 Aplikace je k dispozici pro **Android a iOS**, v **angličtině a češtině**.
 
+:::tip Videonávody
+Pětiminutové videonávody (anglicky) vás aplikací provedou krok za krokem:
+[**HARDWARIO Manager pro CHESTER**](/apps/videos-apps/hardwario-manager-chester) a
+[**HARDWARIO Manager pro STICKER**](/apps/videos-apps/hardwario-manager-sticker).
+:::
+
 ---
 
 ## Co s ní zvládnete {#what-you-can-do}

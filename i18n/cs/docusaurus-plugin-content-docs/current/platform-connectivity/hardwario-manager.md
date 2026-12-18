@@ -15,6 +15,7 @@ konfiguraci, používat shell, aktualizovat firmware a zařízení restartovat.
 
 - [**HARDWARIO Manager**](/apps/hardwario-manager): co aplikace umí a jak ji nainstalovat
 - [**CHESTER přes Bluetooth**](/apps/hardwario-manager/chester): sekce CHESTER
+- [**Videonávod**](/apps/videos-apps/hardwario-manager-chester): celá aplikace za pět minut, kapitolu po kapitole (anglicky)
 - [**Připojení a párování**](/apps/hardwario-manager/chester/connect): naskenování QR kódu zařízení, passkey a párování
 - [**Informace o zařízení**](/apps/hardwario-manager/chester/device-info): sériové číslo, firmware, doba provozu, passkey Bluetooth a token pro nárokování
 - [**Konfigurace**](/apps/hardwario-manager/chester/configuration): konfigurace s průvodcem a úplné zobrazení konfigurace

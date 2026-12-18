@@ -14,6 +14,10 @@ are not, the app reports that the device did not power up its NFC.
 
 Open **HARDWARIO Manager** and choose **STICKER**.
 
+:::tip Video tutorial
+Watch the [**HARDWARIO Manager tutorial for STICKER**](/apps/videos-apps/hardwario-manager-sticker): the whole app in five minutes, chapter by chapter.
+:::
+
 <img className="app-screenshot" src="/img/hw-manager/hw-manager-sticker.webp" alt="The STICKER menu in HARDWARIO Manager, listing Device info, Configuration, Sensors, Radio, Tools and Saved STICKER devices, with the Claim a STICKER button at the bottom" width="320" height="632" />
 
 ---

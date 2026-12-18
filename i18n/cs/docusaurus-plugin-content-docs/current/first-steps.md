@@ -131,7 +131,7 @@ Podrobnosti o všech barevných stavech LED a jejich významu najdete v [**dokum
 
 Po připojení můžete:
 
-- Použít [**HARDWARIO Manager**](/chester/platform-connectivity/hardwario-manager) (mobilní aplikace přes BLE)
+- Použít [**HARDWARIO Manager**](/chester/platform-connectivity/hardwario-manager) (mobilní aplikace přes BLE), krok za krokem ji ukazuje pětiminutový [**videonávod**](/apps/videos-apps/hardwario-manager-chester) (anglicky)
 - Použít [**HARDWARIO Monitor**](/chester/platform-connectivity/hardwario-monitor) (J-Link nebo BLE z počítače)
 - Použít [**HARDWARIO Terminal**](/chester/platform-connectivity/hardwario-terminal) (prohlížeč Google Chrome přes WebSerial/WebBluetooth)
 - Používat [**vzdálený shell**](/cloud/downlink/shell) a dokonce [**bezdrátově aktualizovat firmware**](/cloud/firmware)

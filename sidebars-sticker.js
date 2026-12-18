@@ -135,6 +135,11 @@ const sidebars = {
           collapsed: true,
           items: [
             'videos-sticker/sticker-product-video',
+            {
+              type: 'link',
+              label: 'HARDWARIO Manager tutorial',
+              href: '/apps/videos-apps/hardwario-manager-sticker',
+            },
           ],
         },
       ],

@@ -39,8 +39,11 @@ function DashboardIcon() {
   );
 }
 
-export default function ClickToLoad({label, caption, notice, icon = 'play', ratio = '16 / 9', children}) {
-  const [loaded, setLoaded] = useState(false);
+// `open` lets the parent load the content without the poster button, for a
+// click the visitor made elsewhere (a chapter time link, see YouTubeEmbed).
+export default function ClickToLoad({label, caption, notice, icon = 'play', ratio = '16 / 9', open = false, children}) {
+  const [clicked, setLoaded] = useState(false);
+  const loaded = clicked || open;
   const noticeId = useId();
   const contentRef = useRef(null);
 

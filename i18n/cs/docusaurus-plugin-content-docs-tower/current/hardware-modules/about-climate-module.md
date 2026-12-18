@@ -1,6 +1,6 @@
 ---
-slug: about-climate-module
-title: O modulu Climate Module
+slug: climate-module
+title: Climate Module
 description: "Climate Module pro TOWER: čtyři digitální senzory na sběrnici I²C pro teplotu, vlhkost, intenzitu osvětlení a atmosférický tlak a odkazy na jejich SDK."
 ---
 import Image from '@theme/IdealImage';
@@ -28,7 +28,7 @@ import Image from '@theme/IdealImage';
 
 :::note
 
-Tlak je absolutní; jak ho přepočítat na hladinu moře, popisuje [**O tagu Barometer Tag**](./about-barometer-tag.md).
+Tlak je absolutní; jak ho přepočítat na hladinu moře, popisuje [**Barometer Tag**](./about-barometer-tag.md).
 
 :::
 

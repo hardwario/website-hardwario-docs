@@ -1,79 +1,33 @@
 ---
 slug: hardwario-monitor
 title: HARDWARIO Monitor
-description: "HARDWARIO Monitor desktop app for CHESTER: J-Link RTT console with batch commands, Bluetooth shell, firmware flashing by unique ID and log file locations."
+description: "Work with CHESTER from a computer in HARDWARIO Monitor: the console over J-Link or Bluetooth, firmware flashing, and links to every part of the app."
+title_meta: "HARDWARIO Monitor (CHESTER)"
 ---
-import Image from '@theme/IdealImage';
 
 # HARDWARIO Monitor
 
-**HARDWARIO Monitor** is a graphical multiplatform computer program to **configure** and **manage** CHESTER devices.
+CHESTER is managed from a computer with **HARDWARIO Monitor**, the desktop app and `hwio` command line for Windows,
+macOS and Linux. Over a **SEGGER J-Link** it shows the shell and the log of the device and flashes its firmware; over
+**Bluetooth LE** it opens the shell without a probe.
 
- [**Download HARDWARIO Monitor**](https://github.com/hardwario/hio-monitor/releases) on GitHub project page.
+The app is documented in full under **APPS**:
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div><Image img={require('./images/hardwario-monitor.webp')} alt="HARDWARIO Monitor window with Interactive shell and Device Log panes and Console, Bluetooth, Flash options on the left" /></div>
-    </div>
-    <div class="col col--12">
-    </div>
-  </div>
-</div>
+- [**HARDWARIO Monitor**](/apps/hardwario-monitor): what the app does and where to start
+- [**Install the app**](/apps/hardwario-monitor/install): packages, SEGGER J-Link Software, nRF Util and `hwio doctor`
+- [**Connect over J-Link**](/apps/hardwario-monitor/connect): the probe, the MCUs and their connectors, tabs and the modes
+- [**Console**](/apps/hardwario-monitor/console): shell and log, history, search, batch files and console files
+- [**Bluetooth**](/apps/hardwario-monitor/bluetooth): the shell without a probe, and pairing with the passkey
+- [**Flashing**](/apps/hardwario-monitor/flashing): application firmware, the guided LTE update, the LoRaWAN module and the PIB
+- [**Remote support**](/apps/hardwario-monitor/remote-support): share the console with HARDWARIO Support
+- [**Command line**](/apps/hardwario-monitor/command-line): `hwio` in a terminal, in scripts and for AI assistants
+- [**Keyboard shortcuts**](/apps/hardwario-monitor/keyboard-shortcuts): every shortcut of the app
+- [**Troubleshooting**](/apps/hardwario-monitor/troubleshooting): common problems and the diagnostic report
 
-After you start the application, you have connection options on **the left side** of the application to connect to the CHESTER using:
+For setup from a phone in the field, use [**HARDWARIO Manager**](./hardwario-manager.md) instead.
 
-## Console
+## Firmware
 
-You need **J-Link** programmer to use this option. We use **J-Link RTT** (Real Time Transfer) to transfer logs and shell to the **CHESTER**.
-
-Connect **J-Link** to the **CHESTER** using J-Link connected to the [**APP/BLE SWD connector**](/chester/developer-tools/segger-j-link/#segger-j-link-to-app-port-connection).
-
-Then click on the **Attach** button on the right side of the window.
-
-You can import a batch of console commands with the 📄 **Batch** button on the right side of the window and select a text file with commands that will be sent to the CHESTER line by line. It can be for example used to deploy configuration on multiple units.
-
-### Console functions and shortcuts
-
-* ꜛ up and ꜜ down arrows: go through the command history
-* `Ctrl` + `R`: Open list of last used commands. By typing parts of the commands, you can search this list.
-* Search: in the bottom right corner 🔍 click and enter text to search, hit enter. Key `n` searches forward, `Shift` + `n` searches backward, F5 or clicking on the `Undo` button in the right column disables search mode.
-
-## Bluetooth
-
-You can connect to the **CHESTER Shell** over Bluetooth. This is useful to use `info show` command to get firmware version or show/change device configuration using `app config show` commands.
-
-If you cannot pair the device from the **HARDWARIO Monitor** application, you have to pair it with the system Bluetooth dialog first. Then go back to the **HARDWARIO Monitor** application
-and connect to the device again.
-
-## Flash
-
-You can flash firmware via the **APP** connector on the **CHESTER** mainboard with the **J-Link** USB device. Just copy the **unique ID** from the released firmware and it will be downloaded and flashed.
-
-## Logs
-
-**HARDWARIO Monitor** logs all the communication on your drive. This is useful if you would like to share complete logs with HARDWARIO in case of some troubleshooting.
-
-It depends on your OS type and OS version where the logs are saved:
-
-### Windows
-```
-C:/Users/<USER>/AppData/Roaming/HARDWARIO/HARDWARIO Monitor/hardwario-monitor-console.log
-C:/ProgramData/HARDWARIO/HARDWARIO Monitor/hardwario-monitor-console.log
-```
-
-### Linux
-
-```
-~/.local/share/HARDWARIO/AppRun.wrapped/hardwario-monitor-console.log
-~/.local/share/HARDWARIO/HARDWARIO Monitor/hardwario-monitor-console.log
-/usr/local/share/HARDWARIO/HARDWARIO Monitor/hardwario-monitor-console.log
-/usr/share/HARDWARIO/HARDWARIO Monitor/hardwario-monitor-console.log
-```
-
-### macOS
-
-```
-~/Library/Application Support/HARDWARIO/HARDWARIO Monitor/hardwario-monitor-console.log
-/Library/Application Support/HARDWARIO/HARDWARIO Monitor/hardwario-monitor-console.log
-```
+HARDWARIO Monitor flashes firmware over the J-Link from a `.hex` file or by a catalog **firmware ID**. You can find
+[**pre-built binaries**](../catalog-applications/index.md#application-firmware) for catalog applications. See
+[**Flashing**](/apps/hardwario-monitor/flashing) for the procedure.

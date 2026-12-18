@@ -192,27 +192,27 @@ The LED can be driven directly over the developer console with the `ats led` com
 ### Power
 
 **[Download Power Schematic (PDF)](pathname:///sticker/hardware-diagrams/power.pdf)**
-![STICKER - Power](images/power.png)
+![STICKER - Power](images/power.webp)
 
 ### Antenna
 
 **[Download Antenna Schematic (PDF)](pathname:///sticker/hardware-diagrams/antenna.pdf)**
-![STICKER - Antenna](images/antenna.png)
+![STICKER - Antenna](images/antenna.webp)
 
 ### MCU
 
 **[Download MCU Schematic (PDF)](pathname:///sticker/hardware-diagrams/mcu.pdf)**
-![STICKER - MCU](images/mcu.png)
+![STICKER - MCU](images/mcu.webp)
 
 ### Sensors
 
 **[Download Sensors Schematic (PDF)](pathname:///sticker/hardware-diagrams/sensors.pdf)**
-![STICKER - Sensors](images/sensors.png)
+![STICKER - Sensors](images/sensors.webp)
 
 ### NFC
 
 **[Download NFC Schematic (PDF)](pathname:///sticker/hardware-diagrams/nfc.pdf)**
-![STICKER - NFC](images/nfc.png)
+![STICKER - NFC](images/nfc.webp)
 
 ---
 
@@ -237,4 +237,4 @@ The LED can be driven directly over the developer console with the `ats led` com
 |                   | PIR: detection range     | 5 m                                |
 |                   | PIR: viewing angle       | ≥ 50°                              |
 
-![STICKER - Catalog](images/sticker.png)
+![STICKER - Catalog](images/sticker.webp)

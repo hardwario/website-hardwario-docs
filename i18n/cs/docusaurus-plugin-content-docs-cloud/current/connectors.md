@@ -46,7 +46,7 @@ flowchart LR
 
    <div className="screenshot-narrow">
 
-   ![Dialog Create new connector s poli Name, Direction, Type, Triggers a Tags](../../../../cloud/images/connector-create.png)
+   ![Dialog Create new connector s poli Name, Direction, Type, Triggers a Tags](../../../../cloud/images/connector-create.webp)
 
    </div>
 
@@ -54,7 +54,7 @@ flowchart LR
 
    <div className="screenshot-narrow">
 
-   ![Detailní stránka konektoru s jeho vlastnostmi, transformací, heatmapou aktivity a tlačítkem EDIT](../../../../cloud/images/connector-detail.png)
+   ![Detailní stránka konektoru s jeho vlastnostmi, transformací, heatmapou aktivity a tlačítkem EDIT](../../../../cloud/images/connector-detail.webp)
 
    </div>
 
@@ -78,7 +78,7 @@ Na stránce s detailem konektoru klikněte na **EDIT**. Editor má tři záložk
 
 <div className="screenshot-narrow">
 
-![Zobrazení EDIT konektoru na záložce DETAILS se záložkami DETAILS / PLAYGROUND / ADVANCED](../../../../cloud/images/connector-edit-details.png)
+![Zobrazení EDIT konektoru na záložce DETAILS se záložkami DETAILS / PLAYGROUND / ADVANCED](../../../../cloud/images/connector-edit-details.webp)
 
 </div>
 
@@ -161,7 +161,7 @@ Nejrychleji ověříte, že se konektor opravdu spouští, a uvidíte přesně, 
 
 1. **Získejte URL příjemce.** Otevřete [webhook.site](https://webhook.site) a zkopírujte **„Your unique URL“** zobrazenou nahoře (vypadá jako `https://webhook.site/<id>`).
 
-   ![webhook.site zobrazující „Your unique URL“ připravenou ke zkopírování](../../../../cloud/images/connector-webhook-url.png)
+   ![webhook.site zobrazující „Your unique URL“ připravenou ke zkopírování](../../../../cloud/images/connector-webhook-url.webp)
 
 2. **Nasměrujte na ni konektor.** V **PLAYGROUND** konektoru nastavte `url` v transformační funkci na tuto adresu a klikněte na **SAVE**:
 

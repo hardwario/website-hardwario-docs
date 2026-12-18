@@ -2,7 +2,7 @@
 slug: /
 title: Aplikace
 title_meta: "Aplikace a integrace"
-description: "Aplikace HARDWARIO: HARDWARIO Manager pro nastavení STICKER a CHESTER v terénu a návody k ThingsBoard, ChirpStack a The Things Stack."
+description: "Aplikace HARDWARIO: HARDWARIO Manager pro nastavení v terénu, HARDWARIO Monitor pro konzoli a firmware CHESTER a návody k ThingsBoard, ChirpStack a TTS."
 sidebar_label: Úvod
 ---
 import Image from '@theme/IdealImage';
@@ -14,6 +14,8 @@ import Link from '@docusaurus/Link';
 ## Konfigurace zařízení {#configuring-devices}
 
 **[HARDWARIO Manager](/apps/hardwario-manager)** je mobilní aplikace pro nastavování zařízení HARDWARIO v terénu: přes NFC nastavíte zařízení **STICKER**, nebo se přes Bluetooth připojíte k zařízení **CHESTER**, přečtete jeho stav, upravíte konfiguraci, spustíte příkazy shellu a aktualizujete firmware.
+
+**[HARDWARIO Monitor](/apps/hardwario-monitor)** je desktopová aplikace a příkazový řádek `hwio` pro zařízení **CHESTER** ve Windows, macOS a Linuxu: shell a log přes SEGGER J-Link nebo Bluetooth, nahrávání firmwaru přes J-Link a vzdálená podpora.
 
 ---
 

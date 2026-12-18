@@ -19,13 +19,13 @@ V [**HARDWARIO Cloud**](https://hardwario.cloud) spravují uživatelé svá zař
 
 Zde nastavíte přihlašovací údaje uživatelů a přiřadíte jim **organizace** a **role**.
 
-![Formulář detailu uživatele v HARDWARIO Cloud se jménem, příznakem admin, e-mailem, přihlašovacím jménem, API tokenem a přiřazením role v organizaci](../../../../../cloud/cloud-v1/images/user-config.png)
+![Formulář detailu uživatele v HARDWARIO Cloud se jménem, příznakem admin, e-mailem, přihlašovacím jménem, API tokenem a přiřazením role v organizaci](../../../../../cloud/cloud-v1/images/user-config.webp)
 
 ## Skupiny {#groups}
 
 Zde vidíte **skupiny** v **organizaci** a pro každou skupinu tu také nastavíte **callbacky**.
 
-![Seznam skupin organizace v HARDWARIO Cloud s odkazy na zařízení a callbacky každé skupiny](../../../../../cloud/cloud-v1/images/groups.png)
+![Seznam skupin organizace v HARDWARIO Cloud s odkazy na zařízení a callbacky každé skupiny](../../../../../cloud/cloud-v1/images/groups.webp)
 
 ## Callbacky {#callbacks}
 
@@ -35,7 +35,7 @@ V **callbacích** můžete nastavit URL a parametry HTTP. Můžete také použí
 http://my.callback.cloud/?temperature={{data.hygrometer.temperature.measurements.0.avg}}&humidity={{data.hygrometer.humidity.measurements.0.avg}}
 ```
 
-![Formulář úpravy callbacku s metodou, URL, hlavičkami, typem obsahu, payloadem JSONata a náhledem původní a transformované zprávy](../../../../../cloud/cloud-v1/images/callback.png)
+![Formulář úpravy callbacku s metodou, URL, hlavičkami, typem obsahu, payloadem JSONata a náhledem původní a transformované zprávy](../../../../../cloud/cloud-v1/images/callback.webp)
 
 ## Zařízení {#devices}
 
@@ -47,4 +47,4 @@ Ve skupině vidíte všechna zařízení. K dispozici je také praktická vizual
 
 V sekci zpráv vidíte všechny přijaté a dekódované zprávy ve formátu **JSON**. U každé zprávy si můžete také zkontrolovat odpověď endpointu callbacku.
 
-![Seznam zpráv zařízení s jednou rozbalenou zprávou zobrazující dekódovaná data JSON](../../../../../cloud/cloud-v1/images/messages.png)
+![Seznam zpráv zařízení s jednou rozbalenou zprávou zobrazující dekódovaná data JSON](../../../../../cloud/cloud-v1/images/messages.webp)

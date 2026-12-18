@@ -102,15 +102,15 @@ The **DS28E17Q+ (U2)** acts as a bridge between the 1-Wire bus (toward STICKER I
 
 Component reference designators (top side):
 
-![MACHINE PROBE R1.3: assembly, reference designators](images/machine-probe-asm-names.png)
+![MACHINE PROBE R1.3: assembly, reference designators](images/machine-probe-asm-names.webp)
 
 Component values (top side):
 
-![MACHINE PROBE R1.3: assembly, component values](images/machine-probe-asm-values.png)
+![MACHINE PROBE R1.3: assembly, component values](images/machine-probe-asm-values.webp)
 
 <details>
 <summary><b>Show schematic (MACHINE PROBE R1.3)</b></summary>
 
-![MACHINE PROBE R1.3: schematic](images/machine-probe-schematic.png)
+![MACHINE PROBE R1.3: schematic](images/machine-probe-schematic.webp)
 
 </details>

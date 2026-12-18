@@ -11,6 +11,8 @@ If you just want to start using TOWER, connect devices to [**Radio Dongle**](../
 
 The Playground is our desktop application for **all the major operating systems** that you can just **download** or **install** to your machine and use to manage TOWER devices.
 
+HARDWARIO Playground is the older path for radio setups with a Radio Dongle; to read modules over USB through the Bridge Module, use [**TOWER Bridge**](../tower-bridge/index.md).
+
 :::tip
 
 To learn more about HARDWARIO Playground, visit the [**Desktop Programming section**](../desktop-programming/about-playground.md).

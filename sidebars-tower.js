@@ -15,7 +15,7 @@ const sidebars = {
           label: 'Getting started',
           link: {
             type: 'generated-index',
-            description: 'Start with the HARDWARIO TOWER architecture, design principles, programming, and resources.',
+            description: 'Start with the HARDWARIO TOWER architecture, design principles, programming and resources. To read modules over USB without programming, use TOWER Bridge.',
           },
           collapsed: true,
           items: [
@@ -78,6 +78,54 @@ const sidebars = {
           label: 'Step-by-step projects',
           href: 'https://www.hackster.io/hardwario/projects',
         },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'TOWER Bridge',
+      className: 'sidebar-section',
+      collapsible: false,
+      items: [
+        {
+          type: 'doc',
+          id: 'tower-bridge/index',
+          label: 'Overview',
+        },
+        'tower-bridge/quick-start',
+        {
+          type: 'category',
+          label: 'Set-up',
+          collapsed: true,
+          items: [
+            'tower-bridge/installation',
+            'tower-bridge/supported-modules',
+            'tower-bridge/wiring',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Using the app',
+          collapsed: true,
+          items: [
+            'tower-bridge/dashboard',
+            'tower-bridge/module-controls',
+            'tower-bridge/data-export',
+            'tower-bridge/alerts',
+            'tower-bridge/settings',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Integrations',
+          collapsed: true,
+          items: [
+            'tower-bridge/mqtt',
+            'tower-bridge/api',
+            'tower-bridge/command-line',
+            'tower-bridge/raspberry-pi',
+          ],
+        },
+        'tower-bridge/troubleshooting',
       ],
     },
     {

@@ -14,7 +14,7 @@ This guide shows how to connect the **HARDWARIO EMBER** LoRaWAN gateway (MikroTi
 ## Useful docs
 - ChirpStack v4 Installation → https://docs.hardwario.com/apps/chirpstack/chirpstack-installation
 - Adding a gateway in ChirpStack: [Gateways](/apps/chirpstack/chirpstack-configuration/chirpstack-gateways)
-- EMBER hotspot configuration (RouterOS basics, LoRaWAN section): https://docs.hardwario.com/ember/hotspot-configuration/
+- EMBER hotspot configuration (LoRaWAN): https://docs.hardwario.com/ember/hotspot-configuration/lorawan/
 
 :::info
 Before configuring the HARDWARIO EMBER gateway, make sure **ChirpStack v4 is installed and running**.
@@ -35,7 +35,7 @@ https://docs.hardwario.com/apps/chirpstack/chirpstack-installation
 On MikroTik RouterOS, the gateway EUI is shown as **Gateway ID**:
 
 - **IoT → LoRa → Devices → Gateway ID**
-![EMBER Gateway ID](images/ember-geteway-id.png)
+![EMBER Gateway ID](images/ember-geteway-id.webp)
 
 ---
 
@@ -43,20 +43,20 @@ On MikroTik RouterOS, the gateway EUI is shown as **Gateway ID**:
 > RouterOS typically requires the LoRa card to be **Disabled** while you change LoRa settings.
 
 1. In the left panel, open **IoT**→ **LoRa**. Click the line in the list and choose Disable. 
-![EMBER disable lrw card](images/ember-disable-lrw-card.png)
+![EMBER disable lrw card](images/ember-disable-lrw-card.webp)
 
 2. In the left panel, open **IoT**→ **LoRa**→ **Servers**. Select **New** and fill boxes:
 - Name: **Chirpstack**
 - Address: **ENTER_ADDRESS_OF_CHIRPSTACK_SERVER**
 - Protocol: **UDP**
 - Up/Down ports: **1700** (Or your custom port)
-![EMBER add Chirpstack server](images/ember-add-chirpstack-server.png)
+![EMBER add Chirpstack server](images/ember-add-chirpstack-server.webp)
 
 3. Go to **IoT → LoRa → Devices** and double-click on the device. In the Network Servers field, check that ChirpStack is selected. If not, click **+** and add it.
-![EMBER check network server](images/ember-check-chirpstack-net-ser.png)
+![EMBER check network server](images/ember-check-chirpstack-net-ser.webp)
 
 4. Enable your LoRa card. Go to **IoT → LoRa → Devices → Enable**
-![EMBER enable lrw card](images/ember-enable-lrw.png)
+![EMBER enable lrw card](images/ember-enable-lrw.webp)
 
 ---
 
@@ -69,7 +69,7 @@ On MikroTik RouterOS, the gateway EUI is shown as **Gateway ID**:
    - Stats Interval: **YOUR_PREFERENCE**
 4. Click **Submit**.
 
-![ChirpStack v4 - Gateways](images/chirpstack-add-geteway.png)
+![ChirpStack v4 - Gateways](images/chirpstack-add-geteway.webp)
 
 ---
 

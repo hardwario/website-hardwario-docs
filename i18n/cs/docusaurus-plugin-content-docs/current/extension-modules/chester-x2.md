@@ -26,7 +26,7 @@ Modul CHESTER-X2 nabízí rozhraní TTL/UART a RS-485 (např. pro komunikaci Mod
 
 ## Schéma zapojení pinů zařízení CHESTER {#chester-pin-configuration-diagram}
 
-![Rozložení pinů svorkovnice CHESTER-X2: GND, VDD, RX, TX, EN, B, A, +V na pinech 1–8](../../../../../chester/extension-modules/images/tb-chester-x2.png)
+![Rozložení pinů svorkovnice CHESTER-X2: GND, VDD, RX, TX, EN, B, A, +V na pinech 1–8](../../../../../chester/extension-modules/images/tb-chester-x2.webp)
 
 ## Zapojení pinů a jejich funkce {#pin-configuration-and-functions}
 
@@ -52,11 +52,11 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 - [Schéma (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x2-r3.0.pdf)
 - [Interaktivní prohlížeč konektorů, součástek, testovacích bodů a signálů na PCB](pathname:///download/ibom/hio-chester-x2-r3.0.html)
 
-![Schéma modulu CHESTER-X2 s převodníkem UART SC16IS740 a transceiverem RS-485 THVD1450](../../../../../chester/extension-modules/images/hio-chester-x2-r3.0-1.png)
+![Schéma modulu CHESTER-X2 s převodníkem UART SC16IS740 a transceiverem RS-485 THVD1450](../../../../../chester/extension-modules/images/hio-chester-x2-r3.0-1.webp)
 
 ## Výkres modulu {#module-drawing}
 
-![Výkres rozložení desky CHESTER-X2 R3.0 s rozmístěním součástek a popisky pinů na okraji](../../../../../chester/extension-modules/images/pc-chester-x2.png)
+![Výkres rozložení desky CHESTER-X2 R3.0 s rozmístěním součástek a popisky pinů na okraji](../../../../../chester/extension-modules/images/pc-chester-x2.webp)
 
 ## CHESTER SDK {#chester-sdk}
 

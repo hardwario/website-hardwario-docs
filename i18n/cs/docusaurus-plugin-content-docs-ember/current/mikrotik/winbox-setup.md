@@ -55,7 +55,7 @@ Odkaz níže otevře stránku pro stažení na webu společnosti MikroTik:
 
 Na stránce klikněte na **Linux (64-bit)**. Stáhne se soubor `.zip`. Uložte ho na snadno dostupné místo, například do složky **Downloads**.
 
-![Stránka pro stažení Winbox 4](../../../../../ember/mikrotik/images/winbox-4.png)
+![Stránka pro stažení Winbox 4](../../../../../ember/mikrotik/images/winbox-4.webp)
 
 ---
 

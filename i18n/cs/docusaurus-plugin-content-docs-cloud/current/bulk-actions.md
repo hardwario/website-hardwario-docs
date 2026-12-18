@@ -16,7 +16,7 @@ Na stránce **Devices** zaškrtněte políčko u každého zařízení, které c
 v záhlaví vyberte všechna). Tlačítko **BULK ACTIONS** ukazuje, kolik zařízení je vybráno. Kliknutím
 na něj otevřete dialog hromadných akcí.
 
-![Stránka Devices se třemi vybranými zařízeními a aktivním tlačítkem BULK ACTIONS](../../../../cloud/images/bulk-actions.png)
+![Stránka Devices se třemi vybranými zařízeními a aktivním tlačítkem BULK ACTIONS](../../../../cloud/images/bulk-actions.webp)
 
 ## Spuštění akce {#running-an-action}
 

@@ -70,7 +70,7 @@ Senzor připojte k **levé svorkovnici A**:
 | A3 (GND)                                                            | černá                | GND    |
 | A4 (CH2)                                                            | žlutá                | Impulz |
 
-![Rozložení svorek CHESTER-X0: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](../../../../../chester/catalog-applications/../extension-modules/images/tb-chester-x0.png)
+![Rozložení svorek CHESTER-X0: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](../../../../../chester/catalog-applications/../extension-modules/images/tb-chester-x0.webp)
 
 
 ## Výchozí konfigurace {#default-configuration}

@@ -38,12 +38,12 @@ Tento článek popisuje hardwarovou konfiguraci zařízení TAPPER.
 
 ### Napájení {#power}
 
-![Schéma napájení TAPPER R1.1: vstup 10–30 V přes svorkovnici nebo DC jack, snižující převodník L6981CDR s výstupem 5 V](../../../../tapper/images/hio-tapper-r1.1-schematic-1.png)
+![Schéma napájení TAPPER R1.1: vstup 10–30 V přes svorkovnici nebo DC jack, snižující převodník L6981CDR s výstupem 5 V](../../../../tapper/images/hio-tapper-r1.1-schematic-1.webp)
 
 ### Raspberry Pi + breakout deska PN532 {#raspberry-pi--pn532-breakout-board}
 
-![Schéma TAPPER R1.1: propojení GPIO Raspberry Pi Zero 2 W s breakout deskou PN532 přes SPI](../../../../tapper/images/hio-tapper-r1.1-schematic-2.png)
+![Schéma TAPPER R1.1: propojení GPIO Raspberry Pi Zero 2 W s breakout deskou PN532 přes SPI](../../../../tapper/images/hio-tapper-r1.1-schematic-2.webp)
 
 ### Periferie {#peripherals}
 
-![Schéma periferií TAPPER R1.1: RGB LED a bzučák spínané tranzistory a vstup spínače tamper](../../../../tapper/images/hio-tapper-r1.1-schematic-3.png)
+![Schéma periferií TAPPER R1.1: RGB LED a bzučák spínané tranzistory a vstup spínače tamper](../../../../tapper/images/hio-tapper-r1.1-schematic-3.webp)

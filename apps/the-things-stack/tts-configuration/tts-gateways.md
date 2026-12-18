@@ -17,13 +17,13 @@ This tutorial guides you through the process of adding and configuring a gateway
 1. On the **Home** tab, click **Register gateway**.  
    - If you are on a different tab, click the blue **+ Add** button in the top right and choose **Add new gateway**.
 
-![The Things Stack Home dashboard with the Register gateway button in the quick-action row](images/tts-gateways-0.png)
+![The Things Stack Home dashboard with the Register gateway button in the quick-action row](images/tts-gateways-0.webp)
 
 2. You will be redirected to the gateway registration page.
    - TTS will first request the **Gateway EUI** (use RouterOS **Gateway ID**).
    - You can find the Gateway EUI printed on your physical gateway.
 
-![Register gateway page asking for the Gateway EUI, with a Continue without EUI option](images/tts-gateways-1.png)
+![Register gateway page asking for the Gateway EUI, with a Continue without EUI option](images/tts-gateways-1.webp)
 
 3. After entering the Gateway EUI, fill in the following fields:
    - **Gateway ID** (Your chosen identifier for the device → example: **test-gateway-001**)
@@ -39,7 +39,7 @@ This tutorial guides you through the process of adding and configuring a gateway
 
 6. Click **Register gateway**.
 
-![Register gateway form with Gateway ID, name, Europe frequency plan, authenticated connection, and CUPS/LNS API key checkboxes](images/tts-gateways-2.png)
+![Register gateway form with Gateway ID, name, Europe frequency plan, authenticated connection, and CUPS/LNS API key checkboxes](images/tts-gateways-2.webp)
 
 ---
 
@@ -59,7 +59,7 @@ After downloading:
 - The window will close automatically, or
 - Click **I have downloaded the keys**.
 
-![Download gateway API keys dialog with Download LNS key and Download CUPS key buttons and the confirmation checkbox](images/tts-gateways-3.png)
+![Download gateway API keys dialog with Download LNS key and Download CUPS key buttons and the confirmation checkbox](images/tts-gateways-3.webp)
 
 ---
 

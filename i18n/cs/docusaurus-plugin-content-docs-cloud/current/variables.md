@@ -17,7 +17,7 @@ V sekci **Variables** můžete nahrát **dešifrovací klíče** k šifrovaným 
 1. V levém panelu vyberte **Variables**.  
 2. Klikněte na tlačítko **+ NEW VARIABLE** v pravém horním rohu.  
 
-![Sekce Variables v HARDWARIO Cloud](../../../../cloud/images/cloud-variables-0.png)
+![Sekce Variables v HARDWARIO Cloud](../../../../cloud/images/cloud-variables-0.webp)
 
 3. Vyplňte tyto údaje:  
    - **Device** → vyberte své zařízení  
@@ -31,6 +31,6 @@ Pokud zařízení vyberete, dešifrovací klíč platí **jen pro toto zařízen
 Pokud žádné zařízení nevyberete, klíč platí **pro celý prostor**.
 :::
 
-![Sekce Variables: vyplněné údaje](../../../../cloud/images/cloud-variables-1.png)
+![Sekce Variables: vyplněné údaje](../../../../cloud/images/cloud-variables-1.webp)
 
 4. Data by se teď v HARDWARIO Cloud měla zobrazovat **dešifrovaná**.

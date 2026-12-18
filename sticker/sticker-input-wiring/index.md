@@ -44,7 +44,7 @@ The firmware cannot read the DIP switch. If an input is set to `analog` while it
 Wiring for 1-Wire (Dallas, ...):
 - DIP switches enable the data lines (DQ1/DQ2).
 
-![STICKER 1-Wire](images/sticker-1w.png)
+![STICKER 1-Wire](images/sticker-1w.webp)
 
 ---
 
@@ -52,7 +52,7 @@ Wiring for 1-Wire (Dallas, ...):
 Wiring for a dry contact:  
 - 560 kΩ pull-up to VDD on the input; the connector reaches the input through the 33 kΩ series resistor (S1 switches 2+4 for A, 5+7 for B).  
 
-![STICKER Dry Contact](images/sticker-dry-contact.png)
+![STICKER Dry Contact](images/sticker-dry-contact.webp)
 
 ---
 
@@ -60,10 +60,10 @@ Wiring for a dry contact:
 Analog input 0–24 V:  
 - Divider 1 kΩ / 33 kΩ.
 
-![STICKER Analog Input](images/sticker-analog-input.png)
+![STICKER Analog Input](images/sticker-analog-input.webp)
 
 ## S0 sensor {#so-sensor}
 
 S0 pulse output of an energy or utility meter, counted with `cap-gpio-input-x pulse`. For the configuration and counting behavior see [S0 interface](./s0-interface.md).
 
-![STICKER S0 sensor](images/sticker-so-sensor.png)
+![STICKER S0 sensor](images/sticker-so-sensor.webp)

@@ -17,6 +17,7 @@ It is used in industrial applications, STEM education, and hobby projects (home 
 
 ## Quick links
 
+* [**TOWER Bridge**](tower-bridge/index.md): Read TOWER modules and tags over USB through the Bridge Module, with no programming.
 * [**Getting Started**](category/getting-started): Start with the TOWER platform from scratch.
 * [**Desktop Programming**](category/desktop-programming): Quick start with TOWER and your first project.
 * [**Server on Raspberry Pi**](server-raspberry-pi): Deploy your project on Raspberry Pi in headless mode.

@@ -81,7 +81,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X12 connector pinout
 
-![CHESTER-X12 terminal block pinout: GND, VDD, RS232 RX, RS232 TX, GND, +V, GND, +VIN on pins 1-8](images/tb-chester-x12.png)
+![CHESTER-X12 terminal block pinout: GND, VDD, RS232 RX, RS232 TX, GND, +V, GND, +VIN on pins 1-8](images/tb-chester-x12.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -176,6 +176,6 @@ The complete schematic, covering the main page, the interface, and the power sup
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X12 board layout drawing with component placement and edge pin labels](images/pc-chester-x12.png)
+![CHESTER-X12 board layout drawing with component placement and edge pin labels](images/pc-chester-x12.webp)
 
 </div>

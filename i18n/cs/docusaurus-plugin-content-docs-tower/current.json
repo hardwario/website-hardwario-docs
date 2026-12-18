@@ -23,9 +23,9 @@
     "message": "První kroky",
     "description": "The label for category 'Getting Started' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Getting Started.link.generated-index.description": {
-    "message": "Seznamte se s architekturou HARDWARIO TOWER, principy návrhu, programováním a dalšími zdroji.",
-    "description": "The generated-index page description for category 'Getting Started' in sidebar 'docs'"
+  "sidebar.docs.category.Getting started.link.generated-index.description": {
+    "message": "Seznamte se s architekturou HARDWARIO TOWER, principy návrhu, programováním a dalšími zdroji. Moduly přes USB bez programování čte aplikace TOWER Bridge.",
+    "description": "The generated-index page description for category 'Getting started' in sidebar 'docs'"
   },
   "sidebar.docs.category.Desktop programming": {
     "message": "Programování na počítači",
@@ -86,5 +86,21 @@
   "sidebar.docs.doc.Changelog": {
     "message": "Seznam změn",
     "description": "The label for the doc item 'Changelog' in sidebar 'docs', linking to the doc changelog"
+  },
+  "sidebar.docs.category.Set-up": {
+    "message": "Příprava",
+    "description": "The label for category 'Set-up' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Using the app": {
+    "message": "Práce s aplikací",
+    "description": "The label for category 'Using the app' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Integrations": {
+    "message": "Integrace",
+    "description": "The label for category 'Integrations' in sidebar 'docs'"
+  },
+  "sidebar.docs.doc.Overview": {
+    "message": "Přehled",
+    "description": "The label for the doc item 'Overview' in sidebar 'docs', linking to the doc tower-bridge/index"
   }
 }

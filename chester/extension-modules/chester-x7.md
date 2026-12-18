@@ -74,7 +74,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X7 connector pinout
 
-![CHESTER-X7 terminal block pinout: +V, GND, VDD, VIN, GND, INP, INM, VOUT on pins 1-8](images/tb-chester-x7.png)
+![CHESTER-X7 terminal block pinout: +V, GND, VDD, VIN, GND, INP, INM, VOUT on pins 1-8](images/tb-chester-x7.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -156,6 +156,6 @@ The complete schematic (the boost/LDO probe-power supply and the differential/vo
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X7 R2.1 board layout drawing with slot signals on top and the VOUT/INM/INP/VIN terminal block on the bottom](images/pc-chester-x7.png)
+![CHESTER-X7 R2.1 board layout drawing with slot signals on top and the VOUT/INM/INP/VIN terminal block on the bottom](images/pc-chester-x7.webp)
 
 </div>

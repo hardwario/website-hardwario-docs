@@ -46,7 +46,7 @@ flowchart LR
 
    <div className="screenshot-narrow">
 
-   ![The Create new connector dialog with Name, Direction, Type, Triggers, and Tags fields](images/connector-create.png)
+   ![The Create new connector dialog with Name, Direction, Type, Triggers, and Tags fields](images/connector-create.webp)
 
    </div>
 
@@ -54,7 +54,7 @@ flowchart LR
 
    <div className="screenshot-narrow">
 
-   ![The connector detail page showing its properties, transformation, activity heatmap, and the EDIT button](images/connector-detail.png)
+   ![The connector detail page showing its properties, transformation, activity heatmap, and the EDIT button](images/connector-detail.webp)
 
    </div>
 
@@ -78,7 +78,7 @@ On the connector's detail page, click **EDIT**. The editor has three tabs: **DET
 
 <div className="screenshot-narrow">
 
-![The connector EDIT view on the DETAILS tab, showing the DETAILS / PLAYGROUND / ADVANCED tabs](images/connector-edit-details.png)
+![The connector EDIT view on the DETAILS tab, showing the DETAILS / PLAYGROUND / ADVANCED tabs](images/connector-edit-details.webp)
 
 </div>
 
@@ -161,7 +161,7 @@ The quickest way to confirm a connector actually fires, and to see exactly what 
 
 1. **Get a receiver URL.** Open [webhook.site](https://webhook.site) and copy the **"Your unique URL"** shown at the top (it looks like `https://webhook.site/<id>`).
 
-   ![webhook.site showing "Your unique URL" ready to copy](images/connector-webhook-url.png)
+   ![webhook.site showing "Your unique URL" ready to copy](images/connector-webhook-url.webp)
 
 2. **Point the connector at it.** In the connector's **PLAYGROUND**, set the `url` in the transformation function to that address, then **SAVE**:
 

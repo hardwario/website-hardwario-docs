@@ -21,7 +21,7 @@ import Image from '@theme/IdealImage';
 
 ## Block diagram
 
-![CHESTER-M block diagram: nRF52840 MCU with BLE, LTE and LoRa modems, GNSS, sensors, power, and expansion ports](images/block-diagram.png)
+![CHESTER-M block diagram: nRF52840 MCU with BLE, LTE and LoRa modems, GNSS, sensors, power, and expansion ports](images/block-diagram.webp)
 
 
 ## Basic parameters
@@ -156,25 +156,25 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 - [Interactive PCB connector, part, testpoint and signal browser R3.4](pathname:///download/ibom/chester-m-r3.4.html)
 
 ### MCU
-![Schematic 1/7: MDBT50Q MCU/BLE module, SWD header, RH/T, temperature and tilt sensors, NOR flash, 1-Wire, LED](images/hio-chester-m-1.png)
+![Schematic 1/7: MDBT50Q MCU/BLE module, SWD header, RH/T, temperature and tilt sensors, NOR flash, 1-Wire, LED](images/hio-chester-m-1.webp)
 
 ### LTE
-![Schematic 2/7: nRF9160 LTE modem with SIM interfaces, RF switches, and antenna connectors](images/hio-chester-m-2.png)
+![Schematic 2/7: nRF9160 LTE modem with SIM interfaces, RF switches, and antenna connectors](images/hio-chester-m-2.webp)
 
 ### LoRaWAN
-![Schematic 3/7: Murata CMWX1ZZABZ LoRa modem, SWD header, and LED driver transistors](images/hio-chester-m-3.png)
+![Schematic 3/7: Murata CMWX1ZZABZ LoRa modem, SWD header, and LED driver transistors](images/hio-chester-m-3.webp)
 
 ### GNSS
-![Schematic 4/7: SAM-M8Q GNSS module with TPS22917 load switches, button, and LED load circuit](images/hio-chester-m-4.png)
+![Schematic 4/7: SAM-M8Q GNSS module with TPS22917 load switches, button, and LED load circuit](images/hio-chester-m-4.webp)
 
 ### Power
-![Schematic 5/7: LTC4425 charger, TPS61023 boost, LDO, battery inputs, load switching, and TLA2021 ADC](images/hio-chester-m-5.png)
+![Schematic 5/7: LTC4425 charger, TPS61023 boost, LDO, battery inputs, load switching, and TLA2021 ADC](images/hio-chester-m-5.webp)
 
 ### Terminals
-![Schematic 6/7: slot A and B module sockets wired to terminal blocks, JST connectors, and protection diodes](images/hio-chester-m-6.png)
+![Schematic 6/7: slot A and B module sockets wired to terminal blocks, JST connectors, and protection diodes](images/hio-chester-m-6.webp)
 
 ### Nets
-![Schematic 7/7: button, tamper, SYSTEM, I2C, QWIIC, and 1-Wire connectors with ESD protection](images/hio-chester-m-7.png)
+![Schematic 7/7: button, tamper, SYSTEM, I2C, QWIIC, and 1-Wire connectors with ESD protection](images/hio-chester-m-7.webp)
 
 
 ## Layout placement
@@ -183,9 +183,9 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 
 ### Top
 
-![CHESTER-M R3.4 top layout with labeled connectors, antennas, terminal blocks, and battery holder](images/documentation-top.png)
+![CHESTER-M R3.4 top layout with labeled connectors, antennas, terminal blocks, and battery holder](images/documentation-top.webp)
 
 ### Bottom
 
-![CHESTER-M bottom layout with extension slots A and B, solder bridges, and mirrored terminal labels](images/documentation-bot.png)
+![CHESTER-M bottom layout with extension slots A and B, solder bridges, and mirrored terminal labels](images/documentation-bot.webp)
 

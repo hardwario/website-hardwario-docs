@@ -36,13 +36,13 @@ In this guide, you will learn how to flash application firmware to the CHESTER d
 - First, you need to create a new Space.
 Click the button in the top-right corner labeled + NEW SPACE.
 
-![Cloud - Create a New Space](images/cloud-0.png)
+![Cloud - Create a New Space](images/cloud-0.webp)
 
 #### 3. Create a new device
 - Once the Space is created, you can add a new device.
 Click the button in the top-right corner labeled + NEW DEVICE.
 
-![Cloud - Create a New Device](images/cloud-2.png)
+![Cloud - Create a New Device](images/cloud-2.webp)
 
 #### 4. Enter device details
 
@@ -59,7 +59,7 @@ Each tag has a **name** and **color**.
 :::
 
 
- ![Cloud - Enter Device Details](images/cloud-3.png)
+ ![Cloud - Enter Device Details](images/cloud-3.webp)
 
 #### 5. Device added
 Your device is now **successfully added** to HARDWARIO Cloud.

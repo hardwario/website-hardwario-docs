@@ -102,15 +102,15 @@ Následující tabulka shrnuje aktivní součástky osazené na desce **MACHINE 
 
 Označení součástek (horní strana):
 
-![MACHINE PROBE R1.3: osazení, označení součástek](../../../../../sticker/sticker-input-wiring/images/machine-probe-asm-names.png)
+![MACHINE PROBE R1.3: osazení, označení součástek](../../../../../sticker/sticker-input-wiring/images/machine-probe-asm-names.webp)
 
 Hodnoty součástek (horní strana):
 
-![MACHINE PROBE R1.3: osazení, hodnoty součástek](../../../../../sticker/sticker-input-wiring/images/machine-probe-asm-values.png)
+![MACHINE PROBE R1.3: osazení, hodnoty součástek](../../../../../sticker/sticker-input-wiring/images/machine-probe-asm-values.webp)
 
 <details>
 <summary><b>Zobrazit schéma (MACHINE PROBE R1.3)</b></summary>
 
-![MACHINE PROBE R1.3: schéma](../../../../../sticker/sticker-input-wiring/images/machine-probe-schematic.png)
+![MACHINE PROBE R1.3: schéma](../../../../../sticker/sticker-input-wiring/images/machine-probe-schematic.webp)
 
 </details>

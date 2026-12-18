@@ -92,7 +92,7 @@ Tabulka ale slouží jen k pochopení režimů. Stačí znát režim uvedený ve
 
 ## Schéma zapojení pinů zařízení CHESTER {#chester-pin-configuration-diagram}
 
-![Rozložení pinů svorkovnice CHESTER-X0, piny 1–8: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](../../../../../chester/extension-modules/images/tb-chester-x0.png)
+![Rozložení pinů svorkovnice CHESTER-X0, piny 1–8: VDD, CH1, GND, CH2, CH3, GND, CH4, +V](../../../../../chester/extension-modules/images/tb-chester-x0.webp)
 
 ## Zapojení pinů a jejich funkce {#pin-configuration-and-functions}
 
@@ -118,12 +118,12 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 - [Schéma (PDF)](pathname:///chester/extension-modules/schematics/hio-chester-x0-r2.0.pdf)
 - [Interaktivní prohlížeč konektorů, součástek, testovacích bodů a signálů na PCB](pathname:///download/ibom/hio-chester-x0-r2.0.html)
 
-![Schéma CHESTER-X0, list 1: expandér GPIO PCAL6416A a zvyšující měnič TPS61099 s pinovými lištami modulu](../../../../../chester/extension-modules/images/hio-chester-x0-r2.0-1.png)
-![Schéma CHESTER-X0, list 2: spínací obvody konfigurace kanálů 1 a 2](../../../../../chester/extension-modules/images/hio-chester-x0-r2.0-2.png)
-![Schéma CHESTER-X0, list 3: spínací obvody konfigurace kanálů 3 a 4](../../../../../chester/extension-modules/images/hio-chester-x0-r2.0-3.png)
+![Schéma CHESTER-X0, list 1: expandér GPIO PCAL6416A a zvyšující měnič TPS61099 s pinovými lištami modulu](../../../../../chester/extension-modules/images/hio-chester-x0-r2.0-1.webp)
+![Schéma CHESTER-X0, list 2: spínací obvody konfigurace kanálů 1 a 2](../../../../../chester/extension-modules/images/hio-chester-x0-r2.0-2.webp)
+![Schéma CHESTER-X0, list 3: spínací obvody konfigurace kanálů 3 a 4](../../../../../chester/extension-modules/images/hio-chester-x0-r2.0-3.webp)
 
 ## Výkres modulu {#module-drawing}
-![Obrys desky CHESTER-X0 se signály na hranách: +V, GP0-GP3, SDA, SCL, VDD, GND nahoře; +V, CH1-CH4, GND, VDD dole](../../../../../chester/extension-modules/images/pc-chester-x0.png)
+![Obrys desky CHESTER-X0 se signály na hranách: +V, GP0-GP3, SDA, SCL, VDD, GND nahoře; +V, CH1-CH4, GND, VDD dole](../../../../../chester/extension-modules/images/pc-chester-x0.webp)
 
 ## CHESTER SDK {#chester-sdk}
 

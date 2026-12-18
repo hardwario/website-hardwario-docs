@@ -74,7 +74,7 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 ### Zapojení konektoru CHESTER-X9 {#chester-x9-connector-pinout}
 
-![Zapojení svorkovnice CHESTER-X9: GND, CH1, GND, CH2, GND, CH3, GND, CH4 na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x9.png)
+![Zapojení svorkovnice CHESTER-X9: GND, CH1, GND, CH2, GND, CH3, GND, CH4 na pinech 1-8](../../../../../chester/extension-modules/images/tb-chester-x9.webp)
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
@@ -159,6 +159,6 @@ Kompletní schéma se čtyřmi spínači low-side NCV8412ASTT1G a přiřazením 
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X9 R1.0 se signály slotu nahoře a svorkami GND/CH1–CH4 na svorkovnici](../../../../../chester/extension-modules/images/pc-chester-x9.png)
+![Výkres rozvržení desky CHESTER-X9 R1.0 se signály slotu nahoře a svorkami GND/CH1–CH4 na svorkovnici](../../../../../chester/extension-modules/images/pc-chester-x9.webp)
 
 </div>

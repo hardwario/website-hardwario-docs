@@ -17,7 +17,7 @@ In the Variables section, you can upload **decryption keys** used to decode data
 1. In the left sidebar, select **Variables**.  
 2. Click the **+ NEW VARIABLE** button in the top-right corner.  
 
-![Cloud Variables](images/cloud-variables-0.png)
+![Cloud Variables](images/cloud-variables-0.webp)
 
 3. Fill in the following information:  
    - **Device** → select your device  
@@ -31,6 +31,6 @@ If a device is specified, the decryption key applies **only to that specific dev
 If no device is selected, the key will apply **to the entire space**.
 :::
 
-![Variables - informations](images/cloud-variables-1.png)
+![Variables - informations](images/cloud-variables-1.webp)
 
 4. Your data should now appear **decrypted** in the Cloud.  

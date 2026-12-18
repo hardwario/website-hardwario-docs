@@ -45,7 +45,7 @@ Podrobnosti najdete na stránce [**Objednací kódy**](../ordering-codes.md#ches
 
 ## Výkres modulu {#module-drawing}
 
-![Výkres desky CHESTER-C1 s pozicemi baterií BT1-BT4, relé K1/K2 a svorkovnicemi JP16 až JP5](../../../../../chester/extension-modules/images/chester-c1.png)
+![Výkres desky CHESTER-C1 s pozicemi baterií BT1-BT4, relé K1/K2 a svorkovnicemi JP16 až JP5](../../../../../chester/extension-modules/images/chester-c1.webp)
 
 ## Přehled vstupů a výstupů {#inputs-and-outputs-overview}
 
@@ -71,23 +71,23 @@ _\** Tlačítkem BYPASS BUTTON spustíte zařízení z baterie, i když není p�
 
 ### Konektory bloku A {#block-a-connectors}
 
-![Zapojení konektoru bloku A, piny 1-8: +V, A, B, EN, TX, RX, VDD, GND](../../../../../chester/extension-modules/images/block-a.png)
+![Zapojení konektoru bloku A, piny 1-8: +V, A, B, EN, TX, RX, VDD, GND](../../../../../chester/extension-modules/images/block-a.webp)
 
 ### Konektory 1-Wire {#1-wire-connectors}
 
-![Zapojení konektoru 1-Wire, piny 1-3: VDD, DQ, GND](../../../../../chester/extension-modules/images/1-wire.png)
+![Zapojení konektoru 1-Wire, piny 1-3: VDD, DQ, GND](../../../../../chester/extension-modules/images/1-wire.webp)
 
 ### Konektor I2C {#i2c-connector}
 
-![Zapojení konektoru I2C, piny 1-5: INT, SDA, SCL, VDD, GND](../../../../../chester/extension-modules/images/i2c.png)
+![Zapojení konektoru I2C, piny 1-5: INT, SDA, SCL, VDD, GND](../../../../../chester/extension-modules/images/i2c.webp)
 
 ### Konektor SYSTEM {#system-connector}
 
-![Zapojení konektoru SYSTEM, piny 1-7: NC, +V, GND, VDD, SCL, SDA, INT](../../../../../chester/extension-modules/images/system.png)
+![Zapojení konektoru SYSTEM, piny 1-7: NC, +V, GND, VDD, SCL, SDA, INT](../../../../../chester/extension-modules/images/system.webp)
 
 ### Konektory bloku B {#block-b-connectors}
 
-![Zapojení konektoru bloku B, piny 1-8: +V, DI2, GND, DI1, AI2, GND, AI1, VDD](../../../../../chester/extension-modules/images/block-b.png)
+![Zapojení konektoru bloku B, piny 1-8: +V, DI2, GND, DI1, AI2, GND, AI1, VDD](../../../../../chester/extension-modules/images/block-b.webp)
 
 ## Schéma zapojení {#schematic-diagram}
 
@@ -99,6 +99,6 @@ Schéma zapojení se hodí, pokud programujete nízkoúrovňový kód blízko ha
 - [TODO Interactive PCB connector, part, testpoint and signal browser]
 -->
 
-![Schéma CHESTER-C1, list 1: konektory základní desky X0 a X2, 1-Wire, SYSTEM, RS-485, relé, M-Bus a I2C](../../../../../chester/extension-modules/images/hio-chester-c1-r1.1-1.png)
+![Schéma CHESTER-C1, list 1: konektory základní desky X0 a X2, 1-Wire, SYSTEM, RS-485, relé, M-Bus a I2C](../../../../../chester/extension-modules/images/hio-chester-c1-r1.1-1.webp)
 ![Schéma CHESTER-C1, list 2: expandér GPIO TCA9534A, RGY LED a budicí obvody relé](../../../../../chester/extension-modules/images/hio-chester-c1-r1.1-2.png)
 ![Schéma CHESTER-C1, list 3: zapojení baterií velikosti C/D, napájecí vstup a snižující měnič 5 V](../../../../../chester/extension-modules/images/hio-chester-c1-r1.1-3.png)

@@ -18,7 +18,7 @@ with its messages.
 3. Create an account using a **Google** or **Microsoft** account, or an **email and password** (verify your email).
 4. Once verified, **log in**.
 
-![HARDWARIO Cloud "Create account" screen with email and password fields and Google and Microsoft sign-up options](images/create-account.png)
+![HARDWARIO Cloud "Create account" screen with email and password fields and Google and Microsoft sign-up options](images/create-account.webp)
 
 :::info
 For improved security, we recommend authenticating via **Google** or **Microsoft**.
@@ -45,7 +45,7 @@ For improved security, we recommend authenticating via **Google** or **Microsoft
 
 3. Provide the device information: either **scan the QR code** (`⛶ SCAN DEVICE`) to fill everything in automatically, or enter the **Name**, **HARDWARIO Serial Number (HSN)**, and **Claim Token** manually.
 
-   ![The "Create new device" dialog: scan the QR code, or fill in Name, Serial Number, and Claim Token](images/create-new-device.png)
+   ![The "Create new device" dialog: scan the QR code, or fill in Name, Serial Number, and Claim Token](images/create-new-device.webp)
 
 4. Save it: your device is now **registered in the Cloud**. See [**Devices**](/cloud/devices) for everything you can do next.
 
@@ -57,7 +57,7 @@ Once the device is powered up and connected, its uplinks appear in the Cloud.
 - Group and filter related devices with [**Tags**](/cloud/tags).
 - Store per-device key–value information with [**Variables**](/cloud/variables).
 
-![MESSAGES view showing a device's uplink message expanded with its decoded JSON payload](images/messages.png)
+![MESSAGES view showing a device's uplink message expanded with its decoded JSON payload](images/messages.webp)
 
 ## Step 5: Act on your devices
 

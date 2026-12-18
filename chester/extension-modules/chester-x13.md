@@ -79,7 +79,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X13 connector pinout
 
-![CHESTER-X13 terminal block pinout: INT, RH, CANH, CANL, RL, GND, GND, +VIN on pins 1-8](images/tb-chester-x13.png)
+![CHESTER-X13 terminal block pinout: INT, RH, CANH, CANL, RL, GND, GND, +VIN on pins 1-8](images/tb-chester-x13.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -113,7 +113,7 @@ The MCP2518FD interrupt output (INT) is routed to the module's **INT** terminal 
 
 The MCP2518FD signals events (such as a received CAN frame) on its interrupt output, which is brought out to the module's **INT** terminal (pin 1). This interrupt **must be wired to the CHESTER mainboard's INT terminal** so the mainboard can detect it. On the **CHESTER-M CGLS** mainboard, add a jumper wire from the extension module's terminal block to the mainboard's INT terminal. The wiring below is shown for a module in **slot B**; a module in another slot connects to that slot's INT terminal the same way.
 
-![CHESTER mainboard drawing with a wire linking the slot B INT terminal to the module interrupt pin](images/int-pin.png)
+![CHESTER mainboard drawing with a wire linking the slot B INT terminal to the module interrupt pin](images/int-pin.webp)
 
 * Example: interrupt wiring for a module in slot B (CHESTER-M CGLS).
 
@@ -174,6 +174,6 @@ The complete schematic, covering the main page, the CAN interface, and the power
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X13 R1.2 board layout drawing with component placement and edge pin labels](images/pc-chester-x13.png)
+![CHESTER-X13 R1.2 board layout drawing with component placement and edge pin labels](images/pc-chester-x13.webp)
 
 </div>

@@ -73,7 +73,7 @@ The pin configuration shown is for the CHESTER-M CGLS mainboard.
 
 ### CHESTER-X6 connector pinout
 
-![CHESTER-X6 terminal block pinout: +V, +5 V, GND, DATA, DATA, GND, +5 V, +V on pins 1-8](images/tb-chester-x6.png)
+![CHESTER-X6 terminal block pinout: +V, +5 V, GND, DATA, DATA, GND, +5 V, +V on pins 1-8](images/tb-chester-x6.webp)
 
 | Pin | Signal | Type | Description |
 | :---: | :--- | :--- | :--- |
@@ -146,6 +146,6 @@ The complete schematic (the SC16IS740 UART bridge, the TCA9534A expander, the S-
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X6 R1.0 board layout drawing with slot signals on top and the S-Wire power and DATA terminal block on the bottom](images/pc-chester-x6.png)
+![CHESTER-X6 R1.0 board layout drawing with slot signals on top and the S-Wire power and DATA terminal block on the bottom](images/pc-chester-x6.webp)
 
 </div>

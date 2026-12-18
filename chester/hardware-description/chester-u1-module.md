@@ -34,7 +34,7 @@ HARDWARIO can provide ECAD footprints for your integration.
 
 ## Layout
 
-![CHESTER-U1 layout](images/chester-u1-layout.png)
+![CHESTER-U1 layout](images/chester-u1-layout.webp)
 
 ## Schematics
 
@@ -46,16 +46,16 @@ HARDWARIO can provide ECAD footprints for your integration.
 
 In this view, the signals are placed exactly as you look at the module from the top side. Signal placement has been optimized so you can easily route your wires on a two-layer printed circuit board.
 
-![Schematic 1/4: CHESTER-U1 interface pinout with signals JP1–JP38 placed as seen from the module top](images/hio-chester-u1-r1.1-1.png)
+![Schematic 1/4: CHESTER-U1 interface pinout with signals JP1–JP38 placed as seen from the module top](images/hio-chester-u1-r1.1-1.webp)
 
 ### MCU
-![Schematic 2/4: MDBT50Q MCU/BLE, temperature and tilt sensors, NOR flash, 1-Wire master, and LED drivers](images/hio-chester-u1-r1.1-2.png)
+![Schematic 2/4: MDBT50Q MCU/BLE, temperature and tilt sensors, NOR flash, 1-Wire master, and LED drivers](images/hio-chester-u1-r1.1-2.webp)
 
 ### LTE
-![Schematic 3/4: nRF9160 LTE modem, SIM interfaces, antenna connectors, and GPS load switch](images/hio-chester-u1-r1.1-3.png)
+![Schematic 3/4: nRF9160 LTE modem, SIM interfaces, antenna connectors, and GPS load switch](images/hio-chester-u1-r1.1-3.webp)
 
 ### Power
-![Schematic 4/4: TPS61023 boost converter, LDO, power LED, load switching, and TLA2021 ADC](images/hio-chester-u1-r1.1-4.png)
+![Schematic 4/4: TPS61023 boost converter, LDO, power LED, load switching, and TLA2021 ADC](images/hio-chester-u1-r1.1-4.webp)
 
 ## CHESTER-C4 carrier board
 

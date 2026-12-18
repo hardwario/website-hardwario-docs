@@ -1,6 +1,6 @@
 ---
-slug: about-tag-module
-title: About Tag Module
+slug: tag-module
+title: Tag Module
 ---
 import Image from '@theme/IdealImage';
 

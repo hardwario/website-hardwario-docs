@@ -163,16 +163,23 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Video tutorials',
+          label: 'Videos',
           link: {
             type: 'doc',
             id: 'videos-chester/index',
           },
           collapsed: true,
           items: [
-            'videos-chester/chester-connect-phone',
-            'videos-chester/chester-update-phone',
-            'videos-chester/chester-pair-tag',
+            'videos-chester/chester-product-video',
+            {
+              type: 'link',
+              label: 'HARDWARIO Manager tutorial',
+              href: '/apps/videos-apps/hardwario-manager-chester',
+            },
+            // Older HARDWARIO Manager videos, replaced by the tutorial in apps/videos-apps (hidden 2026-12-18):
+            // 'videos-chester/chester-connect-phone',
+            // 'videos-chester/chester-update-phone',
+            // 'videos-chester/chester-pair-tag',
             'videos-chester/chester-cloud',
           ],
         },

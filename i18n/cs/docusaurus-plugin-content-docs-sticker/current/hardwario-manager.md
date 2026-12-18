@@ -21,6 +21,8 @@ zařízení STICKER. Úplnou dokumentaci aplikace najdete v sekci **Aplikace**:
   návody k aplikaci a přehled jejích funkcí.
 - → [**STICKER přes NFC**](/apps/hardwario-manager/sticker): nabídka STICKER
   a jak probíhá přiložení telefonu.
+- → [**Videonávod**](/apps/videos-apps/hardwario-manager-sticker): celá aplikace
+  za pět minut, kapitolu po kapitole (anglicky).
 :::
 
 ---

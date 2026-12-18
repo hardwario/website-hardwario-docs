@@ -16,6 +16,10 @@ Podle produktu komunikuje aplikace se zařízením jedním ze dvou bezdrátovýc
 | **NFC** | STICKER | Telefon s **Androidem** nebo **iPhone** s NFC. Zařízení STICKER potřebuje firmware v2.0.0 nebo novější a **vložené baterie**, viz [**NFC funguje jen na zapnutém zařízení**](/sticker/hardwario-manager/#nfc-needs-a-powered-device). |
 | **Bluetooth Low Energy** | CHESTER | Konfigurace, přístup k shellu a aktualizace firmwaru přes spárované připojení Bluetooth. |
 
+:::tip Raději video?
+Pětiminutové videonávody (anglicky) ukazují celou aplikaci kapitolu po kapitole: [**CHESTER**](/apps/videos-apps/hardwario-manager-chester) a [**STICKER**](/apps/videos-apps/hardwario-manager-sticker).
+:::
+
 ---
 
 ## 1) Nainstalujte aplikaci {#1-install-the-app}

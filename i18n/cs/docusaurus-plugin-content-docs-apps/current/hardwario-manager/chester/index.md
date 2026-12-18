@@ -16,6 +16,10 @@ Otevřete **HARDWARIO Manager** a zvolte **CHESTER**. Dokud není žádné zař�
 připojené, ukazuje aplikace obrazovku **Připojit k CHESTER**, viz
 [**Připojení a párování**](./connect.md).
 
+:::tip Videonávod
+Podívejte se na [**videonávod HARDWARIO Manager pro CHESTER**](/apps/videos-apps/hardwario-manager-chester): celá aplikace za pět minut, kapitolu po kapitole (anglicky).
+:::
+
 ---
 
 ## Menu {#the-menu}

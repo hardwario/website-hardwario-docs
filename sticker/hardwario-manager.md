@@ -21,6 +21,8 @@ workflow. The app itself is documented in full under **APPS**:
   app guides and feature reference.
 - → [**STICKER over NFC**](/apps/hardwario-manager/sticker): the STICKER menu
   and how a tap works.
+- → [**Video tutorial**](/apps/videos-apps/hardwario-manager-sticker): the whole
+  app in five minutes, chapter by chapter.
 :::
 
 ---

@@ -14,6 +14,10 @@ nejsou, aplikace ohlásí, že zařízení nezapnulo NFC.
 
 Otevřete **HARDWARIO Manager** a zvolte **STICKER**.
 
+:::tip Videonávod
+Podívejte se na [**videonávod HARDWARIO Manager pro STICKER**](/apps/videos-apps/hardwario-manager-sticker): celá aplikace za pět minut, kapitolu po kapitole (anglicky).
+:::
+
 <img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-sticker.webp" alt="Menu STICKER v aplikaci HARDWARIO Manager s položkami Informace o zařízení, Konfigurace, Senzory, Rádio, Nástroje a Uložená zařízení STICKER a s tlačítkem Nárokovat STICKER dole" width="320" height="632" />
 
 ---

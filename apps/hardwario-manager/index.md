@@ -14,6 +14,12 @@ BLE sensor tags and update its firmware.
 
 The app runs on **Android and iOS**, in **English and Czech**.
 
+:::tip Video tutorials
+Five-minute video tutorials walk you through the app step by step:
+[**HARDWARIO Manager for CHESTER**](/apps/videos-apps/hardwario-manager-chester) and
+[**HARDWARIO Manager for STICKER**](/apps/videos-apps/hardwario-manager-sticker).
+:::
+
 ---
 
 ## What you can do

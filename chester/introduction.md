@@ -31,7 +31,8 @@ import ProductSpin from '@site/src/components/ProductSpin';
 * [**Firmware SDK**](category/firmware-sdk): Create or modify a firmware application.
 * [**Developer Tools**](category/developer-tools): Tool ecosystem for platform developers.
 * [**Platform Security**](./platform-security/index.md): How the platform handles data security.
-* [**Video Tutorials**](videos-chester/index.md): Short videos on connecting, updating, and pairing CHESTER.
+* [**Product video**](#product-video): What CHESTER is and six reasons to choose it, in three minutes.
+* [**Videos**](videos-chester/index.md): The product video, the HARDWARIO Manager tutorial and adding CHESTER to HARDWARIO Cloud.
 
 <!--
 
@@ -51,6 +52,27 @@ TODO Enable these articles
 * [**Product Certification**](./product-certification.md): Complete reference of product certification.
 * [**Catalog Application Changelog**](catalog-applications/changelog.md): Latest SDK releases, firmware versions, and per-application changes.
 * [**CHESTER Platform Changelog**](./changelog.md): Complete platform log including SDK changes and hardware revisions.
+
+## Product video
+
+What CHESTER is and six reasons to choose it: pre-built or custom firmware, any sensor, years in the field, setup in minutes, LTE-M, NB-IoT or LoRaWAN connectivity and no data lost. Each reason with links to the details: [Six reasons in detail](videos-chester/chester-product-video.md).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
+  <iframe
+    src="https://www.youtube.com/embed/7lNQmMqkkec?rel=0"
+    title="HARDWARIO CHESTER"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{
+      position: "absolute",
+      top: 0,
+      left: 0,
+      width: "100%",
+      height: "100%"
+    }}
+  ></iframe>
+</div>
 
 ## Typical use cases
 

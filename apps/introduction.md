@@ -2,7 +2,7 @@
 slug: /
 title: Apps
 sidebar_label: Introduction
-description: "HARDWARIO apps: HARDWARIO Manager for field setup of STICKER and CHESTER, plus guides for ThingsBoard, ChirpStack and The Things Stack integrations."
+description: "HARDWARIO apps: HARDWARIO Manager for field setup, HARDWARIO Monitor for the CHESTER console and flashing, and guides for ThingsBoard, ChirpStack and TTS."
 ---
 import Image from '@theme/IdealImage';
 import Link from '@docusaurus/Link';
@@ -13,6 +13,8 @@ import Link from '@docusaurus/Link';
 ## Configuring devices
 
 **[HARDWARIO Manager](/apps/hardwario-manager)** is the mobile app for setting up HARDWARIO devices in the field: configure a **STICKER** over NFC, or connect to a **CHESTER** over Bluetooth to read its state, edit its configuration, run shell commands, and update its firmware.
+
+**[HARDWARIO Monitor](/apps/hardwario-monitor)** is the desktop app and `hwio` command line for **CHESTER** on Windows, macOS and Linux: the shell and the log over a SEGGER J-Link or Bluetooth, firmware flashing over the J-Link, and remote support.
 
 ---
 

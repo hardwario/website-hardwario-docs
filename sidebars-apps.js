@@ -146,6 +146,26 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'HARDWARIO Monitor',
+          link: {
+            type: 'doc',
+            id: 'hardwario-monitor/index',
+          },
+          collapsed: true,
+          items: [
+            'hardwario-monitor/install',
+            'hardwario-monitor/connect',
+            'hardwario-monitor/console',
+            'hardwario-monitor/bluetooth',
+            'hardwario-monitor/flashing',
+            'hardwario-monitor/remote-support',
+            'hardwario-monitor/command-line',
+            'hardwario-monitor/keyboard-shortcuts',
+            'hardwario-monitor/troubleshooting',
+          ],
+        },
+        {
+          type: 'category',
           label: 'ThingsBoard',
           key: 'thingsboard',
           link: {

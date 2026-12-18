@@ -448,6 +448,7 @@ const config = {
             position: 'left',
             items: [
               { to: '/apps/hardwario-manager', label: 'HARDWARIO Manager', activeBaseRegex: `/apps/hardwario-manager(/|$)` },
+              { to: '/apps/hardwario-monitor', label: 'HARDWARIO Monitor', activeBaseRegex: `/apps/hardwario-monitor(/|$)` },
               { to: '/apps/thingsboard/index', label: 'ThingsBoard', activeBaseRegex: `/apps/thingsboard/` },
               { to: '/apps/chirpstack/index', label: 'ChirpStack', activeBaseRegex: `/apps/chirpstack/` },
               { to: '/apps/the-things-stack/index', label: 'The Things Stack', activeBaseRegex: `/apps/the-things-stack/` },

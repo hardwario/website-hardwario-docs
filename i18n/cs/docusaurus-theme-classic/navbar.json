@@ -87,6 +87,10 @@
     "message": "HARDWARIO Manager",
     "description": "Navbar item with label HARDWARIO Manager"
   },
+  "item.label.HARDWARIO Monitor": {
+    "message": "HARDWARIO Monitor",
+    "description": "Navbar item with label HARDWARIO Monitor"
+  },
   "item.label.ThingsBoard": {
     "message": "ThingsBoard",
     "description": "Navbar item with label ThingsBoard"

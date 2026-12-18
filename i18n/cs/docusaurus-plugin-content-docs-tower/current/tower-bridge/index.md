@@ -16,10 +16,10 @@ Aplikace běží na Windows, macOS a Linuxu, a to v angličtině, češtině, sl
 
 | Co | K čemu |
 |---|---|
-| **Bridge Module** | Připojuje moduly a tagy k počítači přes USB. |
-| **Podporovaný modul nebo tag** | Něco, čím se měří, například Climate Module nebo Humidity Tag. |
-| **Kabel micro-USB** | Napájí Bridge Module a přenáší data. |
-| **Počítač** | Windows 10 nebo 11, macOS 11 nebo novější, případně Linux. |
+| [**Bridge Module**](../hardware-modules/about-bridge-module.md) | Připojuje moduly a tagy k počítači přes USB. |
+| [**Podporovaný modul nebo tag**](supported-modules.md) | Něco, čím se měří, například Climate Module nebo Humidity Tag. |
+| Kabel micro-USB | Napájí Bridge Module a přenáší data. |
+| Počítač | Windows 10 nebo 11, macOS 11 nebo novější, případně Linux. |
 
 ## Co aplikace umí {#what-it-does}
 

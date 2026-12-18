@@ -16,10 +16,10 @@ The app runs on Windows, macOS and Linux, in English, Czech, Slovak, German and 
 
 | Item | Why |
 |---|---|
-| **Bridge Module** | Connects the modules and tags to the computer over USB. |
-| **A supported module or tag** | Something to measure with, for example a Climate Module or a Humidity Tag. |
-| **A micro-USB cable** | Powers the Bridge Module and carries the data. |
-| **A computer** | Windows 10 or 11, macOS 11 or newer, or Linux. |
+| [**Bridge Module**](../hardware-modules/about-bridge-module.md) | Connects the modules and tags to the computer over USB. |
+| [**A supported module or tag**](supported-modules.md) | Something to measure with, for example a Climate Module or a Humidity Tag. |
+| A micro-USB cable | Powers the Bridge Module and carries the data. |
+| A computer | Windows 10 or 11, macOS 11 or newer, or Linux. |
 
 ## What it does
 

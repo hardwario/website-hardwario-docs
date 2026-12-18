@@ -52,14 +52,14 @@ sudo -u tower-bridge tower-bridge-cli --data-dir /var/lib/tower-bridge status
 
 ## Povolení přístupu ze sítě {#allow-access-from-the-network}
 
-Aby šlo Raspberry Pi sledovat z jiného počítače, musí jeho API server přijímat spojení ze sítě. Při zastavené službě nastavte stejným způsobem tyto klíče:
+Aby šlo Raspberry Pi sledovat z jiného počítače, musí jeho API server přijímat spojení ze sítě. Při zastavené službě nastavte stejným způsobem tyto klíče na `true`:
 
-| Klíč | Hodnota | Co dělá |
-|---|---|---|
-| `api.enabled` | `true` | Zapne API server. Jeho port je 8180. |
-| `api.allow_lan` | `true` | Naslouchá v síti. Každý požadavek z jiného počítače musí nést přístupový token. |
-| `api.allow_control` | `true` | Volitelné. Jiný počítač pak může přepínat relé, zapisovat do tagu NFC Tag a měnit limity upozornění. |
-| `api.tls` | `true` | Volitelné. Šifruje spojení pomocí HTTPS. |
+| Klíč | Co dělá |
+|---|---|
+| `api.enabled` | Zapne API server. Jeho port je 8180. |
+| `api.allow_lan` | Naslouchá v síti. Každý požadavek z jiného počítače musí nést přístupový token. |
+| `api.allow_control` | Volitelné. Jiný počítač pak může přepínat relé, zapisovat do tagu NFC Tag a měnit limity upozornění. |
+| `api.tls` | Volitelné. Šifruje spojení pomocí HTTPS. |
 
 Přístupový token vypíše tento příkaz:
 

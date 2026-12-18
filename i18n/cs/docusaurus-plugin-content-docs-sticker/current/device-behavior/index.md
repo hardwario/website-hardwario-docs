@@ -7,7 +7,7 @@ import StickerDeviceStates from '@site/src/components/StickerDeviceStates';
 
 # Chování zařízení {#device-behavior}
 
-Tato kapitola popisuje, co zařízení STICKER dělá v běžných situacích a jak to poznáte. Popis odpovídá firmwaru STICKER v2.0.0.
+Tato kapitola popisuje, co zařízení STICKER dělá v běžných situacích a jak to poznáte. Popis odpovídá firmwaru STICKER v2.1.0.
 
 ## Stavy zařízení {#device-states}
 

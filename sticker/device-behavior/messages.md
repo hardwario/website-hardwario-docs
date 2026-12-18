@@ -19,6 +19,8 @@ Every uplink (a message from the device to the network) has a port number, the f
 |---|---|---|
 | **Telemetry** | 2 | The regular measurements, battery voltage and alarm state |
 | **Alarm report** | 3 | Which alarms started or ended and when |
+| **Event log** | 4 | Every alarm start and end, numbered, uploaded in batches (v2.1.0+, LoRaWAN only, off by default), see [**Event log**](event-log.md) |
+| **Compact telemetry** | 11 | The telemetry split into small frames when only 11 B fit into an uplink (v2.1.0+) |
 | **Info uplink** and **settings uplink** | 85 | Device information and key settings |
 | **Command answers** | 85 | The answer to a command sent in a downlink (a message to the device), marked with the command's sequence number (`seq`) |
 

@@ -1,7 +1,7 @@
 ---
 slug: lorawan-tts
 title: The Things Stack
-description: "Connect STICKER to The Things Stack: read its radio link keys over NFC in HARDWARIO Manager, choose OTAA or ABP and assign the ttn.js payload formatters."
+description: "Connect STICKER to The Things Stack: read its radio link keys over NFC in HARDWARIO Manager, choose OTAA or ABP and assign the decoder.js payload formatters."
 title_meta: "The Things Stack (STICKER)"
 ---
 import Image from '@theme/IdealImage';
@@ -68,12 +68,16 @@ for. STICKER is read from an **Android** or **iOS** phone with NFC.
 
 When registering your STICKER end device in TTS:
 
-- **Uplink Formatter:** Assign the official STICKER payload decoder script (`ttn.js`) under **Payload Formatters → Uplink**. This decodes standard sensor data on fPort 2 and system/alarm alerts on fPort 3.
-- **Downlink Formatter:** Assign `ttn.js` under **Payload Formatters → Downlink** to enable JSON payload encoding for remote management on **fPort 85** (see [**Downlink Commands**](downlink-commands.md)).
+- **Uplink Formatter:** Assign the official STICKER payload decoder script (`decoder.tts.js`, see the tip below) under **Payload Formatters → Uplink**. This decodes standard sensor data on fPort 2 and 11, system/alarm alerts on fPort 3 and the event log on fPort 4.
+- **Downlink Formatter:** Assign the same file under **Payload Formatters → Downlink** to enable JSON payload encoding for remote management on **fPort 85** (see [**Downlink Commands**](downlink-commands.md)).
 - **Answers and announces on fPort 85:** Besides command answers, fPort 85 carries the **Info** and the **settings-info** that the device sends by itself after every boot or join and then every `interval-announce` hours (default 24 h). An answer that does not fit one frame is sent as several pages with the same `seq`; the decoder marks each one with `pages: "i/N"`, and a consumer that needs the whole answer merges the pages by DevEUI, fPort and `seq`.
 
 :::caution Decoder version
-Use the `ttn.js` from the same firmware release as your devices. Firmware v2.0.0 changed the alarm and 1-Wire encodings while the payload version byte stays `0x01`, so a decoder cannot tell the two formats apart by the payload alone. A fleet that mixes v1.4.x and v2.0.0 devices needs a decoder that picks the format by the firmware version reported in the device **Info**.
+Use the `decoder.js` from the same firmware release as your devices. Firmware v2.0.0 changed the alarm and 1-Wire encodings while the payload version byte stays `0x01`, so a decoder cannot tell the two formats apart by the payload alone. A fleet that mixes v1.4.x and v2.x devices needs a decoder that picks the format by the firmware version reported in the device **Info**. The v2.1.0 decoder (renamed from `ttn.js` to `decoder.js`) also decodes v2.0.0 uplinks and adds the new fPort 4 (event log) and fPort 11 (compact telemetry).
+:::
+
+:::tip The Things Stack size limit
+The Things Stack accepts a JavaScript formatter of about 40 kB at most, and `decoder.js` is larger. From firmware v2.1.0 every [GitHub release](https://github.com/hardwario/sticker-firmware/releases) carries **`decoder.tts.js`**, a minified build of the same decoder (uplink and downlink). Paste that file into The Things Stack; ChirpStack takes `decoder.js` as it is.
 :::
 
 ---
@@ -84,4 +88,4 @@ Use the `ttn.js` from the same firmware release as your devices. Firmware v2.0.0
 - [HARDWARIO Manager Quick Start Guide](/apps/hardwario-manager/first-steps)
 - [Read the radio link keys over NFC](/apps/hardwario-manager/sticker/radio)
 - [TTS End Devices Documentation](/apps/the-things-stack/tts-configuration/tts-end-devices)
-- [STICKER Payload Decoder (`ttn.js`, v2.0.0) on GitHub](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js)
+- [STICKER Payload Decoder (`decoder.js`, v2.1.0) on GitHub](https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js)

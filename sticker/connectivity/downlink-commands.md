@@ -10,13 +10,19 @@ import Image from '@theme/IdealImage';
 STICKER processes remote commands received as LoRaWAN **downlinks on fPort 85** and returns response messages on **fPort 85**. In [**LoRa P2P**](./lora-p2p.md) mode the same commands and answers travel through the ProXimos Hub.
 
 Commands can be transmitted in two formats:
-- **As JSON (Recommended):** When the STICKER payload codec (`ttn.js`) is assigned to your network server as the downlink formatter, commands can be enqueued as structured JSON objects.
+- **As JSON (Recommended):** When the STICKER payload codec (`decoder.js`) is assigned to your network server as the downlink formatter, commands can be enqueued as structured JSON objects.
 - **As Raw Hex:** Pre-encoded binary payload bytes can be sent directly to fPort 85 without passing through an LNS encoder.
 
 In all JSON examples below, `seq` is a user-defined sequence transaction ID (e.g. `1`) echoed in the corresponding uplink response.
 
-:::info Firmware v2.0.0
-The commands and examples on this page are for STICKER firmware **v2.0.0**, encoded with the v2.0.0 `ttn.js`. Compared with v1.4.0:
+:::info Firmware v2.1.0
+The commands and examples on this page are for STICKER firmware **v2.1.0**, encoded with the v2.1.0 `decoder.js`. Changes in v2.1.0:
+- **`req_events`** asks the device to send events of the [**event log**](../device-behavior/event-log.md) again (LoRaWAN only).
+- **`req_history`** can ask by record number (`seqs`, `ranges`), next to the time window.
+- **Rule errors:** a rejected `set_param` names the rule in `fault_field` as `400 + tag` (for example `403` for `alarm_0`), never a bare `400`.
+- **Paged answers:** `partial: true` marks an answer that had to leave an item out. A `get_config` / `get_param` whose layout changes while it is being sent ends with `NOT_READY`; ask again. A `get_config` that cannot fit the data rate answers `BUDGET_TOO_SMALL` once.
+
+Compared with v1.4.0, firmware v2.0.0 brought:
 - **Paged answers:** An answer that does not fit one frame is split into pages with the same `seq`, and the device sends all of them by itself.
 - **New commands:** `get_settings` (key settings on request) and `get_radio_state` (link state and radio diagnostics).
 - **Alarm rules** are 18 bytes and address a value by slot and channel. The 17-byte v1.4.x rules are not accepted.
@@ -48,9 +54,10 @@ Action commands execute system operations, trigger diagnostic reports, or ask fo
 | **Reboot System** | `{"command":"reboot","seq":1}` | `08013a00` | Reboots the device after its answer has been sent. |
 | **Force Rejoin** | `{"command":"lrw_join","seq":1}` | `08018a0100` | Starts a new join (OTAA on LoRaWAN, a fresh pairing on P2P). |
 | **Play Buzzer Melody** | `{"command":"buzzer_play","seq":1,"buzzer_play":{"kind":3}}` | `0801e201020803` | Plays buzzer melody 3 (melodies 1–3, `0` stops). Needs the buzzer variant with `cap-gpio-mode buzzer`. |
+| **Re-send Events** | `{"command":"req_events","seq":1,"req_events":{"ranges":[[20,3]]}}` | | Sends events 20–22 of the [**event log**](../device-behavior/event-log.md) again on fPort 4 (v2.1.0+, LoRaWAN only). Other selectors: `seqs` (single numbers) or `from_unix` / `to_unix`. |
 
 :::note Commands available over a radio
-Over LoRaWAN and P2P, firmware v2.0.0 accepts `set_param`, `get_param`, `get_info`, `get_config`, `get_settings`, `get_radio_state`, `settings_save`, `reboot`, `force_send`, `sample`, `reset_counters`, `req_history`, `clock_sync`, `w1_scan`, `lrw_join` and `buzzer_play`. The reset commands (`factory_reset`, `device_reset`, `lrw_reset`) and `enter_calibration` work only over NFC or the shell.
+Over LoRaWAN and P2P, firmware v2.1.0 accepts `set_param`, `get_param`, `get_info`, `get_config`, `get_settings`, `get_radio_state`, `settings_save`, `reboot`, `force_send`, `sample`, `reset_counters`, `req_history`, `req_events` (LoRaWAN only), `clock_sync`, `w1_scan`, `lrw_join` and `buzzer_play`. The reset commands (`factory_reset`, `device_reset`, `lrw_reset`) and `enter_calibration` work only over NFC or the shell.
 :::
 
 ---
@@ -59,7 +66,7 @@ Over LoRaWAN and P2P, firmware v2.0.0 accepts `set_param`, `get_param`, `get_inf
 
 Over a radio, `set_param` can write the `application`, `sensors` and `alarms` configuration groups, except `calibration` (NFC or shell only) and `vendor_reset_allow` (vendor NFC channel or shell only). The `lorawan` group (region, ADR, data rate, `radio_mode`, identifiers and keys) is set only over NFC or the shell, and the P2P radio parameters only in the shell. `get_param` / `get_config` read them back over a radio, except the secret keys (AppKey, NwkKey, NwkSKey, AppSKey), which are readable only over NFC or the shell.
 
-The v2.0.0 `ttn.js` on GitHub cannot encode the `alarms` fields `alarm_buzzer_mode` and `radio_alarm_ack` from JSON. Send these two as hex, for example from the [**Downlink Commands Generator**](downlink-commands-generator.mdx).
+The v2.1.0 `decoder.js` on GitHub cannot encode the `alarms` fields `alarm_buzzer_mode` and `radio_alarm_ack` from JSON. Send these two as hex, for example from the [**Downlink Commands Generator**](downlink-commands-generator.mdx).
 
 ### Examples
 

@@ -117,6 +117,7 @@ const sidebars = {
             'device-behavior/downlinks',
             'device-behavior/history-and-counters',
             'device-behavior/alarms',
+            'device-behavior/event-log',
             'device-behavior/one-wire',
             'device-behavior/configuration',
             'device-behavior/battery',

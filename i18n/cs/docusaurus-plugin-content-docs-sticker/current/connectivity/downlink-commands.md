@@ -10,13 +10,19 @@ import Image from '@theme/IdealImage';
 Zařízení STICKER přijímá příkazy jako **downlinky LoRaWAN na fPort 85** a odpovídá na ně zprávami na **fPort 85**. V režimu [**LoRa P2P**](./lora-p2p.md) putují stejné příkazy i odpovědi přes ProXimos Hub.
 
 Příkazy lze posílat ve dvou formátech:
-- **Jako JSON (doporučeno):** Pokud má síťový server kodek payloadu STICKER (`ttn.js`) přiřazený jako formátovač downlinků, můžete příkazy zařazovat jako strukturované objekty JSON.
+- **Jako JSON (doporučeno):** Pokud má síťový server kodek payloadu STICKER (`decoder.js`) přiřazený jako formátovač downlinků, můžete příkazy zařazovat jako strukturované objekty JSON.
 - **Jako surový hex:** Předem zakódované binární bajty payloadu lze poslat přímo na fPort 85, aniž by procházely kodérem LNS.
 
 Ve všech ukázkách JSON níže je `seq` pořadové ID transakce, které volíte sami (například `1`); zařízení ho vrátí v odpovědi uplinkem.
 
-:::info Firmware v2.0.0
-Příkazy a příklady na této stránce platí pro firmware STICKER **v2.0.0** a jsou zakódované kodekem `ttn.js` verze v2.0.0. Oproti v1.4.0:
+:::info Firmware v2.1.0
+Příkazy a příklady na této stránce platí pro firmware STICKER **v2.1.0** a jsou zakódované kodekem `decoder.js` verze v2.1.0. Změny ve v2.1.0:
+- **`req_events`** požádá zařízení, aby znovu poslalo události z [**logu událostí**](../device-behavior/event-log.md) (jen LoRaWAN).
+- **`req_history`** umí kromě časového okna žádat i podle čísla záznamu (`seqs`, `ranges`).
+- **Chyby pravidel:** odmítnutý `set_param` uvede pravidlo v `fault_field` jako `400 + tag` (například `403` pro `alarm_0`), nikdy jen holé `400`.
+- **Stránkované odpovědi:** `partial: true` označuje odpověď, ze které se musela vynechat položka. `get_config` / `get_param`, během jehož odesílání se změní rozložení, skončí `NOT_READY`; požádejte znovu. `get_config`, který se do přenosové rychlosti nevejde, odpoví jednou `BUDGET_TOO_SMALL`.
+
+Oproti v1.4.0 přinesl firmware v2.0.0:
 - **Stránkované odpovědi:** Odpověď, která se nevejde do jednoho rámce, se rozdělí na stránky se stejným `seq` a zařízení je pošle všechny samo.
 - **Nové příkazy:** `get_settings` (klíčová nastavení na vyžádání) a `get_radio_state` (stav spojení a diagnostika rádia).
 - **Pravidla alarmů** mají 18 bajtů a hodnotu určují slotem a kanálem. Sedmnáctibajtová pravidla z v1.4.x zařízení nepřijme.
@@ -48,9 +54,10 @@ Akční příkazy spouštějí systémové operace, vyžádají si diagnostická
 | **Restartovat systém** | `{"command":"reboot","seq":1}` | `08013a00` | Restartuje zařízení, jakmile odešle odpověď. |
 | **Vynutit opětovné připojení** | `{"command":"lrw_join","seq":1}` | `08018a0100` | Zahájí nové připojení k síti (na LoRaWAN OTAA Join, na P2P nové spárování). |
 | **Přehrát melodii bzučáku** | `{"command":"buzzer_play","seq":1,"buzzer_play":{"kind":3}}` | `0801e201020803` | Přehraje melodii bzučáku 3 (melodie 1–3, `0` přehrávání zastaví). Vyžaduje variantu s bzučákem a `cap-gpio-mode buzzer`. |
+| **Znovu poslat události** | `{"command":"req_events","seq":1,"req_events":{"ranges":[[20,3]]}}` | | Pošle znovu události 20–22 z [**logu událostí**](../device-behavior/event-log.md) na fPort 4 (v2.1.0+, jen LoRaWAN). Další výběry: `seqs` (jednotlivá čísla) nebo `from_unix` / `to_unix`. |
 
 :::note Příkazy dostupné přes rádio
-Přes LoRaWAN i P2P přijímá firmware v2.0.0 příkazy `set_param`, `get_param`, `get_info`, `get_config`, `get_settings`, `get_radio_state`, `settings_save`, `reboot`, `force_send`, `sample`, `reset_counters`, `req_history`, `clock_sync`, `w1_scan`, `lrw_join` a `buzzer_play`. Resetovací příkazy (`factory_reset`, `device_reset`, `lrw_reset`) a `enter_calibration` fungují jen přes NFC nebo shell.
+Přes LoRaWAN i P2P přijímá firmware v2.1.0 příkazy `set_param`, `get_param`, `get_info`, `get_config`, `get_settings`, `get_radio_state`, `settings_save`, `reboot`, `force_send`, `sample`, `reset_counters`, `req_history`, `req_events` (jen LoRaWAN), `clock_sync`, `w1_scan`, `lrw_join` a `buzzer_play`. Resetovací příkazy (`factory_reset`, `device_reset`, `lrw_reset`) a `enter_calibration` fungují jen přes NFC nebo shell.
 :::
 
 ---
@@ -59,7 +66,7 @@ Přes LoRaWAN i P2P přijímá firmware v2.0.0 příkazy `set_param`, `get_param
 
 Přes rádio může `set_param` zapisovat konfigurační skupiny `application`, `sensors` a `alarms`, kromě parametrů `calibration` (jen přes NFC nebo shell) a `vendor_reset_allow` (jen přes vendor kanál NFC nebo shell). Skupinu `lorawan` (region, ADR, datová rychlost, `radio_mode`, identifikátory a klíče) lze nastavit jen přes NFC nebo shell a parametry rádia P2P jen v shellu. Přes rádio je přečtete pomocí `get_param` / `get_config`, kromě tajných klíčů (AppKey, NwkKey, NwkSKey, AppSKey), které jdou číst jen přes NFC nebo shell.
 
-Kodek `ttn.js` v2.0.0 na GitHubu neumí z JSON zakódovat pole `alarm_buzzer_mode` a `radio_alarm_ack` ze skupiny `alarms`. Tyto dva parametry posílejte jako hex, například z [**generátoru downlinkových příkazů**](downlink-commands-generator.mdx).
+Kodek `decoder.js` v2.1.0 na GitHubu neumí z JSON zakódovat pole `alarm_buzzer_mode` a `radio_alarm_ack` ze skupiny `alarms`. Tyto dva parametry posílejte jako hex, například z [**generátoru downlinkových příkazů**](downlink-commands-generator.mdx).
 
 ### Příklady {#examples}
 

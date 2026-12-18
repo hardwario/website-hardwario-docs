@@ -19,6 +19,8 @@ Každý uplink (zpráva ze zařízení do sítě) má číslo portu, takzvaný f
 |---|---|---|
 | **Telemetrie** | 2 | Pravidelně naměřené hodnoty, napětí baterie a stav alarmů |
 | **Alarmový report** | 3 | Které alarmy začaly nebo skončily a kdy |
+| **Log událostí** | 4 | Každý začátek a konec alarmu, očíslovaný, odesílaný v dávkách (v2.1.0+, jen LoRaWAN, ve výchozím stavu vypnuto), viz [**Log událostí**](event-log.md) |
+| **Kompaktní telemetrie** | 11 | Telemetrie rozdělená do malých rámců, když se do uplinku vejde jen 11 B (v2.1.0+) |
 | **Uplink Info** a **uplink s nastavením** | 85 | Informace o zařízení a hlavní nastavení |
 | **Odpovědi na příkazy** | 85 | Odpověď na příkaz poslaný downlinkem (zprávou do zařízení), označená pořadovým číslem příkazu (`seq`) |
 

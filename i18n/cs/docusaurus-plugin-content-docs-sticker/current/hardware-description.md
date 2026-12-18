@@ -159,7 +159,7 @@ PIR a akcelerometr hlásí vždy jen okamžitou aktivaci, takže na těchto vstu
 | Vstup do kalibrace | Pět rychlých oranžových bliknutí, 100 ms svítí / 100 ms zhasnuto |
 | Kalibrace běží | Jedno oranžové bliknutí každou sekundu |
 
-Kalibraci spustíte tak, že do **30 minut** od zapnutí přiložíte magnet k **oběma** Hallovým spínačům. Kalibrace běží **120 minut** a pak se zařízení samo restartuje. Oba stavy používají oranžovou barvu, aby se kalibrace nikdy nespletla se žlutými varováními sítě.
+Kalibraci spustíte z aplikace HARDWARIO Manager přes NFC. Od firmwaru v2.1.0 funguje gesto s magnetem (magnet přiložený k **oběma** Hallovým spínačům do **30 minut** od zapnutí) jen při `calibration-magnets true`; do v2.0.0 bylo zapnuté vždy. Kalibrace ve výchozím nastavení běží **120 minut** (`calibration-duration`) a pak se zařízení samo restartuje. Oba stavy používají oranžovou barvu, aby se kalibrace nikdy nespletla se žlutými varováními sítě.
 
 ### Hluboký spánek {#deep-sleep}
 

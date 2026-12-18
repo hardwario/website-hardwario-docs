@@ -7,7 +7,7 @@ import StickerDeviceStates from '@site/src/components/StickerDeviceStates';
 
 # Device behavior
 
-This chapter explains what STICKER does in everyday situations and what you see when it happens. It describes STICKER firmware v2.0.0.
+This chapter explains what STICKER does in everyday situations and what you see when it happens. It describes STICKER firmware v2.1.0.
 
 ## Device states
 

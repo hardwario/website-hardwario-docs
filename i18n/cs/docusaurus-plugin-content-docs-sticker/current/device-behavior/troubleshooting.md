@@ -37,7 +37,7 @@ Po obnovení továrního nastavení nebo po vendor resetu začne zařízení po�
 
 ### Funguje zařízení STICKER i v privátní síti LoRaWAN? {#can-sticker-use-a-private-lorawan-network}
 
-Ano, funguje s jakýmkoli síťovým serverem LoRaWAN 1.0.x, včetně vlastního serveru ChirpStack. Nastavení **privátní síť** (`lrw-network`) mění jen synchronizační slovo (sync word), tedy rádiovou značku, kterou brány očekávají. Většina bran používá veřejné synchronizační slovo, proto ponechte výchozí nastavení, pokud nemáte brány nastavené jako privátní.
+Ano, funguje s jakýmkoli síťovým serverem LoRaWAN 1.0.x, včetně vlastního serveru ChirpStack. Nastavení **privátní síť** (`lrw-network`) mění jen synchronizační slovo (sync word), tedy rádiovou značku, kterou brány očekávají. Většina bran používá veřejné synchronizační slovo, proto ponechte výchozí nastavení, pokud nemáte brány nastavené jako privátní. Do firmwaru v2.0.0 odcházel požadavek na připojení vždy s veřejným synchronizačním slovem, takže se zařízení s OTAA nikdy nepřipojilo přes bránu nastavenou jen jako privátní; firmware v2.1.0 nastavení použije i pro připojení.
 
 ### Dá se interval hlášení nastavit na jednu minutu? {#can-the-report-interval-be-one-minute}
 

@@ -16,7 +16,7 @@ Užitečná dokumentace HARDWARIO:
   https://docs.hardwario.com/apps/chirpstack/chirpstack-configuration/chirpstack-end-devices
 - ChirpStack v4: dekódování dat (ukázka kodeku pro STICKER)  
   https://docs.hardwario.com/apps/chirpstack/chirpstack-configuration/chirpstack-decoding
-- Dekodér STICKER: https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
+- Dekodér STICKER: https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js
 
 :::info
 Než zařízení STICKER zaregistrujete, ujistěte se, že je **ChirpStack v4 nainstalovaný a běží**.
@@ -65,7 +65,7 @@ Přejděte na záložku **Join (OTAA / ABP)** a zkontrolujte, že je volba **Dev
 ![ChirpStack: profil ABP](../../../../../sticker/connectivity/images/chirpstack-profile-join-abp.png)
 
 Nakonec k profilu zařízení přidejte kodek. Přepněte na záložku Codec, v rozbalovacím seznamu Payload codec zvolte JavaScript functions a do vstupního pole vložte kodek z odkazu níže:
-- https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
+- https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js
 ![ChirpStack: nastavení kodeku zařízení](../../../../../sticker/connectivity/images/chirpstack-profile-codec.webp)
 
 Profil zařízení uložte kliknutím na **Submit**.

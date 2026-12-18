@@ -1,5 +1,5 @@
 ---
-slug: about-button-module
+slug: button-module
 title: Button Module
 description: "Button Module pro TOWER: velké tlačítko na signálu BOOT modulu Core Module se životností přes jeden milion stisků, schéma a odkazy na SDK."
 ---

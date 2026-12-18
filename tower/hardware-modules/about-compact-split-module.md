@@ -1,5 +1,5 @@
 ---
-slug: about-compact-split-module
+slug: compact-split-module
 title: Compact Split Module
 description: "TOWER Compact Split Module: a thinner board with bottom-entry pins for two top modules or two stacks; it cannot connect directly to the Battery Module."
 ---

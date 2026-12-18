@@ -1,5 +1,5 @@
 ---
-slug: about-base-module
+slug: base-module
 title: Base Module
 description: "Base Module, stojan pro jednotky HARDWARIO TOWER s paticí pro modul, prototypovací plochou pro pájení, gumovými nožičkami a volitelnými klipy na DIN lištu."
 ---

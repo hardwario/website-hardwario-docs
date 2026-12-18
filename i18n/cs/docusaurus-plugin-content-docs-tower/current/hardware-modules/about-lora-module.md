@@ -1,5 +1,5 @@
 ---
-slug: about-lora-module
+slug: lora-module
 title: LoRa Module
 description: "LoRa Module připojí zařízení TOWER k síti LoRaWAN na 868 MHz: modul Murata CMWX1ZZABZ-078, příkazy AT přes UART, anténa SMA a pohotovostní spotřeba 2 μA."
 ---

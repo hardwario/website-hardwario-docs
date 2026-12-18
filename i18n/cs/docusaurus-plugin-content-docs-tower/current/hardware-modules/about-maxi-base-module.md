@@ -1,5 +1,5 @@
 ---
-slug: about-maxi-base-module
+slug: maxi-base-module
 title: Maxi Base Module
 ---
 import Image from '@theme/IdealImage';

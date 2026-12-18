@@ -168,18 +168,18 @@
 
 # TOWER split/compact-split module children flattened into hardware-modules
 # (statics only: a catch-all splat would empty-match the live bare pages)
-/tower/hardware-modules/about-split-module/about-pir-module  /tower/hardware-modules/about-pir-module/  301
-/tower/hardware-modules/about-split-module/about-pir-module/  /tower/hardware-modules/about-pir-module/  301
-/tower/hardware-modules/about-split-module/about-lcd-module  /tower/hardware-modules/about-lcd-module/  301
-/tower/hardware-modules/about-split-module/about-lcd-module/  /tower/hardware-modules/about-lcd-module/  301
-/tower/hardware-modules/about-split-module/about-climate-module  /tower/hardware-modules/about-climate-module/  301
-/tower/hardware-modules/about-split-module/about-climate-module/  /tower/hardware-modules/about-climate-module/  301
-/tower/hardware-modules/about-compact-split-module/about-pir-module  /tower/hardware-modules/about-pir-module/  301
-/tower/hardware-modules/about-compact-split-module/about-pir-module/  /tower/hardware-modules/about-pir-module/  301
-/tower/hardware-modules/about-compact-split-module/about-lcd-module  /tower/hardware-modules/about-lcd-module/  301
-/tower/hardware-modules/about-compact-split-module/about-lcd-module/  /tower/hardware-modules/about-lcd-module/  301
-/tower/hardware-modules/about-compact-split-module/about-climate-module  /tower/hardware-modules/about-climate-module/  301
-/tower/hardware-modules/about-compact-split-module/about-climate-module/  /tower/hardware-modules/about-climate-module/  301
+/tower/hardware-modules/about-split-module/about-pir-module  /tower/hardware-modules/pir-module/  301
+/tower/hardware-modules/about-split-module/about-pir-module/  /tower/hardware-modules/pir-module/  301
+/tower/hardware-modules/about-split-module/about-lcd-module  /tower/hardware-modules/lcd-module/  301
+/tower/hardware-modules/about-split-module/about-lcd-module/  /tower/hardware-modules/lcd-module/  301
+/tower/hardware-modules/about-split-module/about-climate-module  /tower/hardware-modules/climate-module/  301
+/tower/hardware-modules/about-split-module/about-climate-module/  /tower/hardware-modules/climate-module/  301
+/tower/hardware-modules/about-compact-split-module/about-pir-module  /tower/hardware-modules/pir-module/  301
+/tower/hardware-modules/about-compact-split-module/about-pir-module/  /tower/hardware-modules/pir-module/  301
+/tower/hardware-modules/about-compact-split-module/about-lcd-module  /tower/hardware-modules/lcd-module/  301
+/tower/hardware-modules/about-compact-split-module/about-lcd-module/  /tower/hardware-modules/lcd-module/  301
+/tower/hardware-modules/about-compact-split-module/about-climate-module  /tower/hardware-modules/climate-module/  301
+/tower/hardware-modules/about-compact-split-module/about-climate-module/  /tower/hardware-modules/climate-module/  301
 
 # platform-management section index (children handled by the splat below)
 /chester/platform-management                                /chester/category/platform-connectivity/                 301
@@ -307,8 +307,8 @@
 /rakwireless/gateways/rak-RAK7289V2/                       /smart-devices/rakwireless/gateways/rak-RAK7289V2/        301
 /sticker/getting-started                                   /sticker/                                                301
 /sticker/getting-started/                                  /sticker/                                                301
-/tower/hardware-modules/about-encoder-module/about-lcd-module /tower/hardware-modules/about-lcd-module/                 301
-/tower/hardware-modules/about-encoder-module/about-lcd-module/ /tower/hardware-modules/about-lcd-module/                 301
+/tower/hardware-modules/about-encoder-module/about-lcd-module /tower/hardware-modules/lcd-module/                       301
+/tower/hardware-modules/about-encoder-module/about-lcd-module/ /tower/hardware-modules/lcd-module/                       301
 
 # --- HARDWARIO Manager docs consolidated under APPS (2026-08-12). The app is now
 # --- documented as one app-centric set at /apps/hardwario-manager/ instead of
@@ -744,14 +744,139 @@
 /cs/download/ibom/hio-chester-x8-r1.0.html                   /download/ibom/hio-chester-x8-r1.0                           301
 /cs/download/ibom/hio-chester-x9-r1.0.html                   /download/ibom/hio-chester-x9-r1.0                           301
 # Unused TOWER module photo (4.2 MB, no page used it; removed 2026-12-03): the module's page
-/img/tower/modules/1-wire-module.png                         /tower/hardware-modules/about-one-wire-slave-module/         301
-/cs/img/tower/modules/1-wire-module.png                      /cs/tower/hardware-modules/about-one-wire-slave-module/      301
+/img/tower/modules/1-wire-module.png                         /tower/hardware-modules/one-wire-slave-module/               301
+/cs/img/tower/modules/1-wire-module.png                      /cs/tower/hardware-modules/one-wire-slave-module/      301
 
 
 # --- Dynamic rules (splats) — MUST stay after all static rules: wrangler counts
 # --- every rule after the first splat toward the 100-dynamic-rule limit and
 # --- fails the deploy beyond it; static rules also only win when listed first.
 
+# TOWER hardware module pages lost the "about-" prefix in their addresses (2026-12)
+/tower/hardware-modules/about-barometer-tag                  /tower/hardware-modules/barometer-tag/  301
+/tower/hardware-modules/about-barometer-tag/                 /tower/hardware-modules/barometer-tag/  301
+/tower/hardware-modules/about-base-module                    /tower/hardware-modules/base-module/  301
+/tower/hardware-modules/about-base-module/                   /tower/hardware-modules/base-module/  301
+/tower/hardware-modules/about-battery-module                 /tower/hardware-modules/battery-module/  301
+/tower/hardware-modules/about-battery-module/                /tower/hardware-modules/battery-module/  301
+/tower/hardware-modules/about-breadboard-module              /tower/hardware-modules/breadboard-module/  301
+/tower/hardware-modules/about-breadboard-module/             /tower/hardware-modules/breadboard-module/  301
+/tower/hardware-modules/about-bridge-module                  /tower/hardware-modules/bridge-module/  301
+/tower/hardware-modules/about-bridge-module/                 /tower/hardware-modules/bridge-module/  301
+/tower/hardware-modules/about-button-module                  /tower/hardware-modules/button-module/  301
+/tower/hardware-modules/about-button-module/                 /tower/hardware-modules/button-module/  301
+/tower/hardware-modules/about-climate-module                 /tower/hardware-modules/climate-module/  301
+/tower/hardware-modules/about-climate-module/                /tower/hardware-modules/climate-module/  301
+/tower/hardware-modules/about-co2-module                     /tower/hardware-modules/co2-module/  301
+/tower/hardware-modules/about-co2-module/                    /tower/hardware-modules/co2-module/  301
+/tower/hardware-modules/about-compact-split-module           /tower/hardware-modules/compact-split-module/  301
+/tower/hardware-modules/about-compact-split-module/          /tower/hardware-modules/compact-split-module/  301
+/tower/hardware-modules/about-core-module                    /tower/hardware-modules/core-module/  301
+/tower/hardware-modules/about-core-module/                   /tower/hardware-modules/core-module/  301
+/tower/hardware-modules/about-cover-module                   /tower/hardware-modules/cover-module/  301
+/tower/hardware-modules/about-cover-module/                  /tower/hardware-modules/cover-module/  301
+/tower/hardware-modules/about-encoder-module                 /tower/hardware-modules/encoder-module/  301
+/tower/hardware-modules/about-encoder-module/                /tower/hardware-modules/encoder-module/  301
+/tower/hardware-modules/about-gps-module                     /tower/hardware-modules/gps-module/  301
+/tower/hardware-modules/about-gps-module/                    /tower/hardware-modules/gps-module/  301
+/tower/hardware-modules/about-humidity-tag                   /tower/hardware-modules/humidity-tag/  301
+/tower/hardware-modules/about-humidity-tag/                  /tower/hardware-modules/humidity-tag/  301
+/tower/hardware-modules/about-lcd-module                     /tower/hardware-modules/lcd-module/  301
+/tower/hardware-modules/about-lcd-module/                    /tower/hardware-modules/lcd-module/  301
+/tower/hardware-modules/about-lora-module                    /tower/hardware-modules/lora-module/  301
+/tower/hardware-modules/about-lora-module/                   /tower/hardware-modules/lora-module/  301
+/tower/hardware-modules/about-lux-meter-tag                  /tower/hardware-modules/lux-meter-tag/  301
+/tower/hardware-modules/about-lux-meter-tag/                 /tower/hardware-modules/lux-meter-tag/  301
+/tower/hardware-modules/about-maxi-base-module               /tower/hardware-modules/maxi-base-module/  301
+/tower/hardware-modules/about-maxi-base-module/              /tower/hardware-modules/maxi-base-module/  301
+/tower/hardware-modules/about-mini-battery-module            /tower/hardware-modules/mini-battery-module/  301
+/tower/hardware-modules/about-mini-battery-module/           /tower/hardware-modules/mini-battery-module/  301
+/tower/hardware-modules/about-mini-cover-module              /tower/hardware-modules/mini-cover-module/  301
+/tower/hardware-modules/about-mini-cover-module/             /tower/hardware-modules/mini-cover-module/  301
+/tower/hardware-modules/about-one-wire-slave-module          /tower/hardware-modules/one-wire-slave-module/  301
+/tower/hardware-modules/about-one-wire-slave-module/         /tower/hardware-modules/one-wire-slave-module/  301
+/tower/hardware-modules/about-pir-module                     /tower/hardware-modules/pir-module/  301
+/tower/hardware-modules/about-pir-module/                    /tower/hardware-modules/pir-module/  301
+/tower/hardware-modules/about-power-module                   /tower/hardware-modules/power-module/  301
+/tower/hardware-modules/about-power-module/                  /tower/hardware-modules/power-module/  301
+/tower/hardware-modules/about-radio-dongle                   /tower/hardware-modules/radio-dongle/  301
+/tower/hardware-modules/about-radio-dongle/                  /tower/hardware-modules/radio-dongle/  301
+/tower/hardware-modules/about-relay-module                   /tower/hardware-modules/relay-module/  301
+/tower/hardware-modules/about-relay-module/                  /tower/hardware-modules/relay-module/  301
+/tower/hardware-modules/about-sensor-module                  /tower/hardware-modules/sensor-module/  301
+/tower/hardware-modules/about-sensor-module/                 /tower/hardware-modules/sensor-module/  301
+/tower/hardware-modules/about-soil-sensor                    /tower/hardware-modules/soil-sensor/  301
+/tower/hardware-modules/about-soil-sensor/                   /tower/hardware-modules/soil-sensor/  301
+/tower/hardware-modules/about-split-module                   /tower/hardware-modules/split-module/  301
+/tower/hardware-modules/about-split-module/                  /tower/hardware-modules/split-module/  301
+/tower/hardware-modules/about-tag-module                     /tower/hardware-modules/tag-module/  301
+/tower/hardware-modules/about-tag-module/                    /tower/hardware-modules/tag-module/  301
+/tower/hardware-modules/about-temperature-tag                /tower/hardware-modules/temperature-tag/  301
+/tower/hardware-modules/about-temperature-tag/               /tower/hardware-modules/temperature-tag/  301
+/tower/hardware-modules/about-voc-lp-tag                     /tower/hardware-modules/voc-lp-tag/  301
+/tower/hardware-modules/about-voc-lp-tag/                    /tower/hardware-modules/voc-lp-tag/  301
+/cs/tower/hardware-modules/about-barometer-tag               /cs/tower/hardware-modules/barometer-tag/  301
+/cs/tower/hardware-modules/about-barometer-tag/              /cs/tower/hardware-modules/barometer-tag/  301
+/cs/tower/hardware-modules/about-base-module                 /cs/tower/hardware-modules/base-module/  301
+/cs/tower/hardware-modules/about-base-module/                /cs/tower/hardware-modules/base-module/  301
+/cs/tower/hardware-modules/about-battery-module              /cs/tower/hardware-modules/battery-module/  301
+/cs/tower/hardware-modules/about-battery-module/             /cs/tower/hardware-modules/battery-module/  301
+/cs/tower/hardware-modules/about-breadboard-module           /cs/tower/hardware-modules/breadboard-module/  301
+/cs/tower/hardware-modules/about-breadboard-module/          /cs/tower/hardware-modules/breadboard-module/  301
+/cs/tower/hardware-modules/about-bridge-module               /cs/tower/hardware-modules/bridge-module/  301
+/cs/tower/hardware-modules/about-bridge-module/              /cs/tower/hardware-modules/bridge-module/  301
+/cs/tower/hardware-modules/about-button-module               /cs/tower/hardware-modules/button-module/  301
+/cs/tower/hardware-modules/about-button-module/              /cs/tower/hardware-modules/button-module/  301
+/cs/tower/hardware-modules/about-climate-module              /cs/tower/hardware-modules/climate-module/  301
+/cs/tower/hardware-modules/about-climate-module/             /cs/tower/hardware-modules/climate-module/  301
+/cs/tower/hardware-modules/about-co2-module                  /cs/tower/hardware-modules/co2-module/  301
+/cs/tower/hardware-modules/about-co2-module/                 /cs/tower/hardware-modules/co2-module/  301
+/cs/tower/hardware-modules/about-compact-split-module        /cs/tower/hardware-modules/compact-split-module/  301
+/cs/tower/hardware-modules/about-compact-split-module/       /cs/tower/hardware-modules/compact-split-module/  301
+/cs/tower/hardware-modules/about-core-module                 /cs/tower/hardware-modules/core-module/  301
+/cs/tower/hardware-modules/about-core-module/                /cs/tower/hardware-modules/core-module/  301
+/cs/tower/hardware-modules/about-cover-module                /cs/tower/hardware-modules/cover-module/  301
+/cs/tower/hardware-modules/about-cover-module/               /cs/tower/hardware-modules/cover-module/  301
+/cs/tower/hardware-modules/about-encoder-module              /cs/tower/hardware-modules/encoder-module/  301
+/cs/tower/hardware-modules/about-encoder-module/             /cs/tower/hardware-modules/encoder-module/  301
+/cs/tower/hardware-modules/about-gps-module                  /cs/tower/hardware-modules/gps-module/  301
+/cs/tower/hardware-modules/about-gps-module/                 /cs/tower/hardware-modules/gps-module/  301
+/cs/tower/hardware-modules/about-humidity-tag                /cs/tower/hardware-modules/humidity-tag/  301
+/cs/tower/hardware-modules/about-humidity-tag/               /cs/tower/hardware-modules/humidity-tag/  301
+/cs/tower/hardware-modules/about-lcd-module                  /cs/tower/hardware-modules/lcd-module/  301
+/cs/tower/hardware-modules/about-lcd-module/                 /cs/tower/hardware-modules/lcd-module/  301
+/cs/tower/hardware-modules/about-lora-module                 /cs/tower/hardware-modules/lora-module/  301
+/cs/tower/hardware-modules/about-lora-module/                /cs/tower/hardware-modules/lora-module/  301
+/cs/tower/hardware-modules/about-lux-meter-tag               /cs/tower/hardware-modules/lux-meter-tag/  301
+/cs/tower/hardware-modules/about-lux-meter-tag/              /cs/tower/hardware-modules/lux-meter-tag/  301
+/cs/tower/hardware-modules/about-maxi-base-module            /cs/tower/hardware-modules/maxi-base-module/  301
+/cs/tower/hardware-modules/about-maxi-base-module/           /cs/tower/hardware-modules/maxi-base-module/  301
+/cs/tower/hardware-modules/about-mini-battery-module         /cs/tower/hardware-modules/mini-battery-module/  301
+/cs/tower/hardware-modules/about-mini-battery-module/        /cs/tower/hardware-modules/mini-battery-module/  301
+/cs/tower/hardware-modules/about-mini-cover-module           /cs/tower/hardware-modules/mini-cover-module/  301
+/cs/tower/hardware-modules/about-mini-cover-module/          /cs/tower/hardware-modules/mini-cover-module/  301
+/cs/tower/hardware-modules/about-one-wire-slave-module       /cs/tower/hardware-modules/one-wire-slave-module/  301
+/cs/tower/hardware-modules/about-one-wire-slave-module/      /cs/tower/hardware-modules/one-wire-slave-module/  301
+/cs/tower/hardware-modules/about-pir-module                  /cs/tower/hardware-modules/pir-module/  301
+/cs/tower/hardware-modules/about-pir-module/                 /cs/tower/hardware-modules/pir-module/  301
+/cs/tower/hardware-modules/about-power-module                /cs/tower/hardware-modules/power-module/  301
+/cs/tower/hardware-modules/about-power-module/               /cs/tower/hardware-modules/power-module/  301
+/cs/tower/hardware-modules/about-radio-dongle                /cs/tower/hardware-modules/radio-dongle/  301
+/cs/tower/hardware-modules/about-radio-dongle/               /cs/tower/hardware-modules/radio-dongle/  301
+/cs/tower/hardware-modules/about-relay-module                /cs/tower/hardware-modules/relay-module/  301
+/cs/tower/hardware-modules/about-relay-module/               /cs/tower/hardware-modules/relay-module/  301
+/cs/tower/hardware-modules/about-sensor-module               /cs/tower/hardware-modules/sensor-module/  301
+/cs/tower/hardware-modules/about-sensor-module/              /cs/tower/hardware-modules/sensor-module/  301
+/cs/tower/hardware-modules/about-soil-sensor                 /cs/tower/hardware-modules/soil-sensor/  301
+/cs/tower/hardware-modules/about-soil-sensor/                /cs/tower/hardware-modules/soil-sensor/  301
+/cs/tower/hardware-modules/about-split-module                /cs/tower/hardware-modules/split-module/  301
+/cs/tower/hardware-modules/about-split-module/               /cs/tower/hardware-modules/split-module/  301
+/cs/tower/hardware-modules/about-tag-module                  /cs/tower/hardware-modules/tag-module/  301
+/cs/tower/hardware-modules/about-tag-module/                 /cs/tower/hardware-modules/tag-module/  301
+/cs/tower/hardware-modules/about-temperature-tag             /cs/tower/hardware-modules/temperature-tag/  301
+/cs/tower/hardware-modules/about-temperature-tag/            /cs/tower/hardware-modules/temperature-tag/  301
+/cs/tower/hardware-modules/about-voc-lp-tag                  /cs/tower/hardware-modules/voc-lp-tag/  301
+/cs/tower/hardware-modules/about-voc-lp-tag/                 /cs/tower/hardware-modules/voc-lp-tag/  301
 /chester/supported-sensors/*                         /chester/supported-devices/:splat                              301
 /chester/platform-management/*                       /chester/platform-connectivity/:splat                          301
 /cloud/cloud-v2/*                                    /cloud/:splat                                                  301

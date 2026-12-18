@@ -1,5 +1,5 @@
 ---
-slug: about-core-module
+slug: core-module
 title: Core Module
 description: "Core Module pro TOWER: MCU STM32L083CZ, rádio SPIRIT1 pro 868/915 MHz, akcelerometr, teplotní senzor, bezpečnostní čip, pinout a proudové limity pinů."
 ---

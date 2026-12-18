@@ -1,5 +1,5 @@
 ---
-slug: about-humidity-tag
+slug: humidity-tag
 title: Humidity Tag
 description: "Humidity Tag pro TOWER měří relativní vlhkost v rozsahu 0 až 100 % kalibrovaným senzorem Sensirion SHT30 na sběrnici I²C; popis i starších revizí."
 ---

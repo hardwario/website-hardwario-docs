@@ -1,5 +1,5 @@
 ---
-slug: about-relay-module
+slug: relay-module
 title: Relay Module
 description: "Relay Module pro TOWER: bistabilní relé pro zátěže do 60 W (12 V DC / 5 A, 24 V DC / 2,5 A), řízení po sběrnici I²C, schéma a odkazy na SDK."
 ---

@@ -1,5 +1,5 @@
 ---
-slug: about-encoder-module
+slug: encoder-module
 title: Encoder Module
 description: "TOWER Encoder Module: Bourns PEC12R rotary encoder with 12 positions per revolution and a push button, three tag sockets, made to pair with the LCD Module."
 ---

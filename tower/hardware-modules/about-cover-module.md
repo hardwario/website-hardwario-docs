@@ -1,5 +1,5 @@
 ---
-slug: about-cover-module
+slug: cover-module
 title: Cover Module
 description: "TOWER Cover Module, a snap-in face plate for 88 x 55 mm HARDWARIO electronics in 3D-printed enclosures, with the Mini Cover Module for smaller builds."
 ---

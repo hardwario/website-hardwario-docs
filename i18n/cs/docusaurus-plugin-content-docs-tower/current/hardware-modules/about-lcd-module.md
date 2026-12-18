@@ -1,5 +1,5 @@
 ---
-slug: about-lcd-module
+slug: lcd-module
 title: LCD Module
 description: "LCD Module pro TOWER: úsporný paměťový displej Sharp 1,28 palce s rozlišením 128 x 128 pixelů, dvě tlačítka, senzor gest APDS-9960 a šest LED RGB."
 ---

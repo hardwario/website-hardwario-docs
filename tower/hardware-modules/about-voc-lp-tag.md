@@ -1,5 +1,5 @@
 ---
-slug: about-voc-lp-tag
+slug: voc-lp-tag
 title: VOC-LP Tag
 description: "TOWER VOC-LP Tag with the Sensirion SGPC3 sensor on I²C: total volatile organic compounds from 0 to 60 000 ppb, reliable after 24 hours."
 ---

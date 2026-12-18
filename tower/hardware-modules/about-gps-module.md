@@ -1,5 +1,5 @@
 ---
-slug: about-gps-module
+slug: gps-module
 title: GPS Module
 description: "TOWER GPS Module with the u-blox SAM-M8Q receiver for GPS, Galileo and GLONASS, 2.5 m CEP position accuracy, an I²C interface and an embedded antenna."
 ---

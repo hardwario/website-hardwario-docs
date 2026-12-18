@@ -1,5 +1,5 @@
 ---
-slug: about-relay-module
+slug: relay-module
 title: Relay Module
 description: "TOWER Relay Module: a bistable (latching) relay for loads up to 60 W at 12 V DC / 5 A or 24 V DC / 2.5 A, I²C control, schematics and SDK links."
 ---

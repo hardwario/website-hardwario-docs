@@ -1,5 +1,5 @@
 ---
-slug: about-humidity-tag
+slug: humidity-tag
 title: Humidity Tag
 description: "TOWER Humidity Tag with the calibrated Sensirion SHT30 sensor on the I²C bus, measuring relative humidity from 0 to 100 %; older revisions described."
 ---

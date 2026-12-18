@@ -1,5 +1,5 @@
 ---
-slug: about-bridge-module
+slug: bridge-module
 title: Bridge Module
 ---
 import Image from '@theme/IdealImage';

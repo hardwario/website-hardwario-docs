@@ -1,5 +1,5 @@
 ---
-slug: about-core-module
+slug: core-module
 title: Core Module
 description: "TOWER Core Module with an STM32L083CZ MCU, 868/915 MHz SPIRIT1 radio, accelerometer, temperature sensor and security chip, plus pinout and current limits."
 ---

@@ -1,5 +1,5 @@
 ---
-slug: about-radio-dongle
+slug: radio-dongle
 title: Radio Dongle
 description: "Radio Dongle, brána USB rádiové sítě HARDWARIO pro až 32 uzlů TOWER, s MCU STM32L083CZ, rádiem pro 868/915 MHz a dvojitým bezpečnostním čipem."
 ---

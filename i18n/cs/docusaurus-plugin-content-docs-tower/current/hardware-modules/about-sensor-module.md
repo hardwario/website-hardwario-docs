@@ -1,5 +1,5 @@
 ---
-slug: about-sensor-module
+slug: sensor-module
 title: Sensor Module
 description: "Sensor Module pro TOWER: až čtyři analogové či digitální vstupy nebo výstupy na odnímatelné svorkovnici, master sběrnice 1-Wire a volitelný pull-up rezistor."
 ---

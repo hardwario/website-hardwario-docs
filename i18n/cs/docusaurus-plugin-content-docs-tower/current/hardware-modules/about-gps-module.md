@@ -1,5 +1,5 @@
 ---
-slug: about-gps-module
+slug: gps-module
 title: GPS Module
 description: "GPS Module pro TOWER s přijímačem u-blox SAM-M8Q pro GPS, Galileo a GLONASS, přesností polohy 2,5 m CEP, rozhraním I²C a vestavěnou anténou."
 ---

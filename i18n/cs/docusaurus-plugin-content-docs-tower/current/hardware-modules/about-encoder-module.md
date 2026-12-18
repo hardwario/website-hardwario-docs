@@ -1,5 +1,5 @@
 ---
-slug: about-encoder-module
+slug: encoder-module
 title: Encoder Module
 description: "Encoder Module pro TOWER: rotační enkodér Bourns PEC12R s 12 pozicemi na otáčku a tlačítkem, tři patice pro tagy; doplňuje hlavně modul LCD Module."
 ---

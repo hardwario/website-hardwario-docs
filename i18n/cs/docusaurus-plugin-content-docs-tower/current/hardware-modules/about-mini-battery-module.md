@@ -1,5 +1,5 @@
 ---
-slug: about-mini-battery-module
+slug: mini-battery-module
 title: Mini Battery Module
 description: "Mini Battery Module pro TOWER: napájení ze dvou článků AAA přes zvyšující měnič TPS61099 (3,1 V), odpojení baterií a měření jejich napětí na vstupu A0."
 ---

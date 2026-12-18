@@ -1,5 +1,5 @@
 ---
-slug: about-climate-module
+slug: climate-module
 title: Climate Module
 description: "TOWER Climate Module with four digital I²C sensors for temperature, humidity, light intensity and atmospheric pressure, and SDK links for each sensor."
 ---
@@ -28,7 +28,7 @@ import Image from '@theme/IdealImage';
 
 :::note
 
-The pressure is absolute; how to convert it to sea level is described in [**About Barometer Tag**](./about-barometer-tag.md).
+The pressure is absolute; how to convert it to sea level is described in [**Barometer Tag**](./about-barometer-tag.md).
 
 :::
 

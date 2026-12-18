@@ -1,5 +1,5 @@
 ---
-slug: about-radio-dongle
+slug: radio-dongle
 title: Radio Dongle
 description: "Radio Dongle, the USB gateway of the HARDWARIO radio network for up to 32 TOWER nodes, with an STM32L083CZ MCU, 868/915 MHz radio and dual security chip."
 ---

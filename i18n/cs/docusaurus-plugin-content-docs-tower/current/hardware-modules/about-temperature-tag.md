@@ -1,5 +1,5 @@
 ---
-slug: about-temperature-tag
+slug: temperature-tag
 title: Temperature Tag
 description: "Temperature Tag pro TOWER se senzorem TI TMP112 na sběrnici I²C: typická přesnost ±0,1 °C při 25 °C, 12bitové rozlišení a aktivní proud 7 µA."
 ---

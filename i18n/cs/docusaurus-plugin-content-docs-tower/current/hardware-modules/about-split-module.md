@@ -1,5 +1,5 @@
 ---
-slug: about-split-module
+slug: split-module
 title: Split Module
 description: "Split Module pro TOWER: dva vrchní moduly v jedné sestavě nebo dva kompaktní sloupce, konektory pro dva tagy a rozdíl oproti modulu Compact Split Module."
 ---

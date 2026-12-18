@@ -1,5 +1,5 @@
 ---
-slug: about-breadboard-module
+slug: breadboard-module
 title: Breadboard Module
 description: "TOWER Breadboard Module, a narrow 114 x 33 mm breakout with precision pin headers that plugs any HARDWARIO TOWER module into a breadboard."
 ---

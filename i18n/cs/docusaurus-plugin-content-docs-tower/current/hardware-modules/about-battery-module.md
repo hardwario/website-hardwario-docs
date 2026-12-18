@@ -1,5 +1,5 @@
 ---
-slug: about-battery-module
+slug: battery-module
 title: Battery Module
 description: "Battery Module pro TOWER: napájení ze čtyř článků AAA přes snižující měnič TPS62745 (3,1 V), externí vstup do 10 V a doplňková patice pro tag."
 ---

@@ -1,5 +1,5 @@
 ---
-slug: about-mini-cover-module
+slug: mini-cover-module
 title: Mini Cover Module
 ---
 import Image from '@theme/IdealImage';

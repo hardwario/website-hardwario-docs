@@ -1,5 +1,5 @@
 ---
-slug: about-lux-meter-tag
+slug: lux-meter-tag
 title: Lux Meter Tag
 description: "TOWER Lux Meter Tag with the TI OPT3001 ambient light sensor on I²C, measuring illuminance from 0.01 to 83 000 lux at 1.8 µA active current."
 ---

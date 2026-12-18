@@ -1,5 +1,5 @@
 ---
-slug: about-soil-sensor
+slug: soil-sensor
 title: Soil Sensor
 description: "TOWER Soil Moisture Sensor: a sealed capacitive probe with a TMP112 temperature sensor on a 2 m 1-Wire cable, Sensor Module wiring and an Arduino library."
 ---

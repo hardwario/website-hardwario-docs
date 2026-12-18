@@ -1,5 +1,5 @@
 ---
-slug: about-base-module
+slug: base-module
 title: Base Module
 description: "TOWER Base Module, a stand for HARDWARIO TOWER units with a module socket, a prototyping area for soldering, rubber feet and optional DIN rail clips."
 ---

@@ -1157,6 +1157,39 @@
       "format": "png"
     }
   },
+  "static/img/hw-monitor/chester-m-app-port-jlink.webp": {
+    "artwork": "chester-m-app-port-jlink-edu-highlighted",
+    "file": "chester-m-app-port-jlink-edu-highlighted.png",
+    "sha256": "6e5c54110009948c8253bf5b63d6cd1b04d76a7a028665b8a10f9563fd0b53c2",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 90
+    }
+  },
+  "static/img/hw-monitor/chester-m-lrw-port-jlink.webp": {
+    "artwork": "chester-m-lrw-port-jlink-edu-highlighted",
+    "file": "chester-m-lrw-port-jlink-edu-highlighted.png",
+    "sha256": "5d6fd853badd44e8c76f56406fa3448a06e21fbfbb6bce90e14bd72c2db0b7e3",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 90
+    }
+  },
+  "static/img/hw-monitor/chester-m-lte-port-jlink.webp": {
+    "artwork": "chester-m-lte-port-jlink-edu-highlighted",
+    "file": "chester-m-lte-port-jlink-edu-highlighted.png",
+    "sha256": "0f7521805fe931332822d7b9084f28b8854e3b3811271b13458e64c1f771c06c",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 90
+    }
+  },
   "static/img/hw-monitor/cs/hw-monitor-console-jlink.webp": {
     "artwork": "hardwario-monitor-console-jlink-cs",
     "file": "hardwario-monitor-console-jlink-cs.png",

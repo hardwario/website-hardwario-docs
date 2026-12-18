@@ -23,11 +23,26 @@ mají vlastní konektory; průvodci na stránce [Nahrát FW](./flashing.md) vám
 | LTE MCU (nRF9160 nebo nRF9151) | **LTE** | aktualizace firmwaru LTE a firmwaru modemu s průvodcem; údržba v režimu **Expertní**; nemá konzoli |
 | Modul LoRaWAN (Murata Type ABZ) | **LRW** | nahrání firmwaru modulu s průvodcem |
 
+Plochý kabel J-Linku nasaďte na konektor tak, aby byl jeho červený vodič na pinu 1; deska pin 1 označuje malou tečkou
+vedle konektoru. Obrázky ukazují každý konektor se zapojeným kabelem.
+
+**APP** na levém okraji desky, pro konzoli a aplikační firmware:
+
+<img src="/img/hw-monitor/chester-m-app-port-jlink.webp" alt="Základní deska CHESTER s plochým kabelem J-Linku zapojeným do konektoru APP na levém okraji desky, ohraničeným modře, a zvětšený pohled na zapojení s červeným vodičem dole" width="800" height="449" loading="lazy" />
+
+**LTE**, horní ze dvou konektorů na pravém okraji, pro firmware LTE:
+
+<img src="/img/hw-monitor/chester-m-lte-port-jlink.webp" alt="Základní deska CHESTER s plochým kabelem J-Linku zapojeným do konektoru LTE, horního ze dvou konektorů na pravém okraji, ohraničeným modře, a zvětšený pohled na zapojení s červeným vodičem nahoře" width="800" height="439" loading="lazy" />
+
+**LRW**, dolní ze dvou konektorů na pravém okraji, pro modul LoRaWAN:
+
+<img src="/img/hw-monitor/chester-m-lrw-port-jlink.webp" alt="Základní deska CHESTER s plochým kabelem J-Linku zapojeným do konektoru LRW, dolního ze dvou konektorů na pravém okraji, ohraničeným modře, a zvětšený pohled na zapojení s červeným vodičem nahoře" width="800" height="439" loading="lazy" />
+
 ---
 
 ## Připojení {#connect}
 
-1. Připojte J-Link k počítači přes USB a ke konektoru APP zařízení CHESTER. CHESTER napájejte z baterií nebo přes
+1. Připojte J-Link k počítači přes USB a ke [konektoru APP](#mcus-and-connectors) zařízení CHESTER. CHESTER napájejte z baterií nebo přes
    napájecí vstup USB-C.
 2. Spusťte **HARDWARIO Monitor**. První karta, **Nové zařízení**, zobrazí **Vyberte zařízení k připojení**
    s programátory J-Link připojenými k počítači. Seznam se obnovuje každé dvě sekundy.

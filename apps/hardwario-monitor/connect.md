@@ -23,11 +23,26 @@ LoRaWAN module have their own connectors; the guides on the [Flash](./flashing.m
 | LTE MCU (nRF9160 or nRF9151) | **LTE** | update the LTE firmware and the modem firmware with a guide; maintenance in the **Expert** mode; no console |
 | LoRaWAN module (Murata Type ABZ) | **LRW** | flash the module firmware with a guide |
 
+Plug the ribbon cable of the J-Link onto the header so that its red wire is on pin 1; the board marks pin 1 with a
+small dot next to the header. The pictures show each connector with the cable plugged in.
+
+**APP**, on the left edge of the board, for the console and the application firmware:
+
+<img src="/img/hw-monitor/chester-m-app-port-jlink.webp" alt="A CHESTER mainboard with the J-Link ribbon cable plugged into the APP header on the left edge of the board, outlined in blue, and a zoomed view of the plug with the red wire at the bottom" width="800" height="449" loading="lazy" />
+
+**LTE**, the upper of the two headers on the right edge, for the LTE firmware:
+
+<img src="/img/hw-monitor/chester-m-lte-port-jlink.webp" alt="A CHESTER mainboard with the J-Link ribbon cable plugged into the LTE header, the upper of the two headers on the right edge, outlined in blue, and a zoomed view of the plug with the red wire at the top" width="800" height="439" loading="lazy" />
+
+**LRW**, the lower of the two headers on the right edge, for the LoRaWAN module:
+
+<img src="/img/hw-monitor/chester-m-lrw-port-jlink.webp" alt="A CHESTER mainboard with the J-Link ribbon cable plugged into the LRW header, the lower of the two headers on the right edge, outlined in blue, and a zoomed view of the plug with the red wire at the top" width="800" height="439" loading="lazy" />
+
 ---
 
 ## Connect
 
-1. Connect the J-Link to the computer over USB and to the APP connector of CHESTER. Power CHESTER from batteries or
+1. Connect the J-Link to the computer over USB and to the [APP connector](#mcus-and-connectors) of CHESTER. Power CHESTER from batteries or
    through its USB-C power input.
 2. Start **HARDWARIO Monitor**. The first tab, **New device**, shows **Choose a device to connect** with the J-Link
    probes connected to the computer. The list refreshes every two seconds.

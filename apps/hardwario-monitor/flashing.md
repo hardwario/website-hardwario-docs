@@ -79,6 +79,10 @@ The application firmware resets the LTE MCU when the modem does not answer, whic
 The drawings of the cable steps mark the **APP**, **LTE** and **LRW** connectors and **pin 1**, where the red wire of
 the flat cable goes. The saved copies are listed as backups named after the serial number and the date.
 
+The LTE connector, the upper of the two headers on the right edge of the board:
+
+<img src="/img/hw-monitor/chester-m-lte-port-jlink.webp" alt="A CHESTER mainboard with the J-Link ribbon cable plugged into the LTE header, the upper of the two headers on the right edge, outlined in blue, and a zoomed view of the plug with the red wire at the top" width="800" height="439" loading="lazy" />
+
 ---
 
 ## LoRaWAN module
@@ -86,6 +90,8 @@ the flat cable goes. The saved copies are listed as backups named after the seri
 A CHESTER with LoRaWAN has the Murata Type ABZ module with its own programming connector, **LRW**. The application MCU
 controls the power and the reset of the module, so **Flash** opens a guide like the LTE update: J-Link on **APP**, the
 application MCU stops, J-Link on **LRW**, the module is written and verified, J-Link back on **APP**.
+
+<img src="/img/hw-monitor/chester-m-lrw-port-jlink.webp" alt="A CHESTER mainboard with the J-Link ribbon cable plugged into the LRW header, the lower of the two headers on the right edge, outlined in blue, and a zoomed view of the plug with the red wire at the top" width="800" height="439" loading="lazy" />
 
 The recommended firmware is [lora-modem for CHESTER](https://github.com/hardwario/lora-modem), downloaded from GitHub
 on first use and checked. A factory module comes with Murata's original firmware and read-out protection; the guide

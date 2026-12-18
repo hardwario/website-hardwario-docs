@@ -78,6 +78,10 @@ s volbou **LTE firmware** proto otevře průvodce celým postupem:
 Obrázky kroků s kabelem označují konektory **APP**, **LTE** a **LRW** a **pin 1**, kam patří červený vodič plochého
 kabelu. Uložené kopie se zobrazují jako zálohy pojmenované podle sériového čísla a data.
 
+Konektor LTE, horní ze dvou konektorů na pravém okraji desky:
+
+<img src="/img/hw-monitor/chester-m-lte-port-jlink.webp" alt="Základní deska CHESTER s plochým kabelem J-Linku zapojeným do konektoru LTE, horního ze dvou konektorů na pravém okraji, ohraničeným modře, a zvětšený pohled na zapojení s červeným vodičem nahoře" width="800" height="439" loading="lazy" />
+
 ---
 
 ## Modul LoRaWAN {#lorawan-module}
@@ -85,6 +89,8 @@ kabelu. Uložené kopie se zobrazují jako zálohy pojmenované podle sériovéh
 CHESTER s LoRaWAN má modul Murata Type ABZ s vlastním programovacím konektorem **LRW**. Aplikační MCU řídí napájení
 a reset modulu, proto **Nahrát** otevře průvodce podobně jako u aktualizace LTE: J-Link na **APP**, aplikační MCU se
 zastaví, J-Link na **LRW**, modul se zapíše a ověří, J-Link zpět na **APP**.
+
+<img src="/img/hw-monitor/chester-m-lrw-port-jlink.webp" alt="Základní deska CHESTER s plochým kabelem J-Linku zapojeným do konektoru LRW, dolního ze dvou konektorů na pravém okraji, ohraničeným modře, a zvětšený pohled na zapojení s červeným vodičem nahoře" width="800" height="439" loading="lazy" />
 
 Doporučený firmware je [lora-modem for CHESTER](https://github.com/hardwario/lora-modem); při prvním použití se stáhne
 z GitHubu a ověří. Modul z výroby má původní firmware od Murata a ochranu proti čtení; průvodce se pak nejdřív zeptá

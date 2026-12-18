@@ -19,9 +19,9 @@
     "message": "Ostatní",
     "description": "The label for category 'Other' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Video tutorials": {
-    "message": "Videonávody",
-    "description": "The label for category 'Video Tutorials' in sidebar 'docs'"
+  "sidebar.docs.category.Videos": {
+    "message": "Videa",
+    "description": "The label for category 'Videos' in sidebar 'docs'"
   },
   "sidebar.docs.category.Platform connectivity": {
     "message": "Konektivita platformy",
@@ -114,5 +114,9 @@
   "sidebar.docs.doc.Changelog": {
     "message": "Seznam změn",
     "description": "The label for the doc item 'Changelog' in sidebar 'docs', linking to the doc changelog"
+  },
+  "sidebar.docs.link.HARDWARIO Manager tutorial": {
+    "message": "Videonávod HARDWARIO Manager",
+    "description": "The label for link 'HARDWARIO Manager tutorial' in sidebar 'docs', linking to '/apps/videos-apps/hardwario-manager-chester'"
   }
 }

@@ -31,7 +31,8 @@ import ProductSpin from '@site/src/components/ProductSpin';
 * [**Firmware SDK**](category/firmware-sdk): Vytvoření nebo úprava firmwarové aplikace.
 * [**Nástroje pro vývojáře**](category/developer-tools): Nástroje pro vývojáře, kteří na platformě staví.
 * [**Bezpečnost platformy**](./platform-security/index.md): Jak platforma chrání data.
-* [**Videonávody**](videos-chester/index.md): Krátká videa o připojení, aktualizaci a párování zařízení CHESTER.
+* [**Produktové video**](#product-video): Co je CHESTER a šest důvodů, proč si ho vybrat, za tři minuty.
+* [**Videa**](videos-chester/index.md): Produktové video, videonávod HARDWARIO Manager a přidání zařízení CHESTER do HARDWARIO Cloud.
 
 <!--
 
@@ -51,6 +52,27 @@ TODO Enable these articles
 * [**Certifikace produktů**](./product-certification.md): Kompletní přehled certifikací produktů.
 * [**Seznam změn katalogových aplikací**](catalog-applications/changelog.md): Nejnovější vydání SDK, verze firmwaru a změny jednotlivých aplikací.
 * [**Seznam změn platformy CHESTER**](./changelog.md): Úplný seznam změn platformy včetně změn SDK a revizí hardwaru.
+
+## Produktové video {#product-video}
+
+Co je CHESTER a šest důvodů, proč si ho vybrat: hotový nebo vlastní firmware, libovolný senzor, roky v terénu, nastavení za pár minut, konektivita LTE-M, NB-IoT nebo LoRaWAN a žádná ztracená data. Každý důvod s odkazy na podrobnosti: [Šest důvodů podrobně](videos-chester/chester-product-video.md).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
+  <iframe
+    src="https://www.youtube.com/embed/7lNQmMqkkec?rel=0"
+    title="HARDWARIO CHESTER"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{
+      position: "absolute",
+      top: 0,
+      left: 0,
+      width: "100%",
+      height: "100%"
+    }}
+  ></iframe>
+</div>
 
 ## Typické využití {#typical-use-cases}
 

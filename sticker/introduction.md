@@ -24,8 +24,29 @@ import ProductSpin from '@site/src/components/ProductSpin';
 * [**Ordering Codes**](/sticker/ordering-codes): List of components and part numbers.
 * [**Hardware Description**](/sticker/hardware-description): Technical details and hardware overview.
 * [**Official Product Page**](https://www.hardwario.com/products/sticker/): Features and overview.
-* [**Product video**](videos-sticker/sticker-product-video.md): Eight reasons to choose STICKER in three minutes.
+* [**Product video**](#product-video): Eight reasons to choose STICKER in three minutes.
 * [**Changelog**](changelog): Latest SDK releases, firmware versions, and per-application changes.
+
+## Product video
+
+What STICKER is and eight reasons to choose it, in three minutes. Each reason with links to the details: [Eight reasons in detail](videos-sticker/sticker-product-video.md).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
+  <iframe
+    src="https://www.youtube.com/embed/dcHrXrVLbD0?rel=0"
+    title="HARDWARIO STICKER"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{
+      position: "absolute",
+      top: 0,
+      left: 0,
+      width: "100%",
+      height: "100%"
+    }}
+  ></iframe>
+</div>
 
 ## Typical use cases
 

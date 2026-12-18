@@ -146,6 +146,8 @@ const config = {
   ],
 
   // ✅ Přesunuto z kořene: onBrokenMarkdownLinks → markdown.hooks.onBrokenMarkdownLinks
+  clientModules: [require.resolve('./src/clientModules/sidebarFooterOverlap.js')],
+
   markdown: {
     mermaid: true,
     hooks: {

@@ -24,8 +24,29 @@ import ProductSpin from '@site/src/components/ProductSpin';
 * [**Objednací kódy**](/sticker/ordering-codes): Seznam součástí a jejich objednacích čísel.
 * [**Popis hardwaru**](/sticker/hardware-description): Technické údaje a přehled hardwaru.
 * [**Oficiální stránka produktu**](https://www.hardwario.com/products/sticker/): Funkce a přehled.
-* [**Produktové video**](videos-sticker/sticker-product-video.md): Osm důvodů, proč si vybrat STICKER, za tři minuty.
+* [**Produktové video**](#product-video): Osm důvodů, proč si vybrat STICKER, za tři minuty.
 * [**Seznam změn**](changelog): Nejnovější vydání SDK, verze firmwaru a změny v jednotlivých aplikacích.
+
+## Produktové video {#product-video}
+
+Co je STICKER a osm důvodů, proč si ho vybrat, za tři minuty. Každý důvod s odkazy na podrobnosti: [Osm důvodů podrobně](videos-sticker/sticker-product-video.md).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
+  <iframe
+    src="https://www.youtube.com/embed/dcHrXrVLbD0?rel=0"
+    title="HARDWARIO STICKER"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{
+      position: "absolute",
+      top: 0,
+      left: 0,
+      width: "100%",
+      height: "100%"
+    }}
+  ></iframe>
+</div>
 
 ## Typická použití {#typical-use-cases}
 

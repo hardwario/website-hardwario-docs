@@ -1,0 +1,87 @@
+---
+slug: connect
+title: Connect over J-Link
+description: "Connect HARDWARIO Monitor to CHESTER over a SEGGER J-Link: choose the probe and the target, set connection options, and pick the app mode."
+---
+
+# Connect over J-Link
+
+The J-Link gives HARDWARIO Monitor the console and the log of CHESTER and lets it flash firmware. For the shell
+without a probe, see [Bluetooth](./bluetooth.md).
+
+---
+
+## Targets
+
+CHESTER has two MCUs, which HARDWARIO Monitor calls **targets**:
+
+| Target | MCU | What you can do |
+|---|---|---|
+| **app** | the application MCU (nRF52840) | console and log, flash, erase, reset, recover |
+| **lte** | the LTE MCU (nRF9160 or nRF9151) | flash the LTE firmware and the modem firmware, erase, reset, recover; it has no console |
+
+Each MCU has its own programming connector. For the console, use the
+[APP connector](/chester/developer-tools/segger-j-link#segger-j-link-to-app-port-connection).
+
+---
+
+## Connect
+
+1. Connect the J-Link to the computer over USB and to the APP connector of CHESTER. Power CHESTER from batteries or
+   through its USB-C power input.
+2. Start **HARDWARIO Monitor**. The first tab, **New device**, shows **Choose a device to connect** with the J-Link
+   probes connected to the computer. The list refreshes every two seconds.
+3. Choose the probe. A probe open in another tab shows **In use (tab N)**; choosing it switches to that tab.
+4. Under **Device**, keep **CHESTER** and choose the target: **app** or **lte**.
+5. Click **Connect**.
+
+The device bar at the top of the tab shows the state: **Connecting…**, **Connected · 3.30 V** (with the voltage of the
+device), **Reconnecting…** or **Disconnected** with the reason. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>
+disconnects and <kbd>F4</kbd> connects again.
+
+**Not sure how to connect? Guide me** under the probe list opens the Connect wizard. It helps you choose the probe,
+connect the cable and the power, checks the connection and then connects the tab.
+
+If no probe is found, the page says **No J-Link probe found** and whether J-Link Software was found. See
+[Troubleshooting](./troubleshooting.md#no-j-link-found).
+
+---
+
+## Connection options
+
+**⋯** (**Advanced**) in the device bar holds the options of the probe. HARDWARIO Monitor remembers them per probe and
+uses them on the next connect.
+
+| Option | Default | Meaning |
+|---|---|---|
+| **Automatic speed** | on | The J-Link picks the speed. Off: **J-Link speed (kHz)**, 5 to 50,000 |
+| **Auto-reconnect** | on | Connect again by itself after the link drops |
+| **Reset on connect** | off | Reset the device when connecting |
+| **Save console to log file** | on | Write a [console file](./console.md#console-files) |
+
+Probes without their own options use the defaults in **Settings → J-Link**.
+
+---
+
+## Tabs
+
+Each device is a tab; up to eight can be open. <kbd>Ctrl</kbd>+<kbd>T</kbd> or **+** opens a new tab and
+<kbd>Ctrl</kbd>+<kbd>W</kbd> closes it. If an operation runs in the tab, closing it asks first. The app always starts
+with one **New device** tab.
+
+---
+
+## Modes
+
+The **Mode** decides how much Settings and the **Flash** page show. The setup wizard asks for it on the first start;
+change it in **Settings → General → Mode**.
+
+| Mode | What it shows |
+|---|---|
+| **Basic** | General settings, the console settings and console files, the essential steps of the Flash page |
+| **Advanced** (preselected) | Also command suggestions and history settings, the J-Link library, speed and auto-reconnect, nRF Util, AI assistants, **Halt the CPU after flashing**, the application backups and the **Maintenance** section of the Flash page |
+| **Expert** | Also **Erase everything…**, **Recover…** and the maintenance of the LTE MCU, RTT latency, reset on connect and the support server |
+
+A mode only hides settings: a hidden setting keeps its value and is still used.
+
+Next: [Console](./console.md).

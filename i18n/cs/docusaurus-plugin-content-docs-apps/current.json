@@ -15,6 +15,10 @@
     "message": "HARDWARIO Manager",
     "description": "The label for category 'HARDWARIO Manager' in sidebar 'docs'"
   },
+  "sidebar.docs.category.HARDWARIO Monitor": {
+    "message": "HARDWARIO Monitor",
+    "description": "The label for category 'HARDWARIO Monitor' in sidebar 'docs'"
+  },
   "sidebar.docs.category.STICKER": {
     "message": "STICKER",
     "description": "The label for category 'STICKER' in sidebar 'docs'"

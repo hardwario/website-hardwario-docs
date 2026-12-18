@@ -1,0 +1,88 @@
+---
+slug: connect
+title: Připojení přes J-Link
+description: "Připojení aplikace HARDWARIO Monitor k zařízení CHESTER přes SEGGER J-Link: výběr programátoru a cíle, volby připojení a režim aplikace."
+---
+
+# Připojení přes J-Link {#connect-over-j-link}
+
+Přes J-Link získá HARDWARIO Monitor konzoli a log zařízení CHESTER a může nahrávat firmware. Shell bez programátoru
+popisuje stránka [Bluetooth](./bluetooth.md).
+
+---
+
+## Cíle {#targets}
+
+CHESTER má dva MCU, kterým HARDWARIO Monitor říká **cíle**:
+
+| Cíl | MCU | Co můžete dělat |
+|---|---|---|
+| **app** | aplikační MCU (nRF52840) | konzole a log, nahrání firmwaru, smazání, reset, obnovení |
+| **lte** | LTE MCU (nRF9160 nebo nRF9151) | nahrání firmwaru LTE a firmwaru modemu, smazání, reset, obnovení; nemá konzoli |
+
+Každý MCU má vlastní programovací konektor. Pro konzoli použijte
+[konektor APP](/chester/developer-tools/segger-j-link#segger-j-link-to-app-port-connection).
+
+---
+
+## Připojení {#connect}
+
+1. Připojte J-Link k počítači přes USB a ke konektoru APP zařízení CHESTER. CHESTER napájejte z baterií nebo přes
+   napájecí vstup USB-C.
+2. Spusťte **HARDWARIO Monitor**. První karta, **Nové zařízení**, zobrazí **Vyberte zařízení k připojení**
+   s programátory J-Link připojenými k počítači. Seznam se obnovuje každé dvě sekundy.
+3. Vyberte programátor. Programátor otevřený na jiné kartě má označení **Používá se (karta N)**; jeho výběrem se na
+   tu kartu přepnete.
+4. V části **Zařízení** ponechte **CHESTER** a zvolte cíl: **app** nebo **lte**.
+5. Klikněte na **Připojit**.
+
+Lišta zařízení nahoře na kartě ukazuje stav: **Připojování…**, **Připojeno · 3.30 V** (s napětím zařízení),
+**Opětovné připojování…** nebo **Odpojeno** s důvodem. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> odpojí
+a <kbd>F4</kbd> připojí znovu.
+
+**Nevíte, jak připojit? Provést mě** pod seznamem programátorů otevře průvodce připojením. Pomůže vybrat programátor,
+připojit kabel a napájení, zkontroluje spojení a pak kartu připojí.
+
+Pokud se žádný programátor nenajde, stránka napíše **Nenalezen žádný programátor J-Link** a zda byl nalezen J-Link
+Software. Viz [Řešení problémů](./troubleshooting.md#no-j-link-found).
+
+---
+
+## Volby připojení {#connection-options}
+
+**⋯** (**Pokročilé**) v liště zařízení obsahuje volby programátoru. HARDWARIO Monitor si je pamatuje pro každý
+programátor a použije je při dalším připojení.
+
+| Volba | Výchozí | Význam |
+|---|---|---|
+| **Automatická rychlost** | zapnuto | Rychlost volí J-Link. Vypnuto: **Rychlost J-Link (kHz)**, 5 až 50 000 |
+| **Automaticky znovu připojit** | zapnuto | Po přerušení spojení se připojí znovu |
+| **Reset při připojení** | vypnuto | Při připojení zařízení resetuje |
+| **Ukládat konzoli do souboru** | zapnuto | Zapisuje [soubor konzole](./console.md#console-files) |
+
+Programátory bez vlastních voleb používají výchozí hodnoty z **Nastavení → J-Link**.
+
+---
+
+## Karty {#tabs}
+
+Každé zařízení je karta; otevřených může být až osm. <kbd>Ctrl</kbd>+<kbd>T</kbd> nebo **+** otevře novou kartu
+a <kbd>Ctrl</kbd>+<kbd>W</kbd> ji zavře. Pokud na kartě běží operace, zavření se nejdřív zeptá. Aplikace se vždy
+spustí s jednou kartou **Nové zařízení**.
+
+---
+
+## Režimy {#modes}
+
+**Režim** určuje, kolik toho ukáže Nastavení a stránka **Nahrát FW**. Průvodce nastavením se na něj zeptá při prvním
+spuštění; změníte ho v **Nastavení → Obecné → Režim**.
+
+| Režim | Co zobrazí |
+|---|---|
+| **Základní** | Obecná nastavení, nastavení konzole a soubory konzole, základní kroky stránky Nahrát FW |
+| **Pokročilý** (předvolený) | Navíc návrhy příkazů a nastavení historie, knihovnu J-Link, rychlost a automatické připojení, nRF Util, AI asistenty, **Po nahrání zastavit procesor**, zálohy aplikace a sekci **Údržba** stránky Nahrát FW |
+| **Expertní** | Navíc **Smazat vše…**, **Obnovit (recover)…** a údržbu LTE MCU, latenci RTT, reset při připojení a server podpory |
+
+Režim nastavení jen skrývá: skryté nastavení si ponechá hodnotu a dál se používá.
+
+Dále: [Konzole](./console.md).

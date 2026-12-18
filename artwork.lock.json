@@ -1248,7 +1248,7 @@
   "static/img/hw-monitor/cs/hw-monitor-settings-ai-assistants.webp": {
     "artwork": "hardwario-monitor-settings-ai-assistants-cs",
     "file": "hardwario-monitor-settings-ai-assistants-cs.png",
-    "sha256": "5be2f0faee2e7d2868a35d01aa5891eba045a66cd447cdb1224c3f787c016d9e",
+    "sha256": "66b7fd0d808490b3f88136b8aced7a8b763df00ac36db8a69a2c77f6ceadba75",
     "commit": "77c1138",
     "params": {
       "width": 1600,
@@ -1347,7 +1347,7 @@
   "static/img/hw-monitor/hw-monitor-settings-ai-assistants.webp": {
     "artwork": "hardwario-monitor-settings-ai-assistants",
     "file": "hardwario-monitor-settings-ai-assistants.png",
-    "sha256": "ba65e2d3e45a1b9eeeb9acdfb448a53de7b86e593aab117f64a51e51dd34f147",
+    "sha256": "dcbb3aa810cbf4cfcd67673177d7425573e5476ea41a63759ff6d77e791bbd54",
     "commit": "77c1138",
     "params": {
       "width": 1600,

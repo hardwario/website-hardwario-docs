@@ -69,6 +69,9 @@ The application firmware resets the LTE MCU when the modem does not answer, whic
 
 1. Connect the J-Link to the **APP** connector. The guide continues when the application MCU answers, then says what
    will happen. **Continue** starts it.
+
+   <img src="/img/hw-monitor/chester-m-app-port-jlink.webp" alt="A CHESTER mainboard with the J-Link ribbon cable plugged into the APP header on the left edge of the board, outlined in blue, and a zoomed view of the plug with the red wire at the bottom" width="800" height="449" loading="lazy" />
+
 2. The guide saves a copy of the application firmware and erases the application (the UICR and the PIB stay).
 3. Move the J-Link to the **LTE** connector.
 4. The LTE MCU and its modem are updated. The modem takes 1–3 minutes.

@@ -68,6 +68,9 @@ s volbou **LTE firmware** proto otevře průvodce celým postupem:
 
 1. Připojte J-Link ke konektoru **APP**. Průvodce pokračuje, jakmile aplikační MCU odpoví, a pak popíše, co se stane.
    **Pokračovat** postup spustí.
+
+   <img src="/img/hw-monitor/chester-m-app-port-jlink.webp" alt="Základní deska CHESTER s plochým kabelem J-Linku zapojeným do konektoru APP na levém okraji desky, ohraničeným modře, a zvětšený pohled na zapojení s červeným vodičem dole" width="800" height="449" loading="lazy" />
+
 2. Průvodce uloží kopii aplikačního firmwaru a aplikaci smaže (UICR a PIB zůstanou).
 3. Přepojte J-Link na konektor **LTE**.
 4. Aktualizuje se LTE MCU a jeho modem. Modem trvá 1–3 minuty.

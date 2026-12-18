@@ -695,12 +695,17 @@ html[data-theme='dark'] {
    device pixels independently, so the sidebar bounces by 1 device px on every
    other scroll step. A fixed sidebar is not tied to the scroll offset and stays
    put; the footer is lifted above it so it still covers the sidebar at the end
-   of the page, as the sticky one did. */
+   of the page, as the sticky one did. The sidebar is shortened by the part of
+   the footer on screen (--hw-footer-overlap, kept by
+   src/clientModules/sidebarFooterOverlap.js), so its last items and the
+   collapse button stay reachable at the end of a page. */
 @media (min-width: 997px) {
   .theme-doc-sidebar-container > div[class*='sidebarViewport'] {
     position: fixed;
     top: 0;
     width: inherit;
+    height: calc(100vh - var(--hw-footer-overlap, 0px));
+    max-height: none;
   }
   .footer {
     position: relative;

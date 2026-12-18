@@ -13,7 +13,7 @@ macOS and Linux. Over a **SEGGER J-Link** it shows the shell and the log of the 
 
 The app is documented in full under **APPS**:
 
-- [**HARDWARIO Monitor**](/apps/hardwario-monitor): what the app does, and the release-candidate status of version 2.0
+- [**HARDWARIO Monitor**](/apps/hardwario-monitor): what the app does and where to start
 - [**Install the app**](/apps/hardwario-monitor/install): packages, SEGGER J-Link Software, nRF Util and `hwio doctor`
 - [**Connect over J-Link**](/apps/hardwario-monitor/connect): the probe, the MCUs and their connectors, tabs and the modes
 - [**Console**](/apps/hardwario-monitor/console): shell and log, history, search, batch files and console files

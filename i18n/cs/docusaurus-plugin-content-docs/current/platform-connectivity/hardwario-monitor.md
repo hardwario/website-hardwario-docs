@@ -13,7 +13,7 @@ Zařízení CHESTER se z počítače spravuje aplikací **HARDWARIO Monitor**, d
 
 Úplný popis aplikace najdete v sekci **Aplikace**:
 
-- [**HARDWARIO Monitor**](/apps/hardwario-monitor): co aplikace umí a stav verze 2.0 jako kandidáta na vydání
+- [**HARDWARIO Monitor**](/apps/hardwario-monitor): co aplikace umí a kde začít
 - [**Instalace aplikace**](/apps/hardwario-monitor/install): balíčky, SEGGER J-Link Software, nRF Util a `hwio doctor`
 - [**Připojení přes J-Link**](/apps/hardwario-monitor/connect): programátor, MCU a jejich konektory, karty a režimy
 - [**Konzole**](/apps/hardwario-monitor/console): shell a log, historie, hledání, dávkové soubory a soubory konzole

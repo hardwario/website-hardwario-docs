@@ -14,16 +14,6 @@ Aplikace je v **angličtině, češtině, němčině, polštině a slovenštině
 
 <img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-console-jlink.webp" alt="HARDWARIO Monitor připojený k zařízení CHESTER přes J-Link: lišta zařízení se Sdílet s podporou, Reset a Znovu připojit, shell vlevo a log zařízení vpravo" width="800" height="500" loading="lazy" />
 
-:::info Kandidát na vydání
-
-Tyto stránky popisují **HARDWARIO Monitor 2.0**, který se testuje jako kandidát na vydání (2.0.0-rc.7 ze 17. prosince
-2026). Problémy hlaste v [seznamu issues](https://github.com/hardwario/monitor/issues) a přiložte diagnostickou zprávu
-([Řešení problémů](./troubleshooting.md#diagnostic-report)). HARDWARIO Monitor 1.2.6 je dál k dispozici na
-[stránce vydání](https://github.com/hardwario/hio-monitor/releases/tag/v1.2.6) a lze ho nainstalovat vedle verze 2,
-dokud ji verze 2 nenahradí.
-
-:::
-
 ---
 
 ## Co aplikace umí {#what-you-can-do}

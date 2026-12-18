@@ -14,16 +14,6 @@ The app is in **English, Czech, German, Polish and Slovak**.
 
 <img className="app-screenshot" src="/img/hw-monitor/hw-monitor-console-jlink.webp" alt="HARDWARIO Monitor connected to a CHESTER over a J-Link: the device bar with Share with support, Reset and Reconnect, the shell on the left and the device log on the right" width="800" height="500" loading="lazy" />
 
-:::info Release candidate
-
-These pages describe **HARDWARIO Monitor 2.0**, which is in testing as a release candidate (2.0.0-rc.7 of December 17,
-2026). Report problems in the [issue tracker](https://github.com/hardwario/monitor/issues) and attach a diagnostic
-report ([Troubleshooting](./troubleshooting.md#diagnostic-report)). HARDWARIO Monitor 1.2.6 is still available on its
-[release page](https://github.com/hardwario/hio-monitor/releases/tag/v1.2.6) and can be installed side by side until
-version 2 replaces it.
-
-:::
-
 ---
 
 ## What you can do

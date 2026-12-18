@@ -110,7 +110,7 @@ The desktop app can also run the server itself, over HTTP: turn on **Allow AI as
 in **Settings → AI assistants (MCP)**. The section shows the address, the token and ready-made configurations for
 Claude Code and Claude Desktop.
 
-<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-settings-ai-assistants.webp" alt="Settings at AI assistants (MCP): the switch to allow AI assistants, the server address and token, and ready-made configurations for Claude Code and Claude Desktop" width="800" height="500" loading="lazy" />
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-settings-ai-assistants.webp" alt="Settings at AI assistants (MCP) with the switch on and the server listening, the server address, the masked token, and ready-made configurations for Claude Code and Claude Desktop" width="800" height="500" loading="lazy" />
 
 ---
 

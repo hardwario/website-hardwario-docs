@@ -15,7 +15,7 @@ The app is documented in full under **APPS**:
 
 - [**HARDWARIO Monitor**](/apps/hardwario-monitor): what the app does, and the release-candidate status of version 2.0
 - [**Install the app**](/apps/hardwario-monitor/install): packages, SEGGER J-Link Software, nRF Util and `hwio doctor`
-- [**Connect over J-Link**](/apps/hardwario-monitor/connect): the probe, the APP connector, the `app` and `lte` targets, and the modes
+- [**Connect over J-Link**](/apps/hardwario-monitor/connect): the probe, the MCUs and their connectors, tabs and the modes
 - [**Console**](/apps/hardwario-monitor/console): shell and log, history, search, batch files and console files
 - [**Bluetooth**](/apps/hardwario-monitor/bluetooth): the shell without a probe, and pairing with the passkey
 - [**Flashing**](/apps/hardwario-monitor/flashing): application firmware, the guided LTE update, the LoRaWAN module and the PIB

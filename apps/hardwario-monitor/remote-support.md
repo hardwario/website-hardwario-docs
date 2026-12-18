@@ -27,6 +27,8 @@ each time, they can also flash catalog firmware, erase, recover or reset the dev
 7. If support asks to update the LTE firmware, the guided [LTE firmware update](./flashing.md#lte-firmware-update)
    opens on your side. Follow it and move the cable when it asks.
 
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-share-with-support.webp" alt="The page Share this console with HARDWARIO Support with what support can do, the server, the code warning and the Start sharing button" width="800" height="500" loading="lazy" />
+
 Click **End sharing** when you are done.
 
 ---
@@ -34,6 +36,7 @@ Click **End sharing** when you are done.
 ## Good to know
 
 - Anyone who has the code sees the console output, which is why every command needs your approval.
+- Sharing ends after 30 minutes without activity or after 8 hours.
 - Remote support does not flash, erase or unlock the LoRaWAN module, and an STM32 chip tab cannot be shared.
 - HARDWARIO Monitor reaches `terminal.hardwario.com` over HTTPS (port 443). A firewall or proxy that blocks WebSockets
   prevents sharing.

@@ -16,6 +16,8 @@ Stránka **Konzole** (<kbd>Ctrl</kbd>+<kbd>1</kbd>) ukazuje, co aplikační MCU 
 Značkovací řádky mezi řádky zařízení, například **připojeno** a **odpojeno**, ukazují, co se stalo se spojením. LTE
 MCU konzoli nemá.
 
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-console-jlink.webp" alt="Stránka Konzole se dvěma příkazy shellu a jejich odpověďmi vlevo a běžícím logem zařízení vpravo" width="800" height="500" loading="lazy" />
+
 ---
 
 ## Odesílání příkazů {#send-commands}
@@ -28,6 +30,8 @@ Klikněte do pole pod shellem (<kbd>Ctrl</kbd>+<kbd>E</kbd>), napište příkaz 
 - Historie uchovává posledních 1 000 příkazů pro každý typ zařízení a cíl a sdílí ji všechny karty i `hwio`. Příkazy
   s tajnými údaji (například `lte config password` nebo `lrw config appkey`) se nikdy neukládají, stejně jako příkaz,
   který začíná mezerou.
+
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-console-suggestions.webp" alt="Vstupní pole s napsaným app co, doplněním na app config a návrhem config s nápovědou nad polem" width="800" height="500" loading="lazy" />
 
 ---
 

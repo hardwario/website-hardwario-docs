@@ -13,6 +13,8 @@ connection…** lists the common problems. **Details** shows the error code; eve
 
 **Before you ask for help**, run `hwio doctor` and create a [diagnostic report](#diagnostic-report).
 
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-troubleshooting-topics.webp" alt="The troubleshooting guide asking What is the problem, with nine topics from No J-Link found to Bluetooth" width="800" height="500" loading="lazy" />
+
 ---
 
 ## No J-Link found {#no-j-link-found}

@@ -20,6 +20,8 @@ soubory a soubory konzole ([Konzole](./console.md)). Zprávy logu se zobrazí, k
    **Zobrazit všechna zařízení** a vidět všechna zařízení Bluetooth.
 3. Vyberte zařízení a klikněte na **Připojit** (nebo na něj dvakrát klikněte).
 
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-device-choice-bluetooth.webp" alt="Karta Nové zařízení s volbou Bluetooth a seznamem vyfiltrovaným podle názvu na dvě zařízení CHESTER s adresou a silou signálu" width="800" height="500" loading="lazy" />
+
 Rozdíly proti kartě J-Link:
 
 - **Nahrát FW** je vypnuté: nahrávání firmwaru potřebuje J-Link.

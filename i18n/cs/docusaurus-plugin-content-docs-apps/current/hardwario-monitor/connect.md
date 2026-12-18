@@ -11,17 +11,17 @@ popisuje stránka [Bluetooth](./bluetooth.md).
 
 ---
 
-## Cíle {#targets}
+## MCU a konektory {#mcus-and-connectors}
 
-CHESTER má dva MCU, kterým HARDWARIO Monitor říká **cíle**:
+Karta zařízení vždy pracuje s **aplikačním MCU** přes
+[konektor APP](/chester/developer-tools/segger-j-link#segger-j-link-to-app-port-connection). LTE MCU a modul LoRaWAN
+mají vlastní konektory; průvodci na stránce [Nahrát FW](./flashing.md) vám řeknou, kdy přepojit kabel.
 
-| Cíl | MCU | Co můžete dělat |
+| MCU | Konektor | Co HARDWARIO Monitor dělá |
 |---|---|---|
-| **app** | aplikační MCU (nRF52840) | konzole a log, nahrání firmwaru, smazání, reset, obnovení |
-| **lte** | LTE MCU (nRF9160 nebo nRF9151) | nahrání firmwaru LTE a firmwaru modemu, smazání, reset, obnovení; nemá konzoli |
-
-Každý MCU má vlastní programovací konektor. Pro konzoli použijte
-[konektor APP](/chester/developer-tools/segger-j-link#segger-j-link-to-app-port-connection).
+| Aplikační MCU (nRF52840) | **APP** | konzole a log, nahrání firmwaru, smazání, reset, obnovení |
+| LTE MCU (nRF9160 nebo nRF9151) | **LTE** | aktualizace firmwaru LTE a firmwaru modemu s průvodcem; údržba v režimu **Expertní**; nemá konzoli |
+| Modul LoRaWAN (Murata Type ABZ) | **LRW** | nahrání firmwaru modulu s průvodcem |
 
 ---
 
@@ -33,8 +33,10 @@ Každý MCU má vlastní programovací konektor. Pro konzoli použijte
    s programátory J-Link připojenými k počítači. Seznam se obnovuje každé dvě sekundy.
 3. Vyberte programátor. Programátor otevřený na jiné kartě má označení **Používá se (karta N)**; jeho výběrem se na
    tu kartu přepnete.
-4. V části **Zařízení** ponechte **CHESTER** a zvolte cíl: **app** nebo **lte**.
+4. V části **Zařízení** ponechte **CHESTER**.
 5. Klikněte na **Připojit**.
+
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-device-choice-jlink.webp" alt="Karta Nové zařízení s volbou J-Link v Připojit přes, jedním programátorem J-Link EDU Mini v seznamu, CHESTER v části Zařízení a tlačítkem Připojit" width="800" height="500" loading="lazy" />
 
 Lišta zařízení nahoře na kartě ukazuje stav: **Připojování…**, **Připojeno · 3.30 V** (s napětím zařízení),
 **Opětovné připojování…** nebo **Odpojeno** s důvodem. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> odpojí

@@ -14,6 +14,8 @@ While a flash runs, the console of the tab is paused; it resumes by itself after
 **Help → Flash firmware (guided)…**, walks you through a flash of application firmware: probe, cable check, file and
 confirmation.
 
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-flash-application-firmware.webp" alt="The Flash page with Application firmware chosen, the firmware in the device, the drop area for a .hex file, the catalog ID field and the Options step" width="800" height="500" loading="lazy" />
+
 ---
 
 ## 1. What do you want to flash?

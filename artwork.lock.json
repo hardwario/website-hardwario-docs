@@ -1156,5 +1156,203 @@
       "width": 720,
       "format": "png"
     }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-console-jlink.webp": {
+    "artwork": "hardwario-monitor-console-jlink-cs",
+    "file": "hardwario-monitor-console-jlink-cs.png",
+    "sha256": "856bb48a88b3aead5aba20310effe284340f9ecfce28fae152019332d347ba83",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-console-suggestions.webp": {
+    "artwork": "hardwario-monitor-console-command-suggestions-cs",
+    "file": "hardwario-monitor-console-command-suggestions-cs.png",
+    "sha256": "754ef4c8500e48a6700540aef5c7f83a40ed12c985db5731be5753131a8579b5",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-device-choice-bluetooth.webp": {
+    "artwork": "hardwario-monitor-device-choice-bluetooth-cs",
+    "file": "hardwario-monitor-device-choice-bluetooth-cs.png",
+    "sha256": "190460a8eda2099c946bb46843d5607fc94f33e447c368966e1976b4c9a996e1",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-device-choice-jlink.webp": {
+    "artwork": "hardwario-monitor-device-choice-jlink-cs",
+    "file": "hardwario-monitor-device-choice-jlink-cs.png",
+    "sha256": "808d74564121a31139f1feec1c7e89b072ad535176ccd84d5ae2d02ed40521c7",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-flash-application-firmware.webp": {
+    "artwork": "hardwario-monitor-flash-application-firmware-cs",
+    "file": "hardwario-monitor-flash-application-firmware-cs.png",
+    "sha256": "15b3a37c294029f1dcb6721ba57c3c91c6f465fdc84fd5923b9636c9963af61c",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-settings-ai-assistants.webp": {
+    "artwork": "hardwario-monitor-settings-ai-assistants-cs",
+    "file": "hardwario-monitor-settings-ai-assistants-cs.png",
+    "sha256": "5be2f0faee2e7d2868a35d01aa5891eba045a66cd447cdb1224c3f787c016d9e",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-setup-jlink-software.webp": {
+    "artwork": "hardwario-monitor-setup-wizard-jlink-software-cs",
+    "file": "hardwario-monitor-setup-wizard-jlink-software-cs.png",
+    "sha256": "8f0627fca3fb0034fc6ba7b7d966fa17c9106e268d7c641e819a335b9338326d",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-share-with-support.webp": {
+    "artwork": "hardwario-monitor-share-with-support-cs",
+    "file": "hardwario-monitor-share-with-support-cs.png",
+    "sha256": "85ec7d93e3bee2e718c7517a1e64840188d42d18bfedc82ead22009236fd010e",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/cs/hw-monitor-troubleshooting-topics.webp": {
+    "artwork": "hardwario-monitor-troubleshooting-topics-cs",
+    "file": "hardwario-monitor-troubleshooting-topics-cs.png",
+    "sha256": "fa7aafba544b802fe9657d2558a9ee9722fbb15de1f191f2cd572251950ea18e",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-console-jlink.webp": {
+    "artwork": "hardwario-monitor-console-jlink",
+    "file": "hardwario-monitor-console-jlink.png",
+    "sha256": "9945d5c224585a2659457b81856c65e0cbb9921c52b50120258af4ddf4bdb50a",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-console-suggestions.webp": {
+    "artwork": "hardwario-monitor-console-command-suggestions",
+    "file": "hardwario-monitor-console-command-suggestions.png",
+    "sha256": "2eabba7b105db3f90157fbd0e185315c2f8033027ddb84762ce315c0c0a0ecc4",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-device-choice-bluetooth.webp": {
+    "artwork": "hardwario-monitor-device-choice-bluetooth",
+    "file": "hardwario-monitor-device-choice-bluetooth.png",
+    "sha256": "ac139993ed6be5eb4b862baea84c529c85c03d95c2374ee2c72cafc5ff7ad56b",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-device-choice-jlink.webp": {
+    "artwork": "hardwario-monitor-device-choice-jlink",
+    "file": "hardwario-monitor-device-choice-jlink.png",
+    "sha256": "256d0557a3f89d548f84deac1062bc3ec20e5365ac0c62550c1e137144b2def0",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-flash-application-firmware.webp": {
+    "artwork": "hardwario-monitor-flash-application-firmware",
+    "file": "hardwario-monitor-flash-application-firmware.png",
+    "sha256": "93ec90636f5752f333d4110df5f193adfedf8a06b4fba54bbae2c782fdfb4e51",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-settings-ai-assistants.webp": {
+    "artwork": "hardwario-monitor-settings-ai-assistants",
+    "file": "hardwario-monitor-settings-ai-assistants.png",
+    "sha256": "ba65e2d3e45a1b9eeeb9acdfb448a53de7b86e593aab117f64a51e51dd34f147",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-setup-jlink-software.webp": {
+    "artwork": "hardwario-monitor-setup-wizard-jlink-software",
+    "file": "hardwario-monitor-setup-wizard-jlink-software.png",
+    "sha256": "0c67cf475ec4e3a78d669686c5243631b5fa4e282831c3ca5d72934f9a33e8ab",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-share-with-support.webp": {
+    "artwork": "hardwario-monitor-share-with-support",
+    "file": "hardwario-monitor-share-with-support.png",
+    "sha256": "4f845f619ccad0ca842fece7b950111ccf0ff0941589ba8aa44b1b8044b3a4ff",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
+  },
+  "static/img/hw-monitor/hw-monitor-troubleshooting-topics.webp": {
+    "artwork": "hardwario-monitor-troubleshooting-topics",
+    "file": "hardwario-monitor-troubleshooting-topics.png",
+    "sha256": "b635d5ffa3f41123a7f646e2f546e63a1f633cfb68ed97a4fb4f2e0bc915d836",
+    "commit": "77c1138",
+    "params": {
+      "width": 1600,
+      "format": "webp",
+      "quality": 92
+    }
   }
 }

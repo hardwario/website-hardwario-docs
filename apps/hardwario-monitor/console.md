@@ -16,6 +16,8 @@ The **Console** page (<kbd>Ctrl</kbd>+<kbd>1</kbd>) shows what the application M
 Marker rows between the device lines, such as **connected** and **disconnected**, show what happened to the
 connection. The LTE MCU has no console.
 
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-console-jlink.webp" alt="The Console page with two shell commands and their answers on the left and the running device log on the right" width="800" height="500" loading="lazy" />
+
 ---
 
 ## Send commands
@@ -28,6 +30,8 @@ Click the input under the shell (<kbd>Ctrl</kbd>+<kbd>E</kbd>), type a command a
 - The history keeps the last 1,000 commands per device type and target, shared by all tabs and by `hwio`. Commands
   that carry secrets (such as `lte config password` or `lrw config appkey`) are never saved, and neither is a command
   that starts with a space.
+
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-console-suggestions.webp" alt="The command input with app co typed, the completion to app config and the suggestion config with its help text above the input" width="800" height="500" loading="lazy" />
 
 ---
 

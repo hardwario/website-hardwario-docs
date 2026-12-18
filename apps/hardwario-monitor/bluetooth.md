@@ -20,6 +20,8 @@ console files ([Console](./console.md)). Log messages appear when the firmware s
    devices** to see every Bluetooth device.
 3. Choose the device and click **Connect** (or double-click it).
 
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-device-choice-bluetooth.webp" alt="The New device tab with Bluetooth selected, the list filtered by name to two CHESTER devices with their addresses and signal strength" width="800" height="500" loading="lazy" />
+
 What differs from a J-Link tab:
 
 - **Flash** is disabled: flashing needs a J-Link.

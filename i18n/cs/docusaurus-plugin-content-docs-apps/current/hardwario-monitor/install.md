@@ -141,4 +141,6 @@ hwio doctor
 programátor, připojené programátory a jejich firmware a Bluetooth. Ke každému problému napíše, co dělat. Při prvním
 spuštění provede aplikace stejné kontroly v průvodci nastavením (znovu ho otevře **Nápověda → Průvodce nastavením…**).
 
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-setup-jlink-software.webp" alt="Průvodce nastavením v kroku J-Link s nalezeným J-Link Software 9.82 v /opt/SEGGER/JLink" width="800" height="500" loading="lazy" />
+
 Dále: [Připojení přes J-Link](./connect.md).

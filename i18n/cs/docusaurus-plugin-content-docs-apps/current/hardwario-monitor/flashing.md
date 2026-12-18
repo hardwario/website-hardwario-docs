@@ -13,6 +13,8 @@ Když je tlačítko vypnuté, text vedle něj napíše proč.
 Během nahrávání je konzole karty pozastavená a potom se sama obnoví. **Provést mě** na stránce nebo **Nápověda → Nahrát
 firmware (s průvodcem)…** vás nahráním aplikačního firmwaru provede: programátor, kontrola kabelu, soubor a potvrzení.
 
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-flash-application-firmware.webp" alt="Stránka Nahrát FW se zvoleným Aplikační firmware, firmwarem v zařízení, plochou pro soubor .hex, polem pro ID z katalogu a krokem Možnosti" width="800" height="500" loading="lazy" />
+
 ---
 
 ## 1. Co chcete nahrát? {#1-what-do-you-want-to-flash}

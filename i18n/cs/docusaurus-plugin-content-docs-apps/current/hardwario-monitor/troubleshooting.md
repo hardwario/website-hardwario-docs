@@ -13,6 +13,8 @@ s připojením…** nabídne časté problémy. **Podrobnosti** ukážou kód ch
 
 **Než požádáte o pomoc**, spusťte `hwio doctor` a vytvořte [diagnostickou zprávu](#diagnostic-report).
 
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-troubleshooting-topics.webp" alt="Průvodce řešením potíží s otázkou Jaký je problém a devíti tématy od Nenalezen žádný J-Link po Bluetooth" width="800" height="500" loading="lazy" />
+
 ---
 
 ## J-Link nenalezen {#no-j-link-found}

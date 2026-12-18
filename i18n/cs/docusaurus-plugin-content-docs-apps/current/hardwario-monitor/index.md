@@ -12,6 +12,8 @@ přes programátor **SEGGER J-Link** nebo přes **Bluetooth LE**.
 
 Aplikace je v **angličtině, češtině, němčině, polštině a slovenštině**.
 
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-console-jlink.webp" alt="HARDWARIO Monitor připojený k zařízení CHESTER přes J-Link: lišta zařízení se Sdílet s podporou, Reset a Znovu připojit, shell vlevo a log zařízení vpravo" width="800" height="500" loading="lazy" />
+
 :::info Kandidát na vydání
 
 Tyto stránky popisují **HARDWARIO Monitor 2.0**, který se testuje jako kandidát na vydání (2.0.0-rc.7 ze 17. prosince

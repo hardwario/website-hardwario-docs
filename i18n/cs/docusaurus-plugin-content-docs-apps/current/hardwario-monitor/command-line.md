@@ -104,6 +104,11 @@ Bez `--allow` může asistent zařízení číst, ale ne měnit. `--allow flash`
 mazání a obnovení a `--allow all` všechno; žádný nástroj nikdy nezapisuje blok informací o produktu. **Nastavení → AI
 asistenti (MCP)** v aplikaci ukáže celou cestu k `hwio` pro konfiguraci dalších klientů.
 
+Desktopová aplikace umí server spustit i sama, přes HTTP: zapněte **Povolit AI asistentům používat HARDWARIO Monitor**
+v **Nastavení → AI asistenti (MCP)**. Sekce ukáže adresu, token a hotové konfigurace pro Claude Code a Claude Desktop.
+
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-settings-ai-assistants.webp" alt="Nastavení v části AI asistenti (MCP): přepínač pro povolení AI asistentů, adresa a token serveru a hotové konfigurace pro Claude Code a Claude Desktop" width="800" height="500" loading="lazy" />
+
 ---
 
 Kompletní reference se všemi příkazy, volbami a chybovými kódy je v

@@ -11,17 +11,17 @@ without a probe, see [Bluetooth](./bluetooth.md).
 
 ---
 
-## Targets
+## MCUs and connectors
 
-CHESTER has two MCUs, which HARDWARIO Monitor calls **targets**:
+A device tab always works with the **application MCU** over the
+[APP connector](/chester/developer-tools/segger-j-link#segger-j-link-to-app-port-connection). The LTE MCU and the
+LoRaWAN module have their own connectors; the guides on the [Flash](./flashing.md) page tell you when to move the cable.
 
-| Target | MCU | What you can do |
+| MCU | Connector | What HARDWARIO Monitor does |
 |---|---|---|
-| **app** | the application MCU (nRF52840) | console and log, flash, erase, reset, recover |
-| **lte** | the LTE MCU (nRF9160 or nRF9151) | flash the LTE firmware and the modem firmware, erase, reset, recover; it has no console |
-
-Each MCU has its own programming connector. For the console, use the
-[APP connector](/chester/developer-tools/segger-j-link#segger-j-link-to-app-port-connection).
+| Application MCU (nRF52840) | **APP** | console and log, flash, erase, reset, recover |
+| LTE MCU (nRF9160 or nRF9151) | **LTE** | update the LTE firmware and the modem firmware with a guide; maintenance in the **Expert** mode; no console |
+| LoRaWAN module (Murata Type ABZ) | **LRW** | flash the module firmware with a guide |
 
 ---
 
@@ -32,8 +32,10 @@ Each MCU has its own programming connector. For the console, use the
 2. Start **HARDWARIO Monitor**. The first tab, **New device**, shows **Choose a device to connect** with the J-Link
    probes connected to the computer. The list refreshes every two seconds.
 3. Choose the probe. A probe open in another tab shows **In use (tab N)**; choosing it switches to that tab.
-4. Under **Device**, keep **CHESTER** and choose the target: **app** or **lte**.
+4. Under **Device**, keep **CHESTER**.
 5. Click **Connect**.
+
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-device-choice-jlink.webp" alt="The New device tab with J-Link selected under Connect via, one J-Link EDU Mini probe in the list, CHESTER under Device and the Connect button" width="800" height="500" loading="lazy" />
 
 The device bar at the top of the tab shows the state: **Connecting…**, **Connected · 3.30 V** (with the voltage of the
 device), **Reconnecting…** or **Disconnected** with the reason. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>

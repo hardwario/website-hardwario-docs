@@ -106,6 +106,12 @@ Without `--allow`, the assistant can read but not change the device. `--allow fl
 Block. **Settings → AI assistants (MCP)** in the app shows the full path of `hwio` for the configuration of other
 clients.
 
+The desktop app can also run the server itself, over HTTP: turn on **Allow AI assistants to use HARDWARIO Monitor**
+in **Settings → AI assistants (MCP)**. The section shows the address, the token and ready-made configurations for
+Claude Code and Claude Desktop.
+
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-settings-ai-assistants.webp" alt="Settings at AI assistants (MCP): the switch to allow AI assistants, the server address and token, and ready-made configurations for Claude Code and Claude Desktop" width="800" height="500" loading="lazy" />
+
 ---
 
 The complete reference, with every command, option and error code, is in the

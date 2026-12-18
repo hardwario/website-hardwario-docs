@@ -12,6 +12,8 @@ probe or over **Bluetooth LE**.
 
 The app is in **English, Czech, German, Polish and Slovak**.
 
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-console-jlink.webp" alt="HARDWARIO Monitor connected to a CHESTER over a J-Link: the device bar with Share with support, Reset and Reconnect, the shell on the left and the device log on the right" width="800" height="500" loading="lazy" />
+
 :::info Release candidate
 
 These pages describe **HARDWARIO Monitor 2.0**, which is in testing as a release candidate (2.0.0-rc.7 of December 17,

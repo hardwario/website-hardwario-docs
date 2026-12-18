@@ -21,6 +21,7 @@ The app is documented in full under **APPS**:
 - [**Flashing**](/apps/hardwario-monitor/flashing): application firmware, the guided LTE update, the LoRaWAN module and the PIB
 - [**Remote support**](/apps/hardwario-monitor/remote-support): share the console with HARDWARIO Support
 - [**Command line**](/apps/hardwario-monitor/command-line): `hwio` in a terminal, in scripts and for AI assistants
+- [**Keyboard shortcuts**](/apps/hardwario-monitor/keyboard-shortcuts): every shortcut of the app
 - [**Troubleshooting**](/apps/hardwario-monitor/troubleshooting): common problems and the diagnostic report
 
 For setup from a phone in the field, use [**HARDWARIO Manager**](./hardwario-manager.md) instead.

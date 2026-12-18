@@ -21,6 +21,7 @@ Zařízení CHESTER se z počítače spravuje aplikací **HARDWARIO Monitor**, d
 - [**Nahrání firmwaru**](/apps/hardwario-monitor/flashing): aplikační firmware, aktualizace LTE s průvodcem, modul LoRaWAN a PIB
 - [**Vzdálená podpora**](/apps/hardwario-monitor/remote-support): sdílení konzole s podporou HARDWARIO
 - [**Příkazový řádek**](/apps/hardwario-monitor/command-line): `hwio` v terminálu, ve skriptech a pro AI asistenty
+- [**Klávesové zkratky**](/apps/hardwario-monitor/keyboard-shortcuts): všechny zkratky aplikace
 - [**Řešení problémů**](/apps/hardwario-monitor/troubleshooting): časté problémy a diagnostická zpráva
 
 Pro nastavení z telefonu v terénu použijte aplikaci [**HARDWARIO Manager**](./hardwario-manager.md).

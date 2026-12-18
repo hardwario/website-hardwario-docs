@@ -118,4 +118,4 @@ The complete reference, with every command, option and error code, is in the
 [command-line documentation](https://github.com/hardwario/monitor/blob/main/docs/en/cli.md) and the
 [MCP documentation](https://github.com/hardwario/monitor/blob/main/docs/en/mcp.md) on GitHub.
 
-Next: [Troubleshooting](./troubleshooting.md).
+Next: [Keyboard shortcuts](./keyboard-shortcuts.md).

@@ -160,6 +160,7 @@ const sidebars = {
             'hardwario-monitor/flashing',
             'hardwario-monitor/remote-support',
             'hardwario-monitor/command-line',
+            'hardwario-monitor/keyboard-shortcuts',
             'hardwario-monitor/troubleshooting',
           ],
         },

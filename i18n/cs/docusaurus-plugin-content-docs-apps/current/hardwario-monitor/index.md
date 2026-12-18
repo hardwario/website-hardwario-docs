@@ -49,7 +49,7 @@ připojit**.
 
 **Panel** vlevo přepíná stránky karty: **Konzole** (<kbd>Ctrl</kbd>+<kbd>1</kbd>) a **Nahrát FW**
 (<kbd>Ctrl</kbd>+<kbd>2</kbd>). **Nastavení** (<kbd>Ctrl</kbd>+<kbd>,</kbd>) se otevře na vlastní kartě. **Nápověda**
-dole na panelu obsahuje průvodce, klávesové zkratky (<kbd>F1</kbd>), diagnostickou zprávu a dokumentaci.
+dole na panelu obsahuje průvodce, [klávesové zkratky](./keyboard-shortcuts.md) (<kbd>F1</kbd>), diagnostickou zprávu a dokumentaci.
 
 Když něco selže, aplikace napíše, co se stalo, pravděpodobnou příčinu (**Pravděpodobně:**) a co dělat (**Co
 dělat:**). **Pomozte mi to vyřešit** otevře k problému průvodce.
@@ -65,7 +65,8 @@ dělat:**). **Pomozte mi to vyřešit** otevře k problému průvodce.
 5. [**Nahrání firmwaru**](./flashing.md): aplikační firmware, firmware LTE, modul LoRaWAN a údržba.
 6. [**Vzdálená podpora**](./remote-support.md): sdílení konzole s podporou HARDWARIO.
 7. [**Příkazový řádek**](./command-line.md): `hwio` v terminálu, ve skriptech a pro AI asistenty.
-8. [**Řešení problémů**](./troubleshooting.md): `hwio doctor`, časté problémy a diagnostická zpráva.
+8. [**Klávesové zkratky**](./keyboard-shortcuts.md): všechny zkratky aplikace.
+9. [**Řešení problémů**](./troubleshooting.md): `hwio doctor`, časté problémy a diagnostická zpráva.
 
 Kompletní reference se všemi příkazy `hwio` a všemi chybovými kódy je v
 [dokumentaci aplikace HARDWARIO Monitor](https://github.com/hardwario/monitor/blob/main/docs/en/index.md) na GitHubu.

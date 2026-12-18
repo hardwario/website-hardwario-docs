@@ -49,7 +49,7 @@ probe or the Bluetooth device, the connection state and the device actions: **Sh
 
 The **rail** on the left switches the pages of the tab: **Console** (<kbd>Ctrl</kbd>+<kbd>1</kbd>) and **Flash**
 (<kbd>Ctrl</kbd>+<kbd>2</kbd>). **Settings** (<kbd>Ctrl</kbd>+<kbd>,</kbd>) opens as a tab of its own. **Help** at the
-bottom of the rail holds the guides, the keyboard shortcuts (<kbd>F1</kbd>), the diagnostic report and the
+bottom of the rail holds the guides, the [keyboard shortcuts](./keyboard-shortcuts.md) (<kbd>F1</kbd>), the diagnostic report and the
 documentation.
 
 When something fails, the app says what happened, the probable cause (**Probably:**) and what to do (**What to
@@ -67,7 +67,8 @@ do:**). **Help me fix this** opens a guide for the problem.
 5. [**Flashing**](./flashing.md): application firmware, the LTE firmware, the LoRaWAN module and maintenance.
 6. [**Remote support**](./remote-support.md): share the console with HARDWARIO Support.
 7. [**Command line**](./command-line.md): `hwio` in a terminal, in scripts and for AI assistants.
-8. [**Troubleshooting**](./troubleshooting.md): `hwio doctor`, common problems and the diagnostic report.
+8. [**Keyboard shortcuts**](./keyboard-shortcuts.md): every shortcut of the app.
+9. [**Troubleshooting**](./troubleshooting.md): `hwio doctor`, common problems and the diagnostic report.
 
 The complete reference, with every `hwio` command and every error code, is in the
 [HARDWARIO Monitor documentation](https://github.com/hardwario/monitor/blob/main/docs/en/index.md) on GitHub.

@@ -115,4 +115,4 @@ Kompletní reference se všemi příkazy, volbami a chybovými kódy je v
 [dokumentaci příkazového řádku](https://github.com/hardwario/monitor/blob/main/docs/en/cli.md) a
 [dokumentaci MCP](https://github.com/hardwario/monitor/blob/main/docs/en/mcp.md) na GitHubu (anglicky).
 
-Dále: [Řešení problémů](./troubleshooting.md).
+Dále: [Klávesové zkratky](./keyboard-shortcuts.md).

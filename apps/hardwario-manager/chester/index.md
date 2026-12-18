@@ -15,6 +15,10 @@ configuration to factory defaults.
 Open **HARDWARIO Manager** and choose **CHESTER**. Until a device is connected,
 the app shows **Connect to CHESTER**, see [**Connect and pair**](./connect.md).
 
+:::tip Video tutorial
+Watch the [**HARDWARIO Manager tutorial for CHESTER**](/apps/videos-apps/hardwario-manager-chester): the whole app in five minutes, chapter by chapter.
+:::
+
 ---
 
 ## The menu

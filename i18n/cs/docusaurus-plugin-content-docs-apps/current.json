@@ -103,6 +103,10 @@
     "message": "Videonávody",
     "description": "The label for category 'Video Tutorials' in sidebar 'docs'"
   },
+  "sidebar.docs.category.videos-hardwario-manager": {
+    "message": "HARDWARIO Manager",
+    "description": "The label for category 'HARDWARIO Manager' in sidebar 'docs'"
+  },
   "sidebar.docs.category.videos-thingsboard": {
     "message": "ThingsBoard",
     "description": "The label for category 'ThingsBoard' in sidebar 'docs'"

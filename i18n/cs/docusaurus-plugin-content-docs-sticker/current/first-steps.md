@@ -73,7 +73,7 @@ bez baterií nebo s vybitou baterií se v telefonu ukáže jako prázdný tag.
 :::
 
 :::tip S aplikací začínáte?
-Začněte [**rychlým průvodcem aplikace HARDWARIO Manager**](/apps/hardwario-manager/first-steps), který popisuje instalaci aplikace, zapnutí NFC a první přiložení.
+Začněte [**rychlým průvodcem aplikace HARDWARIO Manager**](/apps/hardwario-manager/first-steps), který popisuje instalaci aplikace, zapnutí NFC a první přiložení. Raději video? Podívejte se na pětiminutový [**videonávod HARDWARIO Manager pro STICKER**](/apps/videos-apps/hardwario-manager-sticker) (anglicky).
 :::
 
 1. **Nainstalujte aplikaci** a zapněte **NFC**. STICKER se konfiguruje z telefonu s Androidem i z iPhonu, na obou stejně.

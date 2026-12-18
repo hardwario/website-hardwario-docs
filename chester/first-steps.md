@@ -131,7 +131,7 @@ For details about all LED color states and meanings, see the [**LED Behaviour do
 
 Once connected, you can:
 
-- Use [**HARDWARIO Manager**](/chester/platform-connectivity/hardwario-manager) (mobile app via BLE)
+- Use [**HARDWARIO Manager**](/chester/platform-connectivity/hardwario-manager) (mobile app via BLE), shown step by step in the five-minute [**video tutorial**](/apps/videos-apps/hardwario-manager-chester)
 - Use [**HARDWARIO Monitor**](/chester/platform-connectivity/hardwario-monitor) (J-Link or BLE from your PC)
 - Use [**HARDWARIO Terminal**](/chester/platform-connectivity/hardwario-terminal) (Google Chrome browser via WebSerial/WebBluetooth)
 - Access a [**Remote shell**](/cloud/downlink/shell) and even perform [**firmware updates over the air**](/cloud/firmware)

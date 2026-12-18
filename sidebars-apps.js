@@ -239,6 +239,16 @@ const sidebars = {
           items: [
             {
               type: 'category',
+              label: 'HARDWARIO Manager',
+              key: 'videos-hardwario-manager',
+              collapsed: true,
+              items: [
+                'videos-apps/hardwario-manager-chester',
+                'videos-apps/hardwario-manager-sticker',
+              ],
+            },
+            {
+              type: 'category',
               label: 'ThingsBoard',
               key: 'videos-thingsboard',
               collapsed: true,

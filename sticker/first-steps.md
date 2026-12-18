@@ -73,7 +73,7 @@ device with no batteries, or with a dead battery, reads as a blank tag.
 :::
 
 :::tip New to the app?
-Start with the [**HARDWARIO Manager Quick Start Guide**](/apps/hardwario-manager/first-steps), which covers installing the app, switching NFC on, and making the first tap.
+Start with the [**HARDWARIO Manager Quick Start Guide**](/apps/hardwario-manager/first-steps), which covers installing the app, switching NFC on, and making the first tap. Prefer a video? Watch the five-minute [**HARDWARIO Manager tutorial for STICKER**](/apps/videos-apps/hardwario-manager-sticker).
 :::
 
 1. **Install the app** and switch **NFC** on. STICKER is configured from an Android phone or an iPhone, the same way on both.

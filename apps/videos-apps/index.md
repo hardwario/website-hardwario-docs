@@ -12,6 +12,17 @@ On this page, you will find a comprehensive repository of technical guides and v
 
 ---
 
+## HARDWARIO Manager
+
+Five-minute video tutorials that walk you through the HARDWARIO Manager mobile app step by step, chapter by chapter.
+
+| Tutorial | Step-by-step guide | Video tutorial |
+|-----------|--------------------|----------------|
+| **HARDWARIO Manager for CHESTER** | [Guide](/apps/hardwario-manager/chester) | [Video](/apps/videos-apps/hardwario-manager-chester) |
+| **HARDWARIO Manager for STICKER** | [Guide](/apps/hardwario-manager/sticker) | [Video](/apps/videos-apps/hardwario-manager-sticker) |
+
+---
+
 ## ThingsBoard
 
 Here you can find step-by-step guides and video tutorials that will help you set up devices in ThingsBoard, connect them with the HARDWARIO Cloud, and build dashboards to visualize your IoT data.

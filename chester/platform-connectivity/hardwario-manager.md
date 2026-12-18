@@ -15,6 +15,7 @@ The app is documented in full under **APPS**:
 
 - [**HARDWARIO Manager**](/apps/hardwario-manager): what the app does, and how to install it
 - [**CHESTER over Bluetooth**](/apps/hardwario-manager/chester): the CHESTER section
+- [**Video tutorial**](/apps/videos-apps/hardwario-manager-chester): the whole app in five minutes, chapter by chapter
 - [**Connect and pair**](/apps/hardwario-manager/chester/connect): scanning the device QR code, the passkey, and pairing
 - [**Device info**](/apps/hardwario-manager/chester/device-info): serial number, firmware, uptime, the Bluetooth passkey and the claim token
 - [**Configuration**](/apps/hardwario-manager/chester/configuration): the guided and full configuration views

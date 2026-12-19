@@ -5,18 +5,14 @@ description: "TOWER 1-Wire Slave Module links I²C devices several meters away o
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/1-wire-module.webp')} alt="1-Wire Slave Module with a green terminal block for the 1-Wire bus and two socket headers" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "314px"}}>
 
-        The <b>1-Wire Slave Module</b> allows you to connect I²C devices over a distance of several meters. The I²C protocol is encapsulated in a 1-Wire protocol. The data are protected using <b>16-bit CRC</b>. You can use the <b>Sensor Module</b> to create a 1-Wire bus master.
+<Image img={require('./images/1-wire-module.webp')} alt="1-Wire Slave Module with a green terminal block for the 1-Wire bus and two socket headers" />
 
-    </div>
-  </div>
 </div>
+
+The <b>1-Wire Slave Module</b> allows you to connect I²C devices over a distance of several meters. The I²C protocol is encapsulated in a 1-Wire protocol. The data are protected using <b>16-bit CRC</b>. You can use the <b>Sensor Module</b> to create a 1-Wire bus master.
+
 
 ## Features
 - Integrated 1-Wire to I²C master bridge DS28E17 (Maxim)

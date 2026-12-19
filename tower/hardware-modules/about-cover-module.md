@@ -5,18 +5,14 @@ description: "TOWER Cover Module, a snap-in face plate for 88 x 55 mm HARDWARIO 
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/cover-module.webp')} alt="Cover Module, a plain black face plate with ventilation slots and four mounting holes" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "317px"}}>
 
-        The <b>Cover Module</b> is a simple mechanical part that helps to cover the front face of the HARDWARIO electronics (larger format 88 x 55 mm). It <b>looks great</b> when combined with one of our <a href="https://www.hardwario.store/enclosures/"><b>3D-printed enclosures</b></a>. You simply snap it in the HARDWARIO socket header using the bottom pins.
+<Image img={require('./images/cover-module.webp')} alt="Cover Module, a plain black face plate with ventilation slots and four mounting holes" />
 
-    </div>
-  </div>
 </div>
+
+The <b>Cover Module</b> is a simple mechanical part that helps to cover the front face of the HARDWARIO electronics (larger format 88 x 55 mm). It <b>looks great</b> when combined with one of our <a href="https://www.hardwario.store/enclosures/"><b>3D-printed enclosures</b></a>. You simply snap it in the HARDWARIO socket header using the bottom pins.
+
 
 :::tip
 

@@ -5,22 +5,18 @@ description: "TOWER Base Module, a stand for HARDWARIO TOWER units with a module
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/base-module.webp')} alt="Base Module, a green stand board with a module socket, prototyping pads, and rubber feet" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "317px"}}>
 
-        The Base Module works as a <b>mechanical stand for the HARDWARIO TOWER units</b>. Except for the Battery Module, you can plug any other <b>HARDWARIO TOWER Industrial IoT Kit</b> module into a standardized socket available on the <b>Base Module</b>.
+<Image img={require('./images/base-module.webp')} alt="Base Module, a green stand board with a module socket, prototyping pads, and rubber feet" />
 
-        It also features a <b>prototyping area for soldering your circuits</b>.
-
-        This module can be used as a stand on a desk (four rubber feet assure stable position on a surface), mounted on a DIN rail using special plastic clips, or it can be put on a wall or other vertical surfaces using double-sided tape.
-
-    </div>
-  </div>
 </div>
+
+The Base Module works as a <b>mechanical stand for the HARDWARIO TOWER units</b>. Except for the Battery Module, you can plug any other <b>HARDWARIO TOWER Industrial IoT Kit</b> module into a standardized socket available on the <b>Base Module</b>.
+
+It also features a <b>prototyping area for soldering your circuits</b>.
+
+This module can be used as a stand on a desk (four rubber feet assure stable position on a surface), mounted on a DIN rail using special plastic clips, or it can be put on a wall or other vertical surfaces using double-sided tape.
+
 
 ## Features
 - Useful stand for the **HARDWARIO TOWER modular system**

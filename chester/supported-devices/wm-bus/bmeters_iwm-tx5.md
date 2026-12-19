@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.bmeters.com/en/products/iwm-tx5/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/bmeters-iwm-tx5.webp')} width={376} height={376} alt="White BMeters IWM-TX5 wM-Bus radio module with barcode label and NFC mark" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "352px"}}>
+
+<Image img={require('./images/bmeters-iwm-tx5.webp')} width={376} height={376} alt="White BMeters IWM-TX5 wM-Bus radio module with barcode label and NFC mark" />
+
 </div>
-<br />
 
 
 ## Description

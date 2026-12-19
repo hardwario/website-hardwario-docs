@@ -8,16 +8,11 @@ import Image from '@theme/IdealImage';
 # CHESTER-C1
 This article describes the **CHESTER-C1** carrier board.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div><Image img={require('./images/chester-c1-top.webp')} alt="CHESTER-C1 carrier board with two power relays, C-cell battery holder, and green terminal blocks along the bottom" /></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "335px"}}>
+
+<Image img={require('./images/chester-c1-top.webp')} alt="CHESTER-C1 carrier board with two power relays, C-cell battery holder, and green terminal blocks along the bottom" />
+
 </div>
-<br />
 
 ## Module overview
 

@@ -4,20 +4,16 @@ title: Mini Cover Module
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/mini-cover-module.webp')} alt="Mini Cover Module, malý jednoduchý černý krycí panel s ventilačními otvory" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "309px"}}>
 
-        Mini Cover Module je jednoduchý mechanický díl, který zakrývá přední stranu elektroniky HARDWARIO TOWER (menší formát 33 x 55 mm).
+<Image img={require('../../../../../tower/hardware-modules/images/mini-cover-module.webp')} alt="Mini Cover Module, malý jednoduchý černý krycí panel s ventilačními otvory" />
 
-        Skvěle vypadá v kombinaci s některou z našich 3D tištěných krabiček. Stačí ho spodními piny zacvaknout do dutinkové lišty HARDWARIO TOWER.
-
-    </div>
-  </div>
 </div>
+
+Mini Cover Module je jednoduchý mechanický díl, který zakrývá přední stranu elektroniky HARDWARIO TOWER (menší formát 33 x 55 mm).
+
+Skvěle vypadá v kombinaci s některou z našich 3D tištěných krabiček. Stačí ho spodními piny zacvaknout do dutinkové lišty HARDWARIO TOWER.
+
 
 :::tip
 

@@ -9,7 +9,11 @@ import Image from '@theme/IdealImage';
 
 **STICKER Motion** je kompaktní bezdrátový detektor pohybu LoRaWAN s extrémně nízkou spotřebou. Napájejí ho dvě baterie AA; přesným senzorem PIR detekuje pohyb a odesílá události, takže se hodí pro zabezpečení, sledování objektů, analytiku v maloobchodě a sledování logistiky.
 
+<div className="device-photo" style={{"--dp-w": "162px"}}>
+
 ![STICKER Motion](../../../../../sticker/catalog-applications/images/sticker-motion-top.webp)
+
+</div>
 
 ## Rychlé odkazy {#quick-links}
 

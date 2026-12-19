@@ -5,20 +5,16 @@ description: "Radio Dongle, brána USB rádiové sítě HARDWARIO pro až 32 uzl
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/radio-dongle.webp')} alt="Radio Dongle, černý USB stick s červeným logem HARDWARIO" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "325px"}}>
 
-        Radio Dongle je hlavním prvkem rádiové sítě HARDWARIO: funguje jako brána pro uzly HARDWARIO. Vypadá jako USB flash disk a zapojíte ho do stolního počítače, do Raspberry Pi nebo do routeru Turris Omnia. Můžete ho brát i jako přístupový bod pro až 32 uzlů HARDWARIO TOWER.
+<Image img={require('../../../../../tower/hardware-modules/images/radio-dongle.webp')} alt="Radio Dongle, černý USB stick s červeným logem HARDWARIO" />
 
-        Je plně kompatibilní s modulem Core Module. Má 32bitový mikrokontrolér ARM se 192 kB paměti flash a 20 kB RAM. Kromě integrovaného sub-GHz rádia pro pásmo 868/915 MHz obsahuje také dva bezpečnostní čipy ATSHA204A. Seznam spárovaných uzlů (až 32 uzlů HARDWARIO TOWER) se ukládá do paměti EEPROM mikrokontroléru.
-
-    </div>
-  </div>
 </div>
+
+Radio Dongle je hlavním prvkem rádiové sítě HARDWARIO: funguje jako brána pro uzly HARDWARIO. Vypadá jako USB flash disk a zapojíte ho do stolního počítače, do Raspberry Pi nebo do routeru Turris Omnia. Můžete ho brát i jako přístupový bod pro až 32 uzlů HARDWARIO TOWER.
+
+Je plně kompatibilní s modulem Core Module. Má 32bitový mikrokontrolér ARM se 192 kB paměti flash a 20 kB RAM. Kromě integrovaného sub-GHz rádia pro pásmo 868/915 MHz obsahuje také dva bezpečnostní čipy ATSHA204A. Seznam spárovaných uzlů (až 32 uzlů HARDWARIO TOWER) se ukládá do paměti EEPROM mikrokontroléru.
+
 
 ## Vlastnosti {#features}
 - 32bitový MCU ARM Cortex M0+ STM32L083CZ (ST)

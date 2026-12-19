@@ -4,19 +4,15 @@ title: Tag Module
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/tag-module.webp')} alt="Tag Module s dutinkovými lištami a třemi paticemi pro tagy na každé z obou sběrnic I2C" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "306px"}}>
 
-        K modulu <b>Tag Module</b> připojíte až <b>šest tagů HARDWARIO</b>.
-        K dispozici jsou dvě nezávislé sběrnice I²C (<b>I2C0</b> a <b>I2C1</b>), na každé straně jedna.
+<Image img={require('../../../../../tower/hardware-modules/images/tag-module.webp')} alt="Tag Module s dutinkovými lištami a třemi paticemi pro tagy na každé z obou sběrnic I2C" />
 
-    </div>
-  </div>
 </div>
+
+K modulu <b>Tag Module</b> připojíte až <b>šest tagů HARDWARIO</b>.
+K dispozici jsou dvě nezávislé sběrnice I²C (<b>I2C0</b> a <b>I2C1</b>), na každé straně jedna.
+
 
 :::info
 

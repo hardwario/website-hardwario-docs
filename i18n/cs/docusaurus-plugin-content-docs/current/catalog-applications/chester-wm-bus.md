@@ -7,17 +7,11 @@ import Image from '@theme/IdealImage';
 
 # CHESTER wM-Bus {#chester-wm-bus}
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../chester/catalog-applications/images/chester-wm-bus.webp')} width={376} height={376} alt="Brána CHESTER wM-Bus v bílé krabičce na stěnu se dvěma externími anténami" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "305px"}}>
+
+<Image img={require('../../../../../chester/catalog-applications/images/chester-wm-bus.webp')} width={376} height={376} alt="Brána CHESTER wM-Bus v bílé krabičce na stěnu se dvěma externími anténami" />
+
 </div>
-<br />
 :::caution
 
 Základy společné pro všechny katalogové aplikace CHESTER tu neopakujeme. Najdete je na těchto stránkách:

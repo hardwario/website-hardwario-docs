@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WS523 je **chytrá přenosná zásuvka** s **konektivitou LoRaWAN** pro **dálkové ovládání a sledování spotřeby energie**. **Zapíná a vypíná** připojené spotřebiče **podle plánu**, měří **spotřebu energie** (napětí, proud, činný výkon, účiník) a má **ochranu proti nadproudu a přetížení**. Díky **přesnosti měření ±3 %**, **konfiguraci přes NFC** a variantám pro několik typů zásuvek (US, EU, AU, UK, CN) se hodí pro energetický management, chytré domácnosti a automatizaci budov.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/ws523.webp')} alt="Senzor Milesight WS523" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "220px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/ws523.webp')} alt="Senzor Milesight WS523" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

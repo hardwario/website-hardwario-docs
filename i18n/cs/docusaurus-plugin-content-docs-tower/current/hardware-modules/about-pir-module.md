@@ -5,20 +5,16 @@ description: "PIR Module pro TOWER, pasivní infračervený detektor pohybu se s
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/pir-module.webp')} alt="Čelní panel modulu PIR Module s bílou kopulovitou čočkou pasivního infračerveného detektoru pohybu" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "309px"}}>
 
-        <b>PIR Module</b> je <b>detektor pohybu</b> založený na <b>pasivním infračerveném principu (PIR)</b>. Typicky slouží jako bezdrátový detektor pohybu na stěně nebo na stropě.
+<Image img={require('../../../../../tower/hardware-modules/images/pir-module.webp')} alt="Čelní panel modulu PIR Module s bílou kopulovitou čočkou pasivního infračerveného detektoru pohybu" />
 
-        Modul je osazen <b>digitálním senzorem s ultranízkou spotřebou</b> z rodiny <b>DigiPyro®</b> společnosti Excelitas.
-
-    </div>
-  </div>
 </div>
+
+<b>PIR Module</b> je <b>detektor pohybu</b> založený na <b>pasivním infračerveném principu (PIR)</b>. Typicky slouží jako bezdrátový detektor pohybu na stěně nebo na stropě.
+
+Modul je osazen <b>digitálním senzorem s ultranízkou spotřebou</b> z rodiny <b>DigiPyro®</b> společnosti Excelitas.
+
 
 ## Vlastnosti {#features}
 - Digitální PIR detektor **PYQ-1648-7053 (Excelitas)**

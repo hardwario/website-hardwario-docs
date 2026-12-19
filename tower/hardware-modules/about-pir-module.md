@@ -5,20 +5,16 @@ description: "TOWER PIR Module, a passive infrared motion detector with the Exce
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/pir-module.webp')} alt="PIR Module faceplate with the white dome lens of the passive infrared motion detector" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "309px"}}>
 
-        The <b>PIR Module</b> works as a <b>motion detector</b> operating on a <b>passive infrared (PIR) principle</b>. Typical usage of the PIR Module can be a wireless motion detector located on a wall or ceiling.
+<Image img={require('./images/pir-module.webp')} alt="PIR Module faceplate with the white dome lens of the passive infrared motion detector" />
 
-        The module is equipped with an <b>ultra-low-power digital sensor</b> from <b>Excelitas’ DigiPyro®</b> family.
-
-    </div>
-  </div>
 </div>
+
+The <b>PIR Module</b> works as a <b>motion detector</b> operating on a <b>passive infrared (PIR) principle</b>. Typical usage of the PIR Module can be a wireless motion detector located on a wall or ceiling.
+
+The module is equipped with an <b>ultra-low-power digital sensor</b> from <b>Excelitas’ DigiPyro®</b> family.
+
 
 ## Features
 - Digital PIR detector **PYQ-1648-7053 (Excelitas)**

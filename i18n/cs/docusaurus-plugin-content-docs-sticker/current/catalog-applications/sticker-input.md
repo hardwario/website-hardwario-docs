@@ -9,7 +9,11 @@ import Image from '@theme/IdealImage';
 
 **STICKER Input** je kompaktní bezdrátový modul LoRaWAN pro připojení externích senzorů a čtení digitálních nebo analogových signálů. Napájejí ho dvě baterie AA. Podporuje teplotní sondy 1-Wire i sondu MACHINE PROBE a jeho dva externí vstupy fungují jako digitální vstupy, analogové vstupy 0–24 V nebo čítače impulzů S0, a proto se hodí pro nejrůznější průmyslové a monitorovací aplikace.
 
+<div className="device-photo" style={{"--dp-w": "160px"}}>
+
 ![STICKER Input](../../../../../sticker/catalog-applications/images/sticker-input-top.webp)
+
+</div>
 
 ## Rychlé odkazy {#quick-links}
 

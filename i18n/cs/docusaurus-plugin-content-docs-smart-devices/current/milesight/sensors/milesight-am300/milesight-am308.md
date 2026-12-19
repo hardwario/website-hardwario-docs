@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 Milesight AM308 a AM308L jsou **senzory pro monitorování vnitřního prostředí**, které měří **devět parametrů**: teplotu, vlhkost, pohyb (PIR), osvětlenost, CO₂, TVOC, barometrický tlak, PM2.5 a PM10. **AM308** má **4,2" displej E-Ink**, na kterém hodnoty vidíte v reálném čase, **AM308L** je bez displeje, a baterie mu proto vydrží déle. Oba modely posílají data přes **LoRaWAN třídy A** na velkou vzdálenost a s nízkou spotřebou.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../../smart-devices/milesight/sensors/milesight-am300/images/am319-868m.webp')} alt="Senzor Milesight řady AM300" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "284px"}}>
+
+<Image img={require('../../../../../../../smart-devices/milesight/sensors/milesight-am300/images/am319-868m.webp')} alt="Senzor Milesight řady AM300" />
+
 </div>
-<br />
 
 :::info
 [**AM307**](milesight-am307.md): měří základní kvalitu vnitřního ovzduší.<br />

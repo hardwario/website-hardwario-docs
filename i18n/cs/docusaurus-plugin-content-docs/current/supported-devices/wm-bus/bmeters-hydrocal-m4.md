@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://www.bmeters.com/en/products/hydrocal-m4/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-hydrocal-m4.webp')} width={376} height={376} alt="Měřič tepla BMeters Hydrocal M4 s LCD displejem, červenými tlačítky a mosazným tělem průtokoměru" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "280px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-hydrocal-m4.webp')} width={376} height={376} alt="Měřič tepla BMeters Hydrocal M4 s LCD displejem, červenými tlačítky a mosazným tělem průtokoměru" />
+
 </div>
-<br />
 
 ## Popis {#description}
 

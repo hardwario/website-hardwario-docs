@@ -5,18 +5,14 @@ description: "TOWER Lux Meter Tag with the TI OPT3001 ambient light sensor on I�
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/lux-meter-tag.webp')} alt="Lux Meter Tag, a coin-sized board with the OPT3001 light-intensity sensor" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "319px"}}>
 
-        The <b>Lux Meter Tag</b> uses a high dynamic range <b>light intensity sensor OPT3001</b> that can measure illuminance from 0.01 to 83 000 lux. This sensor is digital and calibrated. It communicates using an I²C bus and features a very low power operation and shutdown mode.
+<Image img={require('./images/lux-meter-tag.webp')} alt="Lux Meter Tag, a coin-sized board with the OPT3001 light-intensity sensor" />
 
-    </div>
-  </div>
 </div>
+
+The <b>Lux Meter Tag</b> uses a high dynamic range <b>light intensity sensor OPT3001</b> that can measure illuminance from 0.01 to 83 000 lux. This sensor is digital and calibrated. It communicates using an I²C bus and features a very low power operation and shutdown mode.
+
 
 :::tip
 

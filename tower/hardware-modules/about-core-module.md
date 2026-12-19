@@ -5,18 +5,14 @@ description: "TOWER Core Module with an STM32L083CZ MCU, 868/915 MHz SPIRIT1 rad
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/core-module.webp')} alt="Core Module with STM32 microcontroller, sub-GHz radio, micro-USB connector, and two socket headers" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "316px"}}>
 
-        The <b>Core Module</b> is the key element of every <b>TOWER device</b>. It has a 32-bit ARM microcontroller with 192 kB of flash memory and 20 kB of RAM. Besides the integrated <b>sub-GHz radio for the 868/915 MHz</b> band, it also features a digital temperature sensor, 3D accelerometer, and security chip.
+<Image img={require('./images/core-module.webp')} alt="Core Module with STM32 microcontroller, sub-GHz radio, micro-USB connector, and two socket headers" />
 
-    </div>
-  </div>
 </div>
+
+The <b>Core Module</b> is the key element of every <b>TOWER device</b>. It has a 32-bit ARM microcontroller with 192 kB of flash memory and 20 kB of RAM. Besides the integrated <b>sub-GHz radio for the 868/915 MHz</b> band, it also features a digital temperature sensor, 3D accelerometer, and security chip.
+
 
 :::caution
 

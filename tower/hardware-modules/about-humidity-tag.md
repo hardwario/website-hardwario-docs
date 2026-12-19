@@ -5,18 +5,14 @@ description: "TOWER Humidity Tag with the calibrated Sensirion SHT30 sensor on t
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/humidity-tag.webp')} alt="Humidity Tag, a coin-sized board with the SHT20 humidity sensor" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "320px"}}>
 
-        The Humidity Tag uses a high-accuracy humidity sensor SHT30 with a typical accuracy of ±2 %. This sensor is digital and calibrated. It communicates using an I²C bus and features a very low power operation and shutdown mode. Older revisions have other sensors, see the [revisions](#revisions).
+<Image img={require('./images/humidity-tag.webp')} alt="Humidity Tag, a coin-sized board with the SHT20 humidity sensor" />
 
-    </div>
-  </div>
 </div>
+
+The Humidity Tag uses a high-accuracy humidity sensor SHT30 with a typical accuracy of ±2 %. This sensor is digital and calibrated. It communicates using an I²C bus and features a very low power operation and shutdown mode. Older revisions have other sensors, see the [revisions](#revisions).
+
 
 :::tip
 

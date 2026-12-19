@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 The **CHESTER-X13** is a **CAN Bus** extension module with **CAN FD** support for the CHESTER platform.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('./images/chester-x13-top.webp')} alt="3D render of the red CHESTER-X13 R1.2 board showing the MCP2518FD CAN controller, the 20 MHz crystal, the TCAN3413 transceiver, and the step-down inductor"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "287px"}}>
+
+<Image img={require('./images/chester-x13-top.webp')} alt="3D render of the red CHESTER-X13 R1.2 board showing the MCP2518FD CAN controller, the 20 MHz crystal, the TCAN3413 transceiver, and the step-down inductor"/>
+
 </div>
 
 ## Module overview
@@ -145,13 +141,21 @@ The CHESTER-X13 module can be used with various CHESTER mainboard configurations
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![CHESTER-M CGLS mainboard with D-cell battery, supercapacitors, and A/B terminal blocks](images/chester-x13-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![CHESTER-C4 carrier board, a blue PCB with dual D-cell battery holder and terminal blocks](images/chester-x13-c4.webp)
+
+</div>
 
 </div>
 </div>

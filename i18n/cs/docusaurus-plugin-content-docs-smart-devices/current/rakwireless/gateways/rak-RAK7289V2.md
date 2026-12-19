@@ -12,17 +12,11 @@ import Image from '@theme/IdealImage';
 
 Běží na systému **WisGateOS 2** a k internetu se může připojit několika cestami (Ethernet, Wi-Fi, mobilní síť), aby kritické sítě IoT zůstaly stále dostupné.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/rakwireless/gateways/images/rak-RAK7289V2.webp')} alt="RAK7289V2 WisGate Edge Pro" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "403px"}}>
+
+<Image img={require('../../../../../../smart-devices/rakwireless/gateways/images/rak-RAK7289V2.webp')} alt="RAK7289V2 WisGate Edge Pro" />
+
 </div>
-<br />
 
 ---
 

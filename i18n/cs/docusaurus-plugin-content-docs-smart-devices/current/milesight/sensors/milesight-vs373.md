@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight VS373 je **bezkontaktní senzor detekce pádů** pro **péči o seniory a zdravotnická zařízení**. Pomocí pokročilého **4D radaru s milimetrovými vlnami 60 GHz** a **algoritmů AI** rozpozná pády a neobvyklé pohyby s **přesností až 99 %**. **Monitoruje nepřetržitě, 24/7**, i ve tmě a ve vlhkém prostředí, **plně chrání soukromí**, protože nepořizuje obraz, a má **krytí IP65**. Umí také zjistit přítomnost v posteli, obsazenost místnosti a nehybnost a sledovat dýchání.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/vs373.webp')} alt="Senzor Milesight VS373" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "323px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/vs373.webp')} alt="Senzor Milesight VS373" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

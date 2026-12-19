@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.bmeters.com/en/products/rfm-tx1/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/bmeters-rfm-tx1.1.webp')} width={376} height={376} alt="Round white BMeters RFM-TX1.1 radio module for GSD8-RFM water meters" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "299px"}}>
+
+<Image img={require('./images/bmeters-rfm-tx1.1.webp')} width={376} height={376} alt="Round white BMeters RFM-TX1.1 radio module for GSD8-RFM water meters" />
+
 </div>
-<br />
 
 ## Description
 

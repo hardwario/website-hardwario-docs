@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 The **CHESTER-X10** is a **backup power** extension module with an on-board **single-cell Li-Po charger** for the CHESTER platform.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('./images/chester-x10-top.webp')} alt="Photo of the red CHESTER-X10 board showing the step-down inductor, the MCP73833 charger, the TLA2024 ADC, and the Schottky power-path diodes"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "284px"}}>
+
+<Image img={require('./images/chester-x10-top.webp')} alt="Photo of the red CHESTER-X10 board showing the step-down inductor, the MCP73833 charger, the TLA2024 ADC, and the Schottky power-path diodes"/>
+
 </div>
 
 ## Module overview
@@ -134,13 +130,21 @@ The CHESTER-X10 module can be used with various CHESTER mainboard configurations
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![CHESTER-M CGLS mainboard with D-cell battery, supercapacitors, and A/B terminal blocks](images/chester-x10-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![CHESTER-C4 carrier board, a blue PCB with dual D-cell battery holder and terminal blocks](images/chester-x10-c4.webp)
+
+</div>
 
 </div>
 </div>

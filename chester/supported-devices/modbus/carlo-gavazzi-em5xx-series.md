@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.gavazziautomation.com/en-global/product/EM530DINAV53XS1PFB)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '376px' }}>
-        <Image img={require('./images/carlo-gavazzi-em5xx.webp')} alt="Carlo Gavazzi EM530 DIN-rail energy analyzer with LCD showing energy and power readings" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "266px"}}>
+
+<Image img={require('./images/carlo-gavazzi-em5xx.webp')} alt="Carlo Gavazzi EM530 DIN-rail energy analyzer with LCD showing energy and power readings" />
+
 </div>
-<br />
 
 
 

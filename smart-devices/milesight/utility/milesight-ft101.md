@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight FT101 is a **portable LoRaWAN® network testing device** designed for **signal assessment and optimization**. It features an **octa-core processor running Android 12.0**, supports **all standard LoRaWAN® frequency bands**, and provides **up to 8 hours of continuous operation**. The device is ideal for evaluating network quality, identifying optimal deployment locations, and comprehensive **field testing of LoRaWAN networks**.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/ft101.png')} alt="Milesight Field Tester FT101" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "177px"}}>
+
+<Image img={require('./images/ft101.png')} alt="Milesight Field Tester FT101" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

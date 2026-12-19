@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight EM500-CO2 is a **4-in-1 outdoor environmental monitoring sensor** designed for **measuring CO₂ levels alongside environmental conditions** in harsh settings. It features **NDIR CO₂ sensor** with **400-5 000 ppm range**, integrated **temperature, humidity, and barometric pressure sensors**, **IP65-rated enclosure**, and **10-year battery life**. With **LoRaWAN connectivity** and **NFC configuration**, it's ideal for greenhouse monitoring, building ventilation, fruit storage, and forest fire detection.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/em500-co2.png')} alt="Milesight Sensor EM500-CO2" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "180px"}}>
+
+<Image img={require('./images/em500-co2.png')} alt="Milesight Sensor EM500-CO2" />
+
 </div>
-<br />
 
 :::info EM500 Series
 The EM500 series includes multiple variants: **EM500-SWL** (Water Level), **EM500-PP** (Pipe Pressure), **EM500-LGT** (Light), **EM500-PT100** (Temperature), **EM500-CO2** (CO₂), **EM500-SMTC** (Soil Moisture), and more. This documentation focuses on the EM500-CO2 model.

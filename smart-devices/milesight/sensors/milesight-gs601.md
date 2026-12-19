@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight GS601 is a **ceiling-mounted vape and smoke detector** designed for **smoke-free environments** including schools, apartments, hotels, and stairwells. It uses **laser scattering technology** to detect e-cigarettes, traditional cigarettes, and marijuana with **high accuracy**, while also monitoring **temperature**, **humidity**, **particulate matter** (PM1.0/2.5/10), and **TVOC**. The sensor features **anti-tamper protection**, **real-time alerts** via buzzer (70 dB) and LED indicators, **IP30 rating**, and **LoRaWAN Class C** connectivity for comprehensive air quality monitoring and enforcement.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/gs601.png')} alt="Milesight Sensor GS601" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
+<Image img={require('./images/gs601.png')} alt="Milesight Sensor GS601" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

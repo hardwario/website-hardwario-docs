@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://zenner.com/products/wmz_zelsius_c5_isf-2/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/wm-bus/images/zenner-c5-isf.webp')} width={376} height={376} alt="Měřič tepelné energie Zenner zelsius C5-ISF s LCD displejem a jednovtokovým průtokovým senzorem z mosazi" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "327px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/wm-bus/images/zenner-c5-isf.webp')} width={376} height={376} alt="Měřič tepelné energie Zenner zelsius C5-ISF s LCD displejem a jednovtokovým průtokovým senzorem z mosazi" />
+
 </div>
-<br />
 
 ## Popis {#description}
 

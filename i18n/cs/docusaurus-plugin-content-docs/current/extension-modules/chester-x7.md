@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 **CHESTER-X7** je **analogový vstupní** rozšiřující modul platformy CHESTER. Má jeden diferenciální vstup, jeden nesymetrický napěťový vstup a výstup 5 V pro napájení externích sond.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('../../../../../chester/extension-modules/images/chester-x7-top.webp')} alt="Pohled na desku CHESTER-X7 shora se vstupním zesilovačem OPA4387 a obvody zvyšujícího měniče a LDO"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "283px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x7-top.webp')} alt="Pohled na desku CHESTER-X7 shora se vstupním zesilovačem OPA4387 a obvody zvyšujícího měniče a LDO"/>
+
 </div>
 
 ## Přehled modulu {#module-overview}
@@ -127,13 +123,21 @@ Modul CHESTER-X7 lze použít s různými konfiguracemi základních desek CHEST
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![Základní deska CHESTER-M CGLS s baterií velikosti D, superkondenzátory a svorkovnicemi A/B](../../../../../chester/extension-modules/images/chester-x7-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![Nosná deska CHESTER-C4, modrá deska s dvojitým držákem baterií velikosti D a svorkovnicemi](../../../../../chester/extension-modules/images/chester-x7-c4.webp)
+
+</div>
 
 </div>
 </div>

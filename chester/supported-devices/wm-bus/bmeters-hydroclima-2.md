@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.bmeters.com/en/products/hydroclima-2/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/bmeters-hydroclima-2.webp')} width={376} height={376} alt="White BMeters Hydroclima 2 heat cost allocator with barcode, display, and button" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "175px"}}>
+
+<Image img={require('./images/bmeters-hydroclima-2.webp')} width={376} height={376} alt="White BMeters Hydroclima 2 heat cost allocator with barcode, display, and button" />
+
 </div>
-<br />
 
 
 ## Description

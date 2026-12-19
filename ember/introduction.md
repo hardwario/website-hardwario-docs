@@ -15,7 +15,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 ### To get your EMBER running, read the [**First steps**](getting-started.md)
 :::
 
-<ProductSpin product="ember" variants={[{id: "basic", label: "EMBER"}]} width={349} ratio={906 / 960} caption="Shown: EMBER, connectors facing down as mounted" />
+<ProductSpin width={291} product="ember" variants={[{id: "basic", label: "EMBER"}]} ratio={906 / 960} caption="Shown: EMBER, connectors facing down as mounted" />
 
 ## Quick links
 

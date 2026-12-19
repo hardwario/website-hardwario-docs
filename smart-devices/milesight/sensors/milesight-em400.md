@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight EM400-MUD is a **multifunctional ultrasonic distance sensor** designed for **smart parking**, **waste management**, and **level monitoring**. It features **60° beam angle** with **detection range of 3–450 cm** and **high accuracy** of ± (1+0.3 %×S) cm. The sensor offers **three operational modes** (Standard, Bin, and Parking Lot), **IP67-rated enclosure**, **ultra-long battery life up to 10 years**, and supports **LoRaWAN**, **NB-IoT**, and **Cat M** connectivity.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/em400-mud.png')} alt="Milesight Sensor EM400-MUD" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "393px"}}>
+
+<Image img={require('./images/em400-mud.png')} alt="Milesight Sensor EM400-MUD" />
+
 </div>
-<br />
 
 :::info EM400 Series
 The EM400 series includes multiple variants: **EM400-TLD** (ToF Laser), **EM400-UDL** (Ultrasonic), and **EM400-MUD** (Multifunctional Ultrasonic). This documentation focuses on the EM400-MUD model.

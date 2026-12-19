@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 **CHESTER-X14** je rozšiřující modul platformy CHESTER pro drátový **Ethernet 10/100**.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('../../../../../chester/extension-modules/images/chester-x14-top.webp')} alt="3D model červené desky CHESTER-X14 R1.0 s kontrolérem W5500 v pouzdře QFP, magnetikou Ethernetu, krystalem 25 MHz a tlumivkou snižujícího měniče"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "287px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x14-top.webp')} alt="3D model červené desky CHESTER-X14 R1.0 s kontrolérem W5500 v pouzdře QFP, magnetikou Ethernetu, krystalem 25 MHz a tlumivkou snižujícího měniče"/>
+
 </div>
 
 ## Přehled modulu {#module-overview}
@@ -156,13 +152,21 @@ Modul CHESTER-X14 lze použít s různými konfiguracemi základních desek CHES
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![Základní deska CHESTER-M CGLS s baterií velikosti D, superkondenzátory a svorkovnicemi A/B](../../../../../chester/extension-modules/images/chester-x14-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![Nosná deska CHESTER-C4, modrá deska s dvojitým držákem baterií velikosti D a svorkovnicemi](../../../../../chester/extension-modules/images/chester-x14-c4.webp)
+
+</div>
 
 </div>
 </div>

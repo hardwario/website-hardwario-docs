@@ -5,18 +5,14 @@ description: "TOWER Temperature Tag with the TI TMP112 sensor on the I²C bus: �
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/temperature-tag.webp')} alt="Temperature Tag, a coin-sized board with the TMP112 temperature sensor" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "322px"}}>
 
-        The <b>Temperature Tag</b> uses a high-accuracy temperature sensor <b>TMP112</b> with a typical accuracy of <b>±0.1 °C at 25 °C</b>. This sensor is digital and calibrated. It communicates using an <b>I²C bus</b> and features a very low power operation and shutdown mode.
+<Image img={require('./images/temperature-tag.webp')} alt="Temperature Tag, a coin-sized board with the TMP112 temperature sensor" />
 
-    </div>
-  </div>
 </div>
+
+The <b>Temperature Tag</b> uses a high-accuracy temperature sensor <b>TMP112</b> with a typical accuracy of <b>±0.1 °C at 25 °C</b>. This sensor is digital and calibrated. It communicates using an <b>I²C bus</b> and features a very low power operation and shutdown mode.
+
 
 ## Features
 - Integrated temperature sensor **TMP112 (TI)**

@@ -5,22 +5,18 @@ description: "TOWER Encoder Module: Bourns PEC12R rotary encoder with 12 positio
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/encoder-module.webp')} alt="Encoder Module with a rotary encoder knob and three TAG I2C0 sockets" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "319px"}}>
 
-        The <b>Encoder Module</b> can be useful for controlling your applications. The module is equipped with a high-quality rotary encoder manufactured by <b>Bourns</b> and features high reliability and durability. The rotary encoder is also equipped with a <b>push-button switch</b>.
+<Image img={require('./images/encoder-module.webp')} alt="Encoder Module with a rotary encoder knob and three TAG I2C0 sockets" />
 
-        The rotary encoder has <b>12 positions per revolution</b>. The rotation range is not limited such as with a potentiometer and can be rotated in either direction at any number of revolutions.
-
-        The module was designed primarily to complement the <a href="../about-lcd-module"><b>LCD Module</b></a>. A typical application is a wireless thermostat for setting up the temperature by rotating with the encoder or it could be used as a convenient navigation control in the graphical menu.
-
-    </div>
-  </div>
 </div>
+
+The <b>Encoder Module</b> can be useful for controlling your applications. The module is equipped with a high-quality rotary encoder manufactured by <b>Bourns</b> and features high reliability and durability. The rotary encoder is also equipped with a <b>push-button switch</b>.
+
+The rotary encoder has <b>12 positions per revolution</b>. The rotation range is not limited such as with a potentiometer and can be rotated in either direction at any number of revolutions.
+
+The module was designed primarily to complement the <a href="../about-lcd-module"><b>LCD Module</b></a>. A typical application is a wireless thermostat for setting up the temperature by rotating with the encoder or it could be used as a convenient navigation control in the graphical menu.
+
 
 :::info
 

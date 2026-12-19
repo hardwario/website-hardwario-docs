@@ -5,18 +5,14 @@ description: "Core Module pro TOWER: MCU STM32L083CZ, rádio SPIRIT1 pro 868/915
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/core-module.webp')} alt="Core Module s mikrokontrolérem STM32, sub-GHz rádiem, konektorem micro-USB a dvěma řadami zdířek" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "316px"}}>
 
-        <b>Core Module</b> je základem každého <b>zařízení TOWER</b>. Má 32bitový mikrokontrolér ARM se 192 kB paměti flash a 20 kB RAM. Kromě integrovaného <b>sub-GHz rádia pro pásmo 868/915 MHz</b> obsahuje také digitální teplotní senzor, 3D akcelerometr a bezpečnostní čip.
+<Image img={require('../../../../../tower/hardware-modules/images/core-module.webp')} alt="Core Module s mikrokontrolérem STM32, sub-GHz rádiem, konektorem micro-USB a dvěma řadami zdířek" />
 
-    </div>
-  </div>
 </div>
+
+<b>Core Module</b> je základem každého <b>zařízení TOWER</b>. Má 32bitový mikrokontrolér ARM se 192 kB paměti flash a 20 kB RAM. Kromě integrovaného <b>sub-GHz rádia pro pásmo 868/915 MHz</b> obsahuje také digitální teplotní senzor, 3D akcelerometr a bezpečnostní čip.
+
 
 :::caution
 

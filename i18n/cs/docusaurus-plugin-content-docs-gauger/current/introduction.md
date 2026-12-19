@@ -15,7 +15,11 @@ Zařízení se konfiguruje přes vestavěné webové rozhraní a ovládat ho lze
 ### Jak zařízení GAUGER zprovoznit, popisuje návod [**Počáteční konfigurace**](operation-instructions/initial-configuration.md) {#to-get-your-gauger-running-read-the-initial-configuration-guide}
 :::
 
-<img src="/img/gauger-intro.webp" data-zoom-src="/img/gauger-intro.webp" width="540" alt="GAUGER" />
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
+<img src="/img/gauger-intro.webp" data-zoom-src="/img/gauger-intro.webp" alt="GAUGER" />
+
+</div>
 
 ## Rychlé odkazy {#quick-links}
 

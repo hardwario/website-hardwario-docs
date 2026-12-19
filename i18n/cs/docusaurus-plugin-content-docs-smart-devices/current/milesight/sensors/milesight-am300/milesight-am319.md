@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight AM319 je **senzor kvality vnitřního ovzduší**, který měří **devět parametrů**, mimo jiné teplotu, vlhkost, CO₂ a prachové částice. Hodnoty s přehlednými indikátory zobrazuje na **4,2" displeji E-Ink** a data posílá přes **LoRaWAN** na velkou vzdálenost a s nízkou spotřebou.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../../smart-devices/milesight/sensors/milesight-am300/images/am319-868m.webp')} alt="Senzor Milesight AM319" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "284px"}}>
+
+<Image img={require('../../../../../../../smart-devices/milesight/sensors/milesight-am300/images/am319-868m.webp')} alt="Senzor Milesight AM319" />
+
 </div>
-<br />
 
 :::info
 [**AM307**](milesight-am307.md): měří základní kvalitu vnitřního ovzduší.<br />

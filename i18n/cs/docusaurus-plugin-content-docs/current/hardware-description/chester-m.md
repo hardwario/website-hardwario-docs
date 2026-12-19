@@ -7,17 +7,14 @@ import Image from '@theme/IdealImage';
 
 # CHESTER-M {#chester-m}
 
-<div class="container">
-  <div class="row">
-    <div class="col col--2">
-      <div><Image img={require('../../../../../chester/hardware-description/images/chester-m-enclosure.webp')} alt="Základní deska CHESTER-M s baterií a svorkovnicemi namontovaná v bílé krabičce"/></div>
-    </div>
-    <div class="col col--10">
-    CHESTER-M je univerzální základní deska s konektivitou LPWAN, kterou lze doplnit rozšiřujícími moduly <b>X</b>.
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "247px"}}>
+
+<Image img={require('../../../../../chester/hardware-description/images/chester-m-enclosure.webp')} alt="Základní deska CHESTER-M s baterií a svorkovnicemi namontovaná v bílé krabičce"/>
+
 </div>
-<br />
+
+CHESTER-M je univerzální základní deska s konektivitou LPWAN, kterou lze doplnit rozšiřujícími moduly <b>X</b>.
+
 
 ## Blokové schéma {#block-diagram}
 

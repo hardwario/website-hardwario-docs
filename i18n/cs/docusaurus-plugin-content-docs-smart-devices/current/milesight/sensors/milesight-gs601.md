@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight GS601 je **stropní detektor vapování a kouře** pro **nekuřácká prostředí**, jako jsou školy, byty, hotely nebo schodiště. Pomocí **laserového rozptylu** odhalí **s vysokou přesností** elektronické cigarety, klasické cigarety i marihuanu a zároveň měří **teplotu**, **vlhkost**, **prachové částice** (PM1.0/2.5/10) a **TVOC**. Je vybavený **ochranou proti neoprávněné manipulaci**, **okamžitě upozorní** bzučákem (70 dB) a LED indikátory a má **krytí IP30**. Díky konektivitě **LoRaWAN třídy C** poslouží ke komplexnímu sledování kvality vzduchu i k vymáhání zákazu kouření.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/gs601.png')} alt="Senzor Milesight GS601" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/gs601.png')} alt="Senzor Milesight GS601" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

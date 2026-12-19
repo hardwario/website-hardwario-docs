@@ -15,7 +15,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 ### To get your CHESTER running, read the [**Quick Start Guide**](first-steps.md)
 :::
 
-<ProductSpin product="chester" variants={[{id: "basic", label: "CHESTER"}]} width={236} ratio={613 / 960} caption="Shown: CHESTER in the basic enclosure" />
+<ProductSpin width={230} product="chester" variants={[{id: "basic", label: "CHESTER"}]} ratio={613 / 960} caption="Shown: CHESTER in the basic enclosure" />
 
 ## Quick links
 

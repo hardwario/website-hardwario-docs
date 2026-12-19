@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WS201 is a **wireless fill level monitoring sensor** using **ToF (Time-of-Flight) technology** for high accuracy. It supports **LoRaWAN connectivity** with remote management in the Milesight IoT Cloud, operates for **up to 2 years on a coin cell battery**, and is ideal for **public facility maintenance**.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/ws201-868m.png')} alt="Milesight Sensor WS201" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "215px"}}>
+
+<Image img={require('./images/ws201-868m.png')} alt="Milesight Sensor WS201" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://www.bmeters.com/en/products/hydroclima-2/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-hydroclima-2.webp')} width={376} height={376} alt="Bílý indikátor topných nákladů BMeters Hydroclima 2 s čárovým kódem, displejem a tlačítkem" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "175px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-hydroclima-2.webp')} width={376} height={376} alt="Bílý indikátor topných nákladů BMeters Hydroclima 2 s čárovým kódem, displejem a tlačítkem" />
+
 </div>
-<br />
 
 
 ## Popis {#description}

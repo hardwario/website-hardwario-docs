@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 **CHESTER-X9** je výstupní modul se **čtyřmi spínači typu low-side** pro platformu CHESTER.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('../../../../../chester/extension-modules/images/chester-x9-top.webp')} alt="Pohled na desku CHESTER-X9 shora se čtyřmi spínači low-side NCV8412ASTT1G"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "286px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x9-top.webp')} alt="Pohled na desku CHESTER-X9 shora se čtyřmi spínači low-side NCV8412ASTT1G"/>
+
 </div>
 
 ## Přehled modulu {#module-overview}
@@ -130,13 +126,21 @@ Modul CHESTER-X9 lze použít s různými konfiguracemi základních desek CHEST
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![Základní deska CHESTER-M CGLS s baterií velikosti D, superkondenzátory a svorkovnicemi A/B](../../../../../chester/extension-modules/images/chester-x9-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![Nosná deska CHESTER-C4, modrá deska s dvojitým držákem baterií velikosti D a svorkovnicemi](../../../../../chester/extension-modules/images/chester-x9-c4.webp)
+
+</div>
 
 </div>
 </div>

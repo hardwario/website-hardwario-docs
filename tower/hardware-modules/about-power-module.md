@@ -5,22 +5,18 @@ description: "TOWER Power Module with a 5 V DC jack input, a 230 V AC / 16 A rel
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/power-module.webp')} alt="Power Module with high-current relay, DC barrel jack, and terminal block for a digital LED strip" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "316px"}}>
 
-        The <b>Power Module</b> allows you to connect a 5 V DC power adapter via a standard 2.1 mm power jack socket. It features a <b>high-current relay</b> (230 V AC / 16 A) to control your appliances. Also you can drive a <b>digital LED strip</b> with it (compatible with WS2812B).
+<Image img={require('./images/power-module.webp')} alt="Power Module with high-current relay, DC barrel jack, and terminal block for a digital LED strip" />
 
-        This module can power a HARDWARIO TOWER Industrial IoT Kit node thanks to its integrated LDO regulator. The LDO generates 3.3 V output from the 5 V input.
-
-        Reliability is important, and that’s why we have implemented a smart over-voltage, under-voltage and reverse polarity protection on the power jack input. This feature guarantees the input voltage range to always stay within the proper limits.
-
-    </div>
-  </div>
 </div>
+
+The <b>Power Module</b> allows you to connect a 5 V DC power adapter via a standard 2.1 mm power jack socket. It features a <b>high-current relay</b> (230 V AC / 16 A) to control your appliances. Also you can drive a <b>digital LED strip</b> with it (compatible with WS2812B).
+
+This module can power a HARDWARIO TOWER Industrial IoT Kit node thanks to its integrated LDO regulator. The LDO generates 3.3 V output from the 5 V input.
+
+Reliability is important, and that’s why we have implemented a smart over-voltage, under-voltage and reverse polarity protection on the power jack input. This feature guarantees the input voltage range to always stay within the proper limits.
+
 
 :::caution
 

@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WS201 je **bezdrátový senzor zaplnění**, který pro vysokou přesnost používá **technologii ToF (Time-of-Flight)**. Připojuje se přes **LoRaWAN**, na dálku se spravuje v Milesight IoT Cloud, na **knoflíkovou baterii vydrží až 2 roky** a hodí se pro **údržbu veřejných zařízení**.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/ws201-868m.png')} alt="Senzor Milesight WS201" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "215px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/ws201-868m.png')} alt="Senzor Milesight WS201" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

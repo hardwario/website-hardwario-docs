@@ -65,10 +65,18 @@ One of the carrier boards is **CHESTER-C4**, it contains a slot for two [**exten
 
 ### Bottom side
 
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
 ![CHESTER-C4 bottom](images/chester-c4-bottom.webp)
+
+</div>
 
 ### Top side
 
 With "D" cell option.
 
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
 ![CHESTER-C4 top](images/chester-c4-d-top-white.webp)
+
+</div>

@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight VS135 je **senzor pro počítání osob s technologií ToF (Time-of-Flight) a umělou inteligencí**, který **detekuje obsazenost s přesností 99,8 %** a přitom plně chrání soukromí. **Počítá osoby v obou směrech**, podporuje až **4 vlastní zóny** a nabízí pokročilou analytiku včetně **analýzy doby setrvání**, **tepelných map** a **počítání skupin**. Má **krytí IP65** a několik možností konektivity, mezi nimi **LoRaWAN**, **Ethernet**, **4G LTE** a **Wi-Fi HaLow**, takže se hodí pro maloobchod, kanceláře i správu budov.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/vs135.webp')} alt="Senzor Milesight VS135" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "436px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/vs135.webp')} alt="Senzor Milesight VS135" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

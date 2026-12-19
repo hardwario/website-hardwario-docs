@@ -5,22 +5,18 @@ description: "LCD Module pro TOWER: úsporný paměťový displej Sharp 1,28 pal
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/lcd-module.webp')} alt="LCD Module s 1,28palcovým paměťovým displejem Sharp a dvěma tlačítky" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "308px"}}>
 
-        LCD Module používá unikátní technologii, takzvaný paměťový displej od společnosti Sharp. Má rozlišení 128 x 128 pixelů při úhlopříčce 1,28 palce. Řadič displeje má ultranízkou spotřebu, takže aktivní grafický displej vydrží dlouho běžet na baterie.
+<Image img={require('../../../../../tower/hardware-modules/images/lcd-module.webp')} alt="LCD Module s 1,28palcovým paměťovým displejem Sharp a dvěma tlačítky" />
 
-        Aplikaci ovládáte dvěma tlačítky pod displejem. Modul má také senzor gest (Avago APDS-9960). Tento obvod s infračerveným vysílačem a čtyřmi směrovými fotodiodami citlivými na různé vlnové délky umí měřit i intenzitu a barvu světla nebo sloužit jako senzor přiblížení.
-
-        LCD Module má také šest LED RGB, které mohou indikovat stav nebo sloužit jako světelný alarm.
-
-    </div>
-  </div>
 </div>
+
+LCD Module používá unikátní technologii, takzvaný paměťový displej od společnosti Sharp. Má rozlišení 128 x 128 pixelů při úhlopříčce 1,28 palce. Řadič displeje má ultranízkou spotřebu, takže aktivní grafický displej vydrží dlouho běžet na baterie.
+
+Aplikaci ovládáte dvěma tlačítky pod displejem. Modul má také senzor gest (Avago APDS-9960). Tento obvod s infračerveným vysílačem a čtyřmi směrovými fotodiodami citlivými na různé vlnové délky umí měřit i intenzitu a barvu světla nebo sloužit jako senzor přiblížení.
+
+LCD Module má také šest LED RGB, které mohou indikovat stav nebo sloužit jako světelný alarm.
+
 
 :::tip
 

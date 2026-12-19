@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://zenner.com/products/wwz_minomess_lorawan_wm-bus-2/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/zenner-minomess.webp')} width={376} height={376} alt="Zenner Minomess water meter with roller register and wM-Bus marking on the face" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "360px"}}>
+
+<Image img={require('./images/zenner-minomess.webp')} width={376} height={376} alt="Zenner Minomess water meter with roller register and wM-Bus marking on the face" />
+
 </div>
-<br />
 
 ## Description
 

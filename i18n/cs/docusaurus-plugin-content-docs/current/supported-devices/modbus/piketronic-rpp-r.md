@@ -6,7 +6,11 @@ description: "Připojení radonové sondy Piketronic RPP-R přes RS-485 Modbus R
 
 [Webové stránky](https://www.piketronic.cz/)
 
+<div className="device-photo" style={{"--dp-w": "362px"}}>
+
 ![Piketronic RPP-R](../../../../../../chester/supported-devices/modbus/images/piketronic-rpp-r.jpg)
+
+</div>
 
 ### Popis {#description}
 

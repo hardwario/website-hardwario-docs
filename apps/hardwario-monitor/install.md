@@ -141,6 +141,6 @@ hwio doctor
 the connected probes and their firmware, and Bluetooth. Every problem comes with what to do. On the first start, the
 app runs the same checks in its setup wizard (**Help → Setup wizard…** opens it again).
 
-<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-setup-jlink-software.webp" alt="The setup wizard at its J-Link step, with J-Link Software 9.82 found in /opt/SEGGER/JLink" width="800" height="222" loading="lazy" />
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-setup-jlink-software.webp" alt="The setup wizard at its J-Link step, with J-Link Software 9.82 found in /opt/SEGGER/JLink" width="800" height="260" loading="lazy" />
 
 Next: [Connect over J-Link](./connect.md).

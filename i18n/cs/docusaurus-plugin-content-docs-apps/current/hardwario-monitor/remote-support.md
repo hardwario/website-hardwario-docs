@@ -29,7 +29,7 @@ server [HARDWARIO Terminal](https://terminal.hardwario.com/).
    [aktualizace firmwaru LTE](./flashing.md#lte-firmware-update) s průvodcem. Postupujte podle ní a přepojte kabel,
    když o to požádá.
 
-<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-share-with-support.webp" alt="Stránka Sdílet tuto konzoli s podporou HARDWARIO s popisem, co podpora může, serverem, upozorněním na kód a tlačítkem Zahájit sdílení" width="800" height="268" loading="lazy" />
+<img className="app-screenshot" src="/img/hw-monitor/cs/hw-monitor-share-with-support.webp" alt="Stránka Sdílet tuto konzoli s podporou HARDWARIO s popisem, co podpora může, serverem, upozorněním na kód a tlačítkem Zahájit sdílení" width="800" height="306" loading="lazy" />
 
 Až budete hotovi, klikněte na **Ukončit sdílení**.
 

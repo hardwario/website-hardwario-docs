@@ -503,8 +503,8 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   margin-bottom: 0 !important;
 }
 
-/* Device photos inside a grid column sit centred above their caption. */
-.col .device-photo img {
+/* Overview grids with centred captions (TOWER modules, enclosures) centre the photo too. */
+.device-photo--center img {
   margin-left: auto;
   margin-right: auto;
 }

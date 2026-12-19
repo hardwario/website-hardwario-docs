@@ -10,15 +10,15 @@ Repozitář [**HARDWARIO Enclosures**](https://github.com/hardwario/twr-enclosur
 <div class="container">
   <div class="row">
     <div class="col col--4">
-      <div className="device-photo" style={{"--dp-w": "257px"}}><Image img={require('../../../../../tower/hardware-modules/images/enclosure-hwe101.webp')} alt="3D model krabičky HWE101 pro Mini Battery Module, Core Module a Mini Cover Module" /></div>
+      <div className="device-photo device-photo--center" style={{"--dp-w": "257px"}}><Image img={require('../../../../../tower/hardware-modules/images/enclosure-hwe101.webp')} alt="3D model krabičky HWE101 pro Mini Battery Module, Core Module a Mini Cover Module" /></div>
       <p style={{textAlign: 'center'}}>HWE101: Mini Battery, Core, Mini Cover</p>
     </div>
     <div class="col col--4">
-      <div className="device-photo" style={{"--dp-w": "317px"}}><Image img={require('../../../../../tower/hardware-modules/images/enclosure-hwe204.webp')} alt="3D model krabičky HWE204 pro Battery Module, CO2 Module, Core Module a LCD Module s otvorem pro displej" /></div>
+      <div className="device-photo device-photo--center" style={{"--dp-w": "317px"}}><Image img={require('../../../../../tower/hardware-modules/images/enclosure-hwe204.webp')} alt="3D model krabičky HWE204 pro Battery Module, CO2 Module, Core Module a LCD Module s otvorem pro displej" /></div>
       <p style={{textAlign: 'center'}}>HWE204: Battery, CO₂, Core, LCD</p>
     </div>
     <div class="col col--4">
-      <div className="device-photo" style={{"--dp-w": "326px"}}><Image img={require('../../../../../tower/hardware-modules/images/enclosure-hwe301.webp')} alt="3D model krabičky HWE301 pro Power Module, Core Module a Cover Module s otvory pro konektory" /></div>
+      <div className="device-photo device-photo--center" style={{"--dp-w": "326px"}}><Image img={require('../../../../../tower/hardware-modules/images/enclosure-hwe301.webp')} alt="3D model krabičky HWE301 pro Power Module, Core Module a Cover Module s otvory pro konektory" /></div>
       <p style={{textAlign: 'center'}}>HWE301: Power, Core, Cover</p>
     </div>
   </div>

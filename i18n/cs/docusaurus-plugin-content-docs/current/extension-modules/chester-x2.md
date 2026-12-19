@@ -9,16 +9,11 @@ import Image from '@theme/IdealImage';
 
 Tento článek popisuje rozšiřující modul CHESTER-X2.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../chester/extension-modules/images/chester-x2-top.webp')} alt="Pohled zvrchu na červenou desku rozšiřujícího modulu CHESTER-X2 R3.0" /></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "283px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x2-top.webp')} alt="Pohled zvrchu na červenou desku rozšiřujícího modulu CHESTER-X2 R3.0" />
+
 </div>
-<br />
 
 ## Přehled modulu {#module-overview}
 

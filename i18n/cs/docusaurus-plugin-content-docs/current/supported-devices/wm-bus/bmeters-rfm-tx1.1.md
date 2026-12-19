@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://www.bmeters.com/en/products/rfm-tx1/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-rfm-tx1.1.webp')} width={376} height={376} alt="Kulatý bílý rádiový modul BMeters RFM-TX1.1 pro vodoměry GSD8-RFM" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "299px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-rfm-tx1.1.webp')} width={376} height={376} alt="Kulatý bílý rádiový modul BMeters RFM-TX1.1 pro vodoměry GSD8-RFM" />
+
 </div>
-<br />
 
 ## Popis {#description}
 

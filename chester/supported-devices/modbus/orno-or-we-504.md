@@ -8,7 +8,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.orno.pl/en/energy-meters-without-mid/340-1-phase-energy-meter-wtih-rs-485-80a-5901752481282.html#download)
 
+<div className="device-photo" style={{"--dp-w": "211px"}}>
+
 ![ORNO OR-WE-504](images/orno-or-we-504.png)
+
+</div>
 
 ### Description
 

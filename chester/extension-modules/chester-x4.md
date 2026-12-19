@@ -9,16 +9,11 @@ import Image from '@theme/IdealImage';
 
 This article describes the CHESTER-X4 extension module.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/chester-x4-top.webp')} alt="Top view of the CHESTER-X4 module with the TPS62175 step-down converter"/></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "286px"}}>
+
+<Image img={require('./images/chester-x4-top.webp')} alt="Top view of the CHESTER-X4 module with the TPS62175 step-down converter"/>
+
 </div>
-<br />
 
 ## Module overview
 CHESTER-X4 implements a step-down DC/DC converter providing power from an external 6-28 VDC line (VIN). It also allows input voltage measurement. The module also has 4 P-MOS switches for supplying independent loads from the VIN voltage input.

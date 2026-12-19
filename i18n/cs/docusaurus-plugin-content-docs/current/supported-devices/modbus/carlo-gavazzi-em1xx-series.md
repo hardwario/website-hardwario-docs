@@ -8,7 +8,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://www.gavazziautomation.com/en-global/product/EM111DINAV51XS1X)
 
+<div className="device-photo" style={{"--dp-w": "186px"}}>
+
 ![Analyzátor energie Carlo Gavazzi EM111](../../../../../../chester/supported-devices/modbus/images/carlo-gavazzi-em111.png)
+
+</div>
 
 ### Popis {#description}
 

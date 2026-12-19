@@ -9,16 +9,11 @@ import Image from '@theme/IdealImage';
 
 Tento článek popisuje rozšiřující modul CHESTER-X1.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../chester/extension-modules/images/chester-x1-top.webp')} alt="Modul CHESTER-X1, červená deska s obvodem DS2482-800 (master 1-Wire) a kanály CH1-CH8 označenými podél spodní hrany" /></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "284px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x1-top.webp')} alt="Modul CHESTER-X1, červená deska s obvodem DS2482-800 (master 1-Wire) a kanály CH1-CH8 označenými podél spodní hrany" />
+
 </div>
-<br />
 
 ## Přehled modulu {#module-overview}
 

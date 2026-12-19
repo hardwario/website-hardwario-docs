@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 The **CHESTER-X9** is a **4-channel low-side switch** output module for the CHESTER platform.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('./images/chester-x9-top.webp')} alt="Top view of the CHESTER-X9 board showing the four NCV8412ASTT1G low-side switch ICs"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "286px"}}>
+
+<Image img={require('./images/chester-x9-top.webp')} alt="Top view of the CHESTER-X9 board showing the four NCV8412ASTT1G low-side switch ICs"/>
+
 </div>
 
 ## Module overview
@@ -130,13 +126,21 @@ The CHESTER-X9 module can be used with various CHESTER mainboard configurations.
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![CHESTER-M CGLS mainboard with D-cell battery, supercapacitors, and A/B terminal blocks](images/chester-x9-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![CHESTER-C4 carrier board, a blue PCB with dual D-cell battery holder and terminal blocks](images/chester-x9-c4.webp)
+
+</div>
 
 </div>
 </div>

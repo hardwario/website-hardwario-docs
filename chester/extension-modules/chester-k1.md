@@ -7,16 +7,11 @@ import Image from '@theme/IdealImage';
 
 # CHESTER-K1
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div><Image img={require('./images/chester-k1-top.webp')} alt="CHESTER-K1 extension module, a red PCB with operational amplifiers and castellated edges for both slots" /></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "408px"}}>
+
+<Image img={require('./images/chester-k1-top.webp')} alt="CHESTER-K1 extension module, a red PCB with operational amplifiers and castellated edges for both slots" />
+
 </div>
-<br />
 
 ## CHESTER pin configuration diagram
 

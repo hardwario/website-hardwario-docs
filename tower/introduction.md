@@ -13,7 +13,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 **TOWER** is a modular, wireless, open-source/open-hardware IoT platform for rapid prototyping and deployment.
 It is used in industrial applications, STEM education, and hobby projects (home automation, gardening, lighting, escape rooms, etc.).
 
-<ProductSpin product="tower" variants={[{id: "push", label: "TOWER Starter – Push kit"}]} frames={24} width={308} ratio={600 / 720} caption="Shown: TOWER Starter – Push kit (studio photos)" />
+<ProductSpin width={274} product="tower" variants={[{id: "push", label: "TOWER Starter – Push kit"}]} frames={24} ratio={600 / 720} caption="Shown: TOWER Starter – Push kit (studio photos)" />
 
 ## Quick links
 

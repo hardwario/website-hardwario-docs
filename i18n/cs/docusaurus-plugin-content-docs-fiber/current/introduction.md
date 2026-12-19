@@ -17,7 +17,7 @@ v aplikaci **FIBER Setup**, zaškrtnete součásti, které chcete (broker MQTT, 
 a svou aplikaci stavíte na systému, který už je propojený: každá sonda, tlačítko i rádiový uzel jsou
 na MQTT a plný přístup root k běžnému Linuxu vám zůstává.
 
-<ProductSpin product="fiber" variants={[{id: "basic", label: "FIBER"}]} width={446} ratio={1157 / 960} caption="Na ukázce: FIBER" />
+<ProductSpin width={329} product="fiber" variants={[{id: "basic", label: "FIBER"}]} ratio={1157 / 960} caption="Na ukázce: FIBER" />
 
 ## Rychlé odkazy {#quick-links}
 

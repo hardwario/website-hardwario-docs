@@ -8,17 +8,11 @@ import Image from '@theme/IdealImage';
 
 # Čtečka RFID Promag MF7S {#promag-mf7s-rfid-reader}
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/serial-devices/images/promag-rf7s.jpg')} width={376} height={376} alt="Černá čtečka karet RFID Promag MF7S s připojeným kabelem" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "316px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/serial-devices/images/promag-rf7s.jpg')} width={376} height={376} alt="Černá čtečka karet RFID Promag MF7S s připojeným kabelem" />
+
 </div>
-<br />
 
 ### Popis {#description}
 

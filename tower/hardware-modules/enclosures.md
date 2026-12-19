@@ -10,15 +10,15 @@ The [**HARDWARIO Enclosures**](https://github.com/hardwario/twr-enclosures) repo
 <div class="container">
   <div class="row">
     <div class="col col--4">
-      <div><Image img={require('./images/enclosure-hwe101.webp')} alt="3D model of the enclosure HWE101 for a Mini Battery Module, Core Module and Mini Cover Module" /></div>
+      <div className="device-photo" style={{"--dp-w": "257px"}}><Image img={require('./images/enclosure-hwe101.webp')} alt="3D model of the enclosure HWE101 for a Mini Battery Module, Core Module and Mini Cover Module" /></div>
       <p style={{textAlign: 'center'}}>HWE101: Mini Battery, Core, Mini Cover</p>
     </div>
     <div class="col col--4">
-      <div><Image img={require('./images/enclosure-hwe204.webp')} alt="3D model of the enclosure HWE204 for a Battery Module, CO2 Module, Core Module and LCD Module, with an opening for the display" /></div>
+      <div className="device-photo" style={{"--dp-w": "317px"}}><Image img={require('./images/enclosure-hwe204.webp')} alt="3D model of the enclosure HWE204 for a Battery Module, CO2 Module, Core Module and LCD Module, with an opening for the display" /></div>
       <p style={{textAlign: 'center'}}>HWE204: Battery, CO₂, Core, LCD</p>
     </div>
     <div class="col col--4">
-      <div><Image img={require('./images/enclosure-hwe301.webp')} alt="3D model of the enclosure HWE301 for a Power Module, Core Module and Cover Module, with openings for the connectors" /></div>
+      <div className="device-photo" style={{"--dp-w": "326px"}}><Image img={require('./images/enclosure-hwe301.webp')} alt="3D model of the enclosure HWE301 for a Power Module, Core Module and Cover Module, with openings for the connectors" /></div>
       <p style={{textAlign: 'center'}}>HWE301: Power, Core, Cover</p>
     </div>
   </div>

@@ -6,7 +6,11 @@ description: Brána LoRaWAN na platformě MikroTik RouterBOARD s vestavěným ko
 
 # MikroTik RouterBOARD LoRa {#mikrotik-routerboard-lora}
 
+<div className="device-photo" style={{"--dp-w": "349px"}}>
+
 ![MikroTik RouterBOARD LoRa](/img/smart-devices/mikrotik-routerboard-lora.webp)
+
+</div>
 
 **MikroTik RouterBOARD LoRa** je kompaktní brána LoRaWAN, která spojuje síťovou platformu RouterOS od společnosti MikroTik s vestavěnou kartou koncentrátoru LoRa. Přijímá LoRaWAN na 8 kanálech a podporuje standardní software Semtech packet forwarder.
 

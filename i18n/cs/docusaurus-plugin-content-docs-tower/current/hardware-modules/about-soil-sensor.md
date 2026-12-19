@@ -5,21 +5,16 @@ description: "Soil Moisture Sensor pro TOWER: utěsněný kapacitní senzor vlhk
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/soil-sensor.webp')} alt="Sonda senzoru půdní vlhkosti s vytištěnou hloubkovou stupnicí a dlouhým kabelem zakončeným třemi vodiči s dutinkami" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "138px"}}>
 
-        <b>Soil Moisture Sensor</b> je moderní, zcela utěsněný kapacitní senzor vlhkosti s teplotním senzorem. Komunikuje protokolem 1-Wire a má 2 metry dlouhý třívodičový kabel. K jednomu masteru 1-Wire lze připojit mnoho senzorů. Teplotní senzor je v horní části nad půdou. Elektronika je celá zalitá těsnicí hmotou, takže odolá jakémukoli počasí.
+<Image img={require('../../../../../tower/hardware-modules/images/soil-sensor.webp')} alt="Sonda senzoru půdní vlhkosti s vytištěnou hloubkovou stupnicí a dlouhým kabelem zakončeným třemi vodiči s dutinkami" />
 
-        Senzor vrací vlhkost půdy v relativních hodnotách. Je velmi citlivý: na suchu vrací 6500, plně ponořený ve vodě 13000; přesné hodnoty se liší kus od kusu. Měří dvěma měděnými pásky ve vnitřních vrstvách čtyřvrstvé desky plošných spojů, takže kontakty nejsou vystavené přímé vlhkosti a neoxidují.
-
-    </div>
-  </div>
 </div>
-<br />
+
+<b>Soil Moisture Sensor</b> je moderní, zcela utěsněný kapacitní senzor vlhkosti s teplotním senzorem. Komunikuje protokolem 1-Wire a má 2 metry dlouhý třívodičový kabel. K jednomu masteru 1-Wire lze připojit mnoho senzorů. Teplotní senzor je v horní části nad půdou. Elektronika je celá zalitá těsnicí hmotou, takže odolá jakémukoli počasí.
+
+Senzor vrací vlhkost půdy v relativních hodnotách. Je velmi citlivý: na suchu vrací 6500, plně ponořený ve vodě 13000; přesné hodnoty se liší kus od kusu. Měří dvěma měděnými pásky ve vnitřních vrstvách čtyřvrstvé desky plošných spojů, takže kontakty nejsou vystavené přímé vlhkosti a neoxidují.
+
 
 :::note
 

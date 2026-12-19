@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://zenner.com/products/wwz_minomess_lorawan_wm-bus-2/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/wm-bus/images/zenner-minomess.webp')} width={376} height={376} alt="Vodoměr Zenner Minomess s válečkovým počítadlem a označením wM-Bus na čelní straně" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "360px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/wm-bus/images/zenner-minomess.webp')} width={376} height={376} alt="Vodoměr Zenner Minomess s válečkovým počítadlem a označením wM-Bus na čelní straně" />
+
 </div>
-<br />
 
 ## Popis {#description}
 

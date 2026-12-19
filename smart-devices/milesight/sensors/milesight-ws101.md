@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WS101 is a **compact, battery-powered LoRaWAN smart button** designed for **wireless control, triggering actions, and sending alarms**. It supports **multiple press actions** (short, long, and double press) with **response time less than 1 second**. The button features **ultra-low power consumption** with **battery life over 5 years**, **NFC configuration**, and **Milesight D2D communication** capability. With its **portable design** and **IP30 rating**, it's ideal for smart homes, offices, hotels, schools, and emergency panic button applications.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/ws101.png')} alt="Milesight Sensor WS101" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
+<Image img={require('./images/ws101.png')} alt="Milesight Sensor WS101" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

@@ -5,22 +5,18 @@ description: "Base Module, stojan pro jednotky HARDWARIO TOWER s paticí pro mod
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/base-module.webp')} alt="Base Module, zelená deska sloužící jako stojan, s paticí pro modul, prototypovací plochou a gumovými nožičkami" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "317px"}}>
 
-        Base Module slouží jako <b>mechanický stojan pro jednotky HARDWARIO TOWER</b>. Do standardizované patice na modulu <b>Base Module</b> můžete zapojit kterýkoli modul ze sady <b>HARDWARIO TOWER Industrial IoT Kit</b> kromě modulu Battery Module.
+<Image img={require('../../../../../tower/hardware-modules/images/base-module.webp')} alt="Base Module, zelená deska sloužící jako stojan, s paticí pro modul, prototypovací plochou a gumovými nožičkami" />
 
-        Součástí je také <b>prototypovací plocha pro pájení vlastních obvodů</b>.
-
-        Modul můžete postavit na stůl (čtyři gumové nožičky ho drží stabilně), speciálními plastovými klipy ho připevnit na DIN lištu, nebo ho oboustrannou lepicí páskou přilepit na stěnu či jinou svislou plochu.
-
-    </div>
-  </div>
 </div>
+
+Base Module slouží jako <b>mechanický stojan pro jednotky HARDWARIO TOWER</b>. Do standardizované patice na modulu <b>Base Module</b> můžete zapojit kterýkoli modul ze sady <b>HARDWARIO TOWER Industrial IoT Kit</b> kromě modulu Battery Module.
+
+Součástí je také <b>prototypovací plocha pro pájení vlastních obvodů</b>.
+
+Modul můžete postavit na stůl (čtyři gumové nožičky ho drží stabilně), speciálními plastovými klipy ho připevnit na DIN lištu, nebo ho oboustrannou lepicí páskou přilepit na stěnu či jinou svislou plochu.
+
 
 ## Vlastnosti {#features}
 - Praktický stojan pro **modulární systém HARDWARIO TOWER**

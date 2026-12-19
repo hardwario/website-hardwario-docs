@@ -15,7 +15,11 @@ The device hosts a web-based user interface used for its configuration. It can a
 ### To get your GAUGER running, read the [**Initial Configuration**](operation-instructions/initial-configuration.md) guide
 :::
 
-<img src="/img/gauger-intro.webp" data-zoom-src="/img/gauger-intro.webp" width="540" alt="GAUGER" />
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
+<img src="/img/gauger-intro.webp" data-zoom-src="/img/gauger-intro.webp" alt="GAUGER" />
+
+</div>
 
 ## Quick links
 

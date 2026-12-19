@@ -7,16 +7,11 @@ import Image from '@theme/IdealImage';
 
 # CHESTER-K1 {#chester-k1}
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div><Image img={require('../../../../../chester/extension-modules/images/chester-k1-top.webp')} alt="Rozšiřující modul CHESTER-K1, červená deska s operačními zesilovači a půlenými prokovenými otvory (castellated) pro oba sloty" /></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "408px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-k1-top.webp')} alt="Rozšiřující modul CHESTER-K1, červená deska s operačními zesilovači a půlenými prokovenými otvory (castellated) pro oba sloty" />
+
 </div>
-<br />
 
 ## Schéma zapojení pinů zařízení CHESTER {#chester-pin-configuration-diagram}
 

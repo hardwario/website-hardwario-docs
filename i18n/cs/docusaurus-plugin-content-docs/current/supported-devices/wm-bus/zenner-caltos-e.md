@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://zenner.com/products/hkv_caltos_e/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/wm-bus/images/zenner-caltos-e.png')} width={376} height={376} alt="Bílý indikátor topných nákladů Zenner caltos E s malým LCD a QR kódem" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "132px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/wm-bus/images/zenner-caltos-e.png')} width={376} height={376} alt="Bílý indikátor topných nákladů Zenner caltos E s malým LCD a QR kódem" />
+
 </div>
-<br />
 
 ## Popis {#description}
 

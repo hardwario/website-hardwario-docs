@@ -16,6 +16,7 @@ const OurProducts = [
     subtitle: translate({ id: 'home.chester.subtitle', message: 'Configurable IoT Platform' }),
     link: '/chester/',
     src: '/img/chester.webp',
+    aspect: 1.343,
     description: translate({
       id: 'home.chester.description',
       message: 'Extensible IoT platform with NB-IoT, LTE-M, LoRaWAN, BLE, and GNSS radio technologies.',
@@ -26,6 +27,7 @@ const OurProducts = [
     subtitle: translate({ id: 'home.sticker.subtitle', message: 'LoRaWAN Sensor Platform' }),
     link: '/sticker/',
     src: '/img/sticker.webp',
+    aspect: 1.295,
     description: translate({
       id: 'home.sticker.description',
       message: 'STM32WL-based compact, low-power LoRaWAN module for long-lifetime sensor applications.',
@@ -36,6 +38,7 @@ const OurProducts = [
     subtitle: translate({ id: 'home.ember.subtitle', message: 'LoRaWAN IoT Hotspot' }),
     link: '/ember/',
     src: '/img/ember.webp',
+    aspect: 1.333,
     description: translate({
       id: 'home.ember.description',
       message: 'Industrial waterproof LoRaWAN gateway with integrated LTE for sensors and actuators.',
@@ -46,6 +49,7 @@ const OurProducts = [
     subtitle: translate({ id: 'home.fiber.subtitle', message: 'Sensor IoT Monitor' }),
     link: '/fiber/',
     src: '/img/fiber.webp',
+    aspect: 1.356,
     description: translate({
       id: 'home.fiber.description',
       message: 'Industrial temperature monitoring with 1-Wire and 868/915 MHz wireless sensors; Ethernet, Wi-Fi, or optional LTE.',
@@ -56,6 +60,7 @@ const OurProducts = [
     subtitle: translate({ id: 'home.gauger.subtitle', message: 'Wi-Fi/LAN Input Module' }),
     link: '/gauger/',
     src: '/img/gauger.webp',
+    aspect: 1.0,
     description: translate({
       id: 'home.gauger.description',
       message: 'Industrial Wi-Fi/Ethernet device counting pulses from production lines; counters readable via Modbus TCP and HTTP API.',
@@ -66,6 +71,7 @@ const OurProducts = [
     subtitle: translate({ id: 'home.glider.subtitle', message: 'Cellular IoT Sensor Logger' }),
     link: '/glider/',
     src: '/img/glider.webp',
+    aspect: 1.216,
     description: translate({
       id: 'home.glider.description',
       message: 'Compact LTE-M/NB-IoT logger for temperature, pulse, and Modbus RTU monitoring.',
@@ -76,6 +82,7 @@ const OurProducts = [
     subtitle: translate({ id: 'home.tapper.subtitle', message: 'NFC Tag Reader' }),
     link: '/tapper/',
     src: '/img/tapper-product.webp',
+    aspect: 0.586,
     description: translate({
       id: 'home.tapper.description',
       message: 'NFC tag reader using Raspberry Pi Zero 2 W and PN532 for secure tag verification over MQTT.',
@@ -86,6 +93,7 @@ const OurProducts = [
     subtitle: translate({ id: 'home.tower.subtitle', message: 'Pluggable IoT Platform' }),
     link: '/tower/',
     src: '/img/tower.webp',
+    aspect: 0.716,
     description: translate({
       id: 'home.tower.description',
       message: 'Open-source IoT platform for rapid deployment with sub-GHz radio and ultra-low power consumption.',
@@ -237,7 +245,12 @@ const CloudAndApps = [
 // The first row of the first section is what a visitor sees on arrival: those images load at once
 // and with priority (one of them is the page's largest paint). Every other card image waits until
 // it comes near the viewport; the wrapper has a fixed height, so nothing moves when it arrives.
-function ProductCard({ title, subtitle, link, src, srcDark, imageWide, small, icon, invertDark, description, eager }) {
+// Product photos (cards with `aspect`, the photo's width / height) are sized to the same area,
+// so a wide gateway and a tall sensor look equally big; the photos are trimmed to the product.
+const PRODUCT_AREA = 150 * 150;
+const productWidth = (aspect) => Math.round(Math.min(Math.sqrt(PRODUCT_AREA * aspect), 168 * aspect, 330));
+
+function ProductCard({ title, subtitle, link, src, srcDark, aspect, imageWide, small, icon, invertDark, description, eager }) {
   const loadingProps = eager
     ? { loading: 'eager', fetchPriority: 'high', decoding: 'async' }
     : { loading: 'lazy', decoding: 'async' };
@@ -254,7 +267,7 @@ function ProductCard({ title, subtitle, link, src, srcDark, imageWide, small, ic
         {srcDark ? (
           <ThemedImage sources={{ light: src, dark: srcDark }} alt={title} className={imageClass} {...loadingProps} />
         ) : (
-          <img src={src} alt={title} className={imageClass} {...loadingProps} />
+          <img src={src} alt={title} className={imageClass} style={aspect ? { width: productWidth(aspect) } : undefined} {...loadingProps} />
         )}
       </div>
       <div className={styles.cardName}>{title}</div>

@@ -5,18 +5,14 @@ description: "Lux Meter Tag pro TOWER se senzorem okolního světla TI OPT3001 n
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/lux-meter-tag.webp')} alt="Lux Meter Tag, deska velikosti mince se senzorem intenzity světla OPT3001" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "319px"}}>
 
-        <b>Lux Meter Tag</b> používá <b>senzor intenzity světla OPT3001</b> s vysokým dynamickým rozsahem, který měří osvětlenost od 0,01 do 83 000 lux. Senzor je digitální a kalibrovaný, komunikuje po sběrnici I²C a má velmi nízkou spotřebu a režim vypnutí.
+<Image img={require('../../../../../tower/hardware-modules/images/lux-meter-tag.webp')} alt="Lux Meter Tag, deska velikosti mince se senzorem intenzity světla OPT3001" />
 
-    </div>
-  </div>
 </div>
+
+<b>Lux Meter Tag</b> používá <b>senzor intenzity světla OPT3001</b> s vysokým dynamickým rozsahem, který měří osvětlenost od 0,01 do 83 000 lux. Senzor je digitální a kalibrovaný, komunikuje po sběrnici I²C a má velmi nízkou spotřebu a režim vypnutí.
+
 
 :::tip
 

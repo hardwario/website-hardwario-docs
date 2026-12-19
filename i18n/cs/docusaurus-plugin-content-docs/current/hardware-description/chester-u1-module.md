@@ -65,10 +65,18 @@ Jednou z nich je **CHESTER-C4**: má slot pro dva [**rozšiřující moduly**](.
 
 ### Spodní strana {#bottom-side}
 
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
 ![Spodní strana CHESTER-C4](../../../../../chester/hardware-description/images/chester-c4-bottom.webp)
+
+</div>
 
 ### Horní strana {#top-side}
 
 Varianta s článkem „D“.
 
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
 ![Horní strana CHESTER-C4](../../../../../chester/hardware-description/images/chester-c4-d-top-white.webp)
+
+</div>

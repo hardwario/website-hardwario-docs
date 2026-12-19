@@ -10,16 +10,11 @@ import Image from '@theme/IdealImage';
 This article describes the CHESTER-X0 four-channel I/O extension module. Two variants are available:
 * CHESTER-X0**A** including 5.0 V boost converter
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/chester-x0a-top.webp')} alt="CHESTER-X0A module, a red PCB with boost converter fitted in the top-left corner" /></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "285px"}}>
+
+<Image img={require('./images/chester-x0a-top.webp')} alt="CHESTER-X0A module, a red PCB with boost converter fitted in the top-left corner" />
+
 </div>
-<br />
 
 * CHESTER-X0**B** without 5.0 V boost converter
 

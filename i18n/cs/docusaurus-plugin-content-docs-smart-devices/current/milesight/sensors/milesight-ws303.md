@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WS303 je **chytrý detektor úniku vody** se **dvěma sondami z nerezové oceli**, které zachytí vodu už od výšky hladiny 0,5 mm. **Vestavěný bzučák** spustí poplach přímo na místě, upozornění se zároveň odešle přes **LoRaWAN** a **baterie vydrží až 5 let**. Díky **kompaktní konstrukci s krytím IP67** ho lze instalovat i na obtížně dostupných místech.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/ws303-868m.png')} alt="Senzor Milesight WS303" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/ws303-868m.png')} alt="Senzor Milesight WS303" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

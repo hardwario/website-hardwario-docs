@@ -5,20 +5,15 @@ description: "CO₂ Module pro TOWER se senzorem NDIR SenseAir LP8: rozsah 0 až
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/co2-module.webp')} alt="CO2 Module s NDIR senzorem oxidu uhličitého SenseAir a záložním superkondenzátorem" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "316px"}}>
 
-        <b>CO₂ Module</b> je plynový senzor, který měří <b>koncentraci oxidu uhličitého (CO₂)</b> s přesností ±50 ppm. Používá <a href="https://en.wikipedia.org/wiki/Carbon_dioxide_sensor"><b>nedisperzní infračervený (NDIR) senzor</b></a> vyrobený ve Švédsku. Díky <b>nízké spotřebě energie</b> vydrží na baterie celé roky.
+<Image img={require('../../../../../tower/hardware-modules/images/co2-module.webp')} alt="CO2 Module s NDIR senzorem oxidu uhličitého SenseAir a záložním superkondenzátorem" />
 
-        <b>Senzor LP8</b> jsme doplnili o obvody pro efektivní správu napájení a <b>komunikaci pouze přes I²C</b>. Modul má také tři 5pinové patice, do kterých <b>připojíte tagy HARDWARIO</b>.
-
-    </div>
-  </div>
 </div>
+
+<b>CO₂ Module</b> je plynový senzor, který měří <b>koncentraci oxidu uhličitého (CO₂)</b> s přesností ±50 ppm. Používá <a href="https://en.wikipedia.org/wiki/Carbon_dioxide_sensor"><b>nedisperzní infračervený (NDIR) senzor</b></a> vyrobený ve Švédsku. Díky <b>nízké spotřebě energie</b> vydrží na baterie celé roky.
+<b>Senzor LP8</b> jsme doplnili o obvody pro efektivní správu napájení a <b>komunikaci pouze přes I²C</b>. Modul má také tři 5pinové patice, do kterých <b>připojíte tagy HARDWARIO</b>.
+
 
 :::info
 

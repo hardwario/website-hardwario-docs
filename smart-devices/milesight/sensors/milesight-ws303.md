@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WS303 is a **smart water leak detector** with **two stainless steel probes** that detect water as low as 0.5 mm. It features a **built-in buzzer** for local alerts, sends notifications through **LoRaWAN**, and offers up to **5 years of battery life**. Its **compact IP67 design** allows installation even in hard-to-reach places.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/ws303-868m.png')} alt="Milesight Sensor WS303" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
+<Image img={require('./images/ws303-868m.png')} alt="Milesight Sensor WS303" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

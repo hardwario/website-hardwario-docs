@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://zenner.com/products/hkv_caltos_e/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/zenner-caltos-e.png')} width={376} height={376} alt="White Zenner caltos E heat cost allocator with small LCD and QR code" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "132px"}}>
+
+<Image img={require('./images/zenner-caltos-e.png')} width={376} height={376} alt="White Zenner caltos E heat cost allocator with small LCD and QR code" />
+
 </div>
-<br />
 
 ## Description
 

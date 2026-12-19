@@ -7,17 +7,11 @@ import Image from '@theme/IdealImage';
 
 # CHESTER wM-Bus
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/chester-wm-bus.webp')} width={376} height={376} alt="CHESTER wM-Bus gateway in a white wall-mount enclosure with two external antennas" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "305px"}}>
+
+<Image img={require('./images/chester-wm-bus.webp')} width={376} height={376} alt="CHESTER wM-Bus gateway in a white wall-mount enclosure with two external antennas" />
+
 </div>
-<br />
 :::caution
 
 Some of the basics are not provided, as they are common for all CHESTER catalog applications. Please see:

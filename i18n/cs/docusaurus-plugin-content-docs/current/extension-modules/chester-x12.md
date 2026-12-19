@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 **CHESTER-X12** je rozšiřující modul platformy CHESTER pro sériovou komunikaci **RS-232**.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('../../../../../chester/extension-modules/images/chester-x12-top.webp')} alt="Pohled na červenou desku CHESTER-X12 shora s převodníkem I²C na UART SC16IS740IPW, transceiverem RS-232 MAX3226, tlumivkou snižujícího měniče, krystalem a pájecí propojkou adresy ADR"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "287px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x12-top.webp')} alt="Pohled na červenou desku CHESTER-X12 shora s převodníkem I²C na UART SC16IS740IPW, transceiverem RS-232 MAX3226, tlumivkou snižujícího měniče, krystalem a pájecí propojkou adresy ADR"/>
+
 </div>
 
 ## Přehled modulu {#module-overview}
@@ -147,13 +143,21 @@ Modul CHESTER-X12 lze použít s různými konfiguracemi základních desek CHES
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![Základní deska CHESTER-M CGLS s baterií velikosti D, superkondenzátory a svorkovnicemi A/B](../../../../../chester/extension-modules/images/chester-x12-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![Nosná deska CHESTER-C4, modrá deska s dvojitým držákem baterií velikosti D a svorkovnicemi](../../../../../chester/extension-modules/images/chester-x12-c4.webp)
+
+</div>
 
 </div>
 </div>

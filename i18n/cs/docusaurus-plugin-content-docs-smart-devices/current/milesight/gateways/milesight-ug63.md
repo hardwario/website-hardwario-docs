@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight UG63 je **kompaktní brána LoRaWAN®** pro **menší nasazení**. Má **podporu 8 kanálů** a obslouží až **2000 koncových zařízení**. Jako **páteřní připojení** používá **Ethernet a 4G LTE**, snadno se **konfiguruje přes Wi-Fi** a nabízí **cenově výhodné pokrytí sítí**.  
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/gateways/images/ug63-868m.png')} alt="Brána Milesight UG63-868M" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "266px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/gateways/images/ug63-868m.png')} alt="Brána Milesight UG63-868M" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                 |

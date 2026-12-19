@@ -6,7 +6,11 @@ description: Multisenzorový požární detektor Nexelec ORIGIN+ s LoRaWAN, kter
 
 # Nexelec ORIGIN+ {#nexelec-origin}
 
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
 ![Nexelec ORIGIN+](/img/smart-devices/nexelec-origin-plus.webp)
+
+</div>
 
 **ORIGIN+** je multisenzorový požární detektor LoRaWAN od společnosti [Nexelec](https://nexelec.fr/), který v jednom certifikovaném zařízení spojuje detekci kouře, tepla a CO. Je určený k monitorování požární bezpečnosti budov a alarmy se přes LoRaWAN spravují na dálku.
 

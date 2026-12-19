@@ -27,7 +27,7 @@ each time, they can also flash catalog firmware, erase, recover or reset the dev
 7. If support asks to update the LTE firmware, the guided [LTE firmware update](./flashing.md#lte-firmware-update)
    opens on your side. Follow it and move the cable when it asks.
 
-<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-share-with-support.webp" alt="The page Share this console with HARDWARIO Support with what support can do, the server, the code warning and the Start sharing button" width="800" height="500" loading="lazy" />
+<img className="app-screenshot" src="/img/hw-monitor/hw-monitor-share-with-support.webp" alt="The page Share this console with HARDWARIO Support with what support can do, the server, the code warning and the Start sharing button" width="800" height="306" loading="lazy" />
 
 Click **End sharing** when you are done.
 

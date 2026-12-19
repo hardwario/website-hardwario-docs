@@ -14,14 +14,10 @@ import Image from '@theme/IdealImage';
 
 **CHESTER-X16** je rozšiřující modul pro platformu CHESTER, se kterým je CHESTER **podřízeným zařízením (slave)** na sběrnici **1-Wire** jiného systému: host 1-Wire najde CHESTER podle jeho ROM ID a čte a zapisuje jeho data. Modul také může zařízení CHESTER napájet z externí linky **6–28 V DC**.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('../../../../../chester/extension-modules/images/chester-x16-top.webp')} alt="3D render červené desky CHESTER-X16 v1 s můstkem DS28E17, snižujícím měničem s tlumivkou, vstupními a výstupními kondenzátory a dvěma Schottkyho diodami"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "286px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x16-top.webp')} alt="3D render červené desky CHESTER-X16 v1 s můstkem DS28E17, snižujícím měničem s tlumivkou, vstupními a výstupními kondenzátory a dvěma Schottkyho diodami"/>
+
 </div>
 
 ## Přehled modulu {#module-overview}
@@ -160,13 +156,21 @@ Modul CHESTER-X16 lze použít s různými konfiguracemi základních desek CHES
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![Základní deska CHESTER-M CGLS s baterií velikosti D, superkondenzátory a svorkovnicemi A/B](../../../../../chester/extension-modules/images/chester-x16-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![Nosná deska CHESTER-C4, modrá deska s dvojitým držákem baterií velikosti D a svorkovnicemi](../../../../../chester/extension-modules/images/chester-x16-c4.webp)
+
+</div>
 
 </div>
 </div>

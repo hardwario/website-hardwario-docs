@@ -14,14 +14,10 @@ import Image from '@theme/IdealImage';
 
 The **CHESTER-X17** is a **power** extension module for the CHESTER platform. It supplies external sensors with a switchable **5 V** and **12 V** output. Both outputs run from the CHESTER battery alone; an optional external **6–28 VDC** line can power CHESTER and both outputs instead.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('./images/chester-x17-top.webp')} alt="3D render of the red CHESTER-X17 v1 board showing the step-down converter, the two boost converters with their inductors, and the two resettable fuses"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "286px"}}>
+
+<Image img={require('./images/chester-x17-top.webp')} alt="3D render of the red CHESTER-X17 v1 board showing the step-down converter, the two boost converters with their inductors, and the two resettable fuses"/>
+
 </div>
 
 ## Module overview
@@ -145,13 +141,21 @@ The CHESTER-X17 module can be used with various CHESTER mainboard configurations
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![CHESTER-M CGLS mainboard with D-cell battery, supercapacitors, and A/B terminal blocks](images/chester-x17-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![CHESTER-C4 carrier board, a blue PCB with dual D-cell battery holder and terminal blocks](images/chester-x17-c4.webp)
+
+</div>
 
 </div>
 </div>

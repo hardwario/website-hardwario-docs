@@ -476,6 +476,39 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   height: auto;
 }
 
+/* Markdown images with a white edge (screenshots of white pages) get the same
+   thin frame, so they do not run into the page. The class is added at build
+   time by src/remark/frame-white-images.js. */
+.framed-image {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+}
+
+/* Photos of devices (product photos, modules, sensors, meters, gateways) are
+   all shown at the same size, wherever they are: <div className="device-photo">.
+   Same size = the same area (a 300 x 300 px square, at most 360 px high), so a
+   wide gateway and a tall sensor look equally big. The width comes from the
+   image's aspect ratio in --dp-w, set on the div. IdealImage sets width and
+   height inline, hence !important. The 3D spins (ProductSpin) get a width by
+   the same rule. */
+.device-photo {
+  margin-bottom: var(--ifm-leading);
+}
+
+.device-photo img {
+  display: block;
+  width: var(--dp-w, 300px) !important;
+  height: auto !important;
+  max-width: 100% !important;
+  margin-bottom: 0 !important;
+}
+
+/* Device photos inside a grid column sit centred above their caption. */
+.col .device-photo img {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* WCAG AA contrast (Lighthouse 2026-09-05): the current-page breadcrumb uses the base text colour
    (the brand red is 4.3:1 on the active chip). */
 :root {
@@ -695,15 +728,32 @@ html[data-theme='dark'] {
    device pixels independently, so the sidebar bounces by 1 device px on every
    other scroll step. A fixed sidebar is not tied to the scroll offset and stays
    put; the footer is lifted above it so it still covers the sidebar at the end
-   of the page, as the sticky one did. */
+   of the page, as the sticky one did. The sidebar is shortened by the part of
+   the footer on screen (--hw-footer-overlap, kept by
+   src/clientModules/sidebarFooterOverlap.js), so its last items and the
+   collapse button stay reachable at the end of a page. */
 @media (min-width: 997px) {
   .theme-doc-sidebar-container > div[class*='sidebarViewport'] {
     position: fixed;
     top: 0;
     width: inherit;
+    height: calc(100vh - var(--hw-footer-overlap, 0px));
+    max-height: none;
   }
   .footer {
     position: relative;
     z-index: calc(var(--ifm-z-index-fixed) + 1);
   }
+}
+
+/* Click-to-zoom overlay (medium-zoom via docusaurus-plugin-image-zoom). The
+   plugin picks its background from the colour mode when the page loads, so it
+   stays white after switching to dark mode. These follow the current mode and
+   match the large view of the 3D spins (src/components/ProductSpin). */
+[data-theme='light'] .medium-zoom-overlay {
+  background: rgba(255, 255, 255, 0.97) !important;
+}
+
+[data-theme='dark'] .medium-zoom-overlay {
+  background: rgba(18, 18, 20, 0.96) !important;
 }

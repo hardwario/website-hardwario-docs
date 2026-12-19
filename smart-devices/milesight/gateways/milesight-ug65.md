@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight UG65 is a **semi-industrial LoRaWAN® gateway** powered by the **SX1302 chipset** with **8-channel support**. It allows **Ethernet/PoE deployment**, offers **high node capacity**, and is suitable for **smart building and industrial applications**.  
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/ug65-868m.png')} alt="Milesight Gateway UG65-868M" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "293px"}}>
+
+<Image img={require('./images/ug65-868m.png')} alt="Milesight Gateway UG65-868M" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

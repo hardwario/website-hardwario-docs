@@ -5,18 +5,14 @@ description: "GPS Module pro TOWER s přijímačem u-blox SAM-M8Q pro GPS, Galil
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/gps-module.webp')} alt="GPS Module s přijímačem u-blox SAM-M8Q pod čtvercovou patch anténou" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "309px"}}>
 
-        <b>GPS Module</b> určí <b>přesnou polohu</b> vašeho zařízení. Používá modul <b>SAM-M8Q</b> od firmy u-blox a podporuje 3 globální polohové systémy: GPS, Galileo a GLONASS. <b>Přesnost polohy 2,5 m</b> umožňuje kombinace údajů ze všech tří systémů.
+<Image img={require('../../../../../tower/hardware-modules/images/gps-module.webp')} alt="GPS Module s přijímačem u-blox SAM-M8Q pod čtvercovou patch anténou" />
 
-    </div>
-  </div>
 </div>
+
+<b>GPS Module</b> určí <b>přesnou polohu</b> vašeho zařízení. Používá modul <b>SAM-M8Q</b> od firmy u-blox a podporuje 3 globální polohové systémy: GPS, Galileo a GLONASS. <b>Přesnost polohy 2,5 m</b> umožňuje kombinace údajů ze všech tří systémů.
+
 
 ## Vlastnosti {#features}
 - Podporuje **GPS, Galileo, GLONASS**

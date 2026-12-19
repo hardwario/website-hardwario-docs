@@ -5,20 +5,16 @@ description: "Mini Battery Module pro TOWER: napájení ze dvou článků AAA p�
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/mini-battery-module.webp')} alt="Pohled na Mini Battery Module shora s vyznačením dvou alkalických článků AAA 1,5 V; držáky jsou na spodní straně" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "309px"}}>
 
-        <b>Mini Battery Module</b> slouží jako zdroj napájení pro <b>jednotky na baterie</b>. Integrovaný zvyšující měnič s nízkou spotřebou dosahuje vynikající účinnosti při napájení <b>ze dvou alkalických článků AAA 1,5 V</b>. Patici má vyvedenou na spodní stranu, takže sestavená jednotka zůstane nízká.
+<Image img={require('../../../../../tower/hardware-modules/images/mini-battery-module.webp')} alt="Pohled na Mini Battery Module shora s vyznačením dvou alkalických článků AAA 1,5 V; držáky jsou na spodní straně" />
 
-        Obvod pro odpojení zátěže umí <b>odpojit baterie, pokud je k systému připojen jakýkoli jiný zdroj napájení</b> (např. síťový adaptér nebo kabel USB). Napětí baterie lze měřit na jednom z analogových vstupů standardizovaného konektoru (<b>P0/A0/TXD0</b>).
-
-    </div>
-  </div>
 </div>
+
+<b>Mini Battery Module</b> slouží jako zdroj napájení pro <b>jednotky na baterie</b>. Integrovaný zvyšující měnič s nízkou spotřebou dosahuje vynikající účinnosti při napájení <b>ze dvou alkalických článků AAA 1,5 V</b>. Patici má vyvedenou na spodní stranu, takže sestavená jednotka zůstane nízká.
+
+Obvod pro odpojení zátěže umí <b>odpojit baterie, pokud je k systému připojen jakýkoli jiný zdroj napájení</b> (např. síťový adaptér nebo kabel USB). Napětí baterie lze měřit na jednom z analogových vstupů standardizovaného konektoru (<b>P0/A0/TXD0</b>).
+
 
 :::tip
 

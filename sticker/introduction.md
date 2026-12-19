@@ -15,7 +15,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 ### To get your STICKER running, read the [**Quick Start Guide**](first-steps)
 :::
 
-<ProductSpin product="sticker" variants={[{id: "clime", label: "STICKER Clime"}]} caption="Shown: STICKER Clime" />
+<ProductSpin width={176} product="sticker" variants={[{id: "clime", label: "STICKER Clime"}]} caption="Shown: STICKER Clime" />
 
 ## Quick links
 

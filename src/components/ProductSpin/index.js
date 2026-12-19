@@ -5,7 +5,9 @@ import styles from './styles.module.css';
 
 // A product you can turn round: a sequence of pre-rendered frames (one every
 // 360/frames degrees, 48 by default) drawn into a canvas. It spins once when it scrolls into
-// view, then follows drag (mouse, touch) and the arrow keys.
+// view, then follows drag (mouse, touch) and the arrow keys. A click (no drag)
+// or Enter opens it large in the middle of the screen, like a zoomed image; it
+// still turns there. Esc, a click beside it or another click closes it.
 //
 // Frames live in static/img/spin/<product>/<variant>/frame-01.webp ... frame-48.webp and have
 // a transparent background, so the same set works in light and dark mode.
@@ -19,14 +21,16 @@ import styles from './styles.module.css';
 
 const TEXT = {
   en: {
-    hint: 'Drag to turn',
-    hintVariants: 'Drag to turn, or pick a variant',
+    hint: 'Drag to turn, click to enlarge',
+    hintVariants: 'Drag to turn, click to enlarge, or pick a variant',
+    close: 'Close',
     label: (name) => `${name}, 360° view. Use the left and right arrow keys to rotate.`,
     variants: 'Variant',
   },
   cs: {
-    hint: 'Otočte tažením',
-    hintVariants: 'Otočte tažením nebo vyberte variantu',
+    hint: 'Otočte tažením, kliknutím zvětšíte',
+    hintVariants: 'Otočte tažením, kliknutím zvětšíte nebo vyberte variantu',
+    close: 'Zavřít',
     label: (name) => `${name}, pohled 360°. Otáčejte šipkami vlevo a vpravo.`,
     variants: 'Varianta',
   },
@@ -45,6 +49,9 @@ export default function ProductSpin({product, variants, frames = 48, start = 0, 
   const list = variants?.length ? variants : [{id: '', label: alt ?? product}];
   const [variant, setVariant] = useState(list[0]);
   const [live, setLive] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const zoomRef = useRef(false);
+  zoomRef.current = zoomed;
 
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
@@ -126,11 +133,11 @@ export default function ProductSpin({product, variants, frames = 48, start = 0, 
     const el = rootRef.current;
     if (!el) return undefined;
     const pxPerFrame = PX_PER_TURN / frames;
-    let down = false, x0 = 0, p0 = 0, lastX = 0, lastT = 0, vel = 0;
+    let down = false, x0 = 0, p0 = 0, lastX = 0, lastT = 0, vel = 0, t0 = 0, moved = 0;
     const onDown = (e) => {
       const s = st.current;
       s.touched = true; down = true; cancelAnimationFrame(s.raf);
-      x0 = lastX = e.clientX; p0 = s.pos; lastT = performance.now(); vel = 0;
+      x0 = lastX = e.clientX; p0 = s.pos; lastT = t0 = performance.now(); vel = 0; moved = 0;
       el.setPointerCapture(e.pointerId);
     };
     const onMove = (e) => {
@@ -139,16 +146,24 @@ export default function ProductSpin({product, variants, frames = 48, start = 0, 
       // dragging right turns the front of the product to the right (frame index goes up)
       if (now > lastT) vel = 0.7 * (dx / pxPerFrame / (now - lastT)) + 0.3 * vel;
       lastX = e.clientX; lastT = now;
+      moved = Math.max(moved, Math.abs(e.clientX - x0));
       st.current.pos = p0 + (e.clientX - x0) / pxPerFrame;
       draw();
     };
-    const onUp = () => {
+    const onUp = (e) => {
       if (!down) return;
       down = false;
+      // a click, not a drag: open or close the large view
+      if (e.type === 'pointerup' && moved < 5 && performance.now() - t0 < 500) {
+        setZoomed((z) => !z);
+        return;
+      }
       const s = st.current, fling = Math.max(-frames / 4, Math.min(frames / 4, vel * 300));
       animateTo(Math.round(s.pos + fling), 600 + Math.abs(fling) * (1680 / frames));
     };
     const onKey = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoomed((z) => !z); return; }
+      if (e.key === 'Escape') { setZoomed(false); return; }
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       const s = st.current;
@@ -169,6 +184,17 @@ export default function ProductSpin({product, variants, frames = 48, start = 0, 
     };
   }, [draw, animateTo, frames]);
 
+  // the large view: Esc closes it, the page does not scroll under it
+  useEffect(() => {
+    if (!zoomed) return undefined;
+    const onEsc = (e) => { if (e.key === 'Escape') setZoomed(false); };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onEsc);
+    rootRef.current?.focus();
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onEsc); };
+  }, [zoomed]);
+
   const pick = (v) => {
     if (v.id === variant.id) return;
     st.current.touched = true;
@@ -183,10 +209,18 @@ export default function ProductSpin({product, variants, frames = 48, start = 0, 
 
   return (
     <figure className={styles.spin} style={{maxWidth: width}}>
+      {zoomed && (
+        <div className={styles.backdrop} onClick={() => setZoomed(false)} role="presentation">
+          <button type="button" className={styles.close} aria-label={t.close} onClick={() => setZoomed(false)}>×</button>
+        </div>
+      )}
+      {/* the holder keeps the place in the page while the stage is shown large */}
+      <div className={styles.holder} style={{aspectRatio: String(ratio)}}>
       <div
         ref={rootRef}
-        className={`${styles.stage} ${live ? styles.live : ''}`}
-        style={{aspectRatio: String(ratio)}}
+        className={`${styles.stage} ${live ? styles.live : ''} ${zoomed ? styles.zoomed : ''}`}
+        style={zoomed ? {aspectRatio: String(ratio)} : undefined}
+        aria-expanded={zoomed}
         role="slider"
         tabIndex={0}
         aria-label={t.label(variant.label)}
@@ -196,6 +230,7 @@ export default function ProductSpin({product, variants, frames = 48, start = 0, 
         {/* poster: the first frame, shown until the canvas has every frame */}
         <img className={styles.poster} src={src(wrap(start))} alt="" draggable={false} />
         <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+      </div>
       </div>
       <figcaption className={styles.caption}>
         {caption && <span className={styles.title}>{caption}</span>}

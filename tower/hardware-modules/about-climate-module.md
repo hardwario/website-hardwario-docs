@@ -5,20 +5,16 @@ description: "TOWER Climate Module with four digital I²C sensors for temperatur
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/climate-module.webp')} alt="Climate Module, a black board with ventilation slots over its integrated environmental sensors" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "309px"}}>
 
-        The <b>Climate Module</b> integrates <b>4 environmental sensors: temperature, humidity, light intensity and atmospheric pressure</b>. All sensors are digital, feature low-power operating modes and connected by using the <b>I²C bus</b>. It is a great product for <b>environmental monitoring, weather stations</b>, etc.
+<Image img={require('./images/climate-module.webp')} alt="Climate Module, a black board with ventilation slots over its integrated environmental sensors" />
 
-      <p>
-      </p>
-    </div>
-  </div>
 </div>
+
+The <b>Climate Module</b> integrates <b>4 environmental sensors: temperature, humidity, light intensity and atmospheric pressure</b>. All sensors are digital, feature low-power operating modes and connected by using the <b>I²C bus</b>. It is a great product for <b>environmental monitoring, weather stations</b>, etc.
+<p>
+</p>
+
 
 :::tip
 

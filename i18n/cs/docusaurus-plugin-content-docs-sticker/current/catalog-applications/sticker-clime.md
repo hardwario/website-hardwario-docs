@@ -9,7 +9,11 @@ import Image from '@theme/IdealImage';
 
 **STICKER Clime** je kompaktní bezdrátový senzor LoRaWAN pro přesné měření teploty a vlhkosti. Na dvě baterie AA vydrží v provozu dlouho a hodí se například pro regulaci klimatu v budovách, sledování skladů nebo analýzu prostředí v průmyslu a zemědělství.
 
+<div className="device-photo" style={{"--dp-w": "162px"}}>
+
 ![STICKER Clime](../../../../../sticker/catalog-applications/images/sticker-clime-top.png)
+
+</div>
 
 ## Rychlé odkazy {#quick-links}
 

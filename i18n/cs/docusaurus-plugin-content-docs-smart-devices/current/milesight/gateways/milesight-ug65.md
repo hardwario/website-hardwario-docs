@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight UG65 je **poloprůmyslová brána LoRaWAN®** s **čipsetem SX1302** a **podporou 8 kanálů**. Lze ji **nasadit s připojením přes Ethernet/PoE**, **obslouží velký počet koncových zařízení** a hodí se pro **chytré budovy i průmyslové aplikace**.  
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/gateways/images/ug65-868m.png')} alt="Brána Milesight UG65-868M" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "293px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/gateways/images/ug65-868m.png')} alt="Brána Milesight UG65-868M" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

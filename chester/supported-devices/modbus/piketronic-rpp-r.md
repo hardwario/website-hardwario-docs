@@ -6,7 +6,11 @@ description: "Connect the Piketronic RPP-R radon probe to CHESTER Serial over RS
 
 [Website](https://www.piketronic.cz/)
 
+<div className="device-photo" style={{"--dp-w": "362px"}}>
+
 ![Piketronic RPP-R](images/piketronic-rpp-r.jpg)
+
+</div>
 
 ### Description
 

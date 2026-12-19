@@ -5,21 +5,16 @@ description: "TOWER Soil Moisture Sensor: a sealed capacitive probe with a TMP11
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/soil-sensor.webp')} alt="Soil Moisture Sensor probe with a printed depth scale and a long cable ending in three ferruled wires" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "138px"}}>
 
-        The <b>Soil Moisture Sensor</b> is a modern, completely sealed capacitive moisture sensor with a temperature sensor. It is using 1-Wire communication protocol and has 3 wire cable that is 2 meters long. Many sensors can be connected to a single 1-Wire Master. The temperature sensor is located in the top part above the soil. The electronics are completely potted in a sealing compound to withstand all kinds of weather.
+<Image img={require('./images/soil-sensor.webp')} alt="Soil Moisture Sensor probe with a printed depth scale and a long cable ending in three ferruled wires" />
 
-        The sensor returns soil moisture humidity using relative values. The sensor is very sensitive and you can get a range from 6500 when the sensor is dry and 13000 when the sensor is fully submerged in the water; the exact values differ from sensor to sensor. Measuring is done by two copper strips inside the inner layers of the 4-layer PCB. This way the contacts are not exposed to direct humidity and do not oxidize.
-
-    </div>
-  </div>
 </div>
-<br />
+
+The <b>Soil Moisture Sensor</b> is a modern, completely sealed capacitive moisture sensor with a temperature sensor. It is using 1-Wire communication protocol and has 3 wire cable that is 2 meters long. Many sensors can be connected to a single 1-Wire Master. The temperature sensor is located in the top part above the soil. The electronics are completely potted in a sealing compound to withstand all kinds of weather.
+
+The sensor returns soil moisture humidity using relative values. The sensor is very sensitive and you can get a range from 6500 when the sensor is dry and 13000 when the sensor is fully submerged in the water; the exact values differ from sensor to sensor. Measuring is done by two copper strips inside the inner layers of the 4-layer PCB. This way the contacts are not exposed to direct humidity and do not oxidize.
+
 
 :::note
 

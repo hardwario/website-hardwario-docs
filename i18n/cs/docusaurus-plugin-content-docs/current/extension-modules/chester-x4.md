@@ -9,16 +9,11 @@ import Image from '@theme/IdealImage';
 
 Tento článek popisuje rozšiřující modul CHESTER-X4.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../chester/extension-modules/images/chester-x4-top.webp')} alt="Pohled shora na modul CHESTER-X4 se snižujícím měničem TPS62175"/></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "286px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x4-top.webp')} alt="Pohled shora na modul CHESTER-X4 se snižujícím měničem TPS62175"/>
+
 </div>
-<br />
 
 ## Přehled modulu {#module-overview}
 Modul CHESTER-X4 obsahuje snižující (step-down) měnič DC/DC, který zařízení napájí z externí linky 6-28 VDC (VIN), a měří také vstupní napětí. Navíc má 4 spínače P-MOS, kterými lze ze vstupu VIN napájet nezávislé zátěže.

@@ -4,20 +4,16 @@ title: Bridge Module
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/bridge-module.webp')} alt="Bridge Module s konektorem micro-USB a převodníkem USB-UART pro připojení modulů k USB hostu" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "311px"}}>
 
-        <b>Bridge Module</b> snadno připojí některé moduly nebo tagy TOWER k hostiteli USB, například k Raspberry Pi nebo k libovolnému stolnímu či přenosnému počítači.
+<Image img={require('../../../../../tower/hardware-modules/images/bridge-module.webp')} alt="Bridge Module s konektorem micro-USB a převodníkem USB-UART pro připojení modulů k USB hostu" />
 
-        Konektor micro-USB <b>slouží ke komunikaci</b> a zároveň <b>napájí</b> modul Bridge Module i periferie k němu připojené.
-
-    </div>
-  </div>
 </div>
+
+<b>Bridge Module</b> snadno připojí některé moduly nebo tagy TOWER k hostiteli USB, například k Raspberry Pi nebo k libovolnému stolnímu či přenosnému počítači.
+
+Konektor micro-USB <b>slouží ke komunikaci</b> a zároveň <b>napájí</b> modul Bridge Module i periferie k němu připojené.
+
 
 ## Vlastnosti {#features}
 - Integrovaný převodník USB HID na I2C/UART FT260

@@ -9,7 +9,11 @@ import Image from '@theme/IdealImage';
 
 **STICKER Input** is a compact, wireless LoRaWAN module for connecting external sensors and reading digital or analog signals. Powered by two AA batteries, it supports 1-Wire temperature probes and the MACHINE PROBE, and its two external inputs work as digital inputs, 0–24 V analog inputs or S0 pulse counters, making it a versatile tool for industrial and monitoring applications.
 
+<div className="device-photo" style={{"--dp-w": "160px"}}>
+
 ![STICKER Input](images/sticker-input-top.webp)
+
+</div>
 
 ## Quick links
 

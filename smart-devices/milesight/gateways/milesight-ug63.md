@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight UG63 is a **compact LoRaWAN® gateway** designed for **small-scale deployments** with **8-channel support** and up to **2000 end-nodes**. It provides **Ethernet and 4G LTE backhaul**, easy **Wi-Fi configuration**, and ensures **cost-effective network coverage**.  
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/ug63-868m.png')} alt="Milesight Gateway UG63-868M" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "266px"}}>
+
+<Image img={require('./images/ug63-868m.png')} alt="Milesight Gateway UG63-868M" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

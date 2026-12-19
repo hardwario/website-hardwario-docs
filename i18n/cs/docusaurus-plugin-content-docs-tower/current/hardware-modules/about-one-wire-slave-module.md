@@ -5,18 +5,14 @@ description: "1-Wire Slave Module pro TOWER připojí zařízení I²C na někol
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/1-wire-module.webp')} alt="1-Wire Slave Module se zelenou svorkovnicí pro sběrnici 1-Wire a dvěma dutinkovými lištami" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "314px"}}>
 
-        <b>1-Wire Slave Module</b> připojí zařízení I²C na vzdálenost několika metrů. Protokol I²C se přitom zapouzdřuje do protokolu 1-Wire a data chrání <b>16bitový CRC</b>. Master sběrnice 1-Wire vytvoříte modulem <b>Sensor Module</b>.
+<Image img={require('../../../../../tower/hardware-modules/images/1-wire-module.webp')} alt="1-Wire Slave Module se zelenou svorkovnicí pro sběrnici 1-Wire a dvěma dutinkovými lištami" />
 
-    </div>
-  </div>
 </div>
+
+<b>1-Wire Slave Module</b> připojí zařízení I²C na vzdálenost několika metrů. Protokol I²C se přitom zapouzdřuje do protokolu 1-Wire a data chrání <b>16bitový CRC</b>. Master sběrnice 1-Wire vytvoříte modulem <b>Sensor Module</b>.
+
 
 ## Vlastnosti {#features}
 - Integrovaný most 1-Wire na I²C master DS28E17 (Maxim)

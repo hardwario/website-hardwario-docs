@@ -5,22 +5,18 @@ description: "LoRa Module připojí zařízení TOWER k síti LoRaWAN na 868 MHz
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/lora-module.webp')} alt="LoRa Module se stíněným rádiem LoRa a anténním konektorem SMA" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "308px"}}>
 
-        <b>LoRa Module</b> komunikuje v <b>bezdrátové síti LoRaWAN</b>, tedy v síti určené pro IoT. Zařízení na baterie s ní může posílat data přímo na server i několik let. Modul pracuje na <b>rádiové frekvenci 868 MHz</b>.
+<Image img={require('../../../../../tower/hardware-modules/images/lora-module.webp')} alt="LoRa Module se stíněným rádiem LoRa a anténním konektorem SMA" />
 
-        Díky specifické zig-zag modulaci může zařízení LoRa komunikovat s bránou na vzdálenost desítek kilometrů.
-
-        Síť má široké využití: hodí se hlavně pro měřiče spotřeby energií (např. vodoměry nebo plynoměry), pro senzory prostředí (např. senzor CO₂) a také pro včasné hlášení havárií nebo závad (např. detektor úniku vody).
-
-    </div>
-  </div>
 </div>
+
+<b>LoRa Module</b> komunikuje v <b>bezdrátové síti LoRaWAN</b>, tedy v síti určené pro IoT. Zařízení na baterie s ní může posílat data přímo na server i několik let. Modul pracuje na <b>rádiové frekvenci 868 MHz</b>.
+
+Díky specifické zig-zag modulaci může zařízení LoRa komunikovat s bránou na vzdálenost desítek kilometrů.
+
+Síť má široké využití: hodí se hlavně pro měřiče spotřeby energií (např. vodoměry nebo plynoměry), pro senzory prostředí (např. senzor CO₂) a také pro včasné hlášení havárií nebo závad (např. detektor úniku vody).
+
 
 ## Vlastnosti {#features}
 - Modul LoRaWAN **CMWX1ZZABZ-078 (Murata)**

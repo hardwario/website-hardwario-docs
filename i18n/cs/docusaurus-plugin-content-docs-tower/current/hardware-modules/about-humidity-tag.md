@@ -5,18 +5,14 @@ description: "Humidity Tag pro TOWER měří relativní vlhkost v rozsahu 0 až 
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/humidity-tag.webp')} alt="Humidity Tag, deska velikosti mince se senzorem vlhkosti SHT20" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "320px"}}>
 
-        Humidity Tag používá vysoce přesný senzor vlhkosti SHT30 s typickou přesností ±2 %. Senzor je digitální a kalibrovaný, komunikuje po sběrnici I²C a má velmi nízkou spotřebu a režim vypnutí. Starší revize mají jiné senzory, viz [revize](#revisions).
+<Image img={require('../../../../../tower/hardware-modules/images/humidity-tag.webp')} alt="Humidity Tag, deska velikosti mince se senzorem vlhkosti SHT20" />
 
-    </div>
-  </div>
 </div>
+
+Humidity Tag používá vysoce přesný senzor vlhkosti SHT30 s typickou přesností ±2 %. Senzor je digitální a kalibrovaný, komunikuje po sběrnici I²C a má velmi nízkou spotřebu a režim vypnutí. Starší revize mají jiné senzory, viz [revize](#revisions).
+
 
 :::tip
 

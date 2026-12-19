@@ -7,17 +7,14 @@ import Image from '@theme/IdealImage';
 
 # CHESTER-M
 
-<div class="container">
-  <div class="row">
-    <div class="col col--2">
-      <div><Image img={require('./images/chester-m-enclosure.webp')} alt="CHESTER-M mainboard with battery and terminal blocks mounted in its white enclosure"/></div>
-    </div>
-    <div class="col col--10">
-    CHESTER-M is a versatile mainboard with LPWAN connectivity, extendable with <b>X</b> extension modules.
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "247px"}}>
+
+<Image img={require('./images/chester-m-enclosure.webp')} alt="CHESTER-M mainboard with battery and terminal blocks mounted in its white enclosure"/>
+
 </div>
-<br />
+
+CHESTER-M is a versatile mainboard with LPWAN connectivity, extendable with <b>X</b> extension modules.
+
 
 ## Block diagram
 

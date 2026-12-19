@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WS523 is a **smart portable socket** with **LoRaWAN connectivity** designed for **remote control and power consumption monitoring**. It enables **scheduled on/off control** of electronic devices, tracks **power consumption** (voltage, current, active power, power factor), and features **overcurrent/overload protection**. With **±3 % measurement accuracy**, **NFC configuration**, and support for multiple socket types (US, EU, AU, UK, CN), it's ideal for energy management, smart homes, and building automation applications.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/ws523.webp')} alt="Milesight Sensor WS523" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "220px"}}>
+
+<Image img={require('./images/ws523.webp')} alt="Milesight Sensor WS523" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

@@ -6,7 +6,11 @@ description: Raspberry Pi Compute Module 4, a compact system-on-module for IoT g
 
 # Raspberry Pi Compute Module 4
 
+<div className="device-photo" style={{"--dp-w": "346px"}}>
+
 ![Raspberry Pi Compute Module 4](/img/smart-devices/raspberry-pi-cm4.webp)
+
+</div>
 
 The **Compute Module 4 (CM4)** is a compact, industrial-grade system-on-module from [Raspberry Pi](https://www.raspberrypi.com/). Unlike the standard Raspberry Pi boards, the CM4 is designed for integration into custom carrier boards and embedded products.
 

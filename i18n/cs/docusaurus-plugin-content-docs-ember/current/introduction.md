@@ -15,7 +15,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 ### Než zařízení EMBER zprovozníte, přečtěte si [**První kroky**](getting-started.md) {#to-get-your-ember-running-read-the-first-steps}
 :::
 
-<ProductSpin product="ember" variants={[{id: "basic", label: "EMBER"}]} width={349} ratio={906 / 960} caption="Na ukázce: EMBER, konektory dolů jako při montáži" />
+<ProductSpin width={291} product="ember" variants={[{id: "basic", label: "EMBER"}]} ratio={906 / 960} caption="Na ukázce: EMBER, konektory dolů jako při montáži" />
 
 ## Rychlé odkazy {#quick-links}
 

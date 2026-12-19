@@ -15,14 +15,10 @@ import Image from '@theme/IdealImage';
 
 The **CHESTER-X16** is a **1-Wire slave** extension module for the CHESTER platform. It makes CHESTER a device on another system's **1-Wire** bus: a 1-Wire host finds CHESTER by its ROM ID and reads and writes its data. The module can also power CHESTER from an external **6–28 VDC** line.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('./images/chester-x16-top.webp')} alt="3D render of the red CHESTER-X16 v1 board showing the DS28E17 bridge, the step-down converter with its inductor, the input and output capacitors and the two Schottky diodes"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "286px"}}>
+
+<Image img={require('./images/chester-x16-top.webp')} alt="3D render of the red CHESTER-X16 v1 board showing the DS28E17 bridge, the step-down converter with its inductor, the input and output capacitors and the two Schottky diodes"/>
+
 </div>
 
 ## Module overview
@@ -161,13 +157,21 @@ The CHESTER-X16 module can be used with various CHESTER mainboard configurations
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![CHESTER-M CGLS mainboard with D-cell battery, supercapacitors, and A/B terminal blocks](images/chester-x16-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![CHESTER-C4 carrier board, a blue PCB with dual D-cell battery holder and terminal blocks](images/chester-x16-c4.webp)
+
+</div>
 
 </div>
 </div>

@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WT101 je **chytrá termostatická hlavice** s **ovládáním přes LoRaWAN** pro efektivní řízení vytápění. Má **vysoce přesný teplotní senzor (±0,5 °C)**, zvládne **až 16 topných plánů** a nabízí bezpečnostní funkce, jako je **detekce otevřeného okna a dětský zámek**.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/wt101-868m.png')} alt="Senzor Milesight WT101" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "220px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/wt101-868m.png')} alt="Senzor Milesight WT101" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

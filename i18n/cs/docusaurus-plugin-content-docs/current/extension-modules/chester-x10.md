@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 **CHESTER-X10** je rozšiřující modul se **záložním napájením** a **nabíječkou jednoho článku Li-Po** na desce pro platformu CHESTER.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('../../../../../chester/extension-modules/images/chester-x10-top.webp')} alt="Fotografie červené desky CHESTER-X10 s tlumivkou snižujícího měniče, nabíječkou MCP73833, ADC TLA2024 a Schottkyho diodami napájecí cesty"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "284px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x10-top.webp')} alt="Fotografie červené desky CHESTER-X10 s tlumivkou snižujícího měniče, nabíječkou MCP73833, ADC TLA2024 a Schottkyho diodami napájecí cesty"/>
+
 </div>
 
 ## Přehled modulu {#module-overview}
@@ -134,13 +130,21 @@ Modul CHESTER-X10 lze použít s různými konfiguracemi základních desek CHES
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![Základní deska CHESTER-M CGLS s baterií velikosti D, superkondenzátory a svorkovnicemi A/B](../../../../../chester/extension-modules/images/chester-x10-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![Nosná deska CHESTER-C4, modrá deska s dvojitým držákem baterií velikosti D a svorkovnicemi](../../../../../chester/extension-modules/images/chester-x10-c4.webp)
+
+</div>
 
 </div>
 </div>

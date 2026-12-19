@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://zenner.com/products/wmz_zelsius_c5_isf-2/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/zenner-c5-isf.webp')} width={376} height={376} alt="Zenner zelsius C5-ISF thermal energy meter with LCD and brass single-jet flow sensor" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "327px"}}>
+
+<Image img={require('./images/zenner-c5-isf.webp')} width={376} height={376} alt="Zenner zelsius C5-ISF thermal energy meter with LCD and brass single-jet flow sensor" />
+
 </div>
-<br />
 
 ## Description
 

@@ -12,17 +12,11 @@ The **RAK7268V2 WisGate Edge Lite 2** is a full 8-channel indoor LoRaWAN® gatew
 
 It supports Ethernet and Wi-Fi connectivity (and optional LTE), making it a versatile choice for SOHO and enterprise environments. The gateway comes with a built-in Network Server suitable for small to medium deployments but can easily connect to major cloud platforms like The Things Stack, ChirpStack, or AWS IoT Core.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/rak-RAK7268V2.png')} alt="RAK7268V2 WisGate Edge Lite 2" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "261px"}}>
+
+<Image img={require('./images/rak-RAK7268V2.png')} alt="RAK7268V2 WisGate Edge Lite 2" />
+
 </div>
-<br />
 
 :::tip WisGateOS 2
 This V2 model runs on the **WisGateOS 2**, which offers a more modern interface, extension add-ons, and better security compared to the legacy V1 models.

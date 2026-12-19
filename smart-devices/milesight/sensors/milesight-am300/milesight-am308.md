@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 Milesight AM308 and AM308L are **indoor ambience monitoring sensors** that measure **nine parameters**: temperature, humidity, motion (PIR), light, CO₂, TVOC, barometric pressure, PM2.5, and PM10. The **AM308** features a **4.2" E-Ink screen** for real-time display, while the **AM308L** offers longer battery life without the display. Both transmit data via **LoRaWAN Class A** technology for long-range, low-power communication.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/am319-868m.webp')} alt="Milesight AM300 series sensor" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "284px"}}>
+
+<Image img={require('./images/am319-868m.webp')} alt="Milesight AM300 series sensor" />
+
 </div>
-<br />
 
 :::info
 [**AM307**](milesight-am307.md): monitors basic indoor air quality.<br />

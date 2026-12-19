@@ -9,7 +9,11 @@ import Image from '@theme/IdealImage';
 
 **STICKER Motion** is a compact, wireless LoRaWAN motion detector built for ultra-low-power operation. Powered by two AA batteries, it uses a precise PIR sensor to detect movement and transmit events, making it suitable for security, facility monitoring, retail analytics, and logistics tracking.
 
+<div className="device-photo" style={{"--dp-w": "162px"}}>
+
 ![STICKER Motion](images/sticker-motion-top.webp)
+
+</div>
 
 ## Quick links
 

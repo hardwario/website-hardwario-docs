@@ -4,11 +4,15 @@
  *
  * Runs after Docusaurus has turned Markdown images into <img> elements. For
  * each <img> without a className it reads the image file (a require() of a
- * local file, or a /img/... path in static/), and when at least 90 % of the
- * pixels in its outer 3 px ring are opaque near-white it adds
- * className="framed-image" (a thin rounded border, src/css/custom.css).
- * Transparent images are left alone: they are meant to sit on the page.
- * <img> written by hand with a className (e.g. app-screenshot) keeps it.
+ * local file, or a /img/... path in static/), and when at least 60 % of the
+ * pixels in its outer 3 px ring are opaque white or very light grey (so a
+ * screenshot with a dark side bar counts too) it adds className="framed-image"
+ * (a thin rounded border, src/css/custom.css). Left alone: images with a
+ * transparent edge (cut-out photos, pinouts: they are meant to sit on the
+ * page) and images that draw their own frame near the edge (schematics,
+ * technical drawings), which would otherwise get a second one.
+ * <img> written by hand with a className (e.g. app-screenshot) keeps it, and
+ * device photos (inside <div className="device-photo">) get no frame.
  * If sharp cannot be loaded or a file cannot be read, the image stays as is.
  */
 const path = require('path');
@@ -31,12 +35,17 @@ async function hasWhiteEdge(file) {
       const {data, info} = await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject: true});
       const {width: w, height: h} = info;
       if (w < 40 || h < 40) return false;
+      const px = (x, y) => (y * w + x) * 4;
+      const minRgb = (i) => Math.min(data[i], data[i + 1], data[i + 2]);
+      // Outer ring: mostly light (white or very light grey) and opaque.
       let total = 0;
-      let white = 0;
+      let light = 0;
+      let transparent = 0;
       const check = (x, y) => {
-        const i = (y * w + x) * 4;
+        const i = px(x, y);
         total += 1;
-        if (data[i + 3] > 245 && data[i] >= 245 && data[i + 1] >= 245 && data[i + 2] >= 245) white += 1;
+        if (data[i + 3] <= 245) transparent += 1;
+        else if (minRgb(i) >= 235) light += 1;
       };
       for (let y = 0; y < h; y += 1) {
         if (y < RING || y >= h - RING) {
@@ -48,7 +57,34 @@ async function hasWhiteEdge(file) {
           }
         }
       }
-      return total > 0 && white / total >= 0.9;
+      if (transparent / total >= 0.1 || light / total < 0.6) return false;
+      // Its own frame: a line close to the edge (within 6 %) that is at least
+      // half dark, on three or four sides. Such images (schematics, drawings)
+      // get no second frame.
+      const dark = (x, y) => {
+        const i = px(x, y);
+        return data[i + 3] > 128 && minRgb(i) < 200;
+      };
+      const bh = Math.max(4, Math.floor(h * 0.06));
+      const bw = Math.max(4, Math.floor(w * 0.06));
+      const rowLine = (ys) => ys.some((y) => {
+        let n = 0;
+        for (let x = 0; x < w; x += 1) if (dark(x, y)) n += 1;
+        return n / w >= 0.5;
+      });
+      const colLine = (xs) => xs.some((x) => {
+        let n = 0;
+        for (let y = 0; y < h; y += 1) if (dark(x, y)) n += 1;
+        return n / h >= 0.5;
+      });
+      const range = (from, to) => Array.from({length: to - from}, (_, k) => from + k);
+      const sides = [
+        rowLine(range(0, bh)),
+        rowLine(range(h - bh, h)),
+        colLine(range(0, bw)),
+        colLine(range(w - bw, w)),
+      ].filter(Boolean).length;
+      return sides < 3;
     } catch {
       return false;
     }
@@ -68,8 +104,16 @@ function imageFile(src, docFile, siteDir) {
   return path.resolve(path.dirname(docFile), m[1].split(/[?#]/)[0]);
 }
 
+const isJsx = (node) => node.type === 'mdxJsxTextElement' || node.type === 'mdxJsxFlowElement';
+const hasClass = (node, name) => (node.attributes || []).some(
+  (a) => (a.name === 'className' || a.name === 'class') && typeof a.value === 'string' && a.value.split(/\s+/).includes(name),
+);
+
+// <img> elements, except those inside a device photo (<div className="device-photo">):
+// a photo of a device stands on the page without a frame.
 function collect(node, out) {
-  if ((node.type === 'mdxJsxTextElement' || node.type === 'mdxJsxFlowElement') && node.name === 'img') out.push(node);
+  if (isJsx(node) && hasClass(node, 'device-photo')) return;
+  if (isJsx(node) && node.name === 'img') out.push(node);
   if (node.children) node.children.forEach((child) => collect(child, out));
 }
 

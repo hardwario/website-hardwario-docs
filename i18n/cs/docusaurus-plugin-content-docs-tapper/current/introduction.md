@@ -11,7 +11,11 @@ import Image from '@theme/IdealImage';
 
 **TAPPER** je bezpečná čtečka NFC tagů postavená na Raspberry Pi Zero 2 W a modulu PN532. Komunikuje přes MQTT a je určená pro systémy, které vyžadují spolehlivé ověřování tagů.
 
-<img src="/img/tapper-product.webp" data-zoom-src="/img/tapper-product.webp" width="240" alt="TAPPER" />
+<div className="device-photo" style={{"--dp-w": "211px"}}>
+
+<img src="/img/tapper-product.webp" data-zoom-src="/img/tapper-product.webp" alt="TAPPER" />
+
+</div>
 
 ## Rychlé odkazy {#quick-links}
 

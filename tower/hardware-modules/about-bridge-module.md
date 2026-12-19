@@ -4,20 +4,16 @@ title: Bridge Module
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/bridge-module.webp')} alt="Bridge Module with micro-USB connector and USB-UART converter for connecting modules to a USB host" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "311px"}}>
 
-        The <b>Bridge Module</b> provides an easy path to connect some of the TOWER modules and/or tags to the USB host like Raspberry Pi or any desktop/laptop computer.
+<Image img={require('./images/bridge-module.webp')} alt="Bridge Module with micro-USB connector and USB-UART converter for connecting modules to a USB host" />
 
-        MicroUSB connector not only <b>provides communication link</b> but also <b>delivers power</b> for Bridge Module and peripherals connected to it.
-
-    </div>
-  </div>
 </div>
+
+The <b>Bridge Module</b> provides an easy path to connect some of the TOWER modules and/or tags to the USB host like Raspberry Pi or any desktop/laptop computer.
+
+MicroUSB connector not only <b>provides communication link</b> but also <b>delivers power</b> for Bridge Module and peripherals connected to it.
+
 
 ## Features
 - Integrated USB HID to I2C/UART converter FT260

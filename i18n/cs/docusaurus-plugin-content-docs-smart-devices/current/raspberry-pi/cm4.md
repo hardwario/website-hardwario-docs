@@ -6,7 +6,11 @@ description: Raspberry Pi Compute Module 4 je kompaktní modul SoM pro brány Io
 
 # Raspberry Pi Compute Module 4 {#raspberry-pi-compute-module-4}
 
+<div className="device-photo" style={{"--dp-w": "346px"}}>
+
 ![Raspberry Pi Compute Module 4](/img/smart-devices/raspberry-pi-cm4.webp)
+
+</div>
 
 **Compute Module 4 (CM4)** je kompaktní modul SoM (system-on-module) průmyslové kvality od společnosti [Raspberry Pi](https://www.raspberrypi.com/). Na rozdíl od běžných desek Raspberry Pi je CM4 určený k osazení do vlastních nosných desek a vestavěných produktů.
 

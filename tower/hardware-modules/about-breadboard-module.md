@@ -5,20 +5,16 @@ description: "TOWER Breadboard Module, a narrow 114 x 33 mm breakout with precis
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/breadboard-module.webp')} alt="Breadboard Module with module socket headers and a narrow breakout for a solderless breadboard" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "314px"}}>
 
-        The <b>Breadboard Module</b> offers an easy way to connect any <b>HARDWARIO TOWER Industrial IoT Kit</b> module to your breadboard. The narrowed breakout provides more space for <b>wiring and prototyping</b>.
+<Image img={require('./images/breadboard-module.webp')} alt="Breadboard Module with module socket headers and a narrow breakout for a solderless breadboard" />
 
-        The <b>precision pin headers</b> from the bottom side allow smooth insertion to your <b>breadboard</b> and do not stress the breadboard’s sockets.
-
-    </div>
-  </div>
 </div>
+
+The <b>Breadboard Module</b> offers an easy way to connect any <b>HARDWARIO TOWER Industrial IoT Kit</b> module to your breadboard. The narrowed breakout provides more space for <b>wiring and prototyping</b>.
+
+The <b>precision pin headers</b> from the bottom side allow smooth insertion to your <b>breadboard</b> and do not stress the breadboard’s sockets.
+
 
 ## Features
 - Break-out adapter between **HARDWARIO TOWER modules and breadboard**

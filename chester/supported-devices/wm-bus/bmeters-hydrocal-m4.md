@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.bmeters.com/en/products/hydrocal-m4/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/bmeters-hydrocal-m4.webp')} width={376} height={376} alt="BMeters Hydrocal M4 heat meter with LCD, red buttons, and brass flow body" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "280px"}}>
+
+<Image img={require('./images/bmeters-hydrocal-m4.webp')} width={376} height={376} alt="BMeters Hydrocal M4 heat meter with LCD, red buttons, and brass flow body" />
+
 </div>
-<br />
 
 ## Description
 

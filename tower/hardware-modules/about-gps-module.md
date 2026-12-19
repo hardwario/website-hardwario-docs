@@ -5,18 +5,14 @@ description: "TOWER GPS Module with the u-blox SAM-M8Q receiver for GPS, Galileo
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/gps-module.webp')} alt="GPS Module with the u-blox SAM-M8Q receiver under a square patch antenna" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "309px"}}>
 
-        The <b>GPS Module</b> allows you to know the <b>exact position</b> of your device. It is using the <b>SAM-M8Q</b> module from u-blox. It understands 3 global positioning standards GPS, Galileo and GLONASS. The <b>2.5m position accuracy</b> is possible thanks to combining positions from all three standards together.
+<Image img={require('./images/gps-module.webp')} alt="GPS Module with the u-blox SAM-M8Q receiver under a square patch antenna" />
 
-    </div>
-  </div>
 </div>
+
+The <b>GPS Module</b> allows you to know the <b>exact position</b> of your device. It is using the <b>SAM-M8Q</b> module from u-blox. It understands 3 global positioning standards GPS, Galileo and GLONASS. The <b>2.5m position accuracy</b> is possible thanks to combining positions from all three standards together.
+
 
 ## Features
 - Supports **GPS, Galileo, GLONASS**

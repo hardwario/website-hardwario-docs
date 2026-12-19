@@ -8,17 +8,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.se.com/cz/cs/product/A9MEM3255/iem3250-elektrom%C4%9Br-ct-modbus-2-digit%C3%A1ln%C3%AD-vstupy/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '376px' }}>
-        <Image img={require('./images/schneider-electric-iem3000-series.webp')} alt="Schneider Electric iEM3255 DIN-rail energy meter with LCD and OK, ESC, arrow buttons" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "305px"}}>
+
+<Image img={require('./images/schneider-electric-iem3000-series.webp')} alt="Schneider Electric iEM3255 DIN-rail energy meter with LCD and OK, ESC, arrow buttons" />
+
 </div>
-<br />
 
 ### Description
 

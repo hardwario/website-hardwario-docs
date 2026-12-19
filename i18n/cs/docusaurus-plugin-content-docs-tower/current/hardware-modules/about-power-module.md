@@ -5,22 +5,18 @@ description: "Power Module pro TOWER: vstup 5 V DC (konektor 2,1 mm), relé 230 
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/power-module.webp')} alt="Power Module s výkonovým relé, souosým DC konektorem a svorkovnicí pro digitální LED pásek" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "316px"}}>
 
-        K modulu <b>Power Module</b> připojíte napájecí adaptér 5 V DC přes standardní napájecí konektor 2,1 mm. Má <b>výkonové relé</b> (230 V AC / 16 A) pro ovládání spotřebičů a můžete s ním řídit i <b>digitální LED pásek</b> (kompatibilní s WS2812B).
+<Image img={require('../../../../../tower/hardware-modules/images/power-module.webp')} alt="Power Module s výkonovým relé, souosým DC konektorem a svorkovnicí pro digitální LED pásek" />
 
-        Díky integrovanému regulátoru LDO napájí modul i uzel sady HARDWARIO TOWER Industrial IoT Kit. Regulátor LDO vyrábí ze vstupních 5 V výstupní napětí 3,3 V.
-
-        Na spolehlivosti záleží, a proto má vstup napájecího konektoru inteligentní ochranu proti přepětí, podpětí a přepólování. Vstupní napětí tak vždy zůstane ve správných mezích.
-
-    </div>
-  </div>
 </div>
+
+K modulu <b>Power Module</b> připojíte napájecí adaptér 5 V DC přes standardní napájecí konektor 2,1 mm. Má <b>výkonové relé</b> (230 V AC / 16 A) pro ovládání spotřebičů a můžete s ním řídit i <b>digitální LED pásek</b> (kompatibilní s WS2812B).
+
+Díky integrovanému regulátoru LDO napájí modul i uzel sady HARDWARIO TOWER Industrial IoT Kit. Regulátor LDO vyrábí ze vstupních 5 V výstupní napětí 3,3 V.
+
+Na spolehlivosti záleží, a proto má vstup napájecího konektoru inteligentní ochranu proti přepětí, podpětí a přepólování. Vstupní napětí tak vždy zůstane ve správných mezích.
+
 
 :::caution
 

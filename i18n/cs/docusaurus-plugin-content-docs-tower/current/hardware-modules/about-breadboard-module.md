@@ -5,20 +5,15 @@ description: "Breadboard Module pro TOWER: úzký adaptér 114 x 33 mm s přesn�
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/breadboard-module.webp')} alt="Breadboard Module s dutinkovými lištami pro moduly a úzkým vývodem pro nepájivé kontaktní pole" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "314px"}}>
 
-        <b>Breadboard Module</b> snadno připojí libovolný modul sady <b>HARDWARIO TOWER Industrial IoT Kit</b> k nepájivému kontaktnímu poli. Díky zúženému vývodu zbývá víc místa pro <b>zapojování a prototypování</b>.
+<Image img={require('../../../../../tower/hardware-modules/images/breadboard-module.webp')} alt="Breadboard Module s dutinkovými lištami pro moduly a úzkým vývodem pro nepájivé kontaktní pole" />
 
-        <b>Přesné kolíkové lišty</b> na spodní straně se do <b>kontaktního pole</b> hladce zasunou a nenamáhají jeho dutinky.
-
-    </div>
-  </div>
 </div>
+
+<b>Breadboard Module</b> snadno připojí libovolný modul sady <b>HARDWARIO TOWER Industrial IoT Kit</b> k nepájivému kontaktnímu poli. Díky zúženému vývodu zbývá víc místa pro <b>zapojování a prototypování</b>.
+<b>Přesné kolíkové lišty</b> na spodní straně se do <b>kontaktního pole</b> hladce zasunou a nenamáhají jeho dutinky.
+
 
 ## Vlastnosti {#features}
 - Adaptér mezi **moduly HARDWARIO TOWER a kontaktním polem**

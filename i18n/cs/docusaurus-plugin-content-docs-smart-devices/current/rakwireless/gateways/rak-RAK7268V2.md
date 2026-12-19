@@ -12,17 +12,11 @@ import Image from '@theme/IdealImage';
 
 Připojuje se přes Ethernet a Wi-Fi (volitelně i LTE), takže se hodí do malých kanceláří (SOHO) i do podnikových sítí. Má vestavěný síťový server pro malá až středně velká nasazení, ale snadno ji připojíte i k velkým cloudovým platformám, jako jsou The Things Stack, ChirpStack nebo AWS IoT Core.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/rakwireless/gateways/images/rak-RAK7268V2.png')} alt="RAK7268V2 WisGate Edge Lite 2" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "261px"}}>
+
+<Image img={require('../../../../../../smart-devices/rakwireless/gateways/images/rak-RAK7268V2.png')} alt="RAK7268V2 WisGate Edge Lite 2" />
+
 </div>
-<br />
 
 :::tip WisGateOS 2
 Model V2 běží na systému **WisGateOS 2**, který má oproti starším modelům V1 modernější rozhraní, rozšiřující doplňky a lepší zabezpečení.

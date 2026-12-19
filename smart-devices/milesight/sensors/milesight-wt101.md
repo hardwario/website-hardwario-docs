@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WT101 is a **smart radiator thermostat** with **LoRaWAN control** for efficient heating management. It integrates a **high-accuracy temperature sensor (±0.5 °C)**, supports **up to 16 heating schedules**, and includes safety features like **open window detection and child lock**.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/wt101-868m.png')} alt="Milesight Sensor WT101" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "220px"}}>
+
+<Image img={require('./images/wt101-868m.png')} alt="Milesight Sensor WT101" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

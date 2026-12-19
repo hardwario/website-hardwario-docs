@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight FT101 je **přenosný tester sítí LoRaWAN®** pro **posouzení a optimalizaci signálu**. Má **osmijádrový procesor se systémem Android 12.0**, podporuje **všechna standardní frekvenční pásma LoRaWAN®** a vydrží **až 8 hodin nepřetržitého provozu**. Hodí se k hodnocení kvality sítě, hledání nejlepších míst pro nasazení a důkladnému **testování sítí LoRaWAN v terénu**.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/utility/images/ft101.png')} alt="Milesight Field Tester FT101" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "177px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/utility/images/ft101.png')} alt="Milesight Field Tester FT101" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

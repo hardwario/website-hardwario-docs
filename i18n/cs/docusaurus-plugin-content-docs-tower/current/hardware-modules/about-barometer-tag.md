@@ -5,20 +5,16 @@ description: "Barometer Tag pro TOWER se senzorem NXP MPL3115A2 na sběrnici I²
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/barometer-tag.webp')} alt="Barometer Tag, deska velikosti mince se senzorem tlaku MPL3115A2" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "316px"}}>
 
-        <b>Barometer Tag</b> měří absolutní tlak v rozsahu od <b>20 kPa</b> do <b>110 kPa</b>, případně nadmořskou výšku v metrech. Používá <b>senzor MPL3115A2 s nízkou spotřebou a rozhraním I²C</b>, jehož absolutní přesnost je ±0,4 kPa. Má velmi nízký proud v aktivním i pohotovostním režimu.
+<Image img={require('../../../../../tower/hardware-modules/images/barometer-tag.webp')} alt="Barometer Tag, deska velikosti mince se senzorem tlaku MPL3115A2" />
 
-        Sledování absolutního tlaku je užitečné pro <b>předpověď počasí</b> a je také důležitým parametrem v biometeorologii, protože absolutní tlak <b>může ovlivňovat naše zdraví.</b>
-
-    </div>
-  </div>
 </div>
+
+<b>Barometer Tag</b> měří absolutní tlak v rozsahu od <b>20 kPa</b> do <b>110 kPa</b>, případně nadmořskou výšku v metrech. Používá <b>senzor MPL3115A2 s nízkou spotřebou a rozhraním I²C</b>, jehož absolutní přesnost je ±0,4 kPa. Má velmi nízký proud v aktivním i pohotovostním režimu.
+
+Sledování absolutního tlaku je užitečné pro <b>předpověď počasí</b> a je také důležitým parametrem v biometeorologii, protože absolutní tlak <b>může ovlivňovat naše zdraví.</b>
+
 
 :::info
 

@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight EM500-CO2 je **venkovní senzor prostředí 4 v 1**, který v náročných podmínkách **měří koncentraci CO₂ spolu s dalšími veličinami prostředí**. Má **senzor CO₂ typu NDIR** s **rozsahem 400–5 000 ppm**, vestavěné **senzory teploty, vlhkosti a barometrického tlaku**, **krabičku s krytím IP65** a **baterii s výdrží 10 let**. Díky **konektivitě LoRaWAN** a **konfiguraci přes NFC** se hodí pro monitorování skleníků, řízení větrání budov, sklady ovoce a detekci lesních požárů.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/em500-co2.png')} alt="Senzor Milesight EM500-CO2" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "180px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/em500-co2.png')} alt="Senzor Milesight EM500-CO2" />
+
 </div>
-<br />
 
 :::info Řada EM500
 Řada EM500 má několik variant: **EM500-SWL** (hladina vody), **EM500-PP** (tlak v potrubí), **EM500-LGT** (osvětlení), **EM500-PT100** (teplota), **EM500-CO2** (CO₂), **EM500-SMTC** (vlhkost půdy) a další. Tato stránka popisuje model EM500-CO2.

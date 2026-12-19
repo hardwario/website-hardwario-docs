@@ -4,20 +4,16 @@ title: Maxi Base Module
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/maxi-base-module.webp')} alt="Maxi Base Module, velká zelená základová deska se šroubovacími svorkovnicemi a středovým místem pro modul" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "341px"}}>
 
-        <b>Maxi Base Module</b> slouží jako základna pro sestavy ze sady IoT, které pak jednoduše vložíte do průmyslové krabičky Takachi (IP67).
+<Image img={require('../../../../../tower/hardware-modules/images/maxi-base-module.webp')} alt="Maxi Base Module, velká zelená základová deska se šroubovacími svorkovnicemi a středovým místem pro modul" />
 
-        Kromě <b>libovolného modulu TOWER</b> má i svorkovnici, ke které připojíte <b>jeden modul CHESTER-X</b> pro externí senzory, externí tlačítko nebo externí napájení.
-
-    </div>
-  </div>
 </div>
+
+<b>Maxi Base Module</b> slouží jako základna pro sestavy ze sady IoT, které pak jednoduše vložíte do průmyslové krabičky Takachi (IP67).
+
+Kromě <b>libovolného modulu TOWER</b> má i svorkovnici, ke které připojíte <b>jeden modul CHESTER-X</b> pro externí senzory, externí tlačítko nebo externí napájení.
+
 
 ## Vlastnosti {#features}
 - Možnost připojit libovolný **IoT modul ze sady TOWER**

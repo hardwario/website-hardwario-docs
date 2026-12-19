@@ -9,16 +9,11 @@ import Image from '@theme/IdealImage';
 
 Tento článek popisuje rozšiřující moduly CHESTER-X3A, CHESTER-X3B a CHESTER-X3C.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../chester/extension-modules/images/chester-x3-top.webp')} alt="Modul CHESTER-X3 shora se dvěma přesnými převodníky ADC ADS122C"/></div>
-    </div>
-    <div class="col col--10">
-    </div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "283px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x3-top.webp')} alt="Modul CHESTER-X3 shora se dvěma přesnými převodníky ADC ADS122C"/>
+
 </div>
-<br />
 
 ## Přehled modulu CHESTER-X3A {#chester-x3a-module-overview}
 

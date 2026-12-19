@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://www.gavazziautomation.com/en-global/product/EM530DINAV53XS1PFB)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '376px' }}>
-        <Image img={require('../../../../../../chester/supported-devices/modbus/images/carlo-gavazzi-em5xx.webp')} alt="Analyzátor energie Carlo Gavazzi EM530 na DIN lištu s LCD zobrazujícím hodnoty energie a výkonu" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "266px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/modbus/images/carlo-gavazzi-em5xx.webp')} alt="Analyzátor energie Carlo Gavazzi EM530 na DIN lištu s LCD zobrazujícím hodnoty energie a výkonu" />
+
 </div>
-<br />
 
 
 

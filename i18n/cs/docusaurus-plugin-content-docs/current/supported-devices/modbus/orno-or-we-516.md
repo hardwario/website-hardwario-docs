@@ -8,7 +8,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://www.orno.pl/en/energy-meters-with-mid/349-3-phase-energy-meter-with-rs-485-80a-mid-4-5-modules-din-th-35mm-5902560322415.html#download)
 
+<div className="device-photo" style={{"--dp-w": "285px"}}>
+
 ![ORNO OR-WE-516](../../../../../../chester/supported-devices/modbus/images/orno-or-we-516.png)
+
+</div>
 
 ### Popis {#description}
 

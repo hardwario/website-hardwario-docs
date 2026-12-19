@@ -6,7 +6,11 @@ description: MikroTik RouterBOARD-based LoRaWAN gateway with integrated LoRa con
 
 # MikroTik RouterBOARD LoRa
 
+<div className="device-photo" style={{"--dp-w": "349px"}}>
+
 ![MikroTik RouterBOARD LoRa](/img/smart-devices/mikrotik-routerboard-lora.webp)
+
+</div>
 
 The **MikroTik RouterBOARD LoRa** is a compact LoRaWAN gateway combining MikroTik's RouterOS networking platform with an integrated LoRa concentrator card. It supports 8-channel LoRaWAN reception and standard Semtech packet forwarder software.
 

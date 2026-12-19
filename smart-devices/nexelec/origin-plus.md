@@ -6,7 +6,11 @@ description: Nexelec ORIGIN+ multi-sensor LoRaWAN fire detector with smoke, heat
 
 # Nexelec ORIGIN+
 
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
 ![Nexelec ORIGIN+](/img/smart-devices/nexelec-origin-plus.webp)
+
+</div>
 
 The **ORIGIN+** is a multi-sensor LoRaWAN fire detector from [Nexelec](https://nexelec.fr/), combining smoke, heat, and CO detection in a single certified device. It is designed for building fire safety monitoring with remote alarm management via LoRaWAN.
 

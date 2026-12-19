@@ -5,20 +5,16 @@ description: "Climate Module pro TOWER: čtyři digitální senzory na sběrnici
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/climate-module.webp')} alt="Climate Module, černá deska s ventilačními otvory nad integrovanými senzory prostředí" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "309px"}}>
 
-        <b>Climate Module</b> obsahuje <b>4 senzory prostředí: teploty, vlhkosti, intenzity osvětlení a atmosférického tlaku</b>. Všechny senzory jsou digitální, mají úsporné provozní režimy a jsou připojené přes <b>sběrnici I²C</b>. Modul se výborně hodí pro <b>monitorování prostředí, meteorologické stanice</b> apod.
+<Image img={require('../../../../../tower/hardware-modules/images/climate-module.webp')} alt="Climate Module, černá deska s ventilačními otvory nad integrovanými senzory prostředí" />
 
-      <p>
-      </p>
-    </div>
-  </div>
 </div>
+
+<b>Climate Module</b> obsahuje <b>4 senzory prostředí: teploty, vlhkosti, intenzity osvětlení a atmosférického tlaku</b>. Všechny senzory jsou digitální, mají úsporné provozní režimy a jsou připojené přes <b>sběrnici I²C</b>. Modul se výborně hodí pro <b>monitorování prostředí, meteorologické stanice</b> apod.
+<p>
+</p>
+
 
 :::tip
 

@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.bmeters.com/en/products/iwm-tx3/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('./images/bmeters-iwm-tx3.webp')} width={376} height={376} alt="White BMeters IWM-TX3 wM-Bus radio module for water meters" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "278px"}}>
+
+<Image img={require('./images/bmeters-iwm-tx3.webp')} width={376} height={376} alt="White BMeters IWM-TX3 wM-Bus radio module for water meters" />
+
 </div>
-<br />
 
 ## Description
 

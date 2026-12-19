@@ -5,8 +5,14 @@
 }
 
 /* the frame ratio comes from the `ratio` prop (inline style), so nothing jumps while loading */
-.stage {
+.holder {
   position: relative;
+  width: 100%;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
   width: 100%;
   cursor: grab;
   touch-action: pan-y;
@@ -113,4 +119,42 @@
 .hintIcon {
   margin-right: 0.35em;
   font-size: 1.05em;
+}
+
+/* click: the product large in the middle of the screen, still turning */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.97);
+  cursor: zoom-out;
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  border: 0;
+  background: none;
+  color: var(--ifm-font-color-base);
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stage.zoomed {
+  position: fixed;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001;
+  height: 85vh;
+  width: auto;
+  max-width: 92vw;
+}
+
+/* dark mode: a dark background instead of the white one */
+[data-theme='dark'] .backdrop {
+  background: rgba(18, 18, 20, 0.96);
 }

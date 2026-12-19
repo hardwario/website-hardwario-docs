@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight VS373 is a **non-contact fall detection sensor** designed for **elderly care and healthcare facilities**. It employs advanced **4D 60-GHz millimeter-wave radar technology** combined with **AI algorithms** to detect falls and abnormal movements with **up to 99 % accuracy**. The sensor provides **24/7 monitoring** in dark and humid environments, offers **complete privacy protection** without image capture, and features **IP65 waterproof rating**. It supports multiple detection functions including bed presence, room occupancy, motionless detection, and breathing monitoring.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/vs373.webp')} alt="Milesight Sensor VS373" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "323px"}}>
+
+<Image img={require('./images/vs373.webp')} alt="Milesight Sensor VS373" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

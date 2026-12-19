@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://www.bmeters.com/en/products/iwm-tx3/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-iwm-tx3.webp')} width={376} height={376} alt="Bílý rádiový modul wM-Bus BMeters IWM-TX3 pro vodoměry" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "278px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-iwm-tx3.webp')} width={376} height={376} alt="Bílý rádiový modul wM-Bus BMeters IWM-TX3 pro vodoměry" />
+
 </div>
-<br />
 
 ## Popis {#description}
 

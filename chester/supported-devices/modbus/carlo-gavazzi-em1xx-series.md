@@ -8,7 +8,11 @@ import Image from '@theme/IdealImage';
 
 [Website](https://www.gavazziautomation.com/en-global/product/EM111DINAV51XS1X)
 
+<div className="device-photo" style={{"--dp-w": "186px"}}>
+
 ![Carlo Gavazzi - EM111](images/carlo-gavazzi-em111.png)
+
+</div>
 
 ### Description
 

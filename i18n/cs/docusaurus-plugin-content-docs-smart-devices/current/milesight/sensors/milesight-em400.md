@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight EM400-MUD je **multifunkční ultrazvukový senzor vzdálenosti** pro **chytré parkování**, **odpadové hospodářství** a **monitorování hladiny**. Má **úhel svazku 60°**, **detekční rozsah 3–450 cm** a **vysokou přesnost** ± (1+0,3 %×S) cm. Pracuje ve **třech provozních režimech** (Standard, Bin a Parking Lot), je v **krabičce s krytím IP67**, má **extrémně dlouhou výdrž baterie, až 10 let**, a podporuje konektivitu **LoRaWAN**, **NB-IoT** a **Cat M**.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/em400-mud.png')} alt="Senzor Milesight EM400-MUD" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "393px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/em400-mud.png')} alt="Senzor Milesight EM400-MUD" />
+
 </div>
-<br />
 
 :::info Řada EM400
 Řada EM400 má několik variant: **EM400-TLD** (ToF laser), **EM400-UDL** (ultrazvuk) a **EM400-MUD** (multifunkční ultrazvuk). Tato stránka popisuje model EM400-MUD.

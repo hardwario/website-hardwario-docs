@@ -5,20 +5,16 @@ description: "Radio Dongle, the USB gateway of the HARDWARIO radio network for u
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('./images/radio-dongle.webp')} alt="Radio Dongle, a black USB stick with a red HARDWARIO label" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "325px"}}>
 
-        The Radio Dongle is the main element of the HARDWARIO radio network. This product works as a gateway for HARDWARIO nodes. It looks like a USB stick. You can plug it into your desktop, Raspberry Pi, or Turris Omnia. Also, you can look at it as an access point for up to 32 HARDWARIO TOWER nodes.
+<Image img={require('./images/radio-dongle.webp')} alt="Radio Dongle, a black USB stick with a red HARDWARIO label" />
 
-        This item is fully compatible with the Core Module. It has a 32-bit ARM microcontroller with 192 kB of flash memory and 20 kB of RAM. Besides the integrated sub-GHz radio for the 868/915 MHz band, it also features two ATSHA204A security chips. The list of paired nodes (up to 32 HARDWARIO TOWER nodes) is stored in the EEPROM of its microcontroller.
-
-    </div>
-  </div>
 </div>
+
+The Radio Dongle is the main element of the HARDWARIO radio network. This product works as a gateway for HARDWARIO nodes. It looks like a USB stick. You can plug it into your desktop, Raspberry Pi, or Turris Omnia. Also, you can look at it as an access point for up to 32 HARDWARIO TOWER nodes.
+
+This item is fully compatible with the Core Module. It has a 32-bit ARM microcontroller with 192 kB of flash memory and 20 kB of RAM. Besides the integrated sub-GHz radio for the 868/915 MHz band, it also features two ATSHA204A security chips. The list of paired nodes (up to 32 HARDWARIO TOWER nodes) is stored in the EEPROM of its microcontroller.
+
 
 ## Features
 - ARM Cortex M0+ 32-bit MCU STM32L083CZ (ST)

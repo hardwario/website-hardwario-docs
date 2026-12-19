@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight WS101 je **kompaktní chytré tlačítko LoRaWAN napájené z baterie** pro **bezdrátové ovládání, spouštění akcí a odesílání alarmů**. Rozlišuje **několik způsobů stisku** (krátký, dlouhý a dvojitý) a **reaguje do 1 sekundy**. Má **extrémně nízkou spotřebu**, **baterie vydrží přes 5 let**, **konfiguruje se přes NFC** a podporuje **komunikaci Milesight D2D**. Díky **přenosnému provedení** a **krytí IP30** se hodí do chytrých domácností, kanceláří, hotelů a škol i jako tísňové tlačítko.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('../../../../../../smart-devices/milesight/sensors/images/ws101.png')} alt="Senzor Milesight WS101" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "300px"}}>
+
+<Image img={require('../../../../../../smart-devices/milesight/sensors/images/ws101.png')} alt="Senzor Milesight WS101" />
+
 </div>
-<br />
 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |

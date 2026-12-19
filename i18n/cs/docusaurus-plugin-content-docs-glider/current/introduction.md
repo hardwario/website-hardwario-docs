@@ -14,7 +14,11 @@ import Image from '@theme/IdealImage';
 ### Než zařízení GLIDER zprovozníte, přečtěte si [**Rychlého průvodce**](first-steps) {#to-get-your-glider-running-read-the-quick-start-guide}
 :::
 
-<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" width="540" alt="GLIDER" />
+<div className="device-photo" style={{"--dp-w": "331px"}}>
+
+<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" alt="GLIDER" />
+
+</div>
 
 ## Rychlé odkazy {#quick-links}
 

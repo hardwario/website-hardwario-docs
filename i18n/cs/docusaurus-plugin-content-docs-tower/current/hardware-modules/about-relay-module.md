@@ -5,20 +5,16 @@ description: "Relay Module pro TOWER: bistabilní relé pro zátěže do 60 W (1
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/relay-module.webp')} alt="Relay Module s bistabilním relé a třípólovou svorkovnicí" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "310px"}}>
 
-        <b>Relay Module</b> se hodí ke spínání <b>spotřebičů s malým příkonem</b>, např. LED pásku, chladicího ventilátoru, sirény, bzučáku nebo pohonu garážových vrat. Má <b>bistabilní relé</b> (latching), a proto je vhodný pro zařízení na baterie: relé si jednoduše <b>pamatuje svůj stav</b>. Aby uzel přijímal příkazy po rádiu, musí naslouchat: napájejte ho z USB nebo z modulu Power Module, nebo nechte uzel na baterie chvíli naslouchat po každé své zprávě (viz <a href="../../radio-communication/sub-ghz-radio/#radio-power-management">řízení spotřeby rádia</a>).
+<Image img={require('../../../../../tower/hardware-modules/images/relay-module.webp')} alt="Relay Module s bistabilním relé a třípólovou svorkovnicí" />
 
-        Energii relé spotřebuje jen při přepnutí. Jakmile se nový stav nastaví, <b>cívku relé už není nutné napájet</b>. Přepnutí signalizuje <b>zelená LED</b> (v softwaru stav <b>TRUE</b>), nebo <b>červená LED</b> (v softwaru stav <b>FALSE</b>).
-
-    </div>
-  </div>
 </div>
+
+<b>Relay Module</b> se hodí ke spínání <b>spotřebičů s malým příkonem</b>, např. LED pásku, chladicího ventilátoru, sirény, bzučáku nebo pohonu garážových vrat. Má <b>bistabilní relé</b> (latching), a proto je vhodný pro zařízení na baterie: relé si jednoduše <b>pamatuje svůj stav</b>. Aby uzel přijímal příkazy po rádiu, musí naslouchat: napájejte ho z USB nebo z modulu Power Module, nebo nechte uzel na baterie chvíli naslouchat po každé své zprávě (viz <a href="../../radio-communication/sub-ghz-radio/#radio-power-management">řízení spotřeby rádia</a>).
+
+Energii relé spotřebuje jen při přepnutí. Jakmile se nový stav nastaví, <b>cívku relé už není nutné napájet</b>. Přepnutí signalizuje <b>zelená LED</b> (v softwaru stav <b>TRUE</b>), nebo <b>červená LED</b> (v softwaru stav <b>FALSE</b>).
+
 
 ## Vlastnosti {#features}
 - **Bistabilní (latching) relé** pro spínání zátěží do 60 W:

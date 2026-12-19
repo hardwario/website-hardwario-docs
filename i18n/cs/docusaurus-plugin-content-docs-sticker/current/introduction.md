@@ -15,7 +15,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 ### Jak zařízení STICKER zprovoznit, popisuje [**Rychlý průvodce**](first-steps) {#to-get-your-sticker-running-read-the-quick-start-guide}
 :::
 
-<ProductSpin product="sticker" variants={[{id: "clime", label: "STICKER Clime"}]} caption="Na ukázce: STICKER Clime" />
+<ProductSpin width={176} product="sticker" variants={[{id: "clime", label: "STICKER Clime"}]} caption="Na ukázce: STICKER Clime" />
 
 ## Rychlé odkazy {#quick-links}
 

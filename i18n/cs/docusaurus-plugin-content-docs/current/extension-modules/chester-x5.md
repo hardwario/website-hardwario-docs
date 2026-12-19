@@ -10,14 +10,10 @@ import Image from '@theme/IdealImage';
 
 **CHESTER-X5** je rozšiřující modul s **dvěma izolovanými napěťovými vstupy** pro platformu CHESTER.
 
-<div class="container">
-<div class="row">
-<div class="col col--4">
-<div><Image img={require('../../../../../chester/extension-modules/images/chester-x5-top.webp')} alt="Pohled na desku CHESTER-X5 shora se dvěma izolovanými zesilovači AMC3330 a ADC ADS122C04"/></div>
-</div>
-<div class="col col--10">
-</div>
-</div>
+<div className="device-photo" style={{"--dp-w": "284px"}}>
+
+<Image img={require('../../../../../chester/extension-modules/images/chester-x5-top.webp')} alt="Pohled na desku CHESTER-X5 shora se dvěma izolovanými zesilovači AMC3330 a ADC ADS122C04"/>
+
 </div>
 
 ## Přehled modulu {#module-overview}
@@ -175,13 +171,21 @@ Modul CHESTER-X5 lze použít s různými konfiguracemi základních desek CHEST
 <div class="col col--6">
 <h4>CHESTER-M (CGLS)</h4>
 
+<div className="device-photo" style={{"--dp-w": "298px"}}>
+
 ![Základní deska CHESTER-M CGLS s baterií velikosti D, superkondenzátory a svorkovnicemi A/B](../../../../../chester/extension-modules/images/chester-x5-cgls.webp)
+
+</div>
 
 </div>
 <div class="col col--6">
 <h4>CHESTER-C4</h4>
 
+<div className="device-photo" style={{"--dp-w": "347px"}}>
+
 ![Nosná deska CHESTER-C4, modrá deska s dvojitým držákem baterií velikosti D a svorkovnicemi](../../../../../chester/extension-modules/images/chester-x5-c4.webp)
+
+</div>
 
 </div>
 </div>

@@ -5,18 +5,14 @@ description: "Temperature Tag pro TOWER se senzorem TI TMP112 na sběrnici I²C:
 ---
 import Image from '@theme/IdealImage';
 
-<div class="container">
-  <div class="row">
-    <div class="col col--4">
-      <div><Image img={require('../../../../../tower/hardware-modules/images/temperature-tag.webp')} alt="Temperature Tag, deska velikosti mince s teplotním senzorem TMP112" /></div>
-    </div>
-    <div class="col col--6">
+<div className="device-photo" style={{"--dp-w": "322px"}}>
 
-        <b>Temperature Tag</b> používá vysoce přesný teplotní senzor <b>TMP112</b> s typickou přesností <b>±0,1 °C při 25 °C</b>. Senzor je digitální a kalibrovaný, komunikuje po <b>sběrnici I²C</b> a má velmi nízkou spotřebu a režim vypnutí.
+<Image img={require('../../../../../tower/hardware-modules/images/temperature-tag.webp')} alt="Temperature Tag, deska velikosti mince s teplotním senzorem TMP112" />
 
-    </div>
-  </div>
 </div>
+
+<b>Temperature Tag</b> používá vysoce přesný teplotní senzor <b>TMP112</b> s typickou přesností <b>±0,1 °C při 25 °C</b>. Senzor je digitální a kalibrovaný, komunikuje po <b>sběrnici I²C</b> a má velmi nízkou spotřebu a režim vypnutí.
+
 
 ## Vlastnosti {#features}
 - Integrovaný teplotní senzor **TMP112 (TI)**

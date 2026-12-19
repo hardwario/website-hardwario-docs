@@ -9,17 +9,11 @@ import Image from '@theme/IdealImage';
 
 [Webové stránky](https://www.bmeters.com/en/products/iwm-tx5/)
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div>
-        <Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-iwm-tx5.webp')} width={376} height={376} alt="Bílý rádiový modul wM-Bus BMeters IWM-TX5 se štítkem s čárovým kódem a značkou NFC" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "352px"}}>
+
+<Image img={require('../../../../../../chester/supported-devices/wm-bus/images/bmeters-iwm-tx5.webp')} width={376} height={376} alt="Bílý rádiový modul wM-Bus BMeters IWM-TX5 se štítkem s čárovým kódem a značkou NFC" />
+
 </div>
-<br />
 
 
 ## Popis {#description}

@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight AM319 is an **indoor air quality sensor** that measures **nine parameters** including temperature, humidity, CO₂, and particulate matter. It displays results on a **4.2" E-Ink screen** with clear indicators and transmits data via **LoRaWAN technology** for long-range, low-power communication.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/am319-868m.webp')} alt="Milesight Sensor AM319" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "284px"}}>
+
+<Image img={require('./images/am319-868m.webp')} alt="Milesight Sensor AM319" />
+
 </div>
-<br />
 
 :::info
 [**AM307**](milesight-am307.md): monitors basic indoor air quality.<br />

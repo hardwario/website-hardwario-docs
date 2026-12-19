@@ -10,17 +10,11 @@ import Image from '@theme/IdealImage';
 
 Milesight VS135 is an **AI-powered ToF (Time-of-Flight) people counting sensor** that delivers **99.8 % accurate occupancy detection** with full privacy protection. It features **bi-directional counting**, supports up to **4 custom zones**, and offers advanced analytics including **dwell time analysis**, **heat maps**, and **group counting**. With its **IP65 rating** and multiple connectivity options including **LoRaWAN**, **Ethernet**, **4G LTE**, and **Wi-Fi HaLow**, it's ideal for retail, office, and building management applications.
 
-<div class="container">
-  <div class="row">
-    <div class="col col--8">
-      <div style={{ maxWidth: '500px' }}>
-        <Image img={require('./images/vs135.webp')} alt="Milesight Sensor VS135" />
-      </div>
-    </div>
-    <div class="col col--24"></div>
-  </div>
+<div className="device-photo" style={{"--dp-w": "436px"}}>
+
+<Image img={require('./images/vs135.webp')} alt="Milesight Sensor VS135" />
+
 </div>
-<br />
 
 ## Integration links
 | Resource        | Link                                                                 |

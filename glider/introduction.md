@@ -14,7 +14,11 @@ import Image from '@theme/IdealImage';
 ### To get your GLIDER running, read the [**Quick Start Guide**](first-steps)
 :::
 
-<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" width="540" alt="GLIDER" />
+<div className="device-photo" style={{"--dp-w": "331px"}}>
+
+<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" alt="GLIDER" />
+
+</div>
 
 ## Quick links
 

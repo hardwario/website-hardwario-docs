@@ -17,7 +17,7 @@ computer with **FIBER Setup**, tick the components you want (an MQTT broker, Nod
 and build your application on a system that is already wired together: every probe, button and
 radio node is on MQTT, and you keep full root access to plain Linux.
 
-<ProductSpin product="fiber" variants={[{id: "basic", label: "FIBER"}]} width={446} ratio={1157 / 960} caption="Shown: FIBER" />
+<ProductSpin width={329} product="fiber" variants={[{id: "basic", label: "FIBER"}]} ratio={1157 / 960} caption="Shown: FIBER" />
 
 ## Quick links
 

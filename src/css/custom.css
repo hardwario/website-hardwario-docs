@@ -476,6 +476,14 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   height: auto;
 }
 
+/* Markdown images with a white edge (screenshots of white pages) get the same
+   thin frame, so they do not run into the page. The class is added at build
+   time by src/remark/frame-white-images.js. */
+.framed-image {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+}
+
 /* WCAG AA contrast (Lighthouse 2026-09-05): the current-page breadcrumb uses the base text colour
    (the brand red is 4.3:1 on the active chip). */
 :root {

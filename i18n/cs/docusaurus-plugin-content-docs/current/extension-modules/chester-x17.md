@@ -2,12 +2,13 @@
 slug: chester-x17
 title: CHESTER-X17 (výstupy 5 V a 12 V)
 description: "Napájecí rozšiřující modul pro CHESTER: spínané výstupy 5 V a 12 V pro externí senzory z baterie zařízení CHESTER, volitelný vstup 6–28 V DC."
-keywords: [CHESTER-X17, napájecí modul, výstup 5 V, výstup 12 V, napájení senzorů, zvyšující měnič, step-down, TPS62933, TLV61047, TPS22917, ADS1013, měření vstupního napětí, CHESTER]
+keywords: [CHESTER-X17, napájecí modul, výstup 5 V, výstup 12 V, napájení senzorů, zvyšující měnič, step-down, TPS62933, TLV61047, TPS22917, ADS1013, měření vstupního napětí, ctr_x17, CHESTER SDK, CHESTER]
 ---
 import Image from '@theme/IdealImage';
 
-{/* Návrh (větev docs/chester-x17, 2026-12-07): revize hardwaru v1 před prvním prototypem. Před zveřejněním: fotografie
-    skutečné desky místo 3D renderu, změřené výstupní proudy, shield v CHESTER SDK, schéma a iBOM z release tagu v1, obrázky v knihovně
+{/* Revize hardwaru v1 popsaná podle tagu v1-rc2 (2026-12-20, objednáno pět vzorků); PDF schématu a iBOM jsou z v1-rc2.
+    Část CHESTER SDK popisuje PR #15 v chester-sdk (ovladač ctr_x17), ke dni 2026-12-20 nesloučený: tuto stránku sloučit
+    až po něm. Zbývá: fotografie skutečné desky místo 3D renderu, výstupní proudy změřené na vzorcích, obrázky v knihovně
     artwork. */}
 
 # CHESTER-X17 {#chester-x17}
@@ -22,13 +23,13 @@ import Image from '@theme/IdealImage';
 
 ## Přehled modulu {#module-overview}
 
-CHESTER-X17 je určený pro senzory, kterým nestačí napětí baterie zařízení CHESTER: senzory na 5 V a senzory a převodníky na 12 V. Základní deska CHESTER spíná výstupy přes piny GP slotu modulu, takže senzor je napájený jen po dobu měření.
+CHESTER-X17 je určený pro senzory, kterým nestačí napětí baterie zařízení CHESTER: senzory na 5 V a senzory a převodníky na 12 V. Základní deska CHESTER spíná výstupy přes piny GP slotu modulu, takže senzor může být napájený jen po dobu měření.
 
-Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62933** na desce. Jeho výstup napájí základní desku CHESTER (+V) přes Schottkyho diodu (diodové OR), takže dokud je linka připojená, běží základní deska z ní, jinak z vlastní baterie. Stejnosměrný vstup chrání Schottkyho dioda (**PMEG6010ELR**).
+Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62933** na desce. Jeho výstup 4,56 V napájí základní desku CHESTER (+V) přes Schottkyho diodu (diodové OR), takže dokud je linka připojená, běží základní deska z ní, jinak z vlastní baterie. Stejnosměrný vstup chrání Schottkyho dioda (**PMEG6010ELR**).
 
 Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z baterie zařízení CHESTER stejně jako ze stejnosměrné linky. Zátěžový spínač **TPS22917** připojuje +V ke zvyšujícímu měniči **TLV61047**, který vytváří větev **5 V**. Druhý TPS22917 připojuje větev 5 V ke druhému TLV61047, který vytváří **12 V**. Zátěžové spínače omezují proudový náraz při zapnutí a vypnutý výstup 12 V má 0 V. Každý výstup vede na svorkovnici přes vratnou pojistku PTC (**0ZCG0050AF2C**).
 
-12bitový převodník ADC **ADS1013** na desce, čtený po **I²C**, měří přes přesný dělič napětí na +VIN. Dělič se připojuje jen na dobu měření, takže mezi měřeními z linky neodebírá žádný proud.
+12bitový převodník ADC **ADS1013** na desce, čtený po **I²C**, měří přes přesný dělič vstupní napětí za ochrannou diodou, a to až do zhruba 38,9 V. Dělič se připojuje jen na dobu měření, takže mezi měřeními z linky neodebírá žádný proud.
 
 ## Klíčové vlastnosti {#key-features}
 
@@ -38,7 +39,7 @@ Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z b
 * **Široký stejnosměrný vstup:** Volitelné externí napájení **6–28 V DC** na +VIN přes snižující měnič TPS62933 na desce, který napájí i základní desku CHESTER.
 * **Provoz z baterie:** Bez stejnosměrné linky běží oba výstupy z baterie zařízení CHESTER.
 * **Ochrana vstupu:** Schottkyho dioda (PMEG6010ELR) na stejnosměrném vstupu.
-* **Měření vstupního napětí:** 12bitový ADC na I²C (ADS1013) s děličem, který se mezi měřeními odpojuje.
+* **Měření vstupního napětí:** 12bitový ADC na I²C (ADS1013) do zhruba 38,9 V s děličem, který se mezi měřeními odpojuje.
 
 ## Typické aplikace {#typical-applications}
 
@@ -53,26 +54,27 @@ Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z b
 | :--- | :--- |
 | **Typ modulu** | Napájecí modul se spínanými výstupy 5 V a 12 V |
 | **Napájecí vstup (+VIN)** | 6–28 V DC (volitelné externí napájení) |
-| **Napájecí výstup (+V)** | Výstup snižujícího měniče přes Schottkyho diodu (diodové OR), napájí základní desku CHESTER |
-| **Výstup 5 V** | 5,0 V, spíná základní deska CHESTER, pojistka PTC |
-| **Výstup 12 V** | 12,0 V, spíná základní deska CHESTER (běží spolu s výstupem 5 V), pojistka PTC |
-| **Monitorování napětí** | 12bitový ADC na I²C (ADS1013) na desce, měří +VIN |
+| **Napájecí výstup (+V)** | Výstup snižujícího měniče (4,56 V) přes Schottkyho diodu (diodové OR), napájí základní desku CHESTER |
+| **Výstup 5 V** | Jmenovitě 5 V (vypočteno 5,04 V), spíná základní deska CHESTER, pojistka PTC |
+| **Výstup 12 V** | Jmenovitě 12 V (vypočteno 11,97 V), spíná základní deska CHESTER (běží spolu s výstupem 5 V), pojistka PTC |
+| **Monitorování napětí** | 12bitový ADC na I²C (ADS1013) na desce, měří vstup za ochrannou diodou do zhruba 38,9 V, rozlišení 19 mV |
 | **Rozhraní k hostu** | I²C, ovládací výstupy GP0–GP2 |
 | **Rozhraní desky** | Půlené prokovené otvory (castellated) na dvou protilehlých hranách, deska je připájená k základní desce CHESTER |
-| **Revize hardwaru** | v1 |
+| **Revize hardwaru** | v1 (v1-rc2) |
 
-{/* Výstupní proudy: doplnit po měření na prototypu. */}
+{/* Výstupní proudy: doplnit po měření na vzorcích v1-rc2. */}
 
 ## Klíčové součástky {#key-components}
 
 | Součástka | Označení | Popis |
 | :--- | :--- | :--- |
-| **Měnič DC-DC** | TPS62933 | Snižující měnič, vstup 6–28 V DC |
+| **Měnič DC-DC** | TPS62933 | Snižující měnič, vstup 6–28 V DC, výstup 4,56 V |
 | **Zvyšující měniče** | TLV61047 (2×) | Zvyšující měniče pro výstupy 5 V a 12 V |
 | **Zátěžové spínače** | TPS22917 (2×) | Spínají napájení zvyšujících měničů 5 V a 12 V |
-| **ADC pro měření napětí** | ADS1013 | 12bitový ADC na I²C; měří +VIN; adresu I²C nastavuje pájecí propojka S1 |
-| **Spínač děliče** | DMP4065S, MMUN2234 | Tranzistor MOSFET s kanálem P a jeho budič, připojují dělič +VIN na dobu měření |
-| **Ochrana** | PMEG6010ELR, 0ZCG0050AF2C | Schottkyho diody (ochrana vstupu, diodové OR) a vratné pojistky PTC na výstupech |
+| **ADC pro měření napětí** | ADS1013 | 12bitový ADC na I²C; měří vstupní napětí; adresu I²C nastavuje pájecí propojka S1 |
+| **Spínač děliče** | DMP4065S, MMUN2234 | Tranzistor MOSFET s kanálem P a jeho budič, připojují vstupní dělič na dobu měření |
+| **Schottkyho diody** | PMEG6010ELR (4×) | Ochrana vstupu, diodové OR výstupu snižujícího měniče, usměrňovací diody obou zvyšujících měničů |
+| **Výstupní pojistky** | 0ZCG0050AF2C (2×) | Vratné pojistky PTC na výstupech 5 V a 12 V |
 
 ## Zapojení pinů {#pin-configuration}
 
@@ -88,13 +90,13 @@ Zobrazené zapojení pinů platí pro základní desku CHESTER-M CGLS.
 
 | Pin | Signál | Typ | Popis |
 | :---: | :--- | :--- | :--- |
-| 1 | GND | Zem | Systémová zem |
+| 1 | GND | Zem | Zem, zpětný vodič výstupu 12 V |
 | 2 | +12V | Napájecí výstup | Spínaný výstup 12 V pro externí senzory |
-| 3 | GND | Zem | Systémová zem |
+| 3 | GND | Zem | Zem, zpětný vodič výstupu 5 V |
 | 4 | +5V | Napájecí výstup | Spínaný výstup 5 V pro externí senzory |
 | 5 | NC | | Nezapojeno |
 | 6 | NC | | Nezapojeno |
-| 7 | GND | Zem | Systémová zem |
+| 7 | GND | Zem | Zem, zpětný vodič +VIN |
 | 8 | +VIN | Napájecí vstup | Volitelný externí stejnosměrný vstup do snižujícího měniče na desce (6–28 V DC) |
 
 :::info
@@ -107,17 +109,17 @@ Základní deska CHESTER ovládá modul přes piny GP slotu modulu:
 
 | Pin CHESTER-X | Funkce | Popis |
 | :--- | :--- | :--- |
-| GP0 | ADC_EN | Připojí dělič +VIN k ADC pro měření |
+| GP0 | ADC_EN | Připojí vstupní dělič k ADC pro měření |
 | GP1 | PWR_ON | Zapne výstup 5 V (zátěžový spínač a zvyšující měnič 5 V) |
 | GP2 | EN_12V | Zapne výstup 12 V (zátěžový spínač zvyšujícího měniče 12 V); potřebuje PWR_ON |
 | GP3 | NC | Nezapojeno |
 | SDA, SCL | I²C | ADC ADS1013 |
 
-Výstup 5 V zapnete signálem **PWR_ON**. Výstup 12 V zapnete signály **PWR_ON** a **EN_12V**: měnič 12 V se napájí z větve 5 V, proto je výstup 5 V zapnutý vždy, když je zapnutý výstup 12 V. Při vypínání nejdřív vypněte **EN_12V**.
+Výstup 5 V zapnete signálem **PWR_ON**. Výstup 12 V zapnete signály **PWR_ON** a **EN_12V**: měnič 12 V se napájí z větve 5 V, proto je výstup 5 V zapnutý vždy, když je zapnutý výstup 12 V. Při vypínání nejdřív vypněte **EN_12V**. PWR_ON i EN_12V mají pull-down 820 kΩ, takže oba výstupy zůstanou vypnuté, dokud základní deska piny neřídí.
 
 ### Rozhraní k hostu (I²C) {#host-interface-ic}
 
-ADC **ADS1013** na desce měří +VIN na vstupu AIN0 přes dělič **180 kΩ / 10 kΩ** (rezistory 0,1 %), který pokryje celý vstupní rozsah 6–28 V DC. Před měřením nastavte **ADC_EN** (GP0) a po měření ho vypněte.
+ADC **ADS1013** na desce měří vstupní napětí na vstupu AIN0 přes dělič **180 kΩ / 10 kΩ** (rezistory 0,1 %). ADS1013 má pevný rozsah 2,048 V, takže měření sahá až do zhruba **38,9 V** v krocích po 19 mV a pokryje celý vstupní rozsah 6–28 V DC. Dělič je zapojený za ochrannou diodou vstupu: výsledek je napětí na +VIN zmenšené o úbytek napětí na diodě v propustném směru. Před měřením nastavte **ADC_EN** (GP0) a po měření ho vypněte.
 
 Adresu I²C převodníku nastavuje pájecí propojka **S1** na modulu. Z výroby je S1 spojená:
 
@@ -129,8 +131,14 @@ Adresu I²C převodníku nastavuje pájecí propojka **S1** na modulu. Z výroby
 Adresa `0x4a` je volná na každé základní i nosné desce CHESTER, takže modul tak, jak je dodaný, funguje v obou slotech.
 
 :::caution
-Propojku S1 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`: CHESTER-X3 nastavený pro slot B, CHESTER-X16 se spojenou S2 nebo druhý CHESTER-X17. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10 nebo CHESTER-X12 S1 nepřeřezávejte: ty používají `0x49`. Adresu `0x4a` obnovíte opětovným spojením S1 cínem.
+Propojku S1 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`: CHESTER-X3 nastavený pro slot B, CHESTER-X16 se spojenou S2 nebo druhý CHESTER-X17. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10 nebo CHESTER-X12 S1 nepřeřezávejte: ty používají `0x49`. Adresu `0x4a` obnovíte opětovným spojením S1 cínem. S přeříznutou S1 nastavte adresu `0x49` i ve firmwaru (viz [Použití s CHESTER SDK](#chester-sdk-usage)).
 :::
+
+## Připojení senzorů a napájení {#sensor-and-power-connection}
+
+Senzor na 12 V připojte na **+12V** (pin 2) a **GND** (pin 1), senzor na 5 V na **+5V** (pin 4) a **GND** (pin 3). Volitelné stejnosměrné napájení připojte na **+VIN** (pin 8) a **GND** (pin 7).
+
+Bez stejnosměrného napájení odebírají senzory proud z baterie zařízení CHESTER. Výstupy zapínejte jen na dobu měření a potom je zase vypněte.
 
 ## Kompatibilní konfigurace CHESTER {#compatible-chester-configurations}
 
@@ -161,9 +169,114 @@ Modul CHESTER-X17 lze použít s různými konfiguracemi základních desek CHES
 </div>
 </div>
 
+## Použití s CHESTER SDK {#chester-sdk-usage}
+
+V [CHESTER SDK](https://github.com/hardwario/chester-sdk) se modul CHESTER-X17 používá přes shieldy `ctr_x17_a` a `ctr_x17_b`, jeden pro každý slot: modul objednaný jako `CHESTER-X17:A` (viz [Objednací kódy](../ordering-codes.md#chester-x17)) se používá se shieldem `ctr_x17_a`.
+
+- [Ukázka použití v SDK](https://github.com/hardwario/chester-sdk/tree/main/samples/chester_x17)
+
+### Zapnutí modulu {#enabling-the-module}
+
+Shield slotu přidejte do souboru `CMakeLists.txt` aplikace, před `find_package(Zephyr ...)`:
+
+```cmake
+set(SHIELD ctr_x17_a)
+```
+
+Shield zapne uzel modulu (`ctr_x17_a` nebo `ctr_x17_b`) s jeho ADS1013 na adrese `0x4a` a zapne ovladač (`CONFIG_CTR_X17`). Příkazy shellu `x17` k němu přibudou vždy, když má aplikace shell (`CONFIG_CTR_X17_SHELL` je se `CONFIG_SHELL` ve výchozím stavu zapnutý). Po startu jsou oba výstupy vypnuté a dělič odpojený, dokud je aplikace nezapne.
+
+### Devicetree {#devicetree}
+
+Uzel modulu používá binding `hardwario,ctr-x17`. GPIO každého slotu nastavuje devicetree desky; ostatní vlastnosti lze změnit v `app.overlay` aplikace:
+
+| Vlastnost | Výchozí | Popis |
+| :--- | :--- | :--- |
+| `adc-en-gpios`, `pwr-on-gpios`, `en-12v-gpios` | GP0, GP1, GP2 slotu | ADC_EN, PWR_ON a EN_12V |
+| `adc` | `&ctr_x17_ads1013_4a` | ADS1013, který měří vstupní linku |
+| `output-12v-delay` | `10` | Čas (ms) mezi zapnutím výstupu 5 V a výstupu 12 V, když se 12 V zapíná při vypnutém výstupu 5 V |
+| `adc-settle-time` | `2` | Čas (ms) mezi připojením děliče a měřením |
+
+S přeříznutou S1 nasměrujte uzel v `app.overlay` aplikace na ADS1013 na adrese `0x49`. Pro jeden modul ve slotu A:
+
+```dts
+&ctr_x17_a { adc = <&ctr_x17_ads1013_49>; };
+&ctr_x17_ads1013_49 { status = "okay"; };
+&ctr_x17_ads1013_4a { status = "disabled"; };
+```
+
+Se dvěma moduly CHESTER-X17 zapněte oba shieldy, na jednom modulu přeřízněte S1 a na `0x49` nasměrujte jen jeho uzel, například ve slotu B:
+
+```dts
+&ctr_x17_b { adc = <&ctr_x17_ads1013_49>; };
+&ctr_x17_ads1013_49 { status = "okay"; };
+```
+
+### API {#api}
+
+API ovladače je v `chester/drivers/ctr_x17.h`. Zařízení získáte z označení uzlu slotu: `DEVICE_DT_GET(DT_NODELABEL(ctr_x17_a))`.
+
+| Funkce | Popis |
+| :--- | :--- |
+| `ctr_x17_set_output(dev, output, is_on)` | Zapne nebo vypne `CTR_X17_OUTPUT_5V` nebo `CTR_X17_OUTPUT_12V`. Zapnutí 12 V zapne i 5 V (12 V následuje po `output-12v-delay`); vypnutí 5 V nejdřív vypne 12 V; vypnutí 12 V nechá 5 V tak, jak je. |
+| `ctr_x17_get_output(dev, output, &is_on)` | Vrátí požadovaný stav výstupu. |
+| `ctr_x17_get_line_voltage(dev, &line_voltage_mv)` | Změří vstupní napětí v milivoltech: připojí dělič, počká `adc-settle-time`, přečte ADS1013 a dělič odpojí. Bez připojené linky vrátí zhruba 0 mV. |
+
+Funkce vracejí `0` při úspěchu a `-EINVAL` pro neznámý výstup. Na konci rozsahu (zhruba 38,9 V) zapíše `ctr_x17_get_line_voltage` oříznutou hodnotu a vrátí `-ERANGE`.
+
+```c
+#include <chester/drivers/ctr_x17.h>
+
+#include <zephyr/device.h>
+#include <zephyr/devicetree.h>
+
+#include <errno.h>
+#include <stdbool.h>
+
+static const struct device *dev = DEVICE_DT_GET(DT_NODELABEL(ctr_x17_a));
+
+static int measure_with_12v_sensor(int *line_voltage_mv)
+{
+	int ret;
+
+	if (!device_is_ready(dev)) {
+		return -ENODEV;
+	}
+
+	ret = ctr_x17_get_line_voltage(dev, line_voltage_mv);
+	if (ret && ret != -ERANGE) {
+		return ret;
+	}
+
+	/* 12 V on also switches the 5 V output on */
+	ret = ctr_x17_set_output(dev, CTR_X17_OUTPUT_12V, true);
+	if (ret) {
+		return ret;
+	}
+
+	/* Read the sensor here */
+
+	/* 5 V off switches the 12 V output off first */
+	return ctr_x17_set_output(dev, CTR_X17_OUTPUT_5V, false);
+}
+```
+
+### Příkazy shellu {#shell-commands}
+
+| Příkaz | Popis |
+| :--- | :--- |
+| `x17 output <5v\|12v> <on\|off> [a\|b]` | Zapne nebo vypne výstup |
+| `x17 status [a\|b]` | Zobrazí požadovaný stav výstupů |
+| `x17 measure [a\|b]` | Změří napětí vstupní linky |
+
+Argument slotu je volitelný: bez něj příkaz použije modul ve slotu A, a když ve slotu A žádný není, modul ve slotu B. `x17 status` vypíše `output 5v: on|off` a `output 12v: on|off`, `x17 measure` vypíše `line voltage: <value> millivolts`, nad rozsahem měření varování.
+
+### Ukázka {#sample}
+
+Ukázka `chester_x17` používá modul ve slotu A. Ve smyčce změří vstupní napětí, potom s pětisekundovými odstupy zapne 5 V, zapne 12 V, vypne 12 V a vypne 5 V a každý krok zapíše do logu; příkazy shellu jsou přitom k dispozici.
+
 ## Schémata {#schematic-diagrams}
 
-Kompletní schéma s hlavní stránkou, napájecím vstupem a měřením napětí a výstupy 5 V a 12 V je k dispozici v PDF:
+Kompletní schéma hardwaru v1-rc2 s hlavní stránkou, napájecím vstupem a měřením napětí a výstupy 5 V a 12 V je k dispozici v PDF:
 
 - [Schéma (PDF)](pathname:///chester/extension-modules/schematics/hwio-chester-x17-v1.pdf)
 - [Interaktivní prohlížeč CHESTER-X17](pathname:///download/ibom/hwio-chester-x17-v1.html)

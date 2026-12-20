@@ -6,10 +6,10 @@ keywords: [CHESTER-X16, 1-Wire slave, 1-Wire device, DS28E17, 1-Wire to I2C brid
 ---
 import Image from '@theme/IdealImage';
 
-{/* Draft (branch docs/chester-x16, 2026-12-07): hardware revision v1 before the first prototype (HPS.261005.01-R2).
-    Before publishing: photo of the real board instead of the 3D render, CHESTER SDK shields ctr_x16_a / ctr_x16_b and
-    the I2C target firmware with its register map, schematic and iBOM from the v1 release tag, images imported to the
-    artwork library. */}
+{/* Hardware revision v1, documented from tag v1-rc2 (2026-12-20, the first five samples are ordered from it;
+    HPS.261005.01-R2); the schematic PDF and iBOM are from v1-rc2: regenerate both from the final v1 tag before the
+    release. Still open: photo of the real board instead of the 3D render, CHESTER SDK shields ctr_x16_a / ctr_x16_b and
+    the I2C target firmware with its register map (chester-sdk PR #16), images imported to the artwork library. */}
 
 # CHESTER-X16
 
@@ -29,7 +29,7 @@ The module carries the Analog Devices **DS28E17** 1-Wire-to-I²C bridge. The hos
 
 An N-channel MOSFET level translator (**BSS138BKS**) connects the bridge to the host's bus. The module therefore works on host buses pulled up to **3.0–5.5 V**, which covers the 1-Wire masters of the CHESTER family, and a host bus that stays live never powers CHESTER while it is off. The bus pull-up is the host's.
 
-An external **6–28 VDC** line on **+VIN** feeds the on-board **TPS62933** step-down converter. Its 4.56 V output powers the CHESTER mainboard (+V) through a Schottky OR-ing diode, so the mainboard runs from the DC line while it is present and from its own battery otherwise. A Schottky diode (**PMEG6010ELR**) protects the DC input.
+An external **6–28 VDC** line on **+VIN** feeds the on-board **TPS62933** step-down converter. Its 4.56 V output powers the CHESTER mainboard (+V) through a Schottky OR-ing diode, so the mainboard runs from the DC line while it is present and from its own battery otherwise, as long as the battery connects through its own series diode, which is the default. A series Schottky diode (**PMEG6010ELR**) protects the DC input against reverse polarity; the module has no surge protection of its own. See [Bus and power connection](#bus-and-power-connection) for both.
 
 An on-board **ADS1013** 12-bit ADC, read over the system **I²C** bus, measures the voltage on +VIN through a precision divider.
 
@@ -40,7 +40,7 @@ An on-board **ADS1013** 12-bit ADC, read over the system **I²C** bus, measures 
 * **Dedicated I²C Bus:** The bridge talks only to the CHESTER processor; the system I²C bus stays separate.
 * **Sleep and Wake-Up:** CHESTER puts the bridge to sleep and wakes it on its SLEEP and WAKEUP lines; the S1 solder bridge adds a wake-up on bus activity.
 * **Wide DC Input:** Optional external **6–28 VDC** on +VIN via the on-board TPS62933 step-down converter, which also powers the CHESTER mainboard.
-* **Input Protection:** Schottky diode (PMEG6010ELR) on the DC input.
+* **Reverse-Polarity Protection:** Series Schottky diode (PMEG6010ELR) on the DC input.
 * **Input Voltage Measurement:** 12-bit I²C ADC (ADS1013) with its address set by the S2 solder bridge.
 
 ## Typical applications
@@ -62,11 +62,11 @@ An on-board **ADS1013** 12-bit ADC, read over the system **I²C** bus, measures 
 | **Transfer size** | 1–255 bytes per command |
 | **Bridge current** | 2.6 mA typical awake, 0.3 µA typical asleep |
 | **Power input (+VIN)** | 6–28 VDC (optional external supply) |
-| **Power output (+V)** | Step-down output (4.56 V) through a Schottky OR-ing diode, powers the CHESTER mainboard, up to 1 A |
+| **Power output (+V)** | About 4.0–4.3 V typical, up to 4.5 V at light load (the 4.56 V step-down output behind a Schottky OR-ing diode); powers the CHESTER mainboard, up to 1 A |
 | **Voltage monitoring** | On-board 12-bit I²C ADC (ADS1013), measures +VIN with 16 mV resolution |
 | **Host interface** | Dedicated I²C bus (GP0, GP1), SLEEP and WAKEUP lines (GP2, GP3), system I²C bus for the ADC |
 | **Board interface** | Castellated holes on two opposite edges, soldered to the CHESTER mainboard |
-| **Hardware revision** | v1 |
+| **Hardware revision** | v1 (v1-rc2) |
 
 ## Key components
 
@@ -76,7 +76,7 @@ An on-board **ADS1013** 12-bit ADC, read over the system **I²C** bus, measures 
 | **Level Translator** | BSS138BKS | Dual N-channel MOSFET, 60 V; connects the bridge to the host's bus |
 | **DC-DC Converter** | TPS62933 | Step-down converter, 6–28 VDC input |
 | **Voltage-Monitoring ADC** | ADS1013 | 12-bit I²C ADC; measures +VIN; I²C address set by the S2 solder bridge |
-| **Protection** | PMEG6010ELR | Schottky diodes (input protection, OR-ing) |
+| **Schottky Diodes** | PMEG6010ELR (2x) | Reverse-polarity protection of the DC input, OR-ing of the step-down output |
 
 ## Pin configuration
 
@@ -129,7 +129,7 @@ The host reaches CHESTER through the **DS28E17** device commands, not by emulati
 * **Addressing:** Match ROM with the ROM ID of the module on a bus with more devices; Skip ROM only when the module is the only device on the bus.
 * **Hosts:** Linux with the kernel driver `w1_ds28e17`, a CHESTER with the DS28E17 driver of the CHESTER SDK, or any host whose 1-Wire stack implements the DS28E17 commands.
 
-With +VIN connected, the bridge stays awake. On battery, the bridge sleeps between sessions and CHESTER wakes it. The **S1** solder bridge (open when the module leaves the factory) joins WAKEUP to the 1-Wire pin of the bridge, so the host's own reset pulse wakes it. The first reset after sleep then only wakes the bridge, and the host repeats it. With S1 closed, the 330 kΩ WAKEUP pull-down (R9) draws about 10 µA from VDD while the bus is idle; leave R9 out in such an assembly.
+With +VIN connected, the bridge stays awake. On battery, the bridge sleeps between sessions and CHESTER wakes it. The **S1** solder bridge (open when the module leaves the factory) joins WAKEUP to the 1-Wire pin of the bridge, so the host's own reset pulse wakes it. The first reset after sleep then only wakes the bridge, and the host repeats it. R9, the 330 kΩ WAKEUP pull-down, is fitted on every module, so with S1 closed it draws about 10 µA from VDD while the bus is idle.
 
 ### Host interface (I²C)
 
@@ -142,15 +142,29 @@ The I²C address of the ADC is set by the **S2** solder bridge on the module. S2
 | Closed (default) | `0x4a` |
 | Cut | `0x49` |
 
-Address `0x4a` is free on every CHESTER mainboard and carrier board, so the module works in either slot as delivered.
+Address `0x4a` is free on every CHESTER mainboard and carrier board, so as delivered the module needs no address change in either slot. On the CHESTER-C5 carrier board, the module goes in slot B only (see [Compatible CHESTER configurations](#compatible-chester-configurations)).
 
 :::caution
-Cut S2 only when the other slot holds a module that also uses `0x4a`: a CHESTER-X3 set for slot B or a CHESTER-X17 with its S1 closed. Do not cut S2 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10 or CHESTER-X12: they use `0x49`. To restore `0x4a`, close S2 again with solder.
+Cut S2 only when the other slot holds a module that also uses `0x4a`, such as a CHESTER-X3 set for slot B, a CHESTER-X17 with its S1 closed (as delivered) or a second CHESTER-X16 with its S2 closed. Next to a CHESTER-X17 or a second CHESTER-X16, cut the bridge on one of the two modules only. Do not cut S2 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 or another module at `0x49` (see [I²C address space](../hardware-description/i2c-address-space.md)). The CHESTER-C5 uses `0x49` itself, so on a CHESTER-C5 the CHESTER-X16 cannot share the carrier with a CHESTER-X17, a CHESTER-X3 set for slot B or another module at `0x4a`. To restore `0x4a`, close S2 again with solder.
+:::
+
+## Bus and power connection
+
+Connect the host's 1-Wire bus to **DQ** (Pin 2) and **GND** (Pin 1). Connect the optional DC supply to **+VIN** (Pin 8) and **GND** (Pin 7).
+
+The module has no surge protection of its own: the 28 V TVS diodes on the terminal lines (SMA6J28A on the CHESTER-M) are on the CHESTER mainboard or carrier board. On +VIN (Pin 8), the module adds only the series diode against reverse polarity.
+
+:::danger
+With a DC supply on **+VIN**, the module holds the CHESTER supply rail (+V) at about 4.0–4.4 V and drives current into any battery that sits on +V without a series diode. Connect the CHESTER battery only through its series diode, as it is by default. On the CHESTER-M, keep the solder bridge **S5** (marked NO DIODE, on older boards NO FUSE) open and do not connect a battery pack to the **BATTERY** connector (JP6); on the CHESTER-C4, keep the solder bridge **S1** (marked NO DIODE) open. Otherwise a Li-SOCl₂ primary cell is charged in reverse, with a risk of overheating and fire (see [Power management](../power-management.md)).
 :::
 
 ## Compatible CHESTER configurations
 
 The CHESTER-X16 module can be used with various CHESTER mainboard configurations. Below are examples of compatible setups:
+
+:::caution
+On the CHESTER-C5 carrier board, fit the CHESTER-X16 in slot B only. The CHESTER-C5 wires the terminal lines of slot A straight to its own 1-Wire master (the IO0–IO7 channels of its DS2482S-800+) and uses GP0 of slot A to switch on its boost converter. A CHESTER-X16 in slot A would put the 6–28 VDC from +VIN on a 1-Wire channel of the carrier and drive the boost converter from its 1W_SCL line.
+:::
 
 <div class="container">
 <div class="row">
@@ -181,8 +195,8 @@ The CHESTER-X16 module can be used with various CHESTER mainboard configurations
 
 The complete schematic, covering the main page, the power input and voltage measurement, and the 1-Wire bridge, is available as a PDF:
 
-- [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hwio-chester-x16-v1.pdf)
-- [Interactive CHESTER-X16 browser](pathname:///download/ibom/hwio-chester-x16-v1.html)
+- [Schematic of hardware v1-rc2 (PDF)](pathname:///chester/extension-modules/schematics/hwio-chester-x16-v1.pdf)
+- [Interactive CHESTER-X16 browser, hardware v1-rc2](pathname:///download/ibom/hwio-chester-x16-v1.html)
 
 ## Module drawing
 

@@ -6,9 +6,10 @@ keywords: [CHESTER-X16, 1-Wire slave, zařízení 1-Wire, DS28E17, můstek 1-Wir
 ---
 import Image from '@theme/IdealImage';
 
-{/* Návrh (větev docs/chester-x16, 2026-12-07): revize hardwaru v1 před prvním prototypem (HPS.261005.01-R2). Před
-    zveřejněním: fotografie skutečné desky místo 3D renderu, shieldy ctr_x16_a / ctr_x16_b v CHESTER SDK a firmware cíle
-    I2C s mapou registrů, schéma a iBOM z release tagu v1, obrázky v knihovně artwork. */}
+{/* Revize hardwaru v1 popsaná podle tagu v1-rc2 (2026-12-20, objednává se z něj prvních pět vzorků; HPS.261005.01-R2);
+    PDF schématu a iBOM jsou z v1-rc2: před vydáním je znovu vygenerovat z finálního tagu v1. Zbývá: fotografie skutečné
+    desky místo 3D renderu, shieldy ctr_x16_a / ctr_x16_b v CHESTER SDK a firmware cíle I2C s mapou registrů (PR #16
+    v chester-sdk), obrázky v knihovně artwork. */}
 
 # CHESTER-X16 {#chester-x16}
 
@@ -28,7 +29,7 @@ Na modulu je můstek 1-Wire na I²C **DS28E17** od Analog Devices. Host ho vidí
 
 Můstek připojuje ke sběrnici hostu převodník úrovní s tranzistorem MOSFET s kanálem N (**BSS138BKS**). Modul proto funguje na sběrnicích s pull-upem na **3,0–5,5 V**, což pokrývá mastery 1-Wire celé řady CHESTER, a sběrnice, která zůstane pod napětím, zařízení CHESTER nenapájí, když je vypnuté. Pull-up sběrnice zajišťuje host.
 
-Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62933** na desce. Jeho výstup 4,56 V napájí základní desku CHESTER (+V) přes Schottkyho diodu (diodové OR), takže dokud je linka připojená, běží základní deska z ní, jinak z vlastní baterie. Stejnosměrný vstup chrání Schottkyho dioda (**PMEG6010ELR**).
+Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62933** na desce. Jeho výstup 4,56 V napájí základní desku CHESTER (+V) přes Schottkyho diodu (diodové OR), takže dokud je linka připojená, běží základní deska z ní, jinak z vlastní baterie, pokud je baterie připojená přes vlastní sériovou diodu, což je výchozí zapojení. Stejnosměrný vstup chrání proti přepólování sériová Schottkyho dioda (**PMEG6010ELR**); vlastní přepěťovou ochranu modul nemá. Obojí popisuje část [Připojení sběrnice a napájení](#bus-and-power-connection).
 
 12bitový převodník ADC **ADS1013** na desce, čtený po systémové sběrnici **I²C**, měří přes přesný dělič napětí na +VIN.
 
@@ -39,7 +40,7 @@ Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62
 * **Vyhrazená sběrnice I²C:** Můstek komunikuje jen s procesorem zařízení CHESTER; systémová sběrnice I²C zůstává oddělená.
 * **Spánek a probuzení:** CHESTER uspává a probouzí můstek linkami SLEEP a WAKEUP; pájecí propojka S1 přidává probuzení aktivitou na sběrnici.
 * **Široký stejnosměrný vstup:** Volitelné externí napájení **6–28 V DC** na +VIN přes snižující měnič TPS62933 na desce, který napájí i základní desku CHESTER.
-* **Ochrana vstupu:** Schottkyho dioda (PMEG6010ELR) na stejnosměrném vstupu.
+* **Ochrana proti přepólování:** Sériová Schottkyho dioda (PMEG6010ELR) na stejnosměrném vstupu.
 * **Měření vstupního napětí:** 12bitový ADC na I²C (ADS1013), jehož adresu nastavuje pájecí propojka S2.
 
 ## Typické aplikace {#typical-applications}
@@ -61,11 +62,11 @@ Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62
 | **Velikost přenosu** | 1–255 bajtů na příkaz |
 | **Odběr můstku** | Typicky 2,6 mA v činnosti, typicky 0,3 µA ve spánku |
 | **Napájecí vstup (+VIN)** | 6–28 V DC (volitelné externí napájení) |
-| **Napájecí výstup (+V)** | Výstup snižujícího měniče (4,56 V) přes Schottkyho diodu (diodové OR), napájí základní desku CHESTER, až 1 A |
+| **Napájecí výstup (+V)** | Typicky zhruba 4,0–4,3 V, při malé zátěži až 4,5 V (výstup snižujícího měniče 4,56 V za Schottkyho diodou, diodové OR); napájí základní desku CHESTER, až 1 A |
 | **Monitorování napětí** | 12bitový ADC na I²C (ADS1013) na desce, měří +VIN s rozlišením 16 mV |
 | **Rozhraní k hostu** | Vyhrazená sběrnice I²C (GP0, GP1), linky SLEEP a WAKEUP (GP2, GP3), systémová sběrnice I²C pro ADC |
 | **Rozhraní desky** | Půlené prokovené otvory (castellated) na dvou protilehlých hranách, deska je připájená k základní desce CHESTER |
-| **Revize hardwaru** | v1 |
+| **Revize hardwaru** | v1 (v1-rc2) |
 
 ## Klíčové součástky {#key-components}
 
@@ -75,7 +76,7 @@ Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62
 | **Převodník úrovní** | BSS138BKS | Dvojitý tranzistor MOSFET s kanálem N, 60 V; připojuje můstek ke sběrnici hostu |
 | **Měnič DC-DC** | TPS62933 | Snižující měnič, vstup 6–28 V DC |
 | **ADC pro měření napětí** | ADS1013 | 12bitový ADC na I²C; měří +VIN; adresu I²C nastavuje pájecí propojka S2 |
-| **Ochrana** | PMEG6010ELR | Schottkyho diody (ochrana vstupu, diodové OR) |
+| **Schottkyho diody** | PMEG6010ELR (2×) | Ochrana stejnosměrného vstupu proti přepólování, diodové OR výstupu snižujícího měniče |
 
 ## Zapojení pinů {#pin-configuration}
 
@@ -128,7 +129,7 @@ Host komunikuje se zařízením CHESTER **příkazy můstku DS28E17**, nikoli ja
 * **Adresování:** Na sběrnici s více zařízeními Match ROM s ROM ID modulu; Skip ROM jen tehdy, když je modul na sběrnici jediným zařízením.
 * **Hosty:** Linux s ovladačem jádra `w1_ds28e17`, CHESTER s ovladačem DS28E17 z CHESTER SDK nebo jakýkoli host, jehož zásobník 1-Wire příkazy DS28E17 implementuje.
 
-S připojeným +VIN je můstek stále v činnosti. Na baterii můstek mezi relacemi spí a CHESTER ho probouzí. Pájecí propojka **S1** (z výroby rozpojená) spojí WAKEUP s pinem 1-Wire můstku, takže ho probudí už resetovací impulz hostu. První reset po spánku pak můstek jen probudí a host ho zopakuje. Se spojenou S1 odebírá pull-down 330 kΩ na WAKEUP (R9) z VDD asi 10 µA, dokud je sběrnice v klidu; v takovém osazení R9 vynechejte.
+S připojeným +VIN je můstek stále v činnosti. Na baterii můstek mezi relacemi spí a CHESTER ho probouzí. Pájecí propojka **S1** (z výroby rozpojená) spojí WAKEUP s pinem 1-Wire můstku, takže ho probudí už resetovací impulz hostu. První reset po spánku pak můstek jen probudí a host ho zopakuje. R9, pull-down 330 kΩ na WAKEUP, je osazený na každém modulu, takže se spojenou S1 odebírá z VDD asi 10 µA, dokud je sběrnice v klidu.
 
 ### Rozhraní k hostu (I²C) {#host-interface-ic}
 
@@ -141,15 +142,29 @@ Adresu I²C převodníku nastavuje pájecí propojka **S2** na modulu. Z výroby
 | Spojená (výchozí) | `0x4a` |
 | Přeříznutá | `0x49` |
 
-Adresa `0x4a` je volná na každé základní i nosné desce CHESTER, takže modul tak, jak je dodaný, funguje v obou slotech.
+Adresa `0x4a` je volná na každé základní i nosné desce CHESTER, takže modul tak, jak je dodaný, nepotřebuje v žádném ze slotů měnit adresu. Na nosné desce CHESTER-C5 patří modul jen do slotu B (viz [Kompatibilní konfigurace CHESTER](#compatible-chester-configurations)).
 
 :::caution
-Propojku S2 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`: CHESTER-X3 nastavený pro slot B nebo CHESTER-X17 se spojenou S1. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10 nebo CHESTER-X12 S2 nepřeřezávejte: ty používají `0x49`. Adresu `0x4a` obnovíte opětovným spojením S2 cínem.
+Propojku S2 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`, například CHESTER-X3 nastavený pro slot B, CHESTER-X17 se spojenou S1 (jak je dodaný) nebo druhý CHESTER-X16 se spojenou S2. Vedle modulu CHESTER-X17 nebo druhého modulu CHESTER-X16 přeřízněte propojku jen na jednom z obou modulů. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 nebo jiného modulu na adrese `0x49` S2 nepřeřezávejte (viz [Adresní prostor I²C](../hardware-description/i2c-address-space.md)). CHESTER-C5 sám používá `0x49`, proto na něm CHESTER-X16 nemůže být spolu s modulem CHESTER-X17, modulem CHESTER-X3 nastaveným pro slot B ani jiným modulem na adrese `0x4a`. Adresu `0x4a` obnovíte opětovným spojením S2 cínem.
+:::
+
+## Připojení sběrnice a napájení {#bus-and-power-connection}
+
+Sběrnici 1-Wire hostu připojte na **DQ** (pin 2) a **GND** (pin 1). Volitelné stejnosměrné napájení připojte na **+VIN** (pin 8) a **GND** (pin 7).
+
+Modul nemá vlastní přepěťovou ochranu: diody TVS 28 V na svorkách (SMA6J28A na základní desce CHESTER-M) jsou na základní nebo nosné desce CHESTER. Na +VIN (pin 8) přidává modul jen sériovou diodu proti přepólování.
+
+:::danger
+Při stejnosměrném napájení na **+VIN** drží modul napájecí větev zařízení CHESTER (+V) na zhruba 4,0–4,4 V a žene proud do každé baterie, která je na +V připojená bez sériové diody. Baterii zařízení CHESTER připojujte jen přes její sériovou diodu, jak je to ve výchozím stavu. Na základní desce CHESTER-M nechte pájecí propojku **S5** (označenou NO DIODE, na starších deskách NO FUSE) rozpojenou a nepřipojujte bateriový pack na konektor **BATTERY** (JP6); na nosné desce CHESTER-C4 nechte rozpojenou pájecí propojku **S1** (označenou NO DIODE). Jinak se primární článek Li-SOCl₂ nabíjí v opačném směru, s rizikem přehřátí a požáru (viz [Správa napájení](../power-management.md)).
 :::
 
 ## Kompatibilní konfigurace CHESTER {#compatible-chester-configurations}
 
 Modul CHESTER-X16 lze použít s různými konfiguracemi základních desek CHESTER. Níže jsou příklady kompatibilních sestav:
+
+:::caution
+Na nosné desce CHESTER-C5 osaďte CHESTER-X16 jen do slotu B. CHESTER-C5 vede svorky slotu A přímo na vlastní master 1-Wire (kanály IO0–IO7 obvodu DS2482S-800+) a pinem GP0 slotu A zapíná svůj zvyšující měnič. CHESTER-X16 ve slotu A by přivedl napětí 6–28 V DC z +VIN na kanál 1-Wire nosné desky a zvyšující měnič by ovládal svou linkou 1W_SCL.
+:::
 
 <div class="container">
 <div class="row">
@@ -180,8 +195,8 @@ Modul CHESTER-X16 lze použít s různými konfiguracemi základních desek CHES
 
 Kompletní schéma s hlavní stránkou, napájecím vstupem a měřením napětí a můstkem 1-Wire je k dispozici v PDF:
 
-- [Schéma (PDF)](pathname:///chester/extension-modules/schematics/hwio-chester-x16-v1.pdf)
-- [Interaktivní prohlížeč CHESTER-X16](pathname:///download/ibom/hwio-chester-x16-v1.html)
+- [Schéma hardwaru v1-rc2 (PDF)](pathname:///chester/extension-modules/schematics/hwio-chester-x16-v1.pdf)
+- [Interaktivní prohlížeč CHESTER-X16, hardware v1-rc2](pathname:///download/ibom/hwio-chester-x16-v1.html)
 
 ## Výkres modulu {#module-drawing}
 

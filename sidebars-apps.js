@@ -273,9 +273,7 @@ const sidebars = {
               key: 'videos-thingsboard',
               collapsed: true,
               items: [
-                'videos-apps/thingsboard-new-device',
-                'videos-apps/thingsboard-cloud-connection',
-                'videos-apps/thingsboard-dashboard',
+                'videos-apps/thingsboard-tutorials',
               ],
             },
             {

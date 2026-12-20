@@ -15,6 +15,19 @@ V tomto návodu se naučíte, jak v ThingsBoard vytvářet nové uživatelské �
 Co uživatel uvidí, určuje jeho uživatelská skupina. Skupinu a její role proto nastavte jako první, viz [Skupiny, role a oprávnění](/apps/thingsboard/users-managing). Čtyři role máte v účtu už připravené. Jinak nový uživatel uvidí buď všechno, nebo nic.
 :::
 
+**Video:** tento návod jako krátké video, díl 10 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/TnbCrXpKnqo?rel=0"
+    title="ThingsBoard Tutorials 10: Groups and roles"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Krok 1: Vytvořte nového uživatele {#step-1-create-a-new-user}

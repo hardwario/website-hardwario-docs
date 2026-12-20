@@ -47,11 +47,24 @@ import ThingsBoardDashboard from '@site/src/components/ThingsBoardDashboard';
 
 <ThingsBoardDashboard />
 
+**Video:** this guide as a short video, episode 01 of our [ThingsBoard video tutorials](/apps/videos-apps/thingsboard-tutorials).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/K-lI2zIQiUQ?rel=0"
+    title="ThingsBoard Tutorials 01: Overview"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Step by step
 
-The guides follow the order in which you set things up, from connecting the first device to an alert in your inbox. Each guide has a matching episode in our video series.
+The guides follow the order in which you set things up, from connecting the first device to an alert in your inbox. Each guide has a matching episode in our [video series](/apps/videos-apps/thingsboard-tutorials).
 
 ### Getting started
 

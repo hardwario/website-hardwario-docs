@@ -10,6 +10,19 @@ import Image from '@theme/IdealImage';
 
 You can put a live dashboard, or a single chart, right into your own website. All it takes is a short piece of code, an `iframe`, with the dashboard's [public link](/apps/thingsboard/public-link). It works on any website: plain HTML, WordPress, Docusaurus and others.
 
+**Video:** this guide as a short video, episode 09 of our [ThingsBoard video tutorials](/apps/videos-apps/thingsboard-tutorials).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/IJ0SP1zxj8o?rel=0"
+    title="ThingsBoard Tutorials 09: Embed a dashboard"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Prerequisites: Public access

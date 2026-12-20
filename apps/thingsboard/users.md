@@ -15,6 +15,19 @@ In this guide, you will learn how to create new user accounts, send activation l
 The user group decides what the user will see. Set up the group and its roles first, see [Groups, roles & permissions](/apps/thingsboard/users-managing). Your account already has four ready-made roles for this. Otherwise a new user sees either everything or nothing.
 :::
 
+**Video:** this guide as a short video, episode 10 of our [ThingsBoard video tutorials](/apps/videos-apps/thingsboard-tutorials).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/TnbCrXpKnqo?rel=0"
+    title="ThingsBoard Tutorials 10: Groups and roles"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Step 1: Create a new user

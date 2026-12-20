@@ -14,6 +14,19 @@ import Image from '@theme/IdealImage';
 To je nejčastější důvod. Nový dashboard ukazuje jen **poslední hodinu**. Pokud zařízení posílá data každých 15 minut, má graf jen pár bodů; pokud posílá jednou denně, může být graf prázdný. Nastavte delší časové okno.
 :::
 
+**Video:** tento návod jako krátké video, díl 07 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/RF6V8TbDZ3c?rel=0"
+    title="ThingsBoard Tutorials 07: Time window"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Realtime, nebo historie {#realtime-or-history}

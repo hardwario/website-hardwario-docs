@@ -14,6 +14,19 @@ There are two ways to get your devices from HARDWARIO Cloud into ThingsBoard:
 - **[Automatic connection](#automatic-connection)** (recommended, this page): you add one connector, and every tagged device creates itself in your device group.
 - **[Manual connection](/apps/thingsboard/manual-connection)**: when you need a custom data format or your own names in ThingsBoard.
 
+**Video:** this guide as a short video, episode 02 of our [ThingsBoard video tutorials](/apps/videos-apps/thingsboard-tutorials).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/iYnN5v6onLY?rel=0"
+    title="ThingsBoard Tutorials 02: Connect your devices"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Automatic connection {#automatic-connection}

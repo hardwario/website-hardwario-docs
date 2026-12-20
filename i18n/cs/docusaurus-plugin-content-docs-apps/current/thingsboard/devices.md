@@ -14,6 +14,19 @@ Zařízení najdete v levém menu pod **Devices**. Správci tenantu je najdou po
 
 ![Seznam zařízení s otevřeným detailem jednoho zařízení vpravo](../../../../../apps/thingsboard/images/devices-details.webp)
 
+**Video:** tento návod jako krátké video, díl 04 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/THDmW_pBPV4?rel=0"
+    title="ThingsBoard Tutorials 04: Managing devices"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Dejte zařízení srozumitelný label {#give-a-device-a-readable-label}

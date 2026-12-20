@@ -58,7 +58,7 @@ An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the input volta
 | **Power output (+V)** | Step-down output (4.56 V) through a Schottky OR-ing diode, powers the CHESTER mainboard |
 | **5 V output** | Nominal 5 V (5.04 V typical, about ±3 %; under load less the drop across the fuse), switched by the CHESTER mainboard, PTC fuse |
 | **12 V output** | Nominal 12 V (11.97 V typical, about ±3 %; under load less the drop across the fuse), switched by the CHESTER mainboard (runs together with the 5 V output), PTC fuse |
-| **Output power with +VIN** | About 2 W for both outputs together at 70 °C, set by the 1 A input and OR-ing diodes; an estimate, not a guaranteed rating |
+| **Output power with +VIN** | About 2 W for both outputs together at 70 °C, less what the CHESTER takes from +V, set by the 1 A input and OR-ing diodes; the 5 V output alone about 1.5 W, set by its fuse; an estimate, not a guaranteed rating |
 | **Voltage monitoring** | On-board 12-bit I²C ADC (ADS1013), measures the input voltage behind the protection diode; range up to about 38.9 V (above the 28 V input rating), 19 mV resolution |
 | **Host interface** | I²C, GP0–GP2 control outputs |
 | **Board interface** | Castellated holes on two opposite edges, soldered to the CHESTER mainboard |
@@ -149,7 +149,7 @@ Cut S1 only when the other slot holds a module that also uses `0x4a`: a CHESTER-
 
 Connect a 12 V sensor to **+12V** (Pin 2) and **GND** (Pin 1), and a 5 V sensor to **+5V** (Pin 4) and **GND** (Pin 3). Connect the optional DC supply to **+VIN** (Pin 8) and **GND** (Pin 7).
 
-With a DC supply on +VIN, the two outputs together can deliver about 2 W at 70 °C. The limit is set by the two 1 A Schottky diodes (PMEG6010ELR) that carry the module's power from the DC line: the input diode and the OR-ing diode to +V. The figure is an estimate, not a guaranteed rating, and will be refined by measurement on the samples.
+With a DC supply on +VIN, the two outputs together can deliver about 2 W at 70 °C, less what the CHESTER itself takes from +V. The limit is set by the two 1 A Schottky diodes (PMEG6010ELR) that carry this power from the DC line: the input diode and the OR-ing diode to +V. The 5 V output alone is limited further by its fuse, to about 1.5 W at 70 °C. These figures are estimates, calculated at the maximum junction temperature of the diodes without margin; they are not guaranteed ratings and will be refined by measurement on the samples.
 
 :::caution
 Keep the voltage on **+VIN** at or below 28 V. The module has no surge rating and no surge protection of its own; on +VIN it has only the series diode against reverse polarity. The 28 V TVS diodes on the terminal lines sit on the CHESTER mainboard or carrier board (SMA6J28A on the CHESTER-M) and are not a surge rating for the module: they clamp above the 30 V operating and 32 V absolute maximum input ratings of its step-down converter.
@@ -189,6 +189,10 @@ The CHESTER-X17 module can be used with various CHESTER mainboard configurations
 </div>
 </div>
 </div>
+
+:::caution
+On the CHESTER-C5 carrier board, put the CHESTER-X17 only in slot B, never in slot A. Slot A of the CHESTER-C5 is not a free slot: its terminal lines A1–A8 are the board's own 1-Wire channels (DS2482S-800+, IO0–IO7), and its GP0 line enables the converter that supplies this 1-Wire interface. In slot A, the module would put +VIN, +12V, +5V and GND on these lines and destroy or short the 1-Wire interface, and the module's ADC_EN signal would switch the 1-Wire supply. For a CHESTER-C5, order the module as `CHESTER-X17:B` and keep its S1 closed: the CHESTER-C5 itself uses `0x49`.
+:::
 
 ## CHESTER SDK usage
 

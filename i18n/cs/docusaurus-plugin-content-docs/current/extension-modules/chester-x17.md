@@ -57,7 +57,7 @@ Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z b
 | **Napájecí výstup (+V)** | Výstup snižujícího měniče (4,56 V) přes Schottkyho diodu (diodové OR), napájí základní desku CHESTER |
 | **Výstup 5 V** | Jmenovitě 5 V (typicky 5,04 V, zhruba ±3 %; při zátěži zmenšeno o úbytek na pojistce), spíná základní deska CHESTER, pojistka PTC |
 | **Výstup 12 V** | Jmenovitě 12 V (typicky 11,97 V, zhruba ±3 %; při zátěži zmenšeno o úbytek na pojistce), spíná základní deska CHESTER (běží spolu s výstupem 5 V), pojistka PTC |
-| **Výstupní výkon při napájení na +VIN** | Zhruba 2 W pro oba výstupy dohromady při 70 °C, omezeno vstupní diodou a diodou OR na 1 A; odhad, ne zaručená hodnota |
+| **Výstupní výkon při napájení na +VIN** | Zhruba 2 W pro oba výstupy dohromady při 70 °C, zmenšeno o odběr zařízení CHESTER ze +V, omezeno vstupní diodou a diodou OR na 1 A; samotný výstup 5 V zhruba 1,5 W, omezeno jeho pojistkou; odhad, ne zaručená hodnota |
 | **Monitorování napětí** | 12bitový ADC na I²C (ADS1013) na desce, měří vstupní napětí za ochrannou diodou; rozsah do zhruba 38,9 V (nad jmenovitým vstupem 28 V), rozlišení 19 mV |
 | **Rozhraní k hostu** | I²C, ovládací výstupy GP0–GP2 |
 | **Rozhraní desky** | Půlené prokovené otvory (castellated) na dvou protilehlých hranách, deska je připájená k základní desce CHESTER |
@@ -148,7 +148,7 @@ Propojku S1 přeřízněte jen tehdy, když je ve druhém slotu modul, který ta
 
 Senzor na 12 V připojte na **+12V** (pin 2) a **GND** (pin 1), senzor na 5 V na **+5V** (pin 4) a **GND** (pin 3). Volitelné stejnosměrné napájení připojte na **+VIN** (pin 8) a **GND** (pin 7).
 
-Při stejnosměrném napájení na +VIN dodají oba výstupy dohromady při 70 °C zhruba 2 W. Omezují je dvě Schottkyho diody na 1 A (PMEG6010ELR), přes které jde výkon modulu ze stejnosměrné linky: vstupní dioda a dioda OR do +V. Hodnota je odhad, ne zaručený parametr, a zpřesní ji měření na vzorcích.
+Při stejnosměrném napájení na +VIN dodají oba výstupy dohromady při 70 °C zhruba 2 W, zmenšeno o to, co ze +V odebírá samo zařízení CHESTER. Omezují je dvě Schottkyho diody na 1 A (PMEG6010ELR), přes které jde tento výkon ze stejnosměrné linky: vstupní dioda a dioda OR do +V. Samotný výstup 5 V dále omezuje jeho pojistka, při 70 °C zhruba na 1,5 W. Hodnoty jsou odhady spočtené při maximální teplotě přechodu diod bez rezervy; nejsou to zaručené parametry a zpřesní je měření na vzorcích.
 
 :::caution
 Napětí na **+VIN** udržujte na 28 V nebo níž. Modul nemá stanovenou přepěťovou odolnost ani vlastní přepěťovou ochranu; na +VIN má jen sériovou diodu proti přepólování. Diody TVS 28 V na svorkách jsou na základní nebo nosné desce CHESTER (SMA6J28A na základní desce CHESTER-M) a neudávají přepěťovou odolnost modulu: omezují napětí až nad maximálním provozním vstupním napětím 30 V a absolutním maximem 32 V snižujícího měniče modulu.
@@ -188,6 +188,10 @@ Modul CHESTER-X17 lze použít s různými konfiguracemi základních desek CHES
 </div>
 </div>
 </div>
+
+:::caution
+Na nosnou desku CHESTER-C5 osazujte CHESTER-X17 jen do slotu B, nikdy do slotu A. Slot A desky CHESTER-C5 není volný: jeho svorkové vodiče A1–A8 jsou vlastní kanály 1-Wire desky (DS2482S-800+, IO0–IO7) a jeho linka GP0 zapíná měnič, který toto rozhraní 1-Wire napájí. Ve slotu A by modul přivedl na tyto vodiče +VIN, +12V, +5V a GND a rozhraní 1-Wire zničil nebo zkratoval, a signál ADC_EN modulu by spínal napájení 1-Wire. Pro desku CHESTER-C5 objednejte modul jako `CHESTER-X17:B` a nechte jeho propojku S1 spojenou: deska CHESTER-C5 sama používá adresu `0x49`.
+:::
 
 ## Použití s CHESTER SDK {#chester-sdk-usage}
 

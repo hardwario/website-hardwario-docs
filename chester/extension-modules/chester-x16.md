@@ -8,8 +8,9 @@ import Image from '@theme/IdealImage';
 
 {/* Hardware revision v1, documented from tag v1-rc2 (2026-12-20, the first five samples are ordered from it;
     HPS.261005.01-R2); the schematic PDF and iBOM are from v1-rc2: regenerate both from the final v1 tag before the
-    release. Still open: photo of the real board instead of the 3D render, CHESTER SDK shields ctr_x16_a / ctr_x16_b and
-    the I2C target firmware with its register map (chester-sdk PR #16), images imported to the artwork library. */}
+    release. The top render and the module drawing are made from v1-rc2 too. Still open: photo of the real board instead
+    of the 3D render, CHESTER SDK shields ctr_x16_a / ctr_x16_b and the I2C target firmware with its register map
+    (chester-sdk PR #16), images imported to the artwork library. */}
 
 # CHESTER-X16
 
@@ -109,6 +110,14 @@ The module can run directly from the CHESTER mainboard. When an external **6–2
 Pin 6 carries the CHESTER supply rail without a fuse: a short on pin 6 shorts the CHESTER supply. A load on pin 6 draws from the CHESTER battery when +VIN is not connected.
 :::
 
+:::caution
+On the CHESTER-M, all terminal solder bridges of the slot that carries the CHESTER-X16 must be open. Each bridge connects a terminal position to a mainboard net (GND, VDD or the 1-Wire line DQ, see [Terminal block solder bridges](../hardware-description/chester-m.md#terminal-block-solder-bridges)), while the module has its own signals on positions 2, 6 and 8 and its ground on positions 1 and 7. A closed bridge would:
+
+- on position 8, short the module's +VIN to the mainboard's GND;
+- on position 6, short the CHESTER supply rail (+V) to GND, or join it to the mainboard's VDD;
+- on position 2, short the host's 1-Wire bus (DQ) to GND, or join it to the mainboard's own 1-Wire line (DQ).
+:::
+
 ### Control signals
 
 The CHESTER mainboard controls the module through the GP pins of the module slot:
@@ -152,7 +161,9 @@ Cut S2 only when the other slot holds a module that also uses `0x4a`, such as a 
 
 Connect the host's 1-Wire bus to **DQ** (Pin 2) and **GND** (Pin 1). Connect the optional DC supply to **+VIN** (Pin 8) and **GND** (Pin 7).
 
-The module has no surge protection of its own: the 28 V TVS diodes on the terminal lines (SMA6J28A on the CHESTER-M) are on the CHESTER mainboard or carrier board. On +VIN (Pin 8), the module adds only the series diode against reverse polarity.
+:::caution
+Keep the voltage on **+VIN** at or below 28 V. The module has no surge rating and no surge protection of its own; on +VIN it has only the series diode against reverse polarity. The 28 V TVS diodes on the terminal lines sit on the CHESTER mainboard or carrier board (SMA6J28A on the CHESTER-M) and are not a surge rating for the module: they clamp above the 30 V operating and 32 V absolute maximum input ratings of its step-down converter.
+:::
 
 :::danger
 With a DC supply on **+VIN**, the module holds the CHESTER supply rail (+V) at about 4.0–4.4 V and drives current into any battery that sits on +V without a series diode. Connect the CHESTER battery only through its series diode, as it is by default. On the CHESTER-M, keep the solder bridge **S5** (marked NO DIODE, on older boards NO FUSE) open and do not connect a battery pack to the **BATTERY** connector (JP6); on the CHESTER-C4, keep the solder bridge **S1** (marked NO DIODE) open. Otherwise a Li-SOCl₂ primary cell is charged in reverse, with a risk of overheating and fire (see [Power management](../power-management.md)).

@@ -7,9 +7,9 @@ keywords: [CHESTER-X16, 1-Wire slave, zařízení 1-Wire, DS28E17, můstek 1-Wir
 import Image from '@theme/IdealImage';
 
 {/* Revize hardwaru v1 popsaná podle tagu v1-rc2 (2026-12-20, objednává se z něj prvních pět vzorků; HPS.261005.01-R2);
-    PDF schématu a iBOM jsou z v1-rc2: před vydáním je znovu vygenerovat z finálního tagu v1. Zbývá: fotografie skutečné
-    desky místo 3D renderu, shieldy ctr_x16_a / ctr_x16_b v CHESTER SDK a firmware cíle I2C s mapou registrů (PR #16
-    v chester-sdk), obrázky v knihovně artwork. */}
+    PDF schématu a iBOM jsou z v1-rc2: před vydáním je znovu vygenerovat z finálního tagu v1. Render desky a výkres modulu
+    jsou také z v1-rc2. Zbývá: fotografie skutečné desky místo 3D renderu, shieldy ctr_x16_a / ctr_x16_b v CHESTER SDK
+    a firmware cíle I2C s mapou registrů (PR #16 v chester-sdk), obrázky v knihovně artwork. */}
 
 # CHESTER-X16 {#chester-x16}
 
@@ -109,6 +109,14 @@ Modul může běžet přímo ze základní desky CHESTER. Když je na **+VIN** (
 Na pinu 6 je napájecí větev zařízení CHESTER bez pojistky: zkrat na pinu 6 zkratuje napájení zařízení CHESTER. Zátěž na pinu 6 odebírá z baterie zařízení CHESTER, když +VIN není připojené.
 :::
 
+:::caution
+Na základní desce CHESTER-M musí být všechny pájené propojky svorkovnice slotu, ve kterém je CHESTER-X16, rozpojené. Každá propojka spojuje pozici svorkovnice se sítí základní desky (GND, VDD nebo linka 1-Wire DQ, viz [Pájené propojky svorkovnic](../hardware-description/chester-m.md#terminal-block-solder-bridges)), zatímco modul má na pozicích 2, 6 a 8 vlastní signály a na pozicích 1 a 7 svou zem. Spojená propojka by:
+
+- na pozici 8 zkratovala +VIN modulu na GND základní desky;
+- na pozici 6 zkratovala napájecí větev zařízení CHESTER (+V) na GND nebo ji spojila s VDD základní desky;
+- na pozici 2 zkratovala sběrnici 1-Wire hostu (DQ) na GND nebo ji spojila s vlastní linkou 1-Wire (DQ) základní desky.
+:::
+
 ### Ovládací signály {#control-signals}
 
 Základní deska CHESTER ovládá modul přes piny GP slotu modulu:
@@ -152,7 +160,9 @@ Propojku S2 přeřízněte jen tehdy, když je ve druhém slotu modul, který ta
 
 Sběrnici 1-Wire hostu připojte na **DQ** (pin 2) a **GND** (pin 1). Volitelné stejnosměrné napájení připojte na **+VIN** (pin 8) a **GND** (pin 7).
 
-Modul nemá vlastní přepěťovou ochranu: diody TVS 28 V na svorkách (SMA6J28A na základní desce CHESTER-M) jsou na základní nebo nosné desce CHESTER. Na +VIN (pin 8) přidává modul jen sériovou diodu proti přepólování.
+:::caution
+Napětí na **+VIN** udržujte na 28 V nebo níž. Modul nemá stanovenou přepěťovou odolnost ani vlastní přepěťovou ochranu; na +VIN má jen sériovou diodu proti přepólování. Diody TVS 28 V na svorkách jsou na základní nebo nosné desce CHESTER (SMA6J28A na základní desce CHESTER-M) a neudávají přepěťovou odolnost modulu: omezují napětí až nad maximálním provozním vstupním napětím 30 V a absolutním maximem 32 V snižujícího měniče modulu.
+:::
 
 :::danger
 Při stejnosměrném napájení na **+VIN** drží modul napájecí větev zařízení CHESTER (+V) na zhruba 4,0–4,4 V a žene proud do každé baterie, která je na +V připojená bez sériové diody. Baterii zařízení CHESTER připojujte jen přes její sériovou diodu, jak je to ve výchozím stavu. Na základní desce CHESTER-M nechte pájecí propojku **S5** (označenou NO DIODE, na starších deskách NO FUSE) rozpojenou a nepřipojujte bateriový pack na konektor **BATTERY** (JP6); na nosné desce CHESTER-C4 nechte rozpojenou pájecí propojku **S1** (označenou NO DIODE). Jinak se primární článek Li-SOCl₂ nabíjí v opačném směru, s rizikem přehřátí a požáru (viz [Správa napájení](../power-management.md)).

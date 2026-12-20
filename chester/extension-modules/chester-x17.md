@@ -26,7 +26,7 @@ The **CHESTER-X17** is a **power** extension module for the CHESTER platform. It
 
 CHESTER-X17 is built for sensors that need more than the CHESTER battery voltage: 5 V sensors, and 12 V sensors and transmitters. The CHESTER mainboard switches the outputs through the module slot's GP pins, so a sensor can be powered only while it is measured.
 
-An external **6–28 VDC** line on **+VIN** feeds the on-board **TPS62933** step-down converter. Its 4.56 V output powers the CHESTER mainboard (+V) through a Schottky OR-ing diode, so the mainboard runs from the DC line while it is present and from its own battery otherwise. A Schottky diode (**PMEG6010ELR**) protects the DC input.
+An external **6–28 VDC** line on **+VIN** feeds the on-board **TPS62933** step-down converter. Its 4.56 V output powers the CHESTER mainboard (+V) through a Schottky OR-ing diode, so the mainboard runs from the DC line while it is present and from its own battery otherwise, as long as the battery connects through its own series diode, which is the default (see [Sensor and power connection](#sensor-and-power-connection)). A series Schottky diode (**PMEG6010ELR**) protects the DC input against reverse polarity; the surge protection is on the carrier board.
 
 The outputs are made from the mainboard supply (+V), so they work from the CHESTER battery as well as from the DC line. A **TPS22917** load switch connects +V to a **TLV61047** boost converter, which makes the **5 V** rail. A second TPS22917 connects the 5 V rail to a second TLV61047, which makes **12 V**. The load switches limit the inrush current. When the 12 V output is switched off, it falls to 0 V; without a load this can take tens of seconds, as its output capacitors discharge only through the feedback divider. Each output reaches the terminal block through a resettable PTC fuse (**0ZCG0050AF2C**).
 
@@ -39,7 +39,7 @@ An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the input volta
 * **Output Protection:** Each output has its own resettable PTC fuse against overload.
 * **Wide DC Input:** Optional external **6–28 VDC** on +VIN via the on-board TPS62933 step-down converter, which also powers the CHESTER mainboard.
 * **Runs from the Battery:** Without the DC line, both outputs run from the CHESTER battery.
-* **Input Protection:** Schottky diode (PMEG6010ELR) on the DC input.
+* **Input Protection:** Series Schottky diode (PMEG6010ELR) against reverse polarity on the DC input; surge protection on the carrier board.
 * **Input Voltage Measurement:** 12-bit I²C ADC (ADS1013) over the whole input range, with a divider that is switched off between measurements.
 
 ## Typical applications
@@ -138,6 +138,12 @@ Cut S1 only when the other slot holds a module that also uses `0x4a`: a CHESTER-
 ## Sensor and power connection
 
 Connect a 12 V sensor to **+12V** (Pin 2) and **GND** (Pin 1), and a 5 V sensor to **+5V** (Pin 4) and **GND** (Pin 3). Connect the optional DC supply to **+VIN** (Pin 8) and **GND** (Pin 7).
+
+The module has no surge protection of its own: the 28 V TVS diodes on the terminal lines (SMA6J28A on the CHESTER-M) are on the CHESTER mainboard or carrier board. On +VIN, the module adds only the series diode against reverse polarity.
+
+:::danger
+With a DC supply on **+VIN**, the module holds the CHESTER supply rail (+V) at about 4.0–4.4 V and drives current into any battery that sits on +V without a series diode. Connect the CHESTER battery only through its series diode, as it is by default. On the CHESTER-M, keep the solder bridge **S5** (marked NO DIODE, on older boards NO FUSE) open and do not connect a battery pack to the **BATTERY** connector (JP6); on the CHESTER-C4, keep the solder bridge **S1** (marked NO DIODE) open. Otherwise a Li-SOCl₂ primary cell is charged in reverse, with a risk of overheating and fire (see [Power management](../power-management.md)).
+:::
 
 Without the DC supply, the sensors draw from the CHESTER battery. Switch the outputs on only for the measurement, and switch them off again afterwards.
 

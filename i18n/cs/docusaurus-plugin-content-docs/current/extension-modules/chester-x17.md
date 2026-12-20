@@ -22,18 +22,18 @@ import Image from '@theme/IdealImage';
 
 ## Přehled modulu {#module-overview}
 
-CHESTER-X17 je určený pro senzory, kterým nestačí napětí baterie zařízení CHESTER: senzory na 5 V a senzory a převodníky na 12 V. Základní deska CHESTER spíná každý výstup přes piny GP slotu modulu, takže senzor je napájený jen po dobu měření.
+CHESTER-X17 je určený pro senzory, kterým nestačí napětí baterie zařízení CHESTER: senzory na 5 V a senzory a převodníky na 12 V. Základní deska CHESTER spíná výstupy přes piny GP slotu modulu, takže senzor je napájený jen po dobu měření.
 
 Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62933** na desce. Jeho výstup napájí základní desku CHESTER (+V) přes Schottkyho diodu (diodové OR), takže dokud je linka připojená, běží základní deska z ní, jinak z vlastní baterie. Stejnosměrný vstup chrání Schottkyho dioda (**PMEG6010ELR**).
 
-Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z baterie zařízení CHESTER stejně jako ze stejnosměrné linky. Zátěžový spínač **TPS22917** připojuje +V k měničům. Zvyšující měnič **TLV61047** vytváří větev **5 V** a druhý TLV61047 z ní vytváří **12 V**. Každý výstup vede na svorkovnici přes vratnou pojistku PTC (**0ZCG0050AF2C**).
+Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z baterie zařízení CHESTER stejně jako ze stejnosměrné linky. Zátěžový spínač **TPS22917** připojuje +V ke zvyšujícímu měniči **TLV61047**, který vytváří větev **5 V**. Druhý TPS22917 připojuje větev 5 V ke druhému TLV61047, který vytváří **12 V**. Zátěžové spínače omezují proudový náraz při zapnutí a vypnutý výstup 12 V má 0 V. Každý výstup vede na svorkovnici přes vratnou pojistku PTC (**0ZCG0050AF2C**).
 
 12bitový převodník ADC **ADS1013** na desce, čtený po **I²C**, měří přes přesný dělič napětí na +VIN. Dělič se připojuje jen na dobu měření, takže mezi měřeními z linky neodebírá žádný proud.
 
 ## Klíčové vlastnosti {#key-features}
 
-* **Spínaný výstup 5 V:** Zvyšující měnič TLV61047, který zapíná základní deska CHESTER.
-* **Spínaný výstup 12 V:** Druhý zvyšující měnič TLV61047, který zapíná základní deska CHESTER.
+* **Spínaný výstup 5 V:** Zvyšující měnič TLV61047 za zátěžovým spínačem TPS22917, který spíná základní deska CHESTER.
+* **Spínaný výstup 12 V:** Druhý zvyšující měnič TLV61047, napájený z větve 5 V a spínaný vlastním zátěžovým spínačem TPS22917.
 * **Ochrana výstupů:** Každý výstup má vlastní vratnou pojistku PTC.
 * **Široký stejnosměrný vstup:** Volitelné externí napájení **6–28 V DC** na +VIN přes snižující měnič TPS62933 na desce, který napájí i základní desku CHESTER.
 * **Provoz z baterie:** Bez stejnosměrné linky běží oba výstupy z baterie zařízení CHESTER.
@@ -55,9 +55,9 @@ Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z b
 | **Napájecí vstup (+VIN)** | 6–28 V DC (volitelné externí napájení) |
 | **Napájecí výstup (+V)** | Výstup snižujícího měniče přes Schottkyho diodu (diodové OR), napájí základní desku CHESTER |
 | **Výstup 5 V** | 5,0 V, spíná základní deska CHESTER, pojistka PTC |
-| **Výstup 12 V** | 12,0 V, spíná základní deska CHESTER, pojistka PTC |
+| **Výstup 12 V** | 12,0 V, spíná základní deska CHESTER (běží spolu s výstupem 5 V), pojistka PTC |
 | **Monitorování napětí** | 12bitový ADC na I²C (ADS1013) na desce, měří +VIN |
-| **Rozhraní k hostu** | I²C, ovládací výstupy GP0–GP3 |
+| **Rozhraní k hostu** | I²C, ovládací výstupy GP0–GP2 |
 | **Rozhraní desky** | Půlené prokovené otvory (castellated) na dvou protilehlých hranách, deska je připájená k základní desce CHESTER |
 | **Revize hardwaru** | v1 |
 
@@ -69,7 +69,7 @@ Výstupy se vytvářejí z napájení základní desky (+V), takže fungují z b
 | :--- | :--- | :--- |
 | **Měnič DC-DC** | TPS62933 | Snižující měnič, vstup 6–28 V DC |
 | **Zvyšující měniče** | TLV61047 (2×) | Zvyšující měniče pro výstupy 5 V a 12 V |
-| **Zátěžový spínač** | TPS22917 | Připojuje napájení základní desky ke zvyšujícím měničům |
+| **Zátěžové spínače** | TPS22917 (2×) | Spínají napájení zvyšujících měničů 5 V a 12 V |
 | **ADC pro měření napětí** | ADS1013 | 12bitový ADC na I²C; měří +VIN; adresu I²C nastavuje pájecí propojka S1 |
 | **Spínač děliče** | DMP4065S, MMUN2234 | Tranzistor MOSFET s kanálem P a jeho budič, připojují dělič +VIN na dobu měření |
 | **Ochrana** | PMEG6010ELR, 0ZCG0050AF2C | Schottkyho diody (ochrana vstupu, diodové OR) a vratné pojistky PTC na výstupech |
@@ -108,12 +108,12 @@ Základní deska CHESTER ovládá modul přes piny GP slotu modulu:
 | Pin CHESTER-X | Funkce | Popis |
 | :--- | :--- | :--- |
 | GP0 | ADC_EN | Připojí dělič +VIN k ADC pro měření |
-| GP1 | PWR_ON | Zapne zátěžový spínač TPS22917, který napájí oba zvyšující měniče |
-| GP2 | EN_12V | Zapne zvyšující měnič 12 V |
-| GP3 | EN_5V | Zapne zvyšující měnič 5 V |
+| GP1 | PWR_ON | Zapne výstup 5 V (zátěžový spínač a zvyšující měnič 5 V) |
+| GP2 | EN_12V | Zapne výstup 12 V (zátěžový spínač zvyšujícího měniče 12 V); potřebuje PWR_ON |
+| GP3 | NC | Nezapojeno |
 | SDA, SCL | I²C | ADC ADS1013 |
 
-Výstup 5 V zapnete signály **PWR_ON** a **EN_5V**. Měnič 12 V se napájí z větve 5 V, proto výstup 12 V potřebuje **PWR_ON**, **EN_5V** i **EN_12V**.
+Výstup 5 V zapnete signálem **PWR_ON**. Výstup 12 V zapnete signály **PWR_ON** a **EN_12V**: měnič 12 V se napájí z větve 5 V, proto je výstup 5 V zapnutý vždy, když je zapnutý výstup 12 V. Při vypínání nejdřív vypněte **EN_12V**.
 
 ### Rozhraní k hostu (I²C) {#host-interface-ic}
 
@@ -172,6 +172,6 @@ Kompletní schéma s hlavní stránkou, napájecím vstupem a měřením napět�
 
 <div style={{ maxWidth: '500px' }}>
 
-![Výkres rozvržení desky CHESTER-X17 v1 se signály na hranách: +V, GP0-GP3, SDA, SCL, VDD, GND nahoře; +VIN, GND, +5V, +12V na svorkovnici](../../../../../chester/extension-modules/images/pc-chester-x17.webp)
+![Výkres rozvržení desky CHESTER-X17 v1 se signály na hranách: +V, PWR_ON, EN_12V, ADC_EN, SDA, SCL, VDD, GND nahoře (GP3 nezapojený); +VIN, GND, +5V, +12V na svorkovnici](../../../../../chester/extension-modules/images/pc-chester-x17.webp)
 
 </div>

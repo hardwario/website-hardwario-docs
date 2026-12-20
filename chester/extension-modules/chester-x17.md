@@ -22,18 +22,18 @@ The **CHESTER-X17** is a **power** extension module for the CHESTER platform. It
 
 ## Module overview
 
-CHESTER-X17 is built for sensors that need more than the CHESTER battery voltage: 5 V sensors, and 12 V sensors and transmitters. The CHESTER mainboard switches each output through the module slot's GP pins, so a sensor is powered only while it is measured.
+CHESTER-X17 is built for sensors that need more than the CHESTER battery voltage: 5 V sensors, and 12 V sensors and transmitters. The CHESTER mainboard switches the outputs through the module slot's GP pins, so a sensor is powered only while it is measured.
 
 An external **6–28 VDC** line on **+VIN** feeds the on-board **TPS62933** step-down converter. Its output powers the CHESTER mainboard (+V) through a Schottky OR-ing diode, so the mainboard runs from the DC line while it is present and from its own battery otherwise. A Schottky diode (**PMEG6010ELR**) protects the DC input.
 
-The outputs are made from the mainboard supply (+V), so they work from the CHESTER battery as well as from the DC line. A **TPS22917** load switch connects +V to the converters. A **TLV61047** boost converter makes the **5 V** rail, and a second TLV61047 makes **12 V** from that rail. Each output reaches the terminal block through a resettable PTC fuse (**0ZCG0050AF2C**).
+The outputs are made from the mainboard supply (+V), so they work from the CHESTER battery as well as from the DC line. A **TPS22917** load switch connects +V to a **TLV61047** boost converter, which makes the **5 V** rail. A second TPS22917 connects the 5 V rail to a second TLV61047, which makes **12 V**. The load switches limit the inrush current, and the 12 V output is at 0 V while it is switched off. Each output reaches the terminal block through a resettable PTC fuse (**0ZCG0050AF2C**).
 
 An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the voltage on +VIN through a precision divider. The divider is connected only for the measurement, so it draws no current from the DC line in between.
 
 ## Key features
 
-* **Switchable 5 V Output:** TLV61047 boost converter, enabled by the CHESTER mainboard.
-* **Switchable 12 V Output:** Second TLV61047 boost converter, enabled by the CHESTER mainboard.
+* **Switchable 5 V Output:** TLV61047 boost converter behind a TPS22917 load switch, switched by the CHESTER mainboard.
+* **Switchable 12 V Output:** Second TLV61047 boost converter, made from the 5 V rail and switched by its own TPS22917 load switch.
 * **Output Protection:** Each output has its own resettable PTC fuse.
 * **Wide DC Input:** Optional external **6–28 VDC** on +VIN via the on-board TPS62933 step-down converter, which also powers the CHESTER mainboard.
 * **Runs from the Battery:** Without the DC line, both outputs run from the CHESTER battery.
@@ -55,9 +55,9 @@ An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the voltage on 
 | **Power input (+VIN)** | 6–28 VDC (optional external supply) |
 | **Power output (+V)** | Step-down output through a Schottky OR-ing diode, powers the CHESTER mainboard |
 | **5 V output** | 5.0 V, switched by the CHESTER mainboard, PTC fuse |
-| **12 V output** | 12.0 V, switched by the CHESTER mainboard, PTC fuse |
+| **12 V output** | 12.0 V, switched by the CHESTER mainboard (runs together with the 5 V output), PTC fuse |
 | **Voltage monitoring** | On-board 12-bit I²C ADC (ADS1013), measures +VIN |
-| **Host interface** | I²C, GP0–GP3 control outputs |
+| **Host interface** | I²C, GP0–GP2 control outputs |
 | **Board interface** | Castellated holes on two opposite edges, soldered to the CHESTER mainboard |
 | **Hardware revision** | v1 |
 
@@ -69,7 +69,7 @@ An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the voltage on 
 | :--- | :--- | :--- |
 | **DC-DC Converter** | TPS62933 | Step-down converter, 6–28 VDC input |
 | **Boost Converters** | TLV61047 (2x) | Boost converters for the 5 V and 12 V outputs |
-| **Load Switch** | TPS22917 | Connects the mainboard supply to the boost converters |
+| **Load Switches** | TPS22917 (2x) | Switch the supply of the 5 V and 12 V boost converters |
 | **Voltage-Monitoring ADC** | ADS1013 | 12-bit I²C ADC; measures +VIN; I²C address set by the S1 solder bridge |
 | **Divider Switch** | DMP4065S, MMUN2234 | P-channel MOSFET with its driver, connects the +VIN divider for the measurement |
 | **Protection** | PMEG6010ELR, 0ZCG0050AF2C | Schottky diodes (input protection, OR-ing) and resettable PTC fuses on the outputs |
@@ -108,12 +108,12 @@ The CHESTER mainboard controls the module through the GP pins of the module slot
 | CHESTER-X pin | Function | Description |
 | :--- | :--- | :--- |
 | GP0 | ADC_EN | Connects the +VIN divider to the ADC for a measurement |
-| GP1 | PWR_ON | Turns on the TPS22917 load switch that supplies both boost converters |
-| GP2 | EN_12V | Enables the 12 V boost converter |
-| GP3 | EN_5V | Enables the 5 V boost converter |
+| GP1 | PWR_ON | Turns on the 5 V output (load switch and 5 V boost converter) |
+| GP2 | EN_12V | Turns on the 12 V output (load switch of the 12 V boost converter); needs PWR_ON |
+| GP3 | NC | Not connected |
 | SDA, SCL | I²C | ADS1013 ADC |
 
-To turn on the 5 V output, set **PWR_ON** and **EN_5V**. The 12 V converter is supplied from the 5 V rail, so the 12 V output needs **PWR_ON**, **EN_5V** and **EN_12V**.
+To turn on the 5 V output, set **PWR_ON**. To turn on the 12 V output, set **PWR_ON** and **EN_12V**: the 12 V converter is supplied from the 5 V rail, so the 5 V output is on whenever the 12 V output is. Clear **EN_12V** first when switching off.
 
 ### Host interface (I²C)
 
@@ -172,6 +172,6 @@ The complete schematic, covering the main page, the power input and voltage meas
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X17 v1 board layout drawing with edge signals: +V, GP0-GP3, SDA, SCL, VDD, GND on top; +VIN, GND, +5V, +12V on the terminal block](images/pc-chester-x17.webp)
+![CHESTER-X17 v1 board layout drawing with edge signals: +V, PWR_ON, EN_12V, ADC_EN, SDA, SCL, VDD, GND on top (GP3 not connected); +VIN, GND, +5V, +12V on the terminal block](images/pc-chester-x17.webp)
 
 </div>

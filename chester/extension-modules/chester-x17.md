@@ -117,7 +117,7 @@ To turn on the 5 V output, set **PWR_ON**. To turn on the 12 V output, set **PWR
 
 ### Host interface (I²C)
 
-The on-board **ADS1013** ADC measures +VIN on its AIN0 input through a **100 kΩ / 10 kΩ** divider (0.1 % resistors). Set **ADC_EN** (GP0) before the measurement and clear it afterwards.
+The on-board **ADS1013** ADC measures +VIN on its AIN0 input through a **180 kΩ / 10 kΩ** divider (0.1 % resistors), which covers the whole 6–28 VDC input range. Set **ADC_EN** (GP0) before the measurement and clear it afterwards.
 
 The I²C address of the ADC is set by the **S1** solder bridge on the module. S1 is closed when the module leaves the factory:
 

@@ -117,7 +117,7 @@ Výstup 5 V zapnete signálem **PWR_ON**. Výstup 12 V zapnete signály **PWR_ON
 
 ### Rozhraní k hostu (I²C) {#host-interface-ic}
 
-ADC **ADS1013** na desce měří +VIN na vstupu AIN0 přes dělič **100 kΩ / 10 kΩ** (rezistory 0,1 %). Před měřením nastavte **ADC_EN** (GP0) a po měření ho vypněte.
+ADC **ADS1013** na desce měří +VIN na vstupu AIN0 přes dělič **180 kΩ / 10 kΩ** (rezistory 0,1 %), který pokryje celý vstupní rozsah 6–28 V DC. Před měřením nastavte **ADC_EN** (GP0) a po měření ho vypněte.
 
 Adresu I²C převodníku nastavuje pájecí propojka **S1** na modulu. Z výroby je S1 spojená:
 

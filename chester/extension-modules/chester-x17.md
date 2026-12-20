@@ -106,12 +106,17 @@ The module can run directly from the CHESTER mainboard. When an external **6–2
 :::
 
 :::caution
-On the CHESTER-M, all terminal solder bridges of the slot that carries the CHESTER-X17 must be open. Each bridge connects a terminal position to a mainboard net (GND, VDD or the 1-Wire line DQ, see [Terminal block solder bridges](../hardware-description/chester-m.md#terminal-block-solder-bridges)), while the module drives its own net on the same position. A closed bridge would:
+All terminal solder bridges of the slot that carries the CHESTER-X17 must be open. Each bridge connects a terminal position to a net of the mainboard or carrier board (GND, VDD, the 1-Wire line DQ and, on the CHESTER-C4, also SCL, SDA or INT), while the module drives its own net on the same position. A closed bridge would:
 
-- on position 8, short the module's +VIN to the mainboard's GND;
-- on position 4, short the module's +5V to GND;
-- on position 2, short the module's +12V to GND, or put it on the mainboard's 1-Wire line (DQ);
-- on position 3, where the module has GND, short the mainboard's VDD to GND.
+- on the CHESTER-M (see [Terminal block solder bridges](../hardware-description/chester-m.md#terminal-block-solder-bridges)):
+  - on position 8, short the module's +VIN to GND;
+  - on position 4, short the module's +5V to GND;
+  - on position 2, short the module's +12V to GND, or put it on the 1-Wire line (DQ);
+  - on position 3, where the module has GND, short the mainboard's VDD to GND;
+- on the CHESTER-C4, which has a DQ, a GND and a VDD bridge on every position of both slots:
+  - on positions 2, 4 and 8, short the module's +12V, +5V or +VIN to GND, or put it on the CHESTER's VDD or 1-Wire line (DQ);
+  - on positions 1, 3 and 7, where the module has GND, short VDD or the 1-Wire line to GND;
+  - in slot B, also put the module's +5V on SDA (the SDA bridge on position 4) or tie SCL to GND (the SCL bridge on position 3).
 :::
 
 ### Control signals

@@ -451,6 +451,12 @@ Na desku CHESTER-M lze osadit jen jeden kus tohoto modulu.
 * `:A` = Rozšiřující modul nastavený pro slot „A“ na zadní straně
 * `:B` = Rozšiřující modul nastavený pro slot „B“ na zadní straně
 
+:::caution
+
+`CHESTER-X17:A` nepoužívejte na nosné desce CHESTER-C5: její slot A nese vlastní kanály 1-Wire desky. Pro desku CHESTER-C5 objednejte `CHESTER-X17:B` (viz [CHESTER-X17](extension-modules/chester-x17.md#compatible-chester-configurations)).
+
+:::
+
 **Dostupné varianty:**
 
 | Objednací kód   |

@@ -105,12 +105,17 @@ Modul může běžet přímo ze základní desky CHESTER. Když je na **+VIN** (
 :::
 
 :::caution
-Na základní desce CHESTER-M musí být všechny pájené propojky svorkovnice slotu, ve kterém je CHESTER-X17, rozpojené. Každá propojka spojuje pozici svorkovnice se sítí základní desky (GND, VDD nebo linka 1-Wire DQ, viz [Pájené propojky svorkovnic](../hardware-description/chester-m.md#terminal-block-solder-bridges)), zatímco modul na stejné pozici vede vlastní signál. Spojená propojka by:
+Všechny pájené propojky svorkovnice slotu, ve kterém je CHESTER-X17, musí být rozpojené. Každá propojka spojuje pozici svorkovnice se sítí základní nebo nosné desky (GND, VDD, linka 1-Wire DQ a na desce CHESTER-C4 také SCL, SDA nebo INT), zatímco modul na stejné pozici vede vlastní signál. Spojená propojka by:
 
-- na pozici 8 zkratovala +VIN modulu na GND základní desky;
-- na pozici 4 zkratovala +5V modulu na GND;
-- na pozici 2 zkratovala +12V modulu na GND nebo ho přivedla na linku 1-Wire (DQ) základní desky;
-- na pozici 3, kde má modul GND, zkratovala VDD základní desky na GND.
+- na základní desce CHESTER-M (viz [Pájené propojky svorkovnic](../hardware-description/chester-m.md#terminal-block-solder-bridges)):
+  - na pozici 8 zkratovala +VIN modulu na GND;
+  - na pozici 4 zkratovala +5V modulu na GND;
+  - na pozici 2 zkratovala +12V modulu na GND nebo ho přivedla na linku 1-Wire (DQ);
+  - na pozici 3, kde má modul GND, zkratovala VDD základní desky na GND;
+- na nosné desce CHESTER-C4, která má na každé pozici obou slotů propojku na DQ, GND i VDD:
+  - na pozicích 2, 4 a 8 zkratovala +12V, +5V nebo +VIN modulu na GND, nebo je přivedla na VDD či linku 1-Wire (DQ) zařízení CHESTER;
+  - na pozicích 1, 3 a 7, kde má modul GND, zkratovala VDD nebo linku 1-Wire na GND;
+  - ve slotu B navíc přivedla +5V modulu na SDA (propojka SDA na pozici 4) nebo spojila SCL s GND (propojka SCL na pozici 3).
 :::
 
 ### Ovládací signály {#control-signals}

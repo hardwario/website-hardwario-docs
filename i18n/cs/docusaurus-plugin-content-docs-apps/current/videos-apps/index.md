@@ -25,13 +25,22 @@ Pětiminutové videonávody (anglicky), které vás mobilní aplikací HARDWARIO
 
 ## ThingsBoard {#thingsboard}
 
-Zde najdete podrobné návody a videonávody, které vám pomohou nastavit zařízení v ThingsBoard, propojit je s HARDWARIO Cloud a vytvořit dashboardy, ve kterých svá IoT data zobrazíte.
+Dvanáct krátkých videí, která vás provedou platformou ThingsBoard krok za krokem, od připojení zařízení po e-mailová upozornění. Všechna na jedné stránce: [Videonávody ThingsBoard](/apps/videos-apps/thingsboard-tutorials).
 
-| Téma                                       | Podrobný návod                          | Videonávod                              |
-|--------------------------------------------|-----------------------------------------|-----------------------------------------|
-| **Jak vytvořit nové zařízení**     | [Návod](/apps/thingsboard/devices) | [Video](/apps/videos-apps/thingsboard-new-device) |
-| **Jak se připojit k HARDWARIO Cloud**           | [Návod](/apps/thingsboard/cloud-connection) | [Video](/apps/videos-apps/thingsboard-cloud-connection) |
-| **Jak vytvořit základní dashboard**     | [Návod](/apps/thingsboard/creating-dashboard) | [Video](/apps/videos-apps/thingsboard-dashboard) |
+| # | Téma | Podrobný návod | Videonávod |
+|---|---|---|---|
+| 01 | **Přehled** | [Návod](/apps/thingsboard/index) | [Video](/apps/videos-apps/thingsboard-01-overview) |
+| 02 | **Připojení zařízení** | [Návod](/apps/thingsboard/cloud-connection) | [Video](/apps/videos-apps/thingsboard-02-connect-your-devices) |
+| 03 | **Ruční připojení** | [Návod](/apps/thingsboard/manual-connection) | [Video](/apps/videos-apps/thingsboard-03-manual-connection) |
+| 04 | **Správa zařízení** | [Návod](/apps/thingsboard/devices) | [Video](/apps/videos-apps/thingsboard-04-managing-devices) |
+| 05 | **První dashboard** | [Návod](/apps/thingsboard/creating-dashboard) | [Video](/apps/videos-apps/thingsboard-05-your-first-dashboard) |
+| 06 | **Grafy a jejich vzhled** | [Návod](/apps/thingsboard/charts) | [Video](/apps/videos-apps/thingsboard-06-charts-styling) |
+| 07 | **Časové okno** | [Návod](/apps/thingsboard/time-window) | [Video](/apps/videos-apps/thingsboard-07-time-window) |
+| 08 | **Veřejný odkaz** | [Návod](/apps/thingsboard/public-link) | [Video](/apps/videos-apps/thingsboard-08-public-link) |
+| 09 | **Vložení dashboardu do webu** | [Návod](/apps/thingsboard/embedding-dashboards) | [Video](/apps/videos-apps/thingsboard-09-embed-a-dashboard) |
+| 10 | **Skupiny a role** | [Návod](/apps/thingsboard/users) | [Video](/apps/videos-apps/thingsboard-10-groups-and-roles) |
+| 11 | **Přidání uživatele** | [Návod](/apps/thingsboard/users-managing) | [Video](/apps/videos-apps/thingsboard-11-add-a-user) |
+| 12 | **Upozornění** | [Návod](/apps/thingsboard/notifications-manager) | [Video](/apps/videos-apps/thingsboard-12-notifications) |
 
 ---
 

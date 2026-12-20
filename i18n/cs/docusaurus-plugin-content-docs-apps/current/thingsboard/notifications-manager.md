@@ -13,6 +13,19 @@ import Image from '@theme/IdealImage';
 Zákazník provozující sklady chce dostat upozornění, když teplota v některém skladu překročí 28 °C. Vytvoří pravidlo: *Device = Warehouse_Sensor_A, Variable = temperature, Condition = > 28, Recipient = manager@company.com*. Od té chvíle se e-mail odesílá automaticky vždy, když senzor naměří víc než 28 °C.
 :::
 
+**Video:** tento návod jako krátké video, díl 12 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/_LdkDO6YFoE?rel=0"
+    title="ThingsBoard Tutorials 12: Notifications"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Přihlášení a přístup k dashboardu {#logging-in-and-accessing-the-dashboard}

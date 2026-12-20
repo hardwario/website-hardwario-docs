@@ -24,6 +24,19 @@ flowchart LR
   class HD hero;
 ```
 
+**Video:** tento návod jako krátké video, díl 03 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/nY7DJjKONIE?rel=0"
+    title="ThingsBoard Tutorials 03: Manual connection"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Krok 1: Vytvořte zařízení {#step-1-create-the-device}

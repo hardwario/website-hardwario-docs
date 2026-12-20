@@ -25,13 +25,22 @@ Five-minute video tutorials that walk you through the HARDWARIO Manager mobile a
 
 ## ThingsBoard
 
-Here you can find step-by-step guides and video tutorials that will help you set up devices in ThingsBoard, connect them with the HARDWARIO Cloud, and build dashboards to visualize your IoT data.
+Twelve short videos that take you through ThingsBoard step by step, from connecting your devices to email notifications. All of them on one page: [ThingsBoard video tutorials](/apps/videos-apps/thingsboard-tutorials).
 
-| Tutorial                                   | Step-by-step guide                     | Video tutorial                         |
-|--------------------------------------------|-----------------------------------------|-----------------------------------------|
-| **How to Create a New Device**     | [Guide](/apps/thingsboard/devices) | [Video](/apps/videos-apps/thingsboard-new-device) |
-| **How to Connect to the HARDWARIO Cloud**           | [Guide](/apps/thingsboard/cloud-connection) | [Video](/apps/videos-apps/thingsboard-cloud-connection) |
-| **How to Create a Basic Dashboard**     | [Guide](/apps/thingsboard/creating-dashboard) | [Video](/apps/videos-apps/thingsboard-dashboard) |
+| # | Tutorial | Step-by-step guide | Video tutorial |
+|---|---|---|---|
+| 01 | **Overview** | [Guide](/apps/thingsboard/index) | [Video](/apps/videos-apps/thingsboard-01-overview) |
+| 02 | **Connect your devices** | [Guide](/apps/thingsboard/cloud-connection) | [Video](/apps/videos-apps/thingsboard-02-connect-your-devices) |
+| 03 | **Manual connection** | [Guide](/apps/thingsboard/manual-connection) | [Video](/apps/videos-apps/thingsboard-03-manual-connection) |
+| 04 | **Managing devices** | [Guide](/apps/thingsboard/devices) | [Video](/apps/videos-apps/thingsboard-04-managing-devices) |
+| 05 | **Your first dashboard** | [Guide](/apps/thingsboard/creating-dashboard) | [Video](/apps/videos-apps/thingsboard-05-your-first-dashboard) |
+| 06 | **Charts & styling** | [Guide](/apps/thingsboard/charts) | [Video](/apps/videos-apps/thingsboard-06-charts-styling) |
+| 07 | **Time window** | [Guide](/apps/thingsboard/time-window) | [Video](/apps/videos-apps/thingsboard-07-time-window) |
+| 08 | **Public link** | [Guide](/apps/thingsboard/public-link) | [Video](/apps/videos-apps/thingsboard-08-public-link) |
+| 09 | **Embed a dashboard** | [Guide](/apps/thingsboard/embedding-dashboards) | [Video](/apps/videos-apps/thingsboard-09-embed-a-dashboard) |
+| 10 | **Groups and roles** | [Guide](/apps/thingsboard/users) | [Video](/apps/videos-apps/thingsboard-10-groups-and-roles) |
+| 11 | **Add a user** | [Guide](/apps/thingsboard/users-managing) | [Video](/apps/videos-apps/thingsboard-11-add-a-user) |
+| 12 | **Notifications** | [Guide](/apps/thingsboard/notifications-manager) | [Video](/apps/videos-apps/thingsboard-12-notifications) |
 
 ---
 

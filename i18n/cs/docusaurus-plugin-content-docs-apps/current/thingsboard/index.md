@@ -47,11 +47,24 @@ import ThingsBoardDashboard from '@site/src/components/ThingsBoardDashboard';
 
 <ThingsBoardDashboard />
 
+**Video:** tento návod jako krátké video, díl 01 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/K-lI2zIQiUQ?rel=0"
+    title="ThingsBoard Tutorials 01: Overview"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Krok za krokem {#step-by-step}
 
-Návody jdou v pořadí, v jakém vše nastavujete: od připojení prvního zařízení až po upozornění ve vaší e-mailové schránce. Ke každému návodu existuje díl naší video série.
+Návody jdou v pořadí, v jakém vše nastavujete: od připojení prvního zařízení až po upozornění ve vaší e-mailové schránce. Ke každému návodu existuje díl naší [video série](/apps/videos-apps/thingsboard-tutorials).
 
 ### Začínáme {#getting-started}
 

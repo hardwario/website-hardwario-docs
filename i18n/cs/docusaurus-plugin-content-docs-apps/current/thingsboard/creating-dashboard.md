@@ -12,6 +12,19 @@ V tomto návodu vytvoříte dashboard a přidáte na něj kartu, která ukazuje 
 
 Než začnete, zařízení by mělo být [připojené](/apps/thingsboard/cloud-connection) a jeho hodnoty by se měly objevovat v **Latest telemetry** (viz [Správa zařízení](/apps/thingsboard/devices#check-the-device-data)).
 
+**Video:** tento návod jako krátké video, díl 05 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/DM_Z1x7uk4g?rel=0"
+    title="ThingsBoard Tutorials 05: Your first dashboard"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Krok 1: Vytvořte dashboard {#step-1-create-the-dashboard}

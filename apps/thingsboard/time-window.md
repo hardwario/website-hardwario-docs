@@ -14,6 +14,19 @@ The **time window** decides which period the charts on a dashboard show: the las
 This is the most common reason. A new dashboard shows only the **last hour**. If your device sends data every 15 minutes, the chart has just a few points; if it sends once a day, the chart may be empty. Set a longer time window.
 :::
 
+**Video:** this guide as a short video, episode 07 of our [ThingsBoard video tutorials](/apps/videos-apps/thingsboard-tutorials).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/RF6V8TbDZ3c?rel=0"
+    title="ThingsBoard Tutorials 07: Time window"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Realtime or history

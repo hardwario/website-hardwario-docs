@@ -8,6 +8,8 @@ description: "Konektor je webhook, který cloud zavolá pokaždé, když zaříz
 
 **Konektor** je webhook, který cloud zavolá pokaždé, když zařízení odešle zprávu uplink. Konektory jsou hlavní cestou, jak z HARDWARIO Cloud posílat data do vlastního systému, databáze nebo služby třetí strany.
 
+Chcete-li zprávy publikovat do brokeru MQTT nebo na server NATS, viz [**Konektory pro brokery zpráv**](connectors/brokers.md).
+
 ## Jak konektory fungují {#how-connectors-work}
 
 1. Zařízení odešle do cloudu zprávu uplink

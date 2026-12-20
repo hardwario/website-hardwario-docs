@@ -14,6 +14,19 @@ Zařízení z HARDWARIO Cloud dostanete do ThingsBoard dvěma způsoby:
 - **[Automatické připojení](#automatic-connection)** (doporučeno, tato stránka): přidáte jeden konektor a každé otagované zařízení se samo vytvoří ve vaší skupině zařízení.
 - **[Ruční připojení](/apps/thingsboard/manual-connection)**: když potřebujete vlastní formát dat nebo vlastní názvy v ThingsBoard.
 
+**Video:** tento návod jako krátké video, díl 02 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/iYnN5v6onLY?rel=0"
+    title="ThingsBoard Tutorials 02: Connect your devices"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Automatické připojení {#automatic-connection}

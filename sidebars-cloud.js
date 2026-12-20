@@ -59,7 +59,22 @@ const sidebars = {
           label: 'Integrations',
           collapsed: true,
           items: [
-            'connectors',
+            {
+              type: 'category',
+              label: 'Connectors',
+              collapsed: true,
+              items: [
+                {
+                  type: 'doc',
+                  id: 'connectors',
+                  label: 'Webhook',
+                },
+                'connectors/brokers',
+                'connectors/mqtt',
+                'connectors/jetstream',
+                'connectors/nats',
+              ],
+            },
             // the guide lives with the other ThingsBoard docs; Cloud only links to it
             {
               type: 'link',

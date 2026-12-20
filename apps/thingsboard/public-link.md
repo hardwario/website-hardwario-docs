@@ -44,6 +44,19 @@ To resolve this, you must log in as a **Customer Administrator** for that specif
 
 *(Alternatively, if you only need to grab the public link without logging in as the sub-customer, check out the [**Pro Tip below**](#-pro-tip-how-to-get-the-link-without-logging-in-as-a-sub-customer).)*
 :::
+**Video:** this guide as a short video, episode 08 of our [ThingsBoard video tutorials](/apps/videos-apps/thingsboard-tutorials).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/wzPmMmNzUuQ?rel=0"
+    title="ThingsBoard Tutorials 08: Public link"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Step 1: Make the device group public

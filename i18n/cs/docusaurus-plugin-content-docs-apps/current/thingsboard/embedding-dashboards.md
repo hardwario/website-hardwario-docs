@@ -10,6 +10,19 @@ import Image from '@theme/IdealImage';
 
 Živý dashboard, nebo jen jeden graf, můžete vložit přímo do svého webu. Stačí krátký kód, prvek `iframe`, s [veřejným odkazem](/apps/thingsboard/public-link) dashboardu. Funguje to na jakémkoli webu: čisté HTML, WordPress, Docusaurus a další.
 
+**Video:** tento návod jako krátké video, díl 09 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/IJ0SP1zxj8o?rel=0"
+    title="ThingsBoard Tutorials 09: Embed a dashboard"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Předpoklad: veřejný přístup {#prerequisites-public-access}

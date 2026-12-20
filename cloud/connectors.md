@@ -8,6 +8,8 @@ description: "A Connector is a webhook that the Cloud calls every time a device 
 
 A **Connector** is a webhook that the Cloud calls every time a device sends an uplink message. Connectors are the primary way to push data from HARDWARIO Cloud to your own system, database, or third-party service.
 
+To publish the messages to an MQTT broker or a NATS server instead, see [**Message broker connectors**](connectors/brokers.md).
+
 ## How connectors work
 
 1. A device sends an uplink message to the Cloud

@@ -44,6 +44,19 @@ V takovém případě se přihlaste jako **Customer Administrator** daného zák
 
 *(Pokud potřebujete jen získat veřejný odkaz a nechcete se přihlašovat za podřízeného zákazníka, použijte [**tip níže**](#-pro-tip-how-to-get-the-link-without-logging-in-as-a-sub-customer).)*
 :::
+**Video:** tento návod jako krátké video, díl 08 našich [videonávodů ThingsBoard](/apps/videos-apps/thingsboard-tutorials) (anglicky, s českými titulky).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/wzPmMmNzUuQ?rel=0"
+    title="ThingsBoard Tutorials 08: Public link"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Krok 1: Zveřejněte skupinu zařízení {#step-1-make-the-device-group-public}

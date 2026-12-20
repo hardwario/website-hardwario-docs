@@ -13,6 +13,19 @@ The **Notification Rules Manager** is a tool for setting up automatic alerts bas
 A customer operating warehouses wants to be notified when the temperature in any warehouse exceeds 28 °C. They create a rule: *Device = Warehouse_Sensor_A, Variable = temperature, Condition = > 28, Recipient = manager@company.com*. From that point on, an e-mail is sent automatically whenever the sensor reads above 28 °C.
 :::
 
+**Video:** this guide as a short video, episode 12 of our [ThingsBoard video tutorials](/apps/videos-apps/thingsboard-tutorials).
+
+<div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginBottom: "1.5rem" }}>
+  <iframe
+    src="https://www.youtube.com/embed/_LdkDO6YFoE?rel=0"
+    title="ThingsBoard Tutorials 12: Notifications"
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+  ></iframe>
+</div>
+
 ---
 
 ## Logging in and accessing the dashboard

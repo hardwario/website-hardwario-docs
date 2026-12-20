@@ -7,9 +7,10 @@ keywords: [CHESTER-X17, power module, 5 V output, 12 V output, sensor power supp
 import Image from '@theme/IdealImage';
 
 {/* Hardware revision v1, documented from tag v1-rc2 (2026-12-20, five samples ordered); the schematic PDF and iBOM
-    are from v1-rc2. The CHESTER SDK section describes chester-sdk PR #15 (driver ctr_x17), not merged on 2026-12-20:
-    merge this page only after it. Still open: photo of the real board instead of the 3D render, output currents
-    measured on the samples, images imported to the artwork library. */}
+    are from v1-rc2: regenerate both from the final v1 tag before the release. The CHESTER SDK section describes
+    chester-sdk PR #15 (driver ctr_x17) with fw-lead's fixes F1-F4, not merged on 2026-12-20: merge this page only
+    after it. Still open: photo of the real board instead of the 3D render, output currents measured on the samples,
+    images imported to the artwork library. */}
 
 # CHESTER-X17
 
@@ -27,19 +28,19 @@ CHESTER-X17 is built for sensors that need more than the CHESTER battery voltage
 
 An external **6–28 VDC** line on **+VIN** feeds the on-board **TPS62933** step-down converter. Its 4.56 V output powers the CHESTER mainboard (+V) through a Schottky OR-ing diode, so the mainboard runs from the DC line while it is present and from its own battery otherwise. A Schottky diode (**PMEG6010ELR**) protects the DC input.
 
-The outputs are made from the mainboard supply (+V), so they work from the CHESTER battery as well as from the DC line. A **TPS22917** load switch connects +V to a **TLV61047** boost converter, which makes the **5 V** rail. A second TPS22917 connects the 5 V rail to a second TLV61047, which makes **12 V**. The load switches limit the inrush current, and the 12 V output is at 0 V while it is switched off. Each output reaches the terminal block through a resettable PTC fuse (**0ZCG0050AF2C**).
+The outputs are made from the mainboard supply (+V), so they work from the CHESTER battery as well as from the DC line. A **TPS22917** load switch connects +V to a **TLV61047** boost converter, which makes the **5 V** rail. A second TPS22917 connects the 5 V rail to a second TLV61047, which makes **12 V**. The load switches limit the inrush current. When the 12 V output is switched off, it falls to 0 V; without a load this can take tens of seconds, as its output capacitors discharge only through the feedback divider. Each output reaches the terminal block through a resettable PTC fuse (**0ZCG0050AF2C**).
 
-An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the input voltage behind the protection diode through a precision divider, up to about 38.9 V. The divider is connected only for the measurement, so it draws no current from the DC line in between.
+An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the input voltage behind the protection diode through a precision divider. The divider is connected only for the measurement, so in between it draws practically no current from the DC line (leakage only).
 
 ## Key features
 
 * **Switchable 5 V Output:** TLV61047 boost converter behind a TPS22917 load switch, switched by the CHESTER mainboard.
 * **Switchable 12 V Output:** Second TLV61047 boost converter, made from the 5 V rail and switched by its own TPS22917 load switch.
-* **Output Protection:** Each output has its own resettable PTC fuse.
+* **Output Protection:** Each output has its own resettable PTC fuse against overload.
 * **Wide DC Input:** Optional external **6–28 VDC** on +VIN via the on-board TPS62933 step-down converter, which also powers the CHESTER mainboard.
 * **Runs from the Battery:** Without the DC line, both outputs run from the CHESTER battery.
 * **Input Protection:** Schottky diode (PMEG6010ELR) on the DC input.
-* **Input Voltage Measurement:** 12-bit I²C ADC (ADS1013) up to about 38.9 V, with a divider that is switched off between measurements.
+* **Input Voltage Measurement:** 12-bit I²C ADC (ADS1013) over the whole input range, with a divider that is switched off between measurements.
 
 ## Typical applications
 
@@ -55,9 +56,9 @@ An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the input volta
 | **Module type** | Power module with switchable 5 V and 12 V outputs |
 | **Power input (+VIN)** | 6–28 VDC (optional external supply) |
 | **Power output (+V)** | Step-down output (4.56 V) through a Schottky OR-ing diode, powers the CHESTER mainboard |
-| **5 V output** | Nominal 5 V (calculated 5.04 V), switched by the CHESTER mainboard, PTC fuse |
-| **12 V output** | Nominal 12 V (calculated 11.97 V), switched by the CHESTER mainboard (runs together with the 5 V output), PTC fuse |
-| **Voltage monitoring** | On-board 12-bit I²C ADC (ADS1013), measures the input behind the protection diode up to about 38.9 V, 19 mV resolution |
+| **5 V output** | Nominal 5 V (5.04 V typical, about ±3 %; under load less the drop across the fuse), switched by the CHESTER mainboard, PTC fuse |
+| **12 V output** | Nominal 12 V (11.97 V typical, about ±3 %; under load less the drop across the fuse), switched by the CHESTER mainboard (runs together with the 5 V output), PTC fuse |
+| **Voltage monitoring** | On-board 12-bit I²C ADC (ADS1013), measures the input voltage behind the protection diode; range up to about 38.9 V (above the 28 V input rating), 19 mV resolution |
 | **Host interface** | I²C, GP0–GP2 control outputs |
 | **Board interface** | Castellated holes on two opposite edges, soldered to the CHESTER mainboard |
 | **Hardware revision** | v1 (v1-rc2) |
@@ -71,10 +72,10 @@ An on-board **ADS1013** 12-bit ADC, read over **I²C**, measures the input volta
 | **DC-DC Converter** | TPS62933 | Step-down converter, 6–28 VDC input, 4.56 V output |
 | **Boost Converters** | TLV61047 (2x) | Boost converters for the 5 V and 12 V outputs |
 | **Load Switches** | TPS22917 (2x) | Switch the supply of the 5 V and 12 V boost converters |
-| **Voltage-Monitoring ADC** | ADS1013 | 12-bit I²C ADC; measures the input voltage; I²C address set by the S1 solder bridge |
+| **Voltage-Monitoring ADC** | ADS1013 | 12-bit I²C ADC; measures the input voltage behind the protection diode; I²C address set by the S1 solder bridge |
 | **Divider Switch** | DMP4065S, MMUN2234 | P-channel MOSFET with its driver, connects the input divider for the measurement |
 | **Schottky Diodes** | PMEG6010ELR (4x) | Input protection, OR-ing of the step-down output, rectifiers of the two boost converters |
-| **Output Fuses** | 0ZCG0050AF2C (2x) | Resettable PTC fuses on the 5 V and 12 V outputs |
+| **Output Fuses** | 0ZCG0050AF2C (2x) | Resettable PTC fuses against overload on the 5 V and 12 V outputs |
 
 ## Pin configuration
 
@@ -115,11 +116,11 @@ The CHESTER mainboard controls the module through the GP pins of the module slot
 | GP3 | NC | Not connected |
 | SDA, SCL | I²C | ADS1013 ADC |
 
-To turn on the 5 V output, set **PWR_ON**. To turn on the 12 V output, set **PWR_ON** and **EN_12V**: the 12 V converter is supplied from the 5 V rail, so the 5 V output is on whenever the 12 V output is. Clear **EN_12V** first when switching off. PWR_ON and EN_12V each have an 820 kΩ pull-down resistor, so both outputs stay off while the mainboard does not drive the pins.
+To turn on the 5 V output, set **PWR_ON**. To turn on the 12 V output, set **PWR_ON** and **EN_12V**: the 12 V converter is supplied from the 5 V rail, so the 5 V output is on whenever the 12 V output is. Clear **EN_12V** first when switching off. After power-up or reset, and whenever the mainboard does not drive the pins, both outputs are off and the divider is disconnected: PWR_ON and EN_12V have 820 kΩ pull-down resistors, and ADC_EN drives a transistor with a built-in base-emitter resistor.
 
 ### Host interface (I²C)
 
-The on-board **ADS1013** ADC measures the input voltage on its AIN0 input through a **180 kΩ / 10 kΩ** divider (0.1 % resistors). The ADS1013 has a fixed full scale of 2.048 V, so the measurement reaches about **38.9 V** in steps of 19 mV, which covers the whole 6–28 VDC input range. The divider sits behind the input protection diode: the result is the voltage on +VIN minus the forward drop of the diode. Set **ADC_EN** (GP0) before the measurement and clear it afterwards.
+The on-board **ADS1013** ADC measures the input voltage behind the protection diode on its AIN0 input, through a **180 kΩ / 10 kΩ** divider (0.1 % resistors). The ADS1013 has a fixed full scale of 2.048 V, so the measurement reaches about **38.9 V** in steps of 19 mV: it covers the whole 6–28 VDC input range and goes beyond the 28 V rating of the input. A reading is the voltage on +VIN minus the forward voltage of the diode, a few hundred millivolts depending on the load and the temperature. Set **ADC_EN** (GP0), wait at least 1 ms for the divider to settle, measure, then clear ADC_EN.
 
 The I²C address of the ADC is set by the **S1** solder bridge on the module. S1 is closed when the module leaves the factory:
 
@@ -131,7 +132,7 @@ The I²C address of the ADC is set by the **S1** solder bridge on the module. S1
 Address `0x4a` is free on every CHESTER mainboard and carrier board, so the module works in either slot as delivered.
 
 :::caution
-Cut S1 only when the other slot holds a module that also uses `0x4a`: a CHESTER-X3 set for slot B, a CHESTER-X16 with its S2 closed, or a second CHESTER-X17. Do not cut S1 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10 or CHESTER-X12: they use `0x49`. To restore `0x4a`, close S1 again with solder. With S1 cut, point the firmware at `0x49` as well (see [CHESTER SDK usage](#chester-sdk-usage)).
+Cut S1 only when the other slot holds a module that also uses `0x4a`: a CHESTER-X3 set for slot B, a CHESTER-X16 with its S2 closed, or a second CHESTER-X17. Do not cut S1 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 or another module at `0x49` (see [I²C address space](../hardware-description/i2c-address-space.md)). To restore `0x4a`, close S1 again with solder. With S1 cut, point the firmware at `0x49` as well (see [CHESTER SDK usage](#chester-sdk-usage)).
 :::
 
 ## Sensor and power connection
@@ -196,7 +197,7 @@ The module node uses the binding `hardwario,ctr-x17`. The board devicetree sets 
 | `output-12v-delay` | `10` | Time (ms) between switching the 5 V output on and the 12 V output, when 12 V is requested while 5 V is off |
 | `adc-settle-time` | `2` | Time (ms) between connecting the divider and the measurement |
 
-With S1 cut, point the node at the ADS1013 at `0x49` in the application overlay. For a single module in slot A:
+With S1 cut on a single module, point its node at the ADS1013 at `0x49` in the application overlay, for example in slot A:
 
 ```dts
 &ctr_x17_a { adc = <&ctr_x17_ads1013_49>; };
@@ -204,7 +205,7 @@ With S1 cut, point the node at the ADS1013 at `0x49` in the application overlay.
 &ctr_x17_ads1013_4a { status = "disabled"; };
 ```
 
-With two CHESTER-X17 modules, enable both shields, cut S1 on one module and point only its node at `0x49`, for example in slot B:
+With two CHESTER-X17 modules, enable both shields, cut S1 on the module in slot B and point only `ctr_x17_b` at `0x49`; slot A stays at `0x4a`. The build stops with an error when both slots point at the same ADS1013:
 
 ```dts
 &ctr_x17_b { adc = <&ctr_x17_ads1013_49>; };
@@ -219,7 +220,7 @@ The driver API is in `chester/drivers/ctr_x17.h`. Get the device from the node l
 | :--- | :--- |
 | `ctr_x17_set_output(dev, output, is_on)` | Switches `CTR_X17_OUTPUT_5V` or `CTR_X17_OUTPUT_12V` on or off. Switching 12 V on also switches 5 V on (12 V follows after `output-12v-delay`); switching 5 V off switches 12 V off first; switching 12 V off leaves 5 V as it is. |
 | `ctr_x17_get_output(dev, output, &is_on)` | Reads back the requested state of an output. |
-| `ctr_x17_get_line_voltage(dev, &line_voltage_mv)` | Measures the input voltage in millivolts: connects the divider, waits `adc-settle-time`, reads the ADS1013 and disconnects the divider. About 0 mV when no line is connected. |
+| `ctr_x17_get_line_voltage(dev, &line_voltage_mv)` | Measures the input voltage behind the protection diode in millivolts: connects the divider, waits `adc-settle-time`, reads the ADS1013 and disconnects the divider. The first measurement also sets up the ADS1013. |
 
 The functions return `0` on success and `-EINVAL` for an unknown output. At full scale (about 38.9 V), `ctr_x17_get_line_voltage` writes the clipped value and returns `-ERANGE`.
 
@@ -276,15 +277,15 @@ The `chester_x17` sample uses the module in slot A. In a loop, it measures the i
 
 ## Schematic diagrams
 
-The complete schematic of hardware v1-rc2, covering the main page, the power input and voltage measurement, and the 5 V and 12 V outputs, is available as a PDF:
+The complete schematic, covering the main page, the power input and voltage measurement, and the 5 V and 12 V outputs, is available as a PDF:
 
-- [Schematic (PDF)](pathname:///chester/extension-modules/schematics/hwio-chester-x17-v1.pdf)
-- [Interactive CHESTER-X17 browser](pathname:///download/ibom/hwio-chester-x17-v1.html)
+- [Schematic of hardware v1-rc2 (PDF)](pathname:///chester/extension-modules/schematics/hwio-chester-x17-v1.pdf)
+- [Interactive CHESTER-X17 browser, hardware v1-rc2](pathname:///download/ibom/hwio-chester-x17-v1.html)
 
 ## Module drawing
 
 <div style={{ maxWidth: '500px' }}>
 
-![CHESTER-X17 v1 board layout drawing with edge signals: +V, PWR_ON, EN_12V, ADC_EN, SDA, SCL, VDD, GND on top (GP3 not connected); +VIN, GND, +5V, +12V on the terminal block](images/pc-chester-x17.webp)
+![CHESTER-X17 v1 board layout drawing with edge signals: +V, EN_12V, PWR_ON, ADC_EN, SDA, SCL, VDD, GND on top (GP3, next to +V, not connected); +VIN, GND, +5V, +12V on the terminal block](images/pc-chester-x17.webp)
 
 </div>

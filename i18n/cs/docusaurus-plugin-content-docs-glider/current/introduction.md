@@ -2,49 +2,67 @@
 slug: /
 title: GLIDER
 sidebar_label: Úvod
-description: "HARDWARIO GLIDER je kompaktní IoT zařízení pro LTE-M a NB-IoT postavené na SoC Nordic nRF9151, připravené pro HARDWARIO Cloud."
+description: "HARDWARIO GLIDER je průmyslová IoT řídicí jednotka s izolovanými vstupy, RS-485 a 1-Wire, která posílá data přes LTE-M do GLIDER Cloud."
 ---
-import Image from '@theme/IdealImage';
+import ProductSpin from '@site/src/components/ProductSpin';
 
 # GLIDER {#glider}
 
-**HARDWARIO GLIDER** je kompaktní IoT zařízení **LTE-M / NB-IoT** postavené na SoC Nordic **nRF9151**. Je určené k dlouhodobému a úspornému monitorování teploty, čítačů impulzů, událostí bezpotenciálových kontaktů a zařízení **Modbus RTU**. Z výroby je nastavené pro komunikaci s **HARDWARIO Cloud**.
+**HARDWARIO GLIDER** je průmyslová IoT řídicí jednotka pro monitorování a řízení postavená na čipu Nordic **nRF9151**. Čte senzory, vstupy a měřidla, s modulem GLIDER-A spíná výstupy a data posílá přes **LTE-M** do **GLIDER Cloud**. Montuje se na DIN lištu nebo do krabičky s krytím IP67.
 
 :::tip
-### Než zařízení GLIDER zprovozníte, přečtěte si [**Rychlého průvodce**](first-steps) {#to-get-your-glider-running-read-the-quick-start-guide}
+### Chcete zařízení GLIDER zprovoznit? Přečtěte si [**Rychlého průvodce**](first-steps.md) {#to-get-your-glider-running-read-the-quick-start-guide}
 :::
 
-<div className="device-photo" style={{"--dp-w": "331px"}}>
+<ProductSpin product="glider" variants={[{id: "din", label: "GLIDER-M"}]} width={446} ratio={1199 / 720} caption="Na ukázce: základní deska GLIDER-M v držáku na DIN lištu" />
 
-<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" alt="GLIDER" />
+## Základní deska a přídavné moduly {#mainboard-and-add-on-modules}
 
-</div>
+GLIDER-M je základní deska a funguje i samostatně. Přídavné moduly se zapojují do jejího rozšiřujícího konektoru a přidávají výstupy, napájení z baterie nebo rozhraní k jiné platformě HARDWARIO.
 
-## Rychlé odkazy {#quick-links}
+| Část | Co přidává |
+|---|---|
+| **GLIDER-M** | Základní deska: 2 izolované digitální vstupy, izolovaná sběrnice RS-485, 1-Wire pro teploměry, izolovaný port USB-C, napájení 9–36 V DC, konektor pro přídavné moduly |
+| **GLIDER-A** | 2 relé s ručním ovládáním, izolovaný vstup 0–10 V, izolovaný vstup 4–20 mA, záloha superkapacitorem, díky které zařízení při výpadku napájení odešle poslední zprávu |
+| **GLIDER-B** | Primární lithiový článek velikosti C nebo D, měření stavu baterie |
+| **GLIDER-Z** | Záložní článek Li-ion 18650 s nabíječkou a měřením stavu, volitelně 8 izolovaných vstupů |
+| **GLIDER-T** | Rozhraní k platformě HARDWARIO TOWER |
+| **GLIDER-X** | Rozhraní k platformě HARDWARIO CHESTER, lze do něj zapojit moduly CHESTER-X |
 
-* [**Rychlý průvodce**](first-steps.md): Návod k nastavení krok za krokem.
-* [**Nastavení HARDWARIO Cloud**](cloud-setup.md): Spárování zařízení s platformou.
-* [**Popis hardwaru**](hardware-description.md): Hlavní části a parametry zařízení GLIDER.
-* [**Externí senzory**](external-sensors/index.md): Zapojení a konfigurace externích senzorů.
-* [**Nahrání firmwaru**](firmware-flashing/index.md): Možnosti nahrání firmwaru do zařízení.
-* [**Přístup ke konzoli**](category/console-access): Komunikace se zařízením GLIDER přes USB-C nebo J-Link.
-* [**Konfigurace**](configuration.md): Doladění chování firmwaru.
-* [**Příkazy**](category/commands): Jaké příkazy zařízení rozumí.
-* [**CBOR payload**](payload.md): Jak zařízení kóduje data odesílaná do cloudu.
+## Konektivita {#connectivity}
+
+Zařízení GLIDER komunikuje s GLIDER Cloud přímo přes LTE-M, bez brány. Zprávy se přenášejí protokolem CoAP zabezpečeným DTLS. Každé zařízení má vlastní klíč a jeho identitou je IMEI.
+
+Zařízení pracuje v jednom ze dvou režimů napájení:
+
+- **Nízká latence:** spojení zůstává otevřené a příkazy z cloudu se provedou hned.
+- **Úsporný režim:** zařízení spí a probouzí se v nastaveném intervalu, což se hodí pro provoz na baterii.
+
+Firmware si zařízení aktualizuje bezdrátově.
+
+## Aplikace {#applications}
+
+- **GLIDER Cloud:** webová aplikace (PWA) pro přehled zařízení, nastavení, ovládání výstupů, alarmy a uživatele. Nabízí REST API a webhooky a posílá oznámení v aplikaci, přes Web Push a e-mailem.
+- **glider-cli:** nástroj pro příkazový řádek a MCP server nad API GLIDER Cloud.
 
 ## Typické využití {#typical-use-cases}
 
-- Vzdálené monitorování teploty v chladicích řetězcích, skladech nebo sklenících
-- Odečet měřidel čítáním impulzů (voda, plyn, elektřina)
-- Záznam událostí ze dveří, oken a dalších bezpotenciálových kontaktů
-- Integrace průmyslových senzorů Modbus RTU do HARDWARIO Cloud
+- Kotelny, výměníkové a čerpací stanice
+- Chladírny a sklady
+- Rozvaděče
+- Odečty měřidel přes impulzní vstupy
+- Hlídání poruchových kontaktů
+- Hlídání teplot
+
+Zařízení GLIDER je určené integrátorům a správcům budov a technologií tam, kde by bylo PLC předimenzované a kde není místní síť.
 
 ## Klíčové vlastnosti {#key-features}
 
 | Vlastnost | Popis |
 |---|---|
-| **Mobilní konektivita** | Kompaktní zařízení LTE-M / NB-IoT na čipu Nordic nRF9151. |
-| **Dlouhodobé monitorování** | Úsporné sledování teploty, čítačů impulzů a událostí bezpotenciálových kontaktů. |
-| **Podpora Modbus RTU** | Nativní integrace s průmyslovými senzory Modbus RTU. |
-| **Připraveno pro HARDWARIO Cloud** | Z výroby je nastavené pro přímé připojení k HARDWARIO Cloud. |
-| **Konzole USB-C / J-Link** | Konfigurace a diagnostika přes kteroukoli z nich. |
+| **Mobilní připojení** | LTE-M na čipu Nordic nRF9151, přímo do GLIDER Cloud bez brány. |
+| **Izolovaná rozhraní** | Digitální vstupy, sběrnice RS-485 a servisní port USB-C jsou galvanicky oddělené. |
+| **Přídavné moduly** | Relé, analogové vstupy, napájení z baterie a rozhraní k platformám TOWER a CHESTER. |
+| **Logika v zařízení** | Prahy s hysterezí a alarmy se vyhodnocují přímo v zařízení. S modulem GLIDER-A spínají jeho výstupy pravidla (událost → výstup) a kalendář. |
+| **Fronta zpráv** | Při výpadku spojení čekají zprávy ve frontě. |
+| **Správa na dálku** | Nastavení z GLIDER Cloud a bezdrátová aktualizace firmwaru. |

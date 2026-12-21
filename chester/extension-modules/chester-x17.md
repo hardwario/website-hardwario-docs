@@ -222,14 +222,17 @@ The module node uses the binding `hardwario,ctr-x17`. The board devicetree sets 
 | Property | Default | Description |
 | :--- | :--- | :--- |
 | `adc-en-gpios`, `pwr-on-gpios`, `en-12v-gpios` | GP0, GP1, GP2 of the slot | ADC_EN, PWR_ON and EN_12V |
-| `adc` | `&ctr_x17_ads1013_4a` | ADS1013 that measures the input line |
+| `io-channels` | `<&ctr_x17_ads1013_4a 0>` | Channel 0 of the ADS1013 that measures VIN |
 | `output-12v-delay` | `10` | Time (ms) between switching the 5 V output on and the 12 V output, when 12 V is requested while 5 V is off |
 | `adc-settle-time` | `2` | Time (ms) between connecting the divider and the measurement |
+| `vin-line-threshold` | `1000` | VIN (mV) from which a line counts as connected; below it the state is `CTR_X17_VIN_STATE_NO_LINE` |
+| `vin-valid-min` | `5000` | VIN (mV) from which the reading is a valid line voltage; below it, down to `vin-line-threshold`, the state is `CTR_X17_VIN_STATE_UNRELIABLE` |
+| `vin-valid-max` | `30000` | VIN (mV) above which the input counts as over-voltage |
 
-With S1 cut on a single module, point its node at the ADS1013 at `0x49` in the application overlay, for example in slot A:
+With S1 cut on a single module, point the `io-channels` of its node at the ADS1013 at `0x49` in the application overlay, for example in slot A:
 
 ```dts
-&ctr_x17_a { adc = <&ctr_x17_ads1013_49>; };
+&ctr_x17_a { io-channels = <&ctr_x17_ads1013_49 0>; };
 &ctr_x17_ads1013_49 { status = "okay"; };
 &ctr_x17_ads1013_4a { status = "disabled"; };
 ```
@@ -237,7 +240,7 @@ With S1 cut on a single module, point its node at the ADS1013 at `0x49` in the a
 With two CHESTER-X17 modules, enable both shields, cut S1 on the module in slot B and point only `ctr_x17_b` at `0x49`; slot A stays at `0x4a`. The build stops with an error when both slots point at the same ADS1013:
 
 ```dts
-&ctr_x17_b { adc = <&ctr_x17_ads1013_49>; };
+&ctr_x17_b { io-channels = <&ctr_x17_ads1013_49 0>; };
 &ctr_x17_ads1013_49 { status = "okay"; };
 ```
 
@@ -249,9 +252,21 @@ The driver API is in `chester/drivers/ctr_x17.h`. Get the device from the node l
 | :--- | :--- |
 | `ctr_x17_set_output(dev, output, is_on)` | Switches `CTR_X17_OUTPUT_5V` or `CTR_X17_OUTPUT_12V` on or off. Switching 12 V on also switches 5 V on (12 V follows after `output-12v-delay`); switching 5 V off switches 12 V off first; switching 12 V off leaves 5 V as it is. |
 | `ctr_x17_get_output(dev, output, &is_on)` | Reads back the requested state of an output. |
-| `ctr_x17_get_line_voltage(dev, &line_voltage_mv)` | Measures the input voltage behind the protection diode in millivolts: connects the divider, waits `adc-settle-time`, reads the ADS1013 and disconnects the divider. The first measurement also sets up the ADS1013. |
+| `ctr_x17_get_vin_voltage(dev, &vin_voltage_mv, &state)` | Measures VIN, the input voltage behind the input diode D1, in millivolts and classifies it (`state` may be `NULL`): connects the divider, waits `adc-settle-time`, reads the ADS1013 and disconnects the divider. The first measurement also sets up the ADS1013; the outputs work without it. |
 
-The functions return `0` on success and `-EINVAL` for an unknown output. At full scale (about 38.9 V), `ctr_x17_get_line_voltage` writes the clipped value and returns `-ERANGE`.
+The functions return `0` on success and `-EINVAL` for an unknown output. `ctr_x17_get_vin_voltage` returns `0` whenever the measurement completed, whatever the state, and a negative error code when it failed (`-ENODEV` when the ADS1013 is not ready, another code when it does not answer, for example at the other address); the next call tries again.
+
+VIN is the +VIN terminal voltage less the drop on D1 (about 0.3 to 0.7 V, depending on the load). The state compares it with the thresholds of the node:
+
+| State | VIN (defaults) | Meaning |
+| :--- | :--- | :--- |
+| `CTR_X17_VIN_STATE_NO_LINE` | below 1.0 V | No line connected |
+| `CTR_X17_VIN_STATE_UNRELIABLE` | 1.0 V to below 5.0 V | Not a line voltage: residual charge for a while after unplugging, a supply below the 6 V rating, or the divider switch not fully on |
+| `CTR_X17_VIN_STATE_VALID` | 5.0 V to 30 V | Valid line voltage |
+| `CTR_X17_VIN_STATE_OVERVOLTAGE` | above 30 V, or at full scale | Over-voltage: the module is outside its rating |
+| `CTR_X17_VIN_STATE_UNKNOWN` | - | The measurement failed |
+
+The ADC full scale on VIN is `CTR_X17_VIN_FULL_SCALE_MV` (about 38.9 V); a reading at full scale is clipped, so it is a lower bound. Each call classifies only its own measurement, without hysteresis: when polling, act on two equal states in a row.
 
 ```c
 #include <chester/drivers/ctr_x17.h>
@@ -264,7 +279,7 @@ The functions return `0` on success and `-EINVAL` for an unknown output. At full
 
 static const struct device *dev = DEVICE_DT_GET(DT_NODELABEL(ctr_x17_a));
 
-static int measure_with_12v_sensor(int *line_voltage_mv)
+static int measure_with_12v_sensor(int *vin_voltage_mv, enum ctr_x17_vin_state *state)
 {
 	int ret;
 
@@ -272,8 +287,9 @@ static int measure_with_12v_sensor(int *line_voltage_mv)
 		return -ENODEV;
 	}
 
-	ret = ctr_x17_get_line_voltage(dev, line_voltage_mv);
-	if (ret && ret != -ERANGE) {
+	/* VIN behind the input diode and its line state */
+	ret = ctr_x17_get_vin_voltage(dev, vin_voltage_mv, state);
+	if (ret) {
 		return ret;
 	}
 
@@ -296,13 +312,13 @@ static int measure_with_12v_sensor(int *line_voltage_mv)
 | :--- | :--- |
 | `x17 output <5v\|12v> <on\|off> [a\|b]` | Switch an output |
 | `x17 status [a\|b]` | Show the requested state of the outputs |
-| `x17 measure [a\|b]` | Measure the input line voltage |
+| `x17 measure [a\|b]` | Measure VIN (input voltage behind the input diode) |
 
-The slot argument is optional: without it, a command uses the module in slot A, or the one in slot B when slot A has none. `x17 status` prints `output 5v: on|off` and `output 12v: on|off`, `x17 measure` prints `line voltage: <value> millivolts`, or a warning above the measurement range.
+The slot argument is optional: without it, a command uses the module in slot A, or the one in slot B when slot A has none. `x17 status` prints `output 5v: on|off` and `output 12v: on|off`, `x17 measure` prints `vin state: <state>`, then `vin voltage: <value> millivolts (behind the input diode)` for a valid or over-voltage reading (with `>=` at full scale), or `vin reading: <value> millivolts (not a line voltage)` otherwise.
 
 ### Sample
 
-The `chester_x17` sample uses the module in slot A. In a loop, it measures the input voltage, then switches 5 V on, 12 V on, 12 V off and 5 V off, five seconds apart, and logs each step; the shell commands are available while it runs.
+The `chester_x17` sample uses the module in slot A. In a loop, it measures VIN and logs its state, then switches 5 V on, 12 V on, 12 V off and 5 V off, five seconds apart, and logs each step; the shell commands are available while it runs.
 
 ## Schematic diagrams
 

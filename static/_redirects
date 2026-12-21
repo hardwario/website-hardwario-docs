@@ -746,7 +746,52 @@
 # Unused TOWER module photo (4.2 MB, no page used it; removed 2026-12-03): the module's page
 /img/tower/modules/1-wire-module.png                         /tower/hardware-modules/one-wire-slave-module/               301
 /cs/img/tower/modules/1-wire-module.png                      /cs/tower/hardware-modules/one-wire-slave-module/      301
+# GLIDER: the external sensors pages were removed; thermometers are on the Wiring page (2026-12-17)
+/glider/external-sensors                                     /glider/wiring/                                      301
+/glider/external-sensors/                                    /glider/wiring/                                      301
+/glider/external-sensors/temperature                         /glider/wiring/                                      301
+/glider/external-sensors/temperature/                        /glider/wiring/                                      301
+/cs/glider/external-sensors                                  /cs/glider/wiring/                                   301
+/cs/glider/external-sensors/                                 /cs/glider/wiring/                                   301
+/cs/glider/external-sensors/temperature                      /cs/glider/wiring/                                   301
+/cs/glider/external-sensors/temperature/                     /cs/glider/wiring/                                   301
 
+/glider/console/usb-at                               /glider/diagnostics/                                            301
+/glider/console/rtt-jlink                            /glider/diagnostics/                                            301
+/glider/commands/at-commands                         /glider/diagnostics/                                            301
+/glider/commands/shell-commands                      /glider/diagnostics/                                            301
+/glider/category/console-access                      /glider/diagnostics/                                            301
+/glider/category/commands                            /glider/diagnostics/                                            301
+/glider/firmware-flashing/firmware-flashing          /glider/firmware-flashing/                                      301
+/glider/firmware-flashing/application-over-at        /glider/firmware-flashing/                                      301
+/glider/firmware-flashing/application-over-j-link    /glider/firmware-flashing/                                      301
+/glider/console/usb-at/                              /glider/diagnostics/                                            301
+/glider/console/rtt-jlink/                           /glider/diagnostics/                                            301
+/glider/commands/at-commands/                        /glider/diagnostics/                                            301
+/glider/commands/shell-commands/                     /glider/diagnostics/                                            301
+/glider/category/console-access/                     /glider/diagnostics/                                            301
+/glider/category/commands/                           /glider/diagnostics/                                            301
+/glider/firmware-flashing/firmware-flashing/         /glider/firmware-flashing/                                      301
+/glider/firmware-flashing/application-over-at/       /glider/firmware-flashing/                                      301
+/glider/firmware-flashing/application-over-j-link/   /glider/firmware-flashing/                                      301
+/cs/glider/console/usb-at                            /cs/glider/diagnostics/                                         301
+/cs/glider/console/rtt-jlink                         /cs/glider/diagnostics/                                         301
+/cs/glider/commands/at-commands                      /cs/glider/diagnostics/                                         301
+/cs/glider/commands/shell-commands                   /cs/glider/diagnostics/                                         301
+/cs/glider/category/console-access                   /cs/glider/diagnostics/                                         301
+/cs/glider/category/commands                         /cs/glider/diagnostics/                                         301
+/cs/glider/firmware-flashing/firmware-flashing       /cs/glider/firmware-flashing/                                   301
+/cs/glider/firmware-flashing/application-over-at     /cs/glider/firmware-flashing/                                   301
+/cs/glider/firmware-flashing/application-over-j-link /cs/glider/firmware-flashing/                                   301
+/cs/glider/console/usb-at/                           /cs/glider/diagnostics/                                         301
+/cs/glider/console/rtt-jlink/                        /cs/glider/diagnostics/                                         301
+/cs/glider/commands/at-commands/                     /cs/glider/diagnostics/                                         301
+/cs/glider/commands/shell-commands/                  /cs/glider/diagnostics/                                         301
+/cs/glider/category/console-access/                  /cs/glider/diagnostics/                                         301
+/cs/glider/category/commands/                        /cs/glider/diagnostics/                                         301
+/cs/glider/firmware-flashing/firmware-flashing/      /cs/glider/firmware-flashing/                                   301
+/cs/glider/firmware-flashing/application-over-at/    /cs/glider/firmware-flashing/                                   301
+/cs/glider/firmware-flashing/application-over-j-link/ /cs/glider/firmware-flashing/                                  301
 
 # --- Dynamic rules (splats) — MUST stay after all static rules: wrangler counts
 # --- every rule after the first splat toward the 100-dynamic-rule limit and

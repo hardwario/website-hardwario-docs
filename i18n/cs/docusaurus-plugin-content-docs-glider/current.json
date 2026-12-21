@@ -14,29 +14,5 @@
   "sidebar.docs.category.Development": {
     "message": "Vývoj",
     "description": "The label for category 'Development' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Console access": {
-    "message": "Přístup ke konzoli",
-    "description": "The label for category 'Console Access' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Console Access.link.generated-index.description": {
-    "message": "Přístup ke konzoli zařízení GLIDER přes USB nebo přes RTT se sondou J-Link.",
-    "description": "The generated-index page description for category 'Console Access' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.External sensors": {
-    "message": "Externí senzory",
-    "description": "The label for category 'External Sensors' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Commands": {
-    "message": "Příkazy",
-    "description": "The label for category 'Commands' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Commands.link.generated-index.description": {
-    "message": "Přehled příkazů AT a příkazů shellu zařízení GLIDER.",
-    "description": "The generated-index page description for category 'Commands' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Firmware flashing": {
-    "message": "Nahrání firmwaru",
-    "description": "The label for category 'Firmware Flashing' in sidebar 'docs'"
   }
 }

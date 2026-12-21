@@ -12,9 +12,17 @@ Tento článek popisuje nosnou desku **CHESTER-C5**.
 
 **CHESTER-C5** je zakázková nosná deska pro modul **CHESTER-U1**, navržená jako brána **NB-IoT / LTE-M** pro připojení většího počtu **senzorů 1-Wire** (např. DS18B20). Má záložní baterii Li-Ion a snižující měnič DC/DC, který ji napájí z externí linky 6-28 VDC (VIN) nebo z 12 V solárního panelu. Deska měří vstupní stejnosměrné napětí a přes rozhraní QWIIC k ní lze připojit displej OLED.
 
-Obvod Maxim DS2482S-800+ na desce poskytuje 8 nezávislých kanálů 1-Wire ve slotu CHESTER-X A. Do slotu B lze osadit modul CHESTER-X1 s dalšími 8 kanály 1-Wire nebo jakýkoli jiný modul CHESTER-X.
+Obvod Maxim DS2482S-800+ na desce poskytuje 8 nezávislých kanálů 1-Wire ve slotu CHESTER-X A, zapojených stejně jako rozšiřující modul CHESTER-X1 v tomto slotu. Do slotu B lze osadit modul CHESTER-X, jehož adresy I2C nekolidují s obvody na desce (viz upozornění níže), například modul CHESTER-X1 s adresou 0x1F a dalšími 8 kanály 1-Wire.
 
 Deska **CHESTER-C5** pasuje do krabičky Polycase WH-04-02.
+
+:::caution
+
+Do slotu A neosazujte žádný modul CHESTER-X. Linky svorkovnice A1 až A8 tohoto slotu jsou vlastní kanály 1-Wire desky (DS2482S-800+ IO3, IO2, IO1, IO0 a IO4 až IO7) a linka GP0 tohoto slotu (GP0A) zapíná zvyšující měnič TPS61046, který napájí rozhraní 1-Wire. Modul ve slotu A by tyto linky sdílel a modul, který na své svorky přivádí signál nebo napájení, může rozhraní 1-Wire poškodit.
+
+Obvody I2C na desce mají adresy 0x1E (DS2482S-800+), 0x3E (TCA9534A) a 0x49 (TLA2024), takže modul ve slotu B nesmí žádnou z nich používat: modul CHESTER-X1 v něm musí mít nastavenou adresu 0x1F, modul CHESTER-X16 nebo CHESTER-X17 musí mít výchozí adresu 0x4A a moduly CHESTER-X4, CHESTER-X10 a CHESTER-X12 (pevná adresa 0x49) na této desce použít nelze.
+
+:::
 
 ## Technická specifikace {#technical-specification}
 
@@ -53,8 +61,7 @@ Chcete-li zařízení poprvé spustit z baterie bez stejnosměrného napájení,
 | -------- | ----------- | ----------------------------------------- |
 | A1       | CHESTER-U1  | Pájecí slot CHESTER-U1                    |
 | A2       | CHESTER-X A | Pájecí slot CHESTER-X A*                  |
-| A2       | CHESTER-X B | Pájecí slot CHESTER-X B                   |
-| A3       | CHESTER-U1  | Pájecí slot CHESTER-U1                    |
+| A3       | CHESTER-X B | Pájecí slot CHESTER-X B                   |
 | BT1      | BATTERY     | Držák baterie Li-Ion 18650                |
 | JP1      | APP SWD     | Ladicí konektor SWD aplikačního MCU       |
 | JP2      | NET SWD     | Ladicí konektor SWD modemu LTE            |
@@ -78,7 +85,7 @@ Chcete-li zařízení poprvé spustit z baterie bez stejnosměrného napájení,
 | S1       | BUTTON      | Tlačítko CHESTER                          |
 | S53      | BYPASS      | Tlačítko pro obejití ochrany baterie**    |
 
-_\* SLOT CHESTER-X A je ve výchozím stavu obsazený integrovaným modulem CHESTER-X1_
+_\* Slot A nese vlastní rozhraní 1-Wire desky: neosazujte do něj žádný modul CHESTER-X. Do slotu B lze osadit modul CHESTER-X, jehož adresy I2C nekolidují s obvody na desce._
 
 _\** Tlačítkem BYPASS spustíte zařízení z baterie, i když není připojené stejnosměrné napájení_
 

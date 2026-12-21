@@ -58,7 +58,7 @@ Externí linka **6–28 V DC** na **+VIN** napájí snižující měnič **TPS62
 | **Můstek 1-Wire** | DS28E17, kód rodiny `0x19`, jedinečné 64bitové ROM ID |
 | **Rychlost 1-Wire** | Standardní 15 kb/s, overdrive 77 kb/s |
 | **Napětí sběrnice hostu** | 3,0–5,5 V, pull-up zajišťuje host |
-| **Strana zařízení CHESTER** | Vyhrazená sběrnice I²C na GP0 (SCL) a GP1 (SDA), 100 kHz; CHESTER je cíl I²C |
+| **Strana zařízení CHESTER** | Vyhrazená sběrnice I²C na GP0 (SCL) a GP1 (SDA), 100 kHz nastavuje host (můstek startuje na 400 kHz); CHESTER je cíl I²C |
 | **Velikost přenosu** | 1–255 bajtů na příkaz |
 | **Odběr můstku** | Typicky 2,6 mA v činnosti, typicky 0,3 µA ve spánku |
 | **Napájecí vstup (+VIN)** | 6–28 V DC (volitelné externí napájení) |
@@ -110,11 +110,15 @@ Na pinu 6 je napájecí větev zařízení CHESTER bez pojistky: zkrat na pinu 6
 :::
 
 :::caution
-Na základní desce CHESTER-M musí být všechny pájené propojky svorkovnice slotu, ve kterém je CHESTER-X16, rozpojené. Každá propojka spojuje pozici svorkovnice se sítí základní desky (GND, VDD nebo linka 1-Wire DQ, viz [Pájené propojky svorkovnic](../hardware-description/chester-m.md#terminal-block-solder-bridges)), zatímco modul má na pozicích 2, 6 a 8 vlastní signály a na pozicích 1 a 7 svou zem. Spojená propojka by:
+Všechny pájené propojky svorkovnice slotu, ve kterém je CHESTER-X16, musí být rozpojené. Každá propojka spojuje pozici svorkovnice se sítí základní nebo nosné desky (GND, VDD, linka 1-Wire DQ a na desce CHESTER-C4 také SCL, SDA nebo INT), zatímco modul má na pozicích 2, 6 a 8 vlastní signály a na pozicích 1 a 7 svou zem. Spojená propojka by:
 
-- na pozici 8 zkratovala +VIN modulu na GND základní desky;
-- na pozici 6 zkratovala napájecí větev zařízení CHESTER (+V) na GND nebo ji spojila s VDD základní desky;
-- na pozici 2 zkratovala sběrnici 1-Wire hostu (DQ) na GND nebo ji spojila s vlastní linkou 1-Wire (DQ) základní desky.
+- na základní desce CHESTER-M (viz [Pájené propojky svorkovnic](../hardware-description/chester-m.md#terminal-block-solder-bridges)):
+  - na pozici 8 zkratovala +VIN modulu na GND;
+  - na pozici 6 zkratovala napájecí větev zařízení CHESTER (+V) na GND nebo ji spojila s VDD základní desky;
+  - na pozici 2 zkratovala sběrnici 1-Wire hostu (DQ) na GND nebo ji spojila s vlastní linkou 1-Wire (DQ) základní desky;
+- na nosné desce CHESTER-C4, která má na každé pozici obou slotů propojku na DQ, GND i VDD:
+  - na pozicích 2, 6 a 8 zkratovala sběrnici 1-Wire hostu (DQ), napájecí větev zařízení CHESTER (+V) nebo +VIN modulu na GND, nebo je přivedla na VDD či linku 1-Wire (DQ) zařízení CHESTER;
+  - na pozicích 1 a 7, kde má modul GND, zkratovala VDD nebo linku 1-Wire na GND.
 :::
 
 ### Ovládací signály {#control-signals}
@@ -126,14 +130,15 @@ Základní deska CHESTER ovládá modul přes piny GP slotu modulu:
 | GP0 | 1W_SCL | SCL vyhrazené sběrnice I²C mezi můstkem a zařízením CHESTER (pull-up 10 kΩ) |
 | GP1 | 1W_SDA | SDA vyhrazené sběrnice I²C (pull-up 10 kΩ) |
 | GP2 | SLEEP | Sestupná hrana uspí můstek (pull-up 330 kΩ) |
-| GP3 | WAKEUP | Náběžná hrana probudí můstek do 300 µs (pull-down 330 kΩ) |
+| GP3 | WAKEUP | Náběžná hrana probudí můstek, typicky za 300 µs (pull-down 330 kΩ) |
 | SDA, SCL | I²C | ADC ADS1013 |
 
 ### Požadavky na host 1-Wire {#1-wire-host-requirements}
 
 Host komunikuje se zařízením CHESTER **příkazy můstku DS28E17**, nikoli jako se senzorem 1-Wire. Hosty, které čtou jen pevně dané rodiny senzorů, například teploměry DS18B20, podporované nejsou.
 
-* **Příkazy:** Write Data With Stop (`4Bh`), Read Data With Stop (`87h`), Write, Read Data With Stop (`2Dh`) a další příkazy DS28E17, každý s kontrolním součtem CRC16. Host počká, než přenos po I²C skončí, buď prodlevou, nebo čtením jednotlivých bitů.
+* **Příkazy:** Write Data With Stop (`4Bh`), Read Data With Stop (`87h`), Write, Read Data With Stop (`2Dh`) a další příkazy DS28E17; každý příkaz s přenosem po I²C končí kontrolním součtem CRC16. Host počká, než přenos po I²C skončí, buď prodlevou, nebo čtením jednotlivých bitů.
+* **Rychlost I²C:** Můstek po každém zapnutí napájení startuje na 400 kHz, tedy i po každém výpadku napájení zařízení CHESTER. Po každém zapnutí nastavte 100 kHz zápisem `00h` příkazem Write Configuration (`D2h`); 900 kHz nikdy nenastavujte.
 * **Adresování:** Na sběrnici s více zařízeními Match ROM s ROM ID modulu; Skip ROM jen tehdy, když je modul na sběrnici jediným zařízením.
 * **Hosty:** Linux s ovladačem jádra `w1_ds28e17`, CHESTER s ovladačem DS28E17 z CHESTER SDK nebo jakýkoli host, jehož zásobník 1-Wire příkazy DS28E17 implementuje.
 
@@ -153,7 +158,7 @@ Adresu I²C převodníku nastavuje pájecí propojka **S2** na modulu. Z výroby
 Adresa `0x4a` je volná na každé základní i nosné desce CHESTER, takže modul tak, jak je dodaný, nepotřebuje v žádném ze slotů měnit adresu. Na nosné desce CHESTER-C5 patří modul jen do slotu B (viz [Kompatibilní konfigurace CHESTER](#compatible-chester-configurations)).
 
 :::caution
-Propojku S2 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`, například CHESTER-X3 nastavený pro slot B, CHESTER-X17 se spojenou S1 (jak je dodaný) nebo druhý CHESTER-X16 se spojenou S2. Vedle modulu CHESTER-X17 nebo druhého modulu CHESTER-X16 přeřízněte propojku jen na jednom z obou modulů. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 nebo jiného modulu na adrese `0x49` S2 nepřeřezávejte (viz [Adresní prostor I²C](../hardware-description/i2c-address-space.md)). CHESTER-C5 sám používá `0x49`, proto na něm CHESTER-X16 nemůže být spolu s modulem CHESTER-X17, modulem CHESTER-X3 nastaveným pro slot B ani jiným modulem na adrese `0x4a`. Adresu `0x4a` obnovíte opětovným spojením S2 cínem.
+Propojku S2 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`, například CHESTER-X3 nastavený pro slot B nebo CHESTER-X17 se spojenou S1 (jak je dodaný). Vedle modulu CHESTER-X17 přeřízněte propojku jen na jednom z obou modulů. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 nebo jiného modulu na adrese `0x49` S2 nepřeřezávejte (viz [Adresní prostor I²C](../hardware-description/i2c-address-space.md)). CHESTER-C5 sám používá `0x49`, proto na něm CHESTER-X16 nemůže být spolu s modulem CHESTER-X17, modulem CHESTER-X3 nastaveným pro slot B ani jiným modulem na adrese `0x4a`. Adresu `0x4a` obnovíte opětovným spojením S2 cínem.
 :::
 
 ## Připojení sběrnice a napájení {#bus-and-power-connection}
@@ -170,10 +175,10 @@ Při stejnosměrném napájení na **+VIN** drží modul napájecí větev zař�
 
 ## Kompatibilní konfigurace CHESTER {#compatible-chester-configurations}
 
-Modul CHESTER-X16 lze použít s různými konfiguracemi základních desek CHESTER. Níže jsou příklady kompatibilních sestav:
+Modul CHESTER-X16 lze použít s různými konfiguracemi základních desek CHESTER. Na zařízení CHESTER lze osadit jen jeden modul CHESTER-X16 (viz [Objednací kódy](../ordering-codes.md#chester-x16)). Níže jsou příklady kompatibilních sestav:
 
 :::caution
-Na nosné desce CHESTER-C5 osaďte CHESTER-X16 jen do slotu B. CHESTER-C5 vede svorky slotu A přímo na vlastní master 1-Wire (kanály IO0–IO7 obvodu DS2482S-800+) a pinem GP0 slotu A zapíná svůj zvyšující měnič. CHESTER-X16 ve slotu A by přivedl napětí 6–28 V DC z +VIN na kanál 1-Wire nosné desky a zvyšující měnič by ovládal svou linkou 1W_SCL.
+Na nosnou desku CHESTER-C5 osazujte CHESTER-X16 jen do slotu B, nikdy do slotu A. Slot A desky CHESTER-C5 není volný: jeho svorkové vodiče A1–A8 jsou vlastní kanály 1-Wire desky (DS2482S-800+, IO0–IO7) a jeho linka GP0 zapíná měnič, který toto rozhraní 1-Wire napájí. Ve slotu A by modul přivedl na tyto vodiče +VIN (6–28 V DC), +V, sběrnici 1-Wire hostu (DQ) a GND a rozhraní 1-Wire zničil nebo zkratoval, a linka 1W_SCL modulu by spínala napájení 1-Wire. Pro desku CHESTER-C5 objednejte modul jako `CHESTER-X16:B` a nechte jeho propojku S2 spojenou: deska CHESTER-C5 sama používá adresu `0x49`.
 :::
 
 <div class="container">

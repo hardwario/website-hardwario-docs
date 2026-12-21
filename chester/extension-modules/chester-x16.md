@@ -59,7 +59,7 @@ An on-board **ADS1013** 12-bit ADC, read over the system **I²C** bus, measures 
 | **1-Wire bridge** | DS28E17, family code `0x19`, unique 64-bit ROM ID |
 | **1-Wire speed** | Standard 15 kbps, overdrive 77 kbps |
 | **Host bus voltage** | 3.0–5.5 V, pull-up provided by the host |
-| **CHESTER side** | Dedicated I²C bus on GP0 (SCL) and GP1 (SDA), 100 kHz; CHESTER is the I²C target |
+| **CHESTER side** | Dedicated I²C bus on GP0 (SCL) and GP1 (SDA), 100 kHz set by the host (the bridge starts at 400 kHz); CHESTER is the I²C target |
 | **Transfer size** | 1–255 bytes per command |
 | **Bridge current** | 2.6 mA typical awake, 0.3 µA typical asleep |
 | **Power input (+VIN)** | 6–28 VDC (optional external supply) |
@@ -111,11 +111,15 @@ Pin 6 carries the CHESTER supply rail without a fuse: a short on pin 6 shorts th
 :::
 
 :::caution
-On the CHESTER-M, all terminal solder bridges of the slot that carries the CHESTER-X16 must be open. Each bridge connects a terminal position to a mainboard net (GND, VDD or the 1-Wire line DQ, see [Terminal block solder bridges](../hardware-description/chester-m.md#terminal-block-solder-bridges)), while the module has its own signals on positions 2, 6 and 8 and its ground on positions 1 and 7. A closed bridge would:
+All terminal solder bridges of the slot that carries the CHESTER-X16 must be open. Each bridge connects a terminal position to a net of the mainboard or carrier board (GND, VDD, the 1-Wire line DQ and, on the CHESTER-C4, also SCL, SDA or INT), while the module has its own signals on positions 2, 6 and 8 and its ground on positions 1 and 7. A closed bridge would:
 
-- on position 8, short the module's +VIN to the mainboard's GND;
-- on position 6, short the CHESTER supply rail (+V) to GND, or join it to the mainboard's VDD;
-- on position 2, short the host's 1-Wire bus (DQ) to GND, or join it to the mainboard's own 1-Wire line (DQ).
+- on the CHESTER-M (see [Terminal block solder bridges](../hardware-description/chester-m.md#terminal-block-solder-bridges)):
+  - on position 8, short the module's +VIN to GND;
+  - on position 6, short the CHESTER supply rail (+V) to GND, or join it to the mainboard's VDD;
+  - on position 2, short the host's 1-Wire bus (DQ) to GND, or join it to the mainboard's own 1-Wire line (DQ);
+- on the CHESTER-C4, which has a DQ, a GND and a VDD bridge on every position of both slots:
+  - on positions 2, 6 and 8, short the host's 1-Wire bus (DQ), the CHESTER supply rail (+V) or the module's +VIN to GND, or put it on the CHESTER's VDD or 1-Wire line (DQ);
+  - on positions 1 and 7, where the module has GND, short VDD or the 1-Wire line to GND.
 :::
 
 ### Control signals
@@ -127,14 +131,15 @@ The CHESTER mainboard controls the module through the GP pins of the module slot
 | GP0 | 1W_SCL | SCL of the dedicated I²C bus between the bridge and CHESTER (10 kΩ pull-up) |
 | GP1 | 1W_SDA | SDA of the dedicated I²C bus (10 kΩ pull-up) |
 | GP2 | SLEEP | A falling edge puts the bridge to sleep (330 kΩ pull-up) |
-| GP3 | WAKEUP | A rising edge wakes the bridge in 300 µs (330 kΩ pull-down) |
+| GP3 | WAKEUP | A rising edge wakes the bridge, typically in 300 µs (330 kΩ pull-down) |
 | SDA, SCL | I²C | ADS1013 ADC |
 
 ### 1-Wire host requirements
 
 The host reaches CHESTER through the **DS28E17** device commands, not by emulating a 1-Wire sensor. Hosts that read only fixed sensor families, such as DS18B20 thermometers, are not supported.
 
-* **Commands:** Write Data With Stop (`4Bh`), Read Data With Stop (`87h`), Write, Read Data With Stop (`2Dh`) and the other DS28E17 commands, each with a CRC16. The host waits out each I²C transfer by a delay or by polling single bits.
+* **Commands:** Write Data With Stop (`4Bh`), Read Data With Stop (`87h`), Write, Read Data With Stop (`2Dh`) and the other DS28E17 commands; each command that carries an I²C transfer ends with a CRC16. The host waits out each I²C transfer by a delay or by polling single bits.
+* **I²C speed:** The bridge starts at 400 kHz after every power-up, which means after every loss of the CHESTER supply too. Write `00h` with Write Configuration (`D2h`) after each power-up to set 100 kHz; never set 900 kHz.
 * **Addressing:** Match ROM with the ROM ID of the module on a bus with more devices; Skip ROM only when the module is the only device on the bus.
 * **Hosts:** Linux with the kernel driver `w1_ds28e17`, a CHESTER with the DS28E17 driver of the CHESTER SDK, or any host whose 1-Wire stack implements the DS28E17 commands.
 
@@ -154,7 +159,7 @@ The I²C address of the ADC is set by the **S2** solder bridge on the module. S2
 Address `0x4a` is free on every CHESTER mainboard and carrier board, so as delivered the module needs no address change in either slot. On the CHESTER-C5 carrier board, the module goes in slot B only (see [Compatible CHESTER configurations](#compatible-chester-configurations)).
 
 :::caution
-Cut S2 only when the other slot holds a module that also uses `0x4a`, such as a CHESTER-X3 set for slot B, a CHESTER-X17 with its S1 closed (as delivered) or a second CHESTER-X16 with its S2 closed. Next to a CHESTER-X17 or a second CHESTER-X16, cut the bridge on one of the two modules only. Do not cut S2 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 or another module at `0x49` (see [I²C address space](../hardware-description/i2c-address-space.md)). The CHESTER-C5 uses `0x49` itself, so on a CHESTER-C5 the CHESTER-X16 cannot share the carrier with a CHESTER-X17, a CHESTER-X3 set for slot B or another module at `0x4a`. To restore `0x4a`, close S2 again with solder.
+Cut S2 only when the other slot holds a module that also uses `0x4a`, such as a CHESTER-X3 set for slot B or a CHESTER-X17 with its S1 closed (as delivered). Next to a CHESTER-X17, cut the bridge on one of the two modules only. Do not cut S2 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 or another module at `0x49` (see [I²C address space](../hardware-description/i2c-address-space.md)). The CHESTER-C5 uses `0x49` itself, so on a CHESTER-C5 the CHESTER-X16 cannot share the carrier with a CHESTER-X17, a CHESTER-X3 set for slot B or another module at `0x4a`. To restore `0x4a`, close S2 again with solder.
 :::
 
 ## Bus and power connection
@@ -171,10 +176,10 @@ With a DC supply on **+VIN**, the module holds the CHESTER supply rail (+V) at a
 
 ## Compatible CHESTER configurations
 
-The CHESTER-X16 module can be used with various CHESTER mainboard configurations. Below are examples of compatible setups:
+The CHESTER-X16 module can be used with various CHESTER mainboard configurations. Only one CHESTER-X16 can be installed on a CHESTER (see [Ordering codes](../ordering-codes.md#chester-x16)). Below are examples of compatible setups:
 
 :::caution
-On the CHESTER-C5 carrier board, fit the CHESTER-X16 in slot B only. The CHESTER-C5 wires the terminal lines of slot A straight to its own 1-Wire master (the IO0–IO7 channels of its DS2482S-800+) and uses GP0 of slot A to switch on its boost converter. A CHESTER-X16 in slot A would put the 6–28 VDC from +VIN on a 1-Wire channel of the carrier and drive the boost converter from its 1W_SCL line.
+On the CHESTER-C5 carrier board, put the CHESTER-X16 only in slot B, never in slot A. Slot A of the CHESTER-C5 is not a free slot: its terminal lines A1–A8 are the board's own 1-Wire channels (DS2482S-800+, IO0–IO7), and its GP0 line enables the converter that supplies this 1-Wire interface. In slot A, the module would put +VIN (6–28 VDC), +V, the host's 1-Wire bus (DQ) and GND on these lines and destroy or short the 1-Wire interface, and the module's 1W_SCL line would switch the 1-Wire supply. For a CHESTER-C5, order the module as `CHESTER-X16:B` and keep its S2 closed: the CHESTER-C5 itself uses `0x49`.
 :::
 
 <div class="container">

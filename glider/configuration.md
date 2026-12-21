@@ -1,144 +1,69 @@
 ---
 title: Configuration
-sidebar_position: 5
-description: "GLIDER configuration reference: the settings stored in non-volatile memory and how to change them over the console interfaces."
+description: "How settings reach GLIDER from GLIDER Cloud, and what you set on GLIDER-M today: reports, time zone, APN, power mode, inputs and thermometers."
 title_meta: "Configuration (GLIDER)"
 ---
-import Image from '@theme/IdealImage';
 
-# Configuration reference
+# Configuration
 
-GLIDER stores configuration in non-volatile memory (NVS), so settings survive power cycles and reboots. You can change configuration through either console:
+You configure GLIDER in GLIDER Cloud. This page describes the settings GLIDER-M uses today.
 
-- **AT console:** `AT$CONFIG="<module>","<key>",<value>`
-- **RTT console (Zephyr shell):** `<module> config <key> <value>`
+## How settings reach the device
 
-After making changes, always save them to flash:
+- Changes you make in the settings panel are collected as pending. **Update settings** sends them to the device.
+- The device downloads the changed sections itself: at once in **Low latency**, at its next wake-up in **Low power**.
+- Each section shows whether it arrived: **Confirmed**, **Waiting for the device** or **Refused** with the reason the device gave.
+- When settings change often, the device limits how often it writes to its flash memory. GLIDER Cloud then sends the section again later.
 
-```text
-AT&W
-```
+## Device settings
 
-This persists the new values **and reboots** the device. To wipe everything back to factory defaults:
+| Setting | Default | Notes |
+|---|---|---|
+| **Status Reports Interval (s)** | 300 | How often the device sends a report. |
+| **Time Zone** | UTC | Can change at most once an hour. The device receives the zone as an offset from UTC. When daylight saving time begins or ends, the new offset is not sent on its own. |
+| **Network APN** | empty | Empty means automatic. If the device does not reach GLIDER Cloud with a new APN within 10 min, it returns to the previous one and raises an alarm. |
+| **Power mode** | Automatic | See [Power mode](#power-mode). |
+| **Heartbeat interval (s)** | 120 | 30–120. Used in **Low latency**. |
+| **Wake interval (s)** | 3600 | 900–10800. Used in **Low power**. |
 
-```text
-AT&F
-```
+The device cannot enter a SIM PIN, so the SIM must not require one.
 
-## Listing configuration
+## Power mode
 
-| Goal | AT command | Shell command |
-| :--- | :--- | :--- |
-| List every module | `AT$CONFIG?` | `config show` |
-| List one module | `AT$CONFIG="<module>"` | `<module> config show` |
-| Read one key | `AT$CONFIG="<module>","<key>"` | `<module> config show <key>` |
-| Show full schema | `AT$CONFIG=?` | - |
+**Power mode** has three choices:
 
-The schema (`AT$CONFIG=?`) reports each key's type, range, default and a one-line description, useful for discovery.
-
-## Global `app` settings
-
-These keys apply to the whole device.
-
-| Key | Type | Range | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `interval-sample` | int (s) | 5–3600 | **60** | How often the firmware reads sensors and evaluates alarms. |
-| `interval-send` | int (s) | 30–86400 | **300** | How often the firmware encodes a CBOR payload and uplinks it. |
-| `downlink-wdg-interval` | int (s) | 0–1209600 | **129600** (36 h) | Downlink watchdog. If the cloud sends no downlink within this period, the device reboots. `0` disables the watchdog. |
-
-#### Example
-
-```text
-app config interval-sample 30
-app config interval-send 120
-AT&W
-```
+- **Automatic:** on GLIDER-M this means **Low latency**.
+- **Low latency:** the connection stays open. When nothing else is sent for one **Heartbeat interval (s)**, the device sends a heartbeat. Commands and settings apply at once.
+- **Low power:** the device wakes up every **Wake interval (s)**. It sends at most 6 reports per wake interval, and a command can wait a whole wake interval.
 
 ## Digital inputs
 
-GLIDER has **two galvanically isolated** digital input channels (**CH1** and **CH2**). Each channel can run in one of three modes:
+Inputs **in1** and **in2** are the two digital inputs of GLIDER-M. For each of them you can set:
 
-| Mode | Behavior |
-| :--- | :--- |
-| `disabled` | The channel is powered off: no counting, no events. |
-| `counter` | Selected edges (rising / falling / both) increment counters. Counters are sent in every CBOR payload. |
-| `event` | Each edge produces a timestamped event. Events are streamed in the next CBOR payload (up to 64 per channel, per send cycle). |
+- **Activation delay (s)** and **Deactivation delay (s)**: how long a change must last before it counts.
+- **Counter**: counts pulses, for example from a water or energy meter. It is available when **Input mode** is Digital. **Counter debounce (ms)** filters contact bounce, 1–1000 ms, default 20 ms.
+- **Activation report** and **Deactivation report**: whether a change of the input creates a notification.
 
-#### Per-channel keys
+The unit of a counter and the number of units per pulse are set on the dashboard. They stay in GLIDER Cloud and never reach the device.
 
-The same keys exist for both channels, prefixed with `1-` (CH1) or `2-` (CH2):
+## Thermometers and alarms
 
-| Key | Type | Range | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `<n>-mode` | enum | `disabled` / `counter` / `event` | `disabled` | Channel mode. |
-| `<n>-active-duration` | int (ms) | 0–60000 | **100** | Minimum time the input must stay active (rising edge debounce). |
-| `<n>-inactive-duration` | int (ms) | 0–60000 | **100** | Minimum time the input must stay inactive (falling edge debounce). |
-| `<n>-cooldown-time` | int (ms) | 0–60000 | **10** | Minimum time between two registered transitions. |
-| `<n>-counter-edge` | enum | `rising` / `falling` / `both` | `both` | Which edges increment the counter (only used in `counter` mode). |
-| `<n>-event-type` | enum | `activation` / `deactivation` / `both` | `both` | Which transitions create events (only used in `event` mode). |
+GLIDER Cloud adds a DS18B20 thermometer after the device has reported the same set of thermometers twice in a row. For each thermometer you can set a low and a high alarm:
 
-#### Example - count pulses on CH1
+| Setting | Default |
+|---|---|
+| **Alarm low threshold (°C)** | 20 |
+| **Alarm high threshold (°C)** | 30 |
+| **Alarm low hysteresis (°C)** and **Alarm high hysteresis (°C)** | 0.5 |
 
-```text
-inputs config 1-mode counter
-inputs config 1-counter-edge rising
-inputs config 1-active-duration 5
-inputs config 1-inactive-duration 5
-AT&W
-```
+The device checks the thermometers every 5 s. How the alarms start and end is described on [Alarms](alarms.md).
 
-This counts every rising edge on CH1 as long as the input stays high for at least 5 ms (and low for at least 5 ms between pulses).
+## Outputs, automations and calendar
 
-## Thermometer slots (`therm`)
+Outputs, automations and the calendar need the GLIDER-A module.
 
-Eight independent slots, one ROM code per slot. Empty slots are skipped in the cloud payload.
+## What a restart keeps
 
-| Key | Type | Size | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `1` … `8` | hex | 8 bytes | `0x00…` | DS18B20 ROM serial bound to that slot. `0x00…` = empty. |
-
-:::tip
-In practice you should not edit these by hand. Use `therm scan --save` to discover and bind sensors automatically. See [**External Temperature Sensors**](external-sensors/temperature.md).
-:::
-
-## Alarms
-
-Up to **32 independent alarm rules** can be configured. Each rule watches one thermometer slot and toggles between **active** and **inactive** based on a threshold with hysteresis:
-
-- The rule **activates** when `temperature ≥ threshold`.
-- The rule **deactivates** when `temperature ≤ threshold − hysteresis`.
-
-Each transition is recorded in the alarm events buffer and uploaded with the next CBOR payload.
-
-The same four keys exist for every rule, prefixed with `<n>-` (1-32):
-
-| Key | Type | Range | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `<n>-enabled` | bool | - | `false` | Master switch for the rule. When `false`, the other keys for this rule are hidden. |
-| `<n>-therm` | int | 1–8 | **1** | Which thermometer slot the rule watches. |
-| `<n>-threshold` | float (°C) | −55–125 | **50** | Activation threshold. |
-| `<n>-hysteresis` | float (°C) | 0–50 | **5** | Deactivation offset below the threshold. |
-
-#### Example - alarm on slot 1 if it exceeds 30 °C
-
-```text
-alarm config 1-enabled true
-alarm config 1-therm 1
-alarm config 1-threshold 30
-alarm config 1-hysteresis 5
-AT&W
-```
-
-When slot 1 reads ≥ 30 °C the firmware fires the alarm; it clears again when the reading drops to ≤ 25 °C.
-
-## Saving and resetting
-
-| Action | Command |
-| :--- | :--- |
-| Save and reboot | `AT&W` |
-| Factory reset (wipe everything) | `AT&F` |
-| Reboot without saving | `AT$REBOOT` |
-
-:::caution
-`AT&F` is destructive: every configured slot, alarm rule and interval is reset to factory defaults. There is no undo.
-:::
+- **Kept:** all settings and up to 4 alarms that wait to be sent.
+- **Counters:** the device saves the totals before a planned restart and otherwise about every 15 min. After a power cut it can lose the pulses counted since the last save.
+- **Lost:** the queue of up to 14 messages that wait in RAM.

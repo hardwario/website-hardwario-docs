@@ -19,7 +19,6 @@ Milesight VS135 is an **AI-powered ToF (Time-of-Flight) people counting sensor**
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-vs135                        |
 | Official page   | https://www.milesight.com/iot/product/lorawan-sensor/vs135           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/vs135-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/vs135-datasheet-en.pdf |

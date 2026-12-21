@@ -30,7 +30,7 @@ Modul je osazen <b>digitálním senzorem s ultranízkou spotřebou</b> z rodiny 
 - Rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/pir-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/pir-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-pir)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)

@@ -37,7 +37,7 @@ Brána RouterBOARD LoRa připojuje zařízení CHESTER a STICKER k síťovým se
 ## Zdroje {#resources}
 
 - [Oficiální web společnosti MikroTik](https://mikrotik.com/)
-- [Produkty MikroTik v e-shopu HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Produkty MikroTik v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/mikrotik)
 - [Integrace ChirpStack](/apps/chirpstack/index)
 - [Integrace The Things Stack](/apps/the-things-stack/index)
 - [Dokumentace CHESTER](/chester/)

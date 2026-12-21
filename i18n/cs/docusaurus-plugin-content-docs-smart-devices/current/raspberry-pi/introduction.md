@@ -27,5 +27,5 @@ description: "Raspberry Pi vyrábí cenově dostupné kompaktní výpočetní mo
 ## Zdroje {#resources}
 
 - [Oficiální web Raspberry Pi](https://www.raspberrypi.com/)
-- [Produkty Raspberry Pi v e-shopu HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Produkty Raspberry Pi v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/raspberry-pi)
 - [Dokumentace TAPPER](/tapper/)

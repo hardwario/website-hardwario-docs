@@ -41,7 +41,7 @@ The **altitude** reported by the sensor is calculated from the pressure for a st
 - Mechanical dimensions: 16 x 16 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/barometer-tag)
+- [**Store**](https://www.hardwario.store/tower/barometer-tag)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-barometer)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_barometer.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/HEAD/twr/inc/twr_tag_barometer.h)

@@ -19,7 +19,7 @@ Milesight WS523 je **chytrá přenosná zásuvka** s **konektivitou LoRaWAN** pr
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-ws523                        |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/ws523-eu                        |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-sensor/ws523         |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/ws52x-user-guide-en.pdf |
 | Produktový list       | https://resource.milesight.com/milesight/iot/document/ws52x-datasheet-en.pdf |

@@ -38,7 +38,7 @@ Poté změny uložte příkazem `config save`. Zařízení se restartuje a použ
 
 ## Brána LoRaWAN EMBER {#ember-lorawan-gateway}
 
-Nabízíme také **bránu LoRaWAN EMBER** ([dokumentace EMBER](/ember/), [e-shop EMBER](https://www.hardwario.store/ember/)). Brána obstará komunikaci LoRaWAN se zařízením CHESTER a síťový software může běžet v našem HARDWARIO Cloud, nebo kompletně ve vaší infrastruktuře. Síť LoRaWAN je velmi flexibilní a spolehlivá, má dlouhý dosah a používáme ji ve velkých továrnách nebo na rozsáhlých otevřených plochách.
+Nabízíme také **bránu LoRaWAN EMBER** ([dokumentace EMBER](/ember/), [e-shop EMBER](https://www.hardwario.store/cs/ember)). Brána obstará komunikaci LoRaWAN se zařízením CHESTER a síťový software může běžet v našem HARDWARIO Cloud, nebo kompletně ve vaší infrastruktuře. Síť LoRaWAN je velmi flexibilní a spolehlivá, má dlouhý dosah a používáme ji ve velkých továrnách nebo na rozsáhlých otevřených plochách.
 
 Brána EMBER používá pro správu zařízení a další integrace [CHIRPSTACK](https://www.chirpstack.io/) a [Node-RED](https://nodered.org/).
 

@@ -19,7 +19,6 @@ Milesight VS135 je **senzor pro počítání osob s technologií ToF (Time-of-Fl
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-vs135                        |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-sensor/vs135           |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/vs135-user-guide-en.pdf |
 | Produktový list | https://resource.milesight.com/milesight/iot/document/vs135-datasheet-en.pdf |

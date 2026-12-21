@@ -14,7 +14,7 @@ You need to use a [**Power Module**](../../hardware-modules/about-power-module.m
 
 ## Available colors
 
-LEDs featured [**on our strip**](https://www.hardwario.store/p/led-strip-rgbw-1m) are RGBW. This means they include a separate light source for **Red**, **Green**, **Blue** and **White** (warm white) colors.
+LEDs featured [**on our strip**](https://www.hardwario.store/accessories/led-strip-rgbw-1m) are RGBW. This means they include a separate light source for **Red**, **Green**, **Blue** and **White** (warm white) colors.
 
 :::info
 

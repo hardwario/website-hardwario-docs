@@ -19,7 +19,7 @@ Milesight WT101 je **chytrá termostatická hlavice** s **ovládáním přes LoR
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-wt101                        |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/wt101                        |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-sensor/wt101         |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/wt101-user-guide-en.pdf |
 | Produktový list | https://resource.milesight.com/milesight/iot/document/wt101-datasheet-en.pdf |

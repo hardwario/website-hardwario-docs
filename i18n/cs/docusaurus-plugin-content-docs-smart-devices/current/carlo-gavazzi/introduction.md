@@ -29,6 +29,6 @@ Elektroměry Carlo Gavazzi **řady EM** měří elektrickou energii přesně a s
 ## Zdroje {#resources}
 
 - [Oficiální web společnosti Carlo Gavazzi](https://www.gavazziautomation.com/)
-- [Produkty Carlo Gavazzi v e-shopu HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Produkty Carlo Gavazzi v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/carlo-gavazzi)
 - [Dokumentace GAUGER](/gauger/)
 - [Dokumentace CHESTER](/chester/)

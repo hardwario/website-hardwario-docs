@@ -23,5 +23,5 @@ Tento modul nelze připojit přímo k modulu [**Battery Module**](./about-batter
 :::
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/compact-split-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/compact-split-module)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-split-compact)

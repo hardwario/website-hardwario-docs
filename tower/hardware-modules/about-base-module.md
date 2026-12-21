@@ -27,7 +27,7 @@ This module can be used as a stand on a desk (four rubber feet assure stable pos
 - Mechanical dimensions: 88 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/base-module)
+- [**Store**](https://www.hardwario.store/tower/base-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-base)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73844)
 

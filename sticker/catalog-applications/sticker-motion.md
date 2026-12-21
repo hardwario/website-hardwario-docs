@@ -18,7 +18,7 @@ import Image from '@theme/IdealImage';
 ## Quick links
 
 * [**Getting Started Guide**](/sticker/first-steps): Step-by-step setup guide.
-* [**Buy STICKER Motion**](https://www.hardwario.store/p/sticker-motion): Purchase from our store.
+* [**Buy STICKER Motion**](https://www.hardwario.store/sticker/motion): Purchase from our store.
 * [**Ordering Codes**](/sticker/ordering-codes): List of components and part numbers.
 * [**Hardware Description**](/sticker/hardware-description): Technical details and hardware overview.
 * [**Official Product Page**](https://www.hardwario.com/products/sticker/): Features and overview.

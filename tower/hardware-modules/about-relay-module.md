@@ -29,7 +29,7 @@ The energy is needed only during the transition state. Once the new state has be
 - Mechanical dimensions: 33 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/relay-module)
+- [**Store**](https://www.hardwario.store/tower/relay-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-relay)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)

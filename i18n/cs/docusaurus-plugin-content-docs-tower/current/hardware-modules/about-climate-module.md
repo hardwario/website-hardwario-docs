@@ -36,7 +36,7 @@ Tlak je absolutní; jak ho přepočítat na hladinu moře, popisuje [**Barometer
 - Mechanické rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/climate-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/climate-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-climate)
 - [**SDK – vlhkost a teplota, R2.x (SHT30)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht30.h)
 - [**SDK – vlhkost a teplota, R1.x (SHT20)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht20.h)

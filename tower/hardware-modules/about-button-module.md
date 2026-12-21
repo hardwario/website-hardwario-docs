@@ -21,7 +21,7 @@ The <b>Button Module</b> is a simple module with one <b>big button</b>. You can 
 - Mechanical dimensions: 33 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/button-module)
+- [**Store**](https://www.hardwario.store/tower/button-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-button)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)

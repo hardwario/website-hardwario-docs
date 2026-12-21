@@ -19,7 +19,7 @@ Milesight WS303 is a **smart water leak detector** with **two stainless steel pr
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-ws303                        |
+| HARDWARIO Store | https://www.hardwario.store/milesight/ws303                        |
 | Official page   | https://www.milesight.com/iot/product/lorawan-sensor/ws303           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/ws303-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/ws303-datasheet-en.pdf |

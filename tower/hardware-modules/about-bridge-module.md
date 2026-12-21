@@ -25,5 +25,5 @@ MicroUSB connector not only <b>provides communication link</b> but also <b>deliv
 - Mechanical dimensions: 33 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/bridge-module)
+- [**Store**](https://www.hardwario.store/tower/bridge-module)
 - [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-bridge)

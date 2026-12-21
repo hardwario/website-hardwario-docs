@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-<b>Cover Module</b> je jednoduchý mechanický díl, který slouží k zakrytí čelní strany elektroniky HARDWARIO (větší formát 88 x 55 mm). <b>Vypadá výborně</b> v kombinaci s některou z našich <a href="https://www.hardwario.store/enclosures/"><b>3D tištěných krabiček</b></a>. Stačí ho spodními kolíky zacvaknout do dutinkové lišty HARDWARIO.
+<b>Cover Module</b> je jednoduchý mechanický díl, který slouží k zakrytí čelní strany elektroniky HARDWARIO (větší formát 88 x 55 mm). <b>Vypadá výborně</b> v kombinaci s některou z našich <a href="https://www.hardwario.store/cs/accessories/enclosures"><b>3D tištěných krabiček</b></a>. Stačí ho spodními kolíky zacvaknout do dutinkové lišty HARDWARIO.
 
 
 :::tip
@@ -28,5 +28,5 @@ můžete místo toho použít náš [**Mini Cover Module**](./about-mini-cover-m
 - Mechanické rozměry: 88 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/cover-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/cover-module)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-cover)

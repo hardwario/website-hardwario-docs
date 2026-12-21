@@ -29,7 +29,7 @@ Energii relé spotřebuje jen při přepnutí. Jakmile se nový stav nastaví, <
 - Mechanické rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/relay-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/relay-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-relay)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)

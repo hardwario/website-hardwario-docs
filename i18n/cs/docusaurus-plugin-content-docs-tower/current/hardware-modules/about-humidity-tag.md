@@ -51,7 +51,7 @@ Můžete narazit na všechny tyto revize; aktuální je R4.
 Ve firmwaru předejte revizi svého tagu funkci `twr_tag_humidity_init()`, např. `TWR_TAG_HUMIDITY_REVISION_R4`.
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/humidity-tag)
+- [**E-shop**](https://www.hardwario.store/cs/tower/humidity-tag)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-humidity)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)

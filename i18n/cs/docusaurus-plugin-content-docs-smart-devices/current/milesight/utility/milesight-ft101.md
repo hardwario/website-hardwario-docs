@@ -19,7 +19,7 @@ Milesight FT101 je **přenosný tester sítí LoRaWAN®** pro **posouzení a opt
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-ft101                        |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/ft101                        |
 | Oficiální stránka | https://www.milesight.com/product/accessories/ft101                 |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/ft101-user-guide-en.pdf |
 | Produktový list | https://resource.milesight.com/milesight/iot/document/ft101-datasheet-en.pdf |

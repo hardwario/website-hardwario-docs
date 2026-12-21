@@ -42,5 +42,5 @@ Modul CM4 se v ekosystému HARDWARIO používá takto:
 ## Zdroje {#resources}
 
 - [Produktová stránka Raspberry Pi CM4](https://www.raspberrypi.com/products/compute-module-4/)
-- [Raspberry Pi v e-shopu HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Raspberry Pi v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/raspberry-pi)
 - [Dokumentace TAPPER](/tapper/)

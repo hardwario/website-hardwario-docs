@@ -58,7 +58,7 @@ The inputs of the Sensor Module measure up to about 3 V. For a higher voltage, f
 How to choose the resistors is described in [**How to: Analog/digital converter**](../firmware-sdk/how-to/analog-digital-converter.md#input-range-and-protection).
 
 ## References
-- [**Store**](https://www.hardwario.store/p/sensor-module)
+- [**Store**](https://www.hardwario.store/tower/sensor-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)

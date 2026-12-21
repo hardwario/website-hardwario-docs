@@ -46,6 +46,6 @@ The ORIGIN+ integrates with HARDWARIO deployments via LoRaWAN:
 ## Resources
 
 - [Nexelec ORIGIN+ product page](https://nexelec.fr/)
-- [Nexelec products in HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Nexelec products in HARDWARIO Store](https://www.hardwario.store/nexelec)
 - [ChirpStack integration](/apps/chirpstack/index)
 - [The Things Stack integration](/apps/the-things-stack/index)

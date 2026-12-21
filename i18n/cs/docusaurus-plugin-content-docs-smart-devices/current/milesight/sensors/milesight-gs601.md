@@ -19,7 +19,7 @@ Milesight GS601 je **stropní detektor vapování a kouře** pro **nekuřácká 
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-gs601                        |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/gs601                        |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-sensor/gs601           |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/gs601-user-guide-en.pdf |
 | Produktový list       | https://resource.milesight.com/milesight/iot/document/gs601-datasheet-en.pdf |

@@ -22,7 +22,7 @@ Základy společné pro všechny katalogové aplikace CHESTER tu neopakujeme. Na
 
 ## Přehled aplikace {#application-overview}
 
-Zařízení **CHESTER Range** měří vzdálenost ultrazvukovým senzorem [MaxBotix MB7066](https://www.hardwario.store/p/ultrasonic-sensor). Umí také měřit teplotu senzorem DS18B20 na sběrnici 1-Wire a vlhkost modulem **CHESTER-S2**.
+Zařízení **CHESTER Range** měří vzdálenost ultrazvukovým senzorem [MaxBotix MB7066](https://www.hardwario.store/cs/accessories/ultrasonic-sensor). Umí také měřit teplotu senzorem DS18B20 na sběrnici 1-Wire a vlhkost modulem **CHESTER-S2**.
 
 ## Varianty aplikace {#application-variants}
 

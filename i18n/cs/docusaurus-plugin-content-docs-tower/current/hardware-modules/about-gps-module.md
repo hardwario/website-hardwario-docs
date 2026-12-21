@@ -28,7 +28,7 @@ import Image from '@theme/IdealImage';
 Modul nepotřebuje záložní baterii: SDK drží záložní napájení přijímače zapnuté přes I/O expandér modulu, takže si přijímač mezi `twr_module_gps_stop()` a dalším spuštěním uchová svá data.
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/gps-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/gps-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-gps)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)

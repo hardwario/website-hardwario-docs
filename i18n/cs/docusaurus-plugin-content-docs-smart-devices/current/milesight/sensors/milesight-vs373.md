@@ -19,7 +19,7 @@ Milesight VS373 je **bezkontaktní senzor detekce pádů** pro **péči o senior
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-vs373                        |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/vs373                        |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-sensor/vs373         |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/vs373-user-guide-en.pdf |
 | Produktový list       | https://resource.milesight.com/milesight/iot/document/vs373-datasheet-en.pdf |

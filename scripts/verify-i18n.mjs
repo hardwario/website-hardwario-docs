@@ -72,12 +72,13 @@ function linkTargets(text, fileDir) {
 }
 
 /**
- * www.hardwario.com has a page per language, and a translated docs page links to
- * the www page in its own language (/cs/resources/… for /resources/…). Both lead
- * to the same page, so the locale segment is dropped before comparing.
+ * www.hardwario.com and www.hardwario.store have a page per language, and a
+ * translated docs page links to the page in its own language (/cs/resources/… for
+ * /resources/…, the store's /cs/tower/core-module for /tower/core-module). Both
+ * lead to the same page, so the locale segment is dropped before comparing.
  */
 const sameWwwPage = (url, locale) =>
-  url.replace(new RegExp(`^(https://www\\.hardwario\\.com)/${locale}(?=[/?#]|$)`), '$1');
+  url.replace(new RegExp(`^(https://www\\.hardwario\\.(?:com|store))/${locale}(?=[/?#]|$)`), '$1');
 
 /**
  * A screenshot of an app in the page's language sits next to the English one, in

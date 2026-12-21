@@ -19,7 +19,7 @@ Milesight WS101 is a **compact, battery-powered LoRaWAN smart button** designed 
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-ws101                        |
+| HARDWARIO Store | https://www.hardwario.store/milesight/ws101                        |
 | Official page   | https://www.milesight.com/iot/product/lorawan-sensor/ws101           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/ws101-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/ws101-datasheet-en.pdf |

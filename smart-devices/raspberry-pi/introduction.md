@@ -27,5 +27,5 @@ The **Compute Module 4 (CM4)** is a compact system-on-module designed for integr
 ## Resources
 
 - [Raspberry Pi official website](https://www.raspberrypi.com/)
-- [Raspberry Pi products in HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Raspberry Pi products in HARDWARIO Store](https://www.hardwario.store/raspberry-pi)
 - [TAPPER documentation](/tapper/)

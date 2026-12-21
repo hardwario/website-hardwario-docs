@@ -25,7 +25,7 @@ Milesight AM319 je **senzor kvality vnitřního ovzduší**, který měří **de
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-am319                        |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/am319                        |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-sensor/am319         |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/am300-series-user-guide-en.pdf |
 | Produktový list       | https://resource.milesight.com/milesight/iot/document/am319-datasheet-en.pdf |

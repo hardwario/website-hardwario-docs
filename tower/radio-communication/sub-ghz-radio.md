@@ -40,7 +40,7 @@ To cover a larger area, add another Radio Dongle with its own [**gateway service
 
 - Place the Radio Dongle vertically with the antenna up, for example on a USB extension cable, and away from metal objects such as window frames or radiators.
 - Place the nodes higher above the ground where you can.
-- The **EA** variants of the [**Radio Dongle**](https://www.hardwario.store/p/radio-dongle-ea) and the [**Core Module**](https://www.hardwario.store/p/core-module-ea) have a connector for an external antenna, which extends the range further.
+- The **EA** variants of the [**Radio Dongle**](https://www.hardwario.store/tower/radio-dongle-ea) and the [**Core Module**](https://www.hardwario.store/tower/core-module-ea) have a connector for an external antenna, which extends the range further.
 
 In the firmware, `twr_radio_get_peer_device(id)->rssi` gives the signal strength (RSSI) of the last packet from a paired device. Close to the Radio Dongle, it is around −50 dBm.
 

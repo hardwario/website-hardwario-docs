@@ -19,7 +19,7 @@ Milesight WS523 is a **smart portable socket** with **LoRaWAN connectivity** des
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-ws523                        |
+| HARDWARIO Store | https://www.hardwario.store/milesight/ws523-eu                        |
 | Official page   | https://www.milesight.com/iot/product/lorawan-sensor/ws523           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/ws52x-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/ws52x-datasheet-en.pdf |

@@ -10,7 +10,7 @@ Přehled **pomocných zařízení Milesight**, která otestovala společnost HAR
 
  Název                                  | Typ                          | Přehled                                        | Stránka produktu                                                          | Odkaz na nákup                                     |
 |----------------------------------------|------------------------------|------------------------------------------------|---------------------------------------------------------------------------|----------------------------------------------------|
-| [**Milesight FT101**](milesight-ft101.md) | Nástroj pro konfiguraci přes NFC | [Podrobnosti](milesight-ft101.md)    | [Oficiální stránky](https://www.milesight.com/product/accessories/ft101)   | [Koupit zde](https://www.hardwario.store/p/milesight-ft101) |
+| [**Milesight FT101**](milesight-ft101.md) | Nástroj pro konfiguraci přes NFC | [Podrobnosti](milesight-ft101.md)    | [Oficiální stránky](https://www.milesight.com/product/accessories/ft101)   | [Koupit zde](https://www.hardwario.store/cs/milesight/ft101) |
 
 ---
 

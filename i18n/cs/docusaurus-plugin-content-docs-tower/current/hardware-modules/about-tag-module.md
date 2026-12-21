@@ -31,7 +31,7 @@ Modul má také pull-up rezistory na signálech **SDA/SCL** sběrnice **I2C1**.
 - Mechanické rozměry: 44 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/tag-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/tag-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-barometer)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_barometer.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/HEAD/twr/inc/twr_tag_barometer.h)

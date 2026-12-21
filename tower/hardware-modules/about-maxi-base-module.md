@@ -23,5 +23,5 @@ In addition to connecting <b>any TOWER module</b>, the kit also includes a termi
 - Operating temperature range: -20 °C to 80 °C
 
 ## References
-- [**Store**](https://www.hardwario.store/p/maxi-base-module)
+- [**Store**](https://www.hardwario.store/tower/maxi-base-module)
 - [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-base-maxi)

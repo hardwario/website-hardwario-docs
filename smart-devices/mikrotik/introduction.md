@@ -26,6 +26,6 @@ MikroTik's **RouterBOARD** platform provides LoRaWAN gateway capabilities, enabl
 ## Resources
 
 - [MikroTik official website](https://mikrotik.com/)
-- [MikroTik products in HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [MikroTik products in HARDWARIO Store](https://www.hardwario.store/mikrotik)
 - [ChirpStack integration](/apps/chirpstack/index)
 - [The Things Stack integration](/apps/the-things-stack/index)

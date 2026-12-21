@@ -32,7 +32,7 @@ This network has a wide range of applications. Its use is particularly useful in
 The modem of the LoRa Module comes with the firmware from Murata. The open-source [**LoRa modem firmware**](https://github.com/hardwario/lora-modem) is an alternative with a compatible AT command interface and support for LoRaWAN 1.0.4 and 1.1; how to flash it into the LoRa Module is described in its [**wiki**](https://github.com/hardwario/lora-modem/wiki/LoRa-Module-Firmware-Update).
 
 ## References
-- [**Store**](https://www.hardwario.store/p/lora-module)
+- [**Store**](https://www.hardwario.store/tower/lora-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-lora)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)

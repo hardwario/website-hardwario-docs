@@ -23,5 +23,5 @@ Kromě <b>libovolného modulu TOWER</b> má i svorkovnici, ke které připojíte
 - Rozsah provozních teplot: -20 °C až 80 °C
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/maxi-base-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/maxi-base-module)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-base-maxi)

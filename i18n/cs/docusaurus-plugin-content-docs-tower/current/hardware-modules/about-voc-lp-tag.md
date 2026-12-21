@@ -63,7 +63,7 @@ void application_init(void)
 </details>
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/voc-lp-tag)
+- [**E-shop**](https://www.hardwario.store/cs/tower/voc-lp-tag)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-voc-lp)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_voc_lp.h)
 - [**Ovladač senzoru**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sgpc3.h)

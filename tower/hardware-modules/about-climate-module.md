@@ -36,7 +36,7 @@ The pressure is absolute; how to convert it to sea level is described in [**Baro
 - Mechanical dimensions: 33 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/climate-module)
+- [**Store**](https://www.hardwario.store/tower/climate-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-climate)
 - [**SDK – Humidity & Temperature, R2.x (SHT30)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht30.h)
 - [**SDK – Humidity & Temperature, R1.x (SHT20)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht20.h)

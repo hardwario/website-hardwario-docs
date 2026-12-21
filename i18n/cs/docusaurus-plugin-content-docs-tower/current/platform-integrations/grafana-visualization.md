@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 :::info
 
-Tento návod je určen pro [**Air Quality Monitor**](https://www.hardwario.store/p/clime-xl-set) připojený k **Raspberry Pi** s nainstalovaným Hubem.
+Tento návod je určen pro [**Air Quality Monitor**](https://www.hardwario.store/cs/tower/clime-xl-set) připojený k **Raspberry Pi** s nainstalovaným Hubem.
 
 Můžete použít náš [**předinstalovaný obraz**](../server-raspberry-pi/installation-os.md) nebo [**vlastní Raspberry Pi, na které Hub nainstalujete**](../server-raspberry-pi/installation-clean-os.md).
 

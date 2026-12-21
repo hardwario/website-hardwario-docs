@@ -37,7 +37,7 @@ This item is fully compatible with the Core Module. It has a 32-bit ARM microcon
 - The **Radio Dongle EA** variant has a connector for an external antenna; see [**improving the range**](../radio-communication/sub-ghz-radio.md#improving-the-range).
 
 ## References
-- [**Store**](https://www.hardwario.store/p/radio-dongle)
-- [**Store: Radio Dongle EA**](https://www.hardwario.store/p/radio-dongle-ea)
+- [**Store**](https://www.hardwario.store/tower/radio-dongle)
+- [**Store: Radio Dongle EA**](https://www.hardwario.store/tower/radio-dongle-ea)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-usb-dongle)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73696)

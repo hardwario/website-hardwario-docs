@@ -14,7 +14,7 @@ Potřebujete k tomu modul [**Power Module**](../../hardware-modules/about-power-
 
 ## Dostupné barvy {#available-colors}
 
-LED [**na našem pásku**](https://www.hardwario.store/p/led-strip-rgbw-1m) jsou typu RGBW, takže mají samostatný zdroj světla pro **červenou**, **zelenou**, **modrou** a **bílou** barvu (teplá bílá).
+LED [**na našem pásku**](https://www.hardwario.store/cs/accessories/led-strip-rgbw-1m) jsou typu RGBW, takže mají samostatný zdroj světla pro **červenou**, **zelenou**, **modrou** a **bílou** barvu (teplá bílá).
 
 :::info
 

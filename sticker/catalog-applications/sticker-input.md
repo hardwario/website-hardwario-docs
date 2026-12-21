@@ -18,7 +18,7 @@ import Image from '@theme/IdealImage';
 ## Quick links
 
 * [**Getting Started Guide**](/sticker/first-steps): Step-by-step setup guide.
-* [**Buy STICKER Input**](https://www.hardwario.store/p/sticker-input): Purchase from our store.
+* [**Buy STICKER Input**](https://www.hardwario.store/sticker/input): Purchase from our store.
 * [**Ordering Codes**](/sticker/ordering-codes): List of components and part numbers.
 * [**Hardware Description**](/sticker/hardware-description): Technical details and hardware overview.
 * [**Official Product Page**](https://www.hardwario.com/products/sticker/): Features and overview.

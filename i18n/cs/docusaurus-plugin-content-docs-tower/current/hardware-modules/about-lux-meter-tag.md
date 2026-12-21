@@ -34,7 +34,7 @@ Senzor můžete použít k **detekci dne a noci** nebo jako doplňkovou informac
 - Mechanické rozměry: 16 x 16 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/lux-meter-tag)
+- [**E-shop**](https://www.hardwario.store/cs/tower/lux-meter-tag)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-lux-meter)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_lux_meter.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_lux_meter.h)

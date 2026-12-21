@@ -18,7 +18,7 @@ import Image from '@theme/IdealImage';
 ## Rychlé odkazy {#quick-links}
 
 * [**Rychlý průvodce**](/sticker/first-steps): Zprovoznění krok za krokem.
-* [**Koupit STICKER Clime**](https://www.hardwario.store/p/sticker-clime): Nákup v našem e-shopu.
+* [**Koupit STICKER Clime**](https://www.hardwario.store/cs/sticker/clime): Nákup v našem e-shopu.
 * [**Objednací kódy**](/sticker/ordering-codes): Seznam součástí a jejich objednacích čísel.
 * [**Popis hardwaru**](/sticker/hardware-description): Technické údaje a přehled hardwaru.
 * [**Oficiální stránka produktu**](https://www.hardwario.com/products/sticker/): Funkce a přehled.

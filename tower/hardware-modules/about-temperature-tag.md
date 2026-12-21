@@ -31,7 +31,7 @@ The <b>Temperature Tag</b> uses a high-accuracy temperature sensor <b>TMP112</b>
 - Mechanical dimensions: 16 x 16 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/temperature-tag)
+- [**Store**](https://www.hardwario.store/tower/temperature-tag)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-temperature)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_temperature.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_temperature.h)

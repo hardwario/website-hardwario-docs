@@ -93,6 +93,6 @@ bcf flash --dfu hardwario/twr-radio-push-button:latest
 Jako rádiová brána potřebuje Core Module R1.x gateway firmware sestavený pro Core Module. Současný Core Module, připojený přes FTDI stejně jako Radio Dongle, používá gateway firmware pro Radio Dongle.
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/core-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/core-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-core)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73681)

@@ -51,7 +51,7 @@ You can come across all of these revisions; the current one is R4.
 In the firmware, pass the revision of your tag to `twr_tag_humidity_init()`, e.g. `TWR_TAG_HUMIDITY_REVISION_R4`.
 
 ## References
-- [**Store**](https://www.hardwario.store/p/humidity-tag)
+- [**Store**](https://www.hardwario.store/tower/humidity-tag)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-humidity)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)

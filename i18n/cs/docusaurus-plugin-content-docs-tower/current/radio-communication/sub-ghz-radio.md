@@ -40,7 +40,7 @@ Pro pokrytí většího prostoru přidejte další Radio Dongle s vlastní [**sl
 
 - Radio Dongle umístěte svisle anténou nahoru, například na prodlužovací kabel USB, a dál od kovových předmětů, jako jsou okenní rámy nebo radiátory.
 - Uzly umístěte, kde to jde, výš nad zem.
-- Varianty **EA** zařízení [**Radio Dongle**](https://www.hardwario.store/p/radio-dongle-ea) a modulu [**Core Module**](https://www.hardwario.store/p/core-module-ea) mají konektor pro externí anténu, která dosah dál prodlouží.
+- Varianty **EA** zařízení [**Radio Dongle**](https://www.hardwario.store/cs/tower/radio-dongle-ea) a modulu [**Core Module**](https://www.hardwario.store/cs/tower/core-module-ea) mají konektor pro externí anténu, která dosah dál prodlouží.
 
 Ve firmwaru vrátí `twr_radio_get_peer_device(id)->rssi` sílu signálu (RSSI) posledního paketu od spárovaného zařízení. Blízko Radio Dongle je kolem −50 dBm.
 

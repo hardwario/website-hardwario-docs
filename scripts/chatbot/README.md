@@ -31,7 +31,7 @@ discards whatever was changed there. Cells are tagged `[markdown]`, `[colab]`,
 model.**
 
 ```
-sitemaps -> fetch 1 011 pages -> extract -> chunk   ->  chunks.jsonl   2.7 MB, plain text
+sitemaps -> fetch 931 pages -> extract -> chunk   ->  chunks.jsonl   2.7 MB, plain text
                                                              |
                                         embed with the chosen model
                                                              v
@@ -64,21 +64,22 @@ performs the crawl only — embedding deliberately has one implementation.
 
 ## Sources
 
-1 011 pages, measured against the live sitemaps:
+Measured against the live sitemaps (the store's row on December 21, 2026; the others earlier):
 
 | source | in sitemap | indexed | dropped |
 |---|---|---|---|
 | docs.hardwario.com | 504 | 504 | — |
 | www.hardwario.com | 640 | 128 | 512 `cs/sk/pl/de` translations |
-| www.hardwario.store | 1 895 | 379 | translations; **plus 5 640 faceted category URLs, never fetched** |
+| www.hardwario.store | 299 | 299 | none: its English sitemap (`/sitemaps/en.xml`) holds no other language |
 
-Those 5 640 store URLs are filter permutations — `/milesight/p-detection-
-sensitivity/0-5-mm` and thousands like it. Indexing them would bury real pages
-under near-identical listings that match every query weakly and none well.
+Until December 20, 2026 the store was an Upgates shop whose sitemaps also held
+5 640 faceted category URLs (filter permutations), which were never fetched. The
+store that replaced it (HARDWARIO Store) lists no filter pages; ten of its 299
+addresses are the further pages of a long listing (`/tower?page=2`).
 
 The locale filter is one rule: drop any URL whose first path segment is two
-characters. No content path on any of the three sites is two characters long
-(products are `/p/`, manufacturers `/m/`), so it needs no per-site list and does
+characters. No content path on any of the three sites is two characters long,
+so it needs no per-site list and does
 not rot when a locale is added. **It does mean Czech pages are excluded** — see
 STATUS.md, which measures what that costs.
 

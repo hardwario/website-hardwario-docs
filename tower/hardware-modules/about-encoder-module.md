@@ -20,7 +20,7 @@ The module was designed primarily to complement the <a href="../about-lcd-module
 
 :::info
 
-The aluminum knob on the photo is not a part of the module and is sold as an [**optional accessory separately**](https://www.hardwario.store/p/encoder-knob-small-black).
+The aluminum knob on the photo is not a part of the module and is sold as an [**optional accessory separately**](https://www.hardwario.store/accessories/encoder-knob-small-black).
 
 :::
 
@@ -34,7 +34,7 @@ The aluminum knob on the photo is not a part of the module and is sold as an [**
 - Dimensions: 88 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/encoder-module)
+- [**Store**](https://www.hardwario.store/tower/encoder-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-encoder)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)

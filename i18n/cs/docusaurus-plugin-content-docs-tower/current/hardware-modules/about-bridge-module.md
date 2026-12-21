@@ -25,5 +25,5 @@ Konektor micro-USB <b>slouží ke komunikaci</b> a zároveň <b>napájí</b> mod
 - Mechanické rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/bridge-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/bridge-module)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-bridge)

@@ -28,5 +28,5 @@ If you are using bigger modules you can use our [**Standard Cover Module**](./ab
 - Mechanical dimensions: 88 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/mini-cover-module)
+- [**Store**](https://www.hardwario.store/tower/mini-cover-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-cover-mini)

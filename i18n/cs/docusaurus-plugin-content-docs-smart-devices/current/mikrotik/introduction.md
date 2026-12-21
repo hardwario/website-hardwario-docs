@@ -26,6 +26,6 @@ Platforma **RouterBOARD** od společnosti MikroTik umí pracovat jako brána LoR
 ## Zdroje {#resources}
 
 - [Oficiální web společnosti MikroTik](https://mikrotik.com/)
-- [Produkty MikroTik v e-shopu HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Produkty MikroTik v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/mikrotik)
 - [Integrace ChirpStack](/apps/chirpstack/index)
 - [Integrace The Things Stack](/apps/the-things-stack/index)

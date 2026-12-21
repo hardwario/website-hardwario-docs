@@ -67,7 +67,7 @@ K dispozici je také [**Arduino knihovna pro Soil Sensor**](https://github.com/h
 - Krytí IP 68
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/soil-sensor-set)
+- [**E-shop**](https://www.hardwario.store/cs/tower/soil-sensor-set)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-soil-sensor)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)

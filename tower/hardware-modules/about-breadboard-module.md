@@ -23,6 +23,6 @@ The <b>precision pin headers</b> from the bottom side allow smooth insertion to 
 - Mechanical dimensions: 114 x 33 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/breadboard-module)
+- [**Store**](https://www.hardwario.store/tower/breadboard-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-breadboard)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73867)

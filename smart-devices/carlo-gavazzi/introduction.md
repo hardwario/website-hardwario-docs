@@ -29,6 +29,6 @@ Carlo Gavazzi **EM series** energy meters deliver precise, certified power measu
 ## Resources
 
 - [Carlo Gavazzi official website](https://www.gavazziautomation.com/)
-- [Carlo Gavazzi products in HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Carlo Gavazzi products in HARDWARIO Store](https://www.hardwario.store/carlo-gavazzi)
 - [GAUGER documentation](/gauger/)
 - [CHESTER documentation](/chester/)

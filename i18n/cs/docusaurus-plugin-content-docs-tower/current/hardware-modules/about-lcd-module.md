@@ -40,7 +40,7 @@ Modul **LCD Module** můžete použít například pro bezdrátový termostat ne
 - Rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/lcd-module-bg)
+- [**E-shop**](https://www.hardwario.store/cs/tower/lcd-module-bg)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-lcd)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)

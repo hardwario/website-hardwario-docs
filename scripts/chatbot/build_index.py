@@ -54,11 +54,11 @@ CHUNKS_FILE = "chunks.jsonl"
 UA = "HARDWARIO-index-builder/1.0 (+https://docs.hardwario.com)"
 WORKERS = 6             # parallel fetches — polite towards our own servers
 
-# All three sites serve their locales as separate URLs under a two-letter first
-# path segment (/cs/, /de/, /cz/, /gl/, /ch/, ...). Indexing those would
-# multiply the corpus ~5x with translations of pages we already have, so they
-# are dropped. No real content path on any of the three sites is two characters
-# long — products live under /p/, manufacturers under /m/.
+# The sites serve their locales as separate URLs under a two-letter first path
+# segment (/cs/, /de/, /sk/, /pl/). Indexing those would multiply the corpus ~5x
+# with translations of pages we already have, so they are dropped. No real
+# content path on any of the three sites is two characters long. The store's
+# English sitemap holds no other language anyway.
 LOCALE_PREFIX = re.compile(r"^/[a-z]{2}/")
 
 SOURCES = {
@@ -66,30 +66,26 @@ SOURCES = {
     "docs": ["https://docs.hardwario.com/sitemap.xml"],
     # 640 URLs, of which 512 are cs/sk/pl/de translations -> 128 kept.
     "www": ["https://www.hardwario.com/sitemap-0.xml"],
-    # sitemap-categories.xml.gz is deliberately absent. It holds 5 640 faceted
-    # navigation URLs (e.g. /milesight/p-detection-sensitivity/0-5-mm) — filter
-    # permutations, not content. Indexing them would bury the real pages under
-    # thousands of near-identical listings that match every query weakly.
-    # sitemap-advisors is a JS quiz with no extractable prose. sitemap-news
-    # was dropped from the store's sitemap index by 2026-11 (404), and
-    # sitemap-others (terms, shipping and other info pages) by 2026-12 (404) —
-    # the index now lists only products, manufacturers and categories.
-    "store": [
-        "https://www.hardwario.store/sitemap-{}.xml.gz".format(s)
-        for s in ("products", "manufacturers")
-    ],
+    # HARDWARIO Store replaced the Upgates shop on December 20, 2026. Its
+    # /sitemap.xml is an index of one sitemap per language; the English one
+    # lists the home, the shipping and contact pages, the sections, the
+    # categories and the products (299 on December 21, 2026, ten of them the
+    # further pages of a long listing, as /tower?page=2), with no faceted
+    # filter pages. Upgates' sitemap-*.xml.gz files are gone with it.
+    "store": ["https://www.hardwario.store/sitemaps/en.xml"],
 }
 
 # What step 3 should report. Order-of-magnitude drift means a sitemap changed
 # shape and the filters above need revisiting before the run is trustworthy.
-EXPECTED = {"docs": 504, "www": 128, "store": 380}
+EXPECTED = {"docs": 504, "www": 128, "store": 299}
 
 # %% [crawl]
 # 3 — Collect the URL list from the sitemaps.
 #
 # Two traps, both confirmed against the live sites:
-#   * the store's .xml.gz files are served already decompressed via
-#     Content-Encoding, so gzip.decompress() raises on them -> fall back to raw
+#   * a .xml.gz sitemap may be served already decompressed via
+#     Content-Encoding (Upgates' store did), so gzip.decompress() raises on
+#     it -> fall back to raw; a plain .xml sitemap takes the same path
 #   * www's sitemap-0.xml is one single line, so it must be XML-parsed rather
 #     than read line by line
 

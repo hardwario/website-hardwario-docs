@@ -41,7 +41,7 @@ Tag měří **absolutní tlak**. Meteorologické služby uvádějí tlak přepo�
 - Mechanické rozměry: 16 x 16 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/barometer-tag)
+- [**E-shop**](https://www.hardwario.store/cs/tower/barometer-tag)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-barometer)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_barometer.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/HEAD/twr/inc/twr_tag_barometer.h)

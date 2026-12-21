@@ -27,4 +27,4 @@ Senzory Nexelec komunikují přes **LoRaWAN** a do systémů správy budov přin
 ## Zdroje {#resources}
 
 - [Oficiální web společnosti Nexelec](https://nexelec.fr/)
-- [Produkty Nexelec v e-shopu HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Produkty Nexelec v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/nexelec)

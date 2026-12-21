@@ -19,7 +19,7 @@ Milesight WS101 je **kompaktní chytré tlačítko LoRaWAN napájené z baterie*
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-ws101                        |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/ws101                        |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-sensor/ws101           |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/ws101-user-guide-en.pdf |
 | Produktový list       | https://resource.milesight.com/milesight/iot/document/ws101-datasheet-en.pdf |

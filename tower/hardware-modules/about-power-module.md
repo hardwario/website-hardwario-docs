@@ -46,7 +46,7 @@ The relay and the LED strip output are powered from the 5 V DC adapter.
 - Mechanical dimensions: 88 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/power-module)
+- [**Store**](https://www.hardwario.store/tower/power-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-power)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)

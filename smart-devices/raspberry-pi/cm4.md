@@ -42,5 +42,5 @@ The CM4 is used in HARDWARIO ecosystems for:
 ## Resources
 
 - [Raspberry Pi CM4 product page](https://www.raspberrypi.com/products/compute-module-4/)
-- [Raspberry Pi in HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Raspberry Pi in HARDWARIO Store](https://www.hardwario.store/raspberry-pi)
 - [TAPPER documentation](/tapper/)

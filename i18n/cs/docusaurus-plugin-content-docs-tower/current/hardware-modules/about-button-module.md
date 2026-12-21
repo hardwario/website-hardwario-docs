@@ -21,7 +21,7 @@ import Image from '@theme/IdealImage';
 - Mechanické rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/button-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/button-module)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-button)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)

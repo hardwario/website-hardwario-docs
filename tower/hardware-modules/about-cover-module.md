@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-The <b>Cover Module</b> is a simple mechanical part that helps to cover the front face of the HARDWARIO electronics (larger format 88 x 55 mm). It <b>looks great</b> when combined with one of our <a href="https://www.hardwario.store/enclosures/"><b>3D-printed enclosures</b></a>. You simply snap it in the HARDWARIO socket header using the bottom pins.
+The <b>Cover Module</b> is a simple mechanical part that helps to cover the front face of the HARDWARIO electronics (larger format 88 x 55 mm). It <b>looks great</b> when combined with one of our <a href="https://www.hardwario.store/accessories/enclosures"><b>3D-printed enclosures</b></a>. You simply snap it in the HARDWARIO socket header using the bottom pins.
 
 
 :::tip
@@ -28,5 +28,5 @@ You can use our [**Mini Cover Module**](./about-mini-cover-module.md) instead.
 - Mechanical dimensions: 88 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/cover-module)
+- [**Store**](https://www.hardwario.store/tower/cover-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-cover)

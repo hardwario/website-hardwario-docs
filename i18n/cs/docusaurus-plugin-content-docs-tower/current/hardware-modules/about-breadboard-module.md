@@ -22,6 +22,6 @@ import Image from '@theme/IdealImage';
 - Mechanické rozměry: 114 x 33 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/breadboard-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/breadboard-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-breadboard)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73867)

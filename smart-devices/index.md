@@ -6,7 +6,7 @@ description: "Overview of third-party devices and hardware available through the
 
 # Smart devices
 
-Overview of third-party devices and hardware available through the HARDWARIO ecosystem and the [HARDWARIO Store](https://www.hardwario.store/cz/smart-devices).
+Overview of third-party devices and hardware available through the HARDWARIO ecosystem and the [HARDWARIO Store](https://www.hardwario.store).
 
 | Brand | Category | Key products |
 |---|---|---|

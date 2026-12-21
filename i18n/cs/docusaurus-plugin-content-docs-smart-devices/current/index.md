@@ -6,7 +6,7 @@ description: "Přehled zařízení a hardwaru třetích stran dostupných v ekos
 
 # Chytrá zařízení {#smart-devices}
 
-Přehled zařízení a hardwaru třetích stran dostupných v ekosystému HARDWARIO a v e-shopu [HARDWARIO Store](https://www.hardwario.store/cz/smart-devices).
+Přehled zařízení a hardwaru třetích stran dostupných v ekosystému HARDWARIO a v e-shopu [HARDWARIO Store](https://www.hardwario.store/cs).
 
 | Značka | Kategorie | Hlavní produkty |
 |---|---|---|

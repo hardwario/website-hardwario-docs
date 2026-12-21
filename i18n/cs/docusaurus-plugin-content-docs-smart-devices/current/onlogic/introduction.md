@@ -27,4 +27,4 @@ V projektech HARDWARIO slouží hardware OnLogic jako **výpočetní uzel na okr
 ## Zdroje {#resources}
 
 - [Oficiální web společnosti OnLogic](https://www.onlogic.com/)
-- [Produkty OnLogic v e-shopu HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Produkty OnLogic v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/onlogic)

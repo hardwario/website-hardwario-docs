@@ -58,7 +58,7 @@ Vstupy Sensor Module měří asi do 3 V. Pro vyšší napětí osaďte dělič p
 Jak rezistory zvolit, popisuje [**Jak na: Analogově-digitální převodník**](../firmware-sdk/how-to/analog-digital-converter.md#input-range-and-protection).
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/sensor-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/sensor-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)

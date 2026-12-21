@@ -10,7 +10,7 @@ Here is a list of tested **Milesight Utility Devices** by HARDWARIO with referen
 
  Name                                   | Type                         | Overview                                      | Product page                                                             | Purchase link                                      |
 |----------------------------------------|------------------------------|------------------------------------------------|---------------------------------------------------------------------------|----------------------------------------------------|
-| [**Milesight FT101**](milesight-ft101.md) | NFC Configuration Tool        | [Details](milesight-ft101.md)    | [Official site](https://www.milesight.com/product/accessories/ft101)   | [Buy here](https://www.hardwario.store/p/milesight-ft101) |
+| [**Milesight FT101**](milesight-ft101.md) | NFC Configuration Tool        | [Details](milesight-ft101.md)    | [Official site](https://www.milesight.com/product/accessories/ft101)   | [Buy here](https://www.hardwario.store/milesight/ft101) |
 
 ---
 

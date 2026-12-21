@@ -19,9 +19,9 @@ To identify the devices on the bus each device has a unique 64-bit identificatio
 
 We made it easy for our users to connect 1-Wire devices to the TOWER device. For this we developed a [**Sensor Module**](../hardware-modules/about-sensor-module.md) which you can use to simply connect, for example, one of the following devices.
 
-- [**Soil Sensor**](https://www.hardwario.store/p/soil-sensor)
-- [**Machine Probe**](https://www.hardwario.store/p/machine-probe)
-- [**Temperature sensor DS18B20**](https://www.hardwario.store/p/temperature-sensor-ds18b20-10m)
+- [**Soil Sensor**](https://www.hardwario.store/accessories/soil-sensor)
+- [**Machine Probe**](https://www.hardwario.store/accessories/machine-probe)
+- [**Temperature sensor DS18B20**](https://www.hardwario.store/accessories/temperature-sensor-ds18b20-10m)
 
 How to read DS18B20 thermometers in the firmware is described in [**How to: DS18B20 Thermometer**](../firmware-sdk/how-to/ds18b20.md).
 

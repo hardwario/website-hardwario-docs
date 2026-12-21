@@ -93,6 +93,6 @@ bcf flash --dfu hardwario/twr-radio-push-button:latest
 As a radio gateway, the Core Module R1.x needs the gateway firmware built for the Core Module. The current Core Module, connected over FTDI like the Radio Dongle, runs the Radio Dongle gateway firmware.
 
 ## References
-- [**Store**](https://www.hardwario.store/p/core-module)
+- [**Store**](https://www.hardwario.store/tower/core-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-core)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73681)

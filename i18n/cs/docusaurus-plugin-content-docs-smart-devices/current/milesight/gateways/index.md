@@ -9,7 +9,7 @@ Přehled **bran Milesight**, které otestovala společnost HARDWARIO, s odkazy n
 | Název                               | Typ                           | Přehled                                 | Stránka produktu                                            | Odkaz na nákup                                       |
 |-------------------------------------|-------------------------------|------------------------------------------------|-------------------------------------------------------------------------|------------------------------------------------------------------------|
 | [**Milesight UG63**](/smart-devices/milesight/gateways/milesight-ug63) | Brána LoRaWAN (malá varianta) | [Podrobnosti](/smart-devices/milesight/gateways/milesight-ug63)       | [Oficiální stránky](https://www.milesight.com/iot/product/lorawan-gateway/ug63) | *Zatím není k dispozici*                                                    |
-| [**Milesight UG65**](/smart-devices/milesight/gateways/milesight-ug65) | Poloprůmyslová brána LoRaWAN® | [Podrobnosti](/smart-devices/milesight/gateways/milesight-ug65)       | [Oficiální stránky](https://www.milesight.com/iot/product/lorawan-gateway/ug65) | [Koupit zde](https://www.hardwario.store/p/milesight-ug65)              |
+| [**Milesight UG65**](/smart-devices/milesight/gateways/milesight-ug65) | Poloprůmyslová brána LoRaWAN® | [Podrobnosti](/smart-devices/milesight/gateways/milesight-ug65)       | [Oficiální stránky](https://www.milesight.com/iot/product/lorawan-gateway/ug65) | [Koupit zde](https://www.hardwario.store/cs/milesight/ug65)              |
 
 ---
 

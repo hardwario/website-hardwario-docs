@@ -20,7 +20,7 @@ Modul vznikl hlavně jako doplněk k modulu <a href="../about-lcd-module"><b>LCD
 
 :::info
 
-Hliníkový knoflík na fotografii není součástí modulu a prodává se samostatně jako [**volitelné příslušenství**](https://www.hardwario.store/p/encoder-knob-small-black).
+Hliníkový knoflík na fotografii není součástí modulu a prodává se samostatně jako [**volitelné příslušenství**](https://www.hardwario.store/cs/accessories/encoder-knob-small-black).
 
 :::
 
@@ -34,7 +34,7 @@ Hliníkový knoflík na fotografii není součástí modulu a prodává se samos
 - Rozměry: 88 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/encoder-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/encoder-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-encoder)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)

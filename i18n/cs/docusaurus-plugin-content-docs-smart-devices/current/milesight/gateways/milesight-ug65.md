@@ -19,7 +19,7 @@ Milesight UG65 je **poloprůmyslová brána LoRaWAN®** s **čipsetem SX1302** a
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-ug65                         |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/ug65                         |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-gateway/ug65           |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/ug65-user-guide-en.pdf |
 | Produktový list       | https://resource.milesight.com/milesight/iot/document/ug65-datasheet-en.pdf |

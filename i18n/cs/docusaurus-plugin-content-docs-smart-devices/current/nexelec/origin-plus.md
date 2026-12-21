@@ -46,6 +46,6 @@ Detektor ORIGIN+ se do řešení HARDWARIO začlení přes LoRaWAN:
 ## Zdroje {#resources}
 
 - [Produktová stránka Nexelec ORIGIN+](https://nexelec.fr/)
-- [Produkty Nexelec v e-shopu HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Produkty Nexelec v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/nexelec)
 - [Integrace s ChirpStack](/apps/chirpstack/index)
 - [Integrace s The Things Stack](/apps/the-things-stack/index)

@@ -37,7 +37,7 @@ Pokud má zařízení vydržet ještě déle a nezáleží vám na rozměrech, p
 - Rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/mini-battery-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/mini-battery-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-battery-mini)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)

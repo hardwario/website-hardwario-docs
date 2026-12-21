@@ -19,7 +19,7 @@ Milesight FT101 is a **portable LoRaWAN® network testing device** designed for 
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-ft101                        |
+| HARDWARIO Store | https://www.hardwario.store/milesight/ft101                        |
 | Official page   | https://www.milesight.com/product/accessories/ft101                 |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/ft101-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/ft101-datasheet-en.pdf |

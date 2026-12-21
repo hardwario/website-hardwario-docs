@@ -19,9 +19,9 @@ Každé zařízení na sběrnici má pro identifikaci jedinečné 64bitové čí
 
 Zařízení 1-Wire k platformě TOWER připojíte snadno: vyvinuli jsme modul [**Sensor Module**](../hardware-modules/about-sensor-module.md), ke kterému jednoduše připojíte například některé z těchto zařízení:
 
-- [**Soil Sensor**](https://www.hardwario.store/p/soil-sensor)
-- [**Machine Probe**](https://www.hardwario.store/p/machine-probe)
-- [**Teplotní senzor DS18B20**](https://www.hardwario.store/p/temperature-sensor-ds18b20-10m)
+- [**Soil Sensor**](https://www.hardwario.store/cs/accessories/soil-sensor)
+- [**Machine Probe**](https://www.hardwario.store/cs/accessories/machine-probe)
+- [**Teplotní senzor DS18B20**](https://www.hardwario.store/cs/accessories/temperature-sensor-ds18b20-10m)
 
 Čtení teploměrů DS18B20 ve firmwaru popisuje [**Jak na: teploměr DS18B20**](../firmware-sdk/how-to/ds18b20.md).
 

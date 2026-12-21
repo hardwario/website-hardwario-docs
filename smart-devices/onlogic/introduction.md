@@ -27,4 +27,4 @@ OnLogic hardware is used in HARDWARIO projects as **edge computing nodes**, comb
 ## Resources
 
 - [OnLogic official website](https://www.onlogic.com/)
-- [OnLogic products in HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [OnLogic products in HARDWARIO Store](https://www.hardwario.store/onlogic)

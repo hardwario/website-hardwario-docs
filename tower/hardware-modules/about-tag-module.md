@@ -31,7 +31,7 @@ It also features pull-up resistors on **SDA/SCL** signals of the **I2C1 bus**.
 - Mechanical dimensions: 44 x 55 mm
 
 ## References
-- [**Store**](https://www.hardwario.store/p/tag-module)
+- [**Store**](https://www.hardwario.store/tower/tag-module)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-barometer)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_barometer.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/HEAD/twr/inc/twr_tag_barometer.h)

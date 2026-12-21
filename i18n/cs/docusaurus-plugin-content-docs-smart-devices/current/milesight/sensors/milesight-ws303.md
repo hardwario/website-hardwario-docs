@@ -19,7 +19,7 @@ Milesight WS303 je **chytrý detektor úniku vody** se **dvěma sondami z nerezo
 ## Odkazy k integraci {#integration-links}
 | Zdroj           | Odkaz                                                                |
 |-----------------|----------------------------------------------------------------------|
-| E-shop HARDWARIO | https://www.hardwario.store/p/milesight-ws303                        |
+| E-shop HARDWARIO | https://www.hardwario.store/cs/milesight/ws303                        |
 | Oficiální stránka | https://www.milesight.com/iot/product/lorawan-sensor/ws303           |
 | Uživatelská příručka | https://resource.milesight.com/milesight/iot/document/ws303-user-guide-en.pdf |
 | Produktový list | https://resource.milesight.com/milesight/iot/document/ws303-datasheet-en.pdf |

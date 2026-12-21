@@ -28,5 +28,5 @@ Pokud používáte větší moduly, použijte místo něj náš standardní [**C
 - Mechanické rozměry: 88 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/mini-cover-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/mini-cover-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-cover-mini)

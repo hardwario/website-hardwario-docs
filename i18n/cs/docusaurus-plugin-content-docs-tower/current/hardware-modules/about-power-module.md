@@ -46,7 +46,7 @@ Relé a výstup pro LED pásek se napájejí z 5V DC adaptéru.
 - Mechanické rozměry: 88 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/power-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/power-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-power)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)

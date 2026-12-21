@@ -31,7 +31,7 @@ import Image from '@theme/IdealImage';
 - Mechanické rozměry: 16 x 16 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/temperature-tag)
+- [**E-shop**](https://www.hardwario.store/cs/tower/temperature-tag)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-temperature)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_temperature.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_temperature.h)

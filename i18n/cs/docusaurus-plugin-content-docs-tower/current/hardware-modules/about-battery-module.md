@@ -39,7 +39,7 @@ Se **2 bateriemi** ovšem vydrží kratší dobu.
 - Mechanické rozměry: 88 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/battery-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/battery-module)
 - [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-battery)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)

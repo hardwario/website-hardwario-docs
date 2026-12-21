@@ -19,7 +19,7 @@ Milesight GS601 is a **ceiling-mounted vape and smoke detector** designed for **
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-gs601                        |
+| HARDWARIO Store | https://www.hardwario.store/milesight/gs601                        |
 | Official page   | https://www.milesight.com/iot/product/lorawan-sensor/gs601           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/gs601-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/gs601-datasheet-en.pdf |

@@ -19,7 +19,7 @@ Milesight WT101 is a **smart radiator thermostat** with **LoRaWAN control** for 
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-wt101                        |
+| HARDWARIO Store | https://www.hardwario.store/milesight/wt101                        |
 | Official page   | https://www.milesight.com/iot/product/lorawan-sensor/wt101           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/wt101-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/wt101-datasheet-en.pdf |

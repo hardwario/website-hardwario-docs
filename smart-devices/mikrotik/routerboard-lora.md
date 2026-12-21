@@ -37,7 +37,7 @@ The RouterBOARD LoRa gateway connects CHESTER and STICKER devices to LoRaWAN Net
 ## Resources
 
 - [MikroTik official website](https://mikrotik.com/)
-- [MikroTik products in HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [MikroTik products in HARDWARIO Store](https://www.hardwario.store/mikrotik)
 - [ChirpStack integration](/apps/chirpstack/index)
 - [The Things Stack integration](/apps/the-things-stack/index)
 - [CHESTER documentation](/chester/)

@@ -169,7 +169,7 @@ Vlastní bloky můžete přidávat pomocí nástroje **Blocks Creator**.
 
 :::info
 
-Prvním příkladem je náš předpřipravený modul pro [**Button Module**](https://www.hardwario.store/p/button-module) platformy TOWER. Je na něm vidět struktura souboru.
+Prvním příkladem je náš předpřipravený modul pro [**Button Module**](https://www.hardwario.store/cs/tower/button-module) platformy TOWER. Je na něm vidět struktura souboru.
 
 - `category`: určuje, do které kategorie patří bloky tohoto modulu (kategorie musí být mezi předpřipravenými nebo vašimi vlastními kategoriemi).
 

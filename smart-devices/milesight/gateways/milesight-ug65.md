@@ -19,7 +19,7 @@ Milesight UG65 is a **semi-industrial LoRaWAN® gateway** powered by the **SX130
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-ug65                         |
+| HARDWARIO Store | https://www.hardwario.store/milesight/ug65                         |
 | Official page   | https://www.milesight.com/iot/product/lorawan-gateway/ug65           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/ug65-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/ug65-datasheet-en.pdf |

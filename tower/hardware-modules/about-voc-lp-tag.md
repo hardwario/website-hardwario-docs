@@ -63,7 +63,7 @@ void application_init(void)
 </details>
 
 ## References
-- [**Store**](https://www.hardwario.store/p/voc-lp-tag)
+- [**Store**](https://www.hardwario.store/tower/voc-lp-tag)
 - [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-voc-lp)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_voc_lp.h)
 - [**Sensor Driver**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sgpc3.h)

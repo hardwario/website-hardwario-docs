@@ -27,6 +27,6 @@ Modul můžete postavit na stůl (čtyři gumové nožičky ho drží stabilně)
 - Mechanické rozměry: 88 x 55 mm
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/base-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/base-module)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-base)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73844)

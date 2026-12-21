@@ -25,7 +25,7 @@ Milesight AM319 is an **indoor air quality sensor** that measures **nine paramet
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-am319                        |
+| HARDWARIO Store | https://www.hardwario.store/milesight/am319                        |
 | Official page   | https://www.milesight.com/iot/product/lorawan-sensor/am319           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/am300-series-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/am319-datasheet-en.pdf |

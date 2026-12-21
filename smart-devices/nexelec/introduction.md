@@ -27,4 +27,4 @@ Nexelec sensors use **LoRaWAN** connectivity to deliver certified fire and CO de
 ## Resources
 
 - [Nexelec official website](https://nexelec.fr/)
-- [Nexelec products in HARDWARIO Store](https://www.hardwario.store/cz/smart-devices)
+- [Nexelec products in HARDWARIO Store](https://www.hardwario.store/nexelec)

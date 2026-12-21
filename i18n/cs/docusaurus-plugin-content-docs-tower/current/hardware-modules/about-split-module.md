@@ -22,5 +22,5 @@ Pokud chcete tenčí modul a obejdete se bez obou konektorů pro tagy, použijte
 :::
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/split-module)
+- [**E-shop**](https://www.hardwario.store/cs/tower/split-module)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-split-compact)

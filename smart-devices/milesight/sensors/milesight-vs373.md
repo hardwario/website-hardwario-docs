@@ -19,7 +19,7 @@ Milesight VS373 is a **non-contact fall detection sensor** designed for **elderl
 ## Integration links
 | Resource        | Link                                                                 |
 |-----------------|----------------------------------------------------------------------|
-| HARDWARIO Store | https://www.hardwario.store/p/milesight-vs373                        |
+| HARDWARIO Store | https://www.hardwario.store/milesight/vs373                        |
 | Official page   | https://www.milesight.com/iot/product/lorawan-sensor/vs373           |
 | User Guide      | https://resource.milesight.com/milesight/iot/document/vs373-user-guide-en.pdf |
 | Datasheet       | https://resource.milesight.com/milesight/iot/document/vs373-datasheet-en.pdf |

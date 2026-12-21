@@ -37,7 +37,7 @@ Je plně kompatibilní s modulem Core Module. Má 32bitový mikrokontrolér ARM 
 - Varianta **Radio Dongle EA** má konektor pro externí anténu; viz [**jak zlepšit dosah**](../radio-communication/sub-ghz-radio.md#improving-the-range).
 
 ## Odkazy {#references}
-- [**E-shop**](https://www.hardwario.store/p/radio-dongle)
-- [**E-shop: Radio Dongle EA**](https://www.hardwario.store/p/radio-dongle-ea)
+- [**E-shop**](https://www.hardwario.store/cs/tower/radio-dongle)
+- [**E-shop: Radio Dongle EA**](https://www.hardwario.store/cs/tower/radio-dongle-ea)
 - [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-usb-dongle)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73696)

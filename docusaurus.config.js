@@ -570,12 +570,12 @@ module.exports = () => {
         links: footer.links.map((column) => {
           if (column.title === 'Legal') return { ...column, items: legalLinks(locale) };
           // The Navigation and Company columns in the visitor's language: www serves Czech under /cs/ (every page
-          // linked here has a Czech version), the store under /cz/.
+          // linked here has a Czech version), the store under /cs.
           if ((column.title === 'Navigation' || column.title === 'Company') && locale === 'cs') {
             const czech = (href) =>
               href
                 .replace(/^https:\/\/www\.hardwario\.com\//, 'https://www.hardwario.com/cs/')
-                .replace(/^https:\/\/www\.hardwario\.store\/$/, 'https://www.hardwario.store/cz/');
+                .replace(/^https:\/\/www\.hardwario\.store\/$/, 'https://www.hardwario.store/cs');
             return { ...column, items: column.items.map((item) => ({ ...item, href: czech(item.href) })) };
           }
           return column;

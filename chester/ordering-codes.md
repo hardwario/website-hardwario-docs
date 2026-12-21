@@ -424,7 +424,7 @@ Only a single instance of this module can be installed on CHESTER-M.
 
 :::info
 
-Only a single instance of this module can be installed on CHESTER-M.
+Only a single instance of this module can be installed on a CHESTER, on the CHESTER-M mainboard as well as on a carrier board.
 
 :::
 
@@ -434,6 +434,12 @@ Only a single instance of this module can be installed on CHESTER-M.
 
 * `:A` = Expansion module configured for backside slot "A" position
 * `:B` = Expansion module configured for backside slot "B" position
+
+:::caution
+
+Do not use `CHESTER-X16:A` on a CHESTER-C5: slot A of the CHESTER-C5 carries the board's own 1-Wire channels. For a CHESTER-C5, order `CHESTER-X16:B` (see [CHESTER-X16](extension-modules/chester-x16.md#compatible-chester-configurations)).
+
+:::
 
 **Available parts:**
 

@@ -8,10 +8,9 @@ import Image from '@theme/IdealImage';
 
 {/* Hardware revision v1, documented from tag v1-rc2 (2026-12-20, the first five samples are ordered from it;
     HPS.261005.01-R2); the schematic PDF and iBOM are from v1-rc2: regenerate both from the final v1 tag before the
-    release. The top render and the module drawing are made from v1-rc2 too. The Firmware section describes the CHESTER
+    release. The top render and the module drawing are made from v1-rc2 too. The CHESTER SDK usage section describes the CHESTER
     SDK driver ctr_x16 of chester-sdk PR #16 with its second round of fixes, not merged on 2026-12-21: once it is
-    released, name the SDK release, link the sample on main and consider the heading "CHESTER SDK usage" of the other
-    module pages. Still open: photo of the real board instead of the 3D render (after the samples), images imported to
+    released, name the SDK release and link the sample on main. Still open: photo of the real board instead of the 3D render (after the samples), images imported to
     the artwork library. */}
 
 # CHESTER-X16
@@ -146,7 +145,7 @@ The host reaches CHESTER through the **DS28E17** device commands, not by emulati
 * **Addressing:** Match ROM with the ROM ID of the module on a bus with more devices; Skip ROM only when the module is the only device on the bus.
 * **Hosts:** Linux with the kernel driver `w1_ds28e17`, a CHESTER with the DS28E17 driver of the CHESTER SDK, or any host whose 1-Wire stack implements the DS28E17 commands.
 
-With +VIN connected, the bridge stays awake. Asleep, the bridge ignores the 1-Wire bus until a rising edge on WAKEUP wakes it. The **S1** solder bridge joins WAKEUP to the 1-Wire pin of the bridge, so with S1 closed the host's own reset pulse wakes it, and the bridge can sleep between sessions on battery. S1 is open when the module leaves the factory: then only CHESTER can wake the bridge, so on battery the bridge stays awake too and draws 2.6 mA typical, about 62 mAh a day (see [Firmware](#firmware)). R9, the 330 kΩ WAKEUP pull-down, is fitted on every module, so with S1 closed it draws about 10 µA from VDD while the bus is idle. A DQ line held at GND (a shorted line, or an unpowered host that holds it low) draws 1.4–1.5 mA from VDD for as long as it stays low, through the 2.2 kΩ pull-up on the bridge side of the level translator; the firmware cannot switch it off.
+With +VIN connected, the bridge stays awake. Asleep, the bridge ignores the 1-Wire bus until a rising edge on WAKEUP wakes it. The **S1** solder bridge joins WAKEUP to the 1-Wire pin of the bridge, so with S1 closed the host's own reset pulse wakes it, and the bridge can sleep between sessions on battery. S1 is open when the module leaves the factory: then only CHESTER can wake the bridge, so on battery the bridge stays awake too and draws 2.6 mA typical, about 62 mAh a day (see [CHESTER SDK usage](#chester-sdk-usage)). R9, the 330 kΩ WAKEUP pull-down, is fitted on every module, so with S1 closed it draws about 10 µA from VDD while the bus is idle. A DQ line held at GND (a shorted line, or an unpowered host that holds it low) draws 1.4–1.5 mA from VDD for as long as it stays low, through the 2.2 kΩ pull-up on the bridge side of the level translator; the firmware cannot switch it off.
 
 ### Host interface (I²C)
 
@@ -162,7 +161,7 @@ The I²C address of the ADC is set by the **S2** solder bridge on the module. S2
 Address `0x4a` is free on every CHESTER mainboard and carrier board, so as delivered the module needs no address change in either slot. On the CHESTER-C5 carrier board, the module goes in slot B only (see [Compatible CHESTER configurations](#compatible-chester-configurations)).
 
 :::caution
-Cut S2 only when the other slot holds a module that also uses `0x4a`, such as a CHESTER-X3 set for slot B or a CHESTER-X17 with its S1 closed (as delivered). Next to a CHESTER-X17, cut the bridge on one of the two modules only. Do not cut S2 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 or another module at `0x49` (see [I²C address space](../hardware-description/i2c-address-space.md)). The CHESTER-C5 uses `0x49` itself, so on a CHESTER-C5 the CHESTER-X16 cannot share the carrier with a CHESTER-X17, a CHESTER-X3 set for slot B or another module at `0x4a`. To restore `0x4a`, close S2 again with solder. With S2 cut, set `0x49` in the firmware as well (see [Firmware](#firmware)).
+Cut S2 only when the other slot holds a module that also uses `0x4a`, such as a CHESTER-X3 set for slot B or a CHESTER-X17 with its S1 closed (as delivered). Next to a CHESTER-X17, cut the bridge on one of the two modules only. Do not cut S2 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 or another module at `0x49` (see [I²C address space](../hardware-description/i2c-address-space.md)). The CHESTER-C5 uses `0x49` itself, so on a CHESTER-C5 the CHESTER-X16 cannot share the carrier with a CHESTER-X17, a CHESTER-X3 set for slot B or another module at `0x4a`. To restore `0x4a`, close S2 again with solder. With S2 cut, set `0x49` in the firmware as well (see [CHESTER SDK usage](#chester-sdk-usage)).
 :::
 
 ## Bus and power connection
@@ -210,7 +209,7 @@ On the CHESTER-C5 carrier board, put the CHESTER-X16 only in slot B, never in sl
 </div>
 </div>
 
-## Firmware
+## CHESTER SDK usage
 
 The CHESTER SDK driver for the CHESTER-X16 is in preparation: it is in review in [chester-sdk pull request #16](https://github.com/hardwario/chester-sdk/pull/16) and not yet part of a CHESTER SDK release. This section describes the driver as it stands there; details can still change before the release.
 

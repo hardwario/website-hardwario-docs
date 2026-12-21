@@ -8,9 +8,8 @@ import Image from '@theme/IdealImage';
 
 {/* Revize hardwaru v1 popsaná podle tagu v1-rc2 (2026-12-20, objednává se z něj prvních pět vzorků; HPS.261005.01-R2);
     PDF schématu a iBOM jsou z v1-rc2: před vydáním je znovu vygenerovat z finálního tagu v1. Render desky a výkres modulu
-    jsou také z v1-rc2. Část Firmware popisuje ovladač ctr_x16 z PR #16 v chester-sdk s druhým kolem oprav, ke dni
-    2026-12-21 nesloučený: po vydání doplnit vydání SDK, odkaz na ukázku v main a zvážit nadpis „Použití s CHESTER SDK“
-    jako u ostatních modulů. Zbývá: fotografie skutečné desky místo 3D renderu (po vzorcích), obrázky v knihovně
+    jsou také z v1-rc2. Část Použití s CHESTER SDK popisuje ovladač ctr_x16 z PR #16 v chester-sdk s druhým kolem oprav, ke dni
+    2026-12-21 nesloučený: po vydání doplnit vydání SDK, a odkaz na ukázku v main. Zbývá: fotografie skutečné desky místo 3D renderu (po vzorcích), obrázky v knihovně
     artwork. */}
 
 # CHESTER-X16 {#chester-x16}
@@ -145,7 +144,7 @@ Host komunikuje se zařízením CHESTER **příkazy můstku DS28E17**, nikoli ja
 * **Adresování:** Na sběrnici s více zařízeními Match ROM s ROM ID modulu; Skip ROM jen tehdy, když je modul na sběrnici jediným zařízením.
 * **Hosty:** Linux s ovladačem jádra `w1_ds28e17`, CHESTER s ovladačem DS28E17 z CHESTER SDK nebo jakýkoli host, jehož zásobník 1-Wire příkazy DS28E17 implementuje.
 
-S připojeným +VIN je můstek stále v činnosti. Ve spánku můstek sběrnici 1-Wire nevnímá, dokud ho neprobudí náběžná hrana na WAKEUP. Pájecí propojka **S1** spojí WAKEUP s pinem 1-Wire můstku, takže se spojenou S1 ho probudí už resetovací impulz hostu a na baterii může můstek mezi relacemi spát. Z výroby je S1 rozpojená: můstek pak může probudit jen CHESTER, proto je na baterii můstek také stále v činnosti a odebírá typicky 2,6 mA, zhruba 62 mAh za den (viz [Firmware](#firmware)). R9, pull-down 330 kΩ na WAKEUP, je osazený na každém modulu, takže se spojenou S1 odebírá z VDD asi 10 µA, dokud je sběrnice v klidu. Linka DQ držená na GND (zkratem nebo vypnutým hostem, který ji drží v nízké úrovni) odebírá z VDD po celou tu dobu 1,4–1,5 mA přes pull-up 2,2 kΩ na straně můstku za převodníkem úrovní; firmware tento odběr vypnout nemůže.
+S připojeným +VIN je můstek stále v činnosti. Ve spánku můstek sběrnici 1-Wire nevnímá, dokud ho neprobudí náběžná hrana na WAKEUP. Pájecí propojka **S1** spojí WAKEUP s pinem 1-Wire můstku, takže se spojenou S1 ho probudí už resetovací impulz hostu a na baterii může můstek mezi relacemi spát. Z výroby je S1 rozpojená: můstek pak může probudit jen CHESTER, proto je na baterii můstek také stále v činnosti a odebírá typicky 2,6 mA, zhruba 62 mAh za den (viz [Použití s CHESTER SDK](#chester-sdk-usage)). R9, pull-down 330 kΩ na WAKEUP, je osazený na každém modulu, takže se spojenou S1 odebírá z VDD asi 10 µA, dokud je sběrnice v klidu. Linka DQ držená na GND (zkratem nebo vypnutým hostem, který ji drží v nízké úrovni) odebírá z VDD po celou tu dobu 1,4–1,5 mA přes pull-up 2,2 kΩ na straně můstku za převodníkem úrovní; firmware tento odběr vypnout nemůže.
 
 ### Rozhraní k hostu (I²C) {#host-interface-ic}
 
@@ -161,7 +160,7 @@ Adresu I²C převodníku nastavuje pájecí propojka **S2** na modulu. Z výroby
 Adresa `0x4a` je volná na každé základní i nosné desce CHESTER, takže modul tak, jak je dodaný, nepotřebuje v žádném ze slotů měnit adresu. Na nosné desce CHESTER-C5 patří modul jen do slotu B (viz [Kompatibilní konfigurace CHESTER](#compatible-chester-configurations)).
 
 :::caution
-Propojku S2 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`, například CHESTER-X3 nastavený pro slot B nebo CHESTER-X17 se spojenou S1 (jak je dodaný). Vedle modulu CHESTER-X17 přeřízněte propojku jen na jednom z obou modulů. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 nebo jiného modulu na adrese `0x49` S2 nepřeřezávejte (viz [Adresní prostor I²C](../hardware-description/i2c-address-space.md)). CHESTER-C5 sám používá `0x49`, proto na něm CHESTER-X16 nemůže být spolu s modulem CHESTER-X17, modulem CHESTER-X3 nastaveným pro slot B ani jiným modulem na adrese `0x4a`. Adresu `0x4a` obnovíte opětovným spojením S2 cínem. S přeříznutou S2 nastavte adresu `0x49` i ve firmwaru (viz [Firmware](#firmware)).
+Propojku S2 přeřízněte jen tehdy, když je ve druhém slotu modul, který také používá `0x4a`, například CHESTER-X3 nastavený pro slot B nebo CHESTER-X17 se spojenou S1 (jak je dodaný). Vedle modulu CHESTER-X17 přeřízněte propojku jen na jednom z obou modulů. Na nosné desce CHESTER-C5 ani vedle modulu CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 nebo jiného modulu na adrese `0x49` S2 nepřeřezávejte (viz [Adresní prostor I²C](../hardware-description/i2c-address-space.md)). CHESTER-C5 sám používá `0x49`, proto na něm CHESTER-X16 nemůže být spolu s modulem CHESTER-X17, modulem CHESTER-X3 nastaveným pro slot B ani jiným modulem na adrese `0x4a`. Adresu `0x4a` obnovíte opětovným spojením S2 cínem. S přeříznutou S2 nastavte adresu `0x49` i ve firmwaru (viz [Použití s CHESTER SDK](#chester-sdk-usage)).
 :::
 
 ## Připojení sběrnice a napájení {#bus-and-power-connection}
@@ -209,7 +208,7 @@ Na nosnou desku CHESTER-C5 osazujte CHESTER-X16 jen do slotu B, nikdy do slotu A
 </div>
 </div>
 
-## Firmware {#firmware}
+## Použití s CHESTER SDK {#chester-sdk-usage}
 
 Ovladač modulu CHESTER-X16 pro CHESTER SDK se připravuje: prochází kontrolou v [pull requestu #16 v repozitáři chester-sdk](https://github.com/hardwario/chester-sdk/pull/16) a zatím není součástí žádného vydání CHESTER SDK. Tato část popisuje ovladač ve stavu z tohoto pull requestu; do vydání se podrobnosti ještě můžou změnit.
 

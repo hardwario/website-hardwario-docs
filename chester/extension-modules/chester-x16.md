@@ -2,15 +2,17 @@
 slug: chester-x16
 title: CHESTER-X16 (1-Wire slave)
 description: "Extension module that makes CHESTER a device on a host's 1-Wire bus: DS28E17 bridge for 3.0–5.5 V buses, a 6–28 VDC power input and input voltage measurement."
-keywords: [CHESTER-X16, 1-Wire slave, 1-Wire device, DS28E17, 1-Wire to I2C bridge, level translator, BSS138BKS, step-down, TPS62933, ADS1013, input voltage measurement, CHESTER]
+keywords: [CHESTER-X16, 1-Wire slave, 1-Wire device, DS28E17, 1-Wire to I2C bridge, level translator, BSS138BKS, step-down, TPS62933, ADS1013, input voltage measurement, ctr_x16, CHESTER SDK, CHESTER]
 ---
 import Image from '@theme/IdealImage';
 
 {/* Hardware revision v1, documented from tag v1-rc2 (2026-12-20, the first five samples are ordered from it;
     HPS.261005.01-R2); the schematic PDF and iBOM are from v1-rc2: regenerate both from the final v1 tag before the
-    release. The top render and the module drawing are made from v1-rc2 too. Still open: photo of the real board instead
-    of the 3D render, CHESTER SDK shields ctr_x16_a / ctr_x16_b and the I2C target firmware with its register map
-    (chester-sdk PR #16), images imported to the artwork library. */}
+    release. The top render and the module drawing are made from v1-rc2 too. The Firmware section describes the CHESTER
+    SDK driver ctr_x16 of chester-sdk PR #16 with its second round of fixes, not merged on 2026-12-21: once it is
+    released, name the SDK release, link the sample on main and consider the heading "CHESTER SDK usage" of the other
+    module pages. Still open: photo of the real board instead of the 3D render (after the samples), images imported to
+    the artwork library. */}
 
 # CHESTER-X16
 
@@ -140,10 +142,11 @@ The host reaches CHESTER through the **DS28E17** device commands, not by emulati
 
 * **Commands:** Write Data With Stop (`4Bh`), Read Data With Stop (`87h`), Write, Read Data With Stop (`2Dh`) and the other DS28E17 commands; each command that carries an I²C transfer ends with a CRC16. The host waits out each I²C transfer by a delay or by polling single bits.
 * **I²C speed:** The bridge starts at 400 kHz after every power-up, which means after every loss of the CHESTER supply too. Write `00h` with Write Configuration (`D2h`) after each power-up to set 100 kHz; never set 900 kHz.
+* **Resets:** Repeat a reset that found no device: after the bridge has slept, the first reset may only wake it.
 * **Addressing:** Match ROM with the ROM ID of the module on a bus with more devices; Skip ROM only when the module is the only device on the bus.
 * **Hosts:** Linux with the kernel driver `w1_ds28e17`, a CHESTER with the DS28E17 driver of the CHESTER SDK, or any host whose 1-Wire stack implements the DS28E17 commands.
 
-With +VIN connected, the bridge stays awake. On battery, the bridge sleeps between sessions and CHESTER wakes it. The **S1** solder bridge (open when the module leaves the factory) joins WAKEUP to the 1-Wire pin of the bridge, so the host's own reset pulse wakes it. The first reset after sleep then only wakes the bridge, and the host repeats it. R9, the 330 kΩ WAKEUP pull-down, is fitted on every module, so with S1 closed it draws about 10 µA from VDD while the bus is idle.
+With +VIN connected, the bridge stays awake. Asleep, the bridge ignores the 1-Wire bus until a rising edge on WAKEUP wakes it. The **S1** solder bridge joins WAKEUP to the 1-Wire pin of the bridge, so with S1 closed the host's own reset pulse wakes it, and the bridge can sleep between sessions on battery. S1 is open when the module leaves the factory: then only CHESTER can wake the bridge, so on battery the bridge stays awake too and draws 2.6 mA typical, about 62 mAh a day (see [Firmware](#firmware)). R9, the 330 kΩ WAKEUP pull-down, is fitted on every module, so with S1 closed it draws about 10 µA from VDD while the bus is idle. A DQ line held at GND (a shorted line, or an unpowered host that holds it low) draws 1.4–1.5 mA from VDD for as long as it stays low, through the 2.2 kΩ pull-up on the bridge side of the level translator; the firmware cannot switch it off.
 
 ### Host interface (I²C)
 
@@ -159,7 +162,7 @@ The I²C address of the ADC is set by the **S2** solder bridge on the module. S2
 Address `0x4a` is free on every CHESTER mainboard and carrier board, so as delivered the module needs no address change in either slot. On the CHESTER-C5 carrier board, the module goes in slot B only (see [Compatible CHESTER configurations](#compatible-chester-configurations)).
 
 :::caution
-Cut S2 only when the other slot holds a module that also uses `0x4a`, such as a CHESTER-X3 set for slot B or a CHESTER-X17 with its S1 closed (as delivered). Next to a CHESTER-X17, cut the bridge on one of the two modules only. Do not cut S2 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 or another module at `0x49` (see [I²C address space](../hardware-description/i2c-address-space.md)). The CHESTER-C5 uses `0x49` itself, so on a CHESTER-C5 the CHESTER-X16 cannot share the carrier with a CHESTER-X17, a CHESTER-X3 set for slot B or another module at `0x4a`. To restore `0x4a`, close S2 again with solder.
+Cut S2 only when the other slot holds a module that also uses `0x4a`, such as a CHESTER-X3 set for slot B or a CHESTER-X17 with its S1 closed (as delivered). Next to a CHESTER-X17, cut the bridge on one of the two modules only. Do not cut S2 on the CHESTER-C5 carrier board or next to a CHESTER-X4, CHESTER-X10, CHESTER-X12, CHESTER-X99 or another module at `0x49` (see [I²C address space](../hardware-description/i2c-address-space.md)). The CHESTER-C5 uses `0x49` itself, so on a CHESTER-C5 the CHESTER-X16 cannot share the carrier with a CHESTER-X17, a CHESTER-X3 set for slot B or another module at `0x4a`. To restore `0x4a`, close S2 again with solder. With S2 cut, set `0x49` in the firmware as well (see [Firmware](#firmware)).
 :::
 
 ## Bus and power connection
@@ -206,6 +209,37 @@ On the CHESTER-C5 carrier board, put the CHESTER-X16 only in slot B, never in sl
 </div>
 </div>
 </div>
+
+## Firmware
+
+The CHESTER SDK driver for the CHESTER-X16 is in preparation: it is in review in [chester-sdk pull request #16](https://github.com/hardwario/chester-sdk/pull/16) and not yet part of a CHESTER SDK release. This section describes the driver as it stands there; details can still change before the release.
+
+The module is enabled with the shield of its slot, `ctr_x16_a` for slot A or `ctr_x16_b` for slot B, set in the application's `CMakeLists.txt` before `find_package(Zephyr ...)`, for example `set(SHIELD ctr_x16_a)`. A module ordered as `CHESTER-X16:A` (see [Ordering codes](../ordering-codes.md#chester-x16)) is used with `ctr_x16_a`; on a CHESTER-C5, where the module sits in slot B, use `ctr_x16_b`. The build stops with an error when both shields are enabled. The shield also turns on the driver (`CONFIG_CTR_X16`) and, when the application has a shell, the `x16` shell commands.
+
+On the dedicated bus, CHESTER answers as the I²C target `0x12` with a register map of 256 bytes, little-endian:
+
+| Address | Block | Content |
+| :--- | :--- | :--- |
+| `0x00` | Identity | Version of the register map, CHESTER serial number, firmware version, uptime |
+| `0x20` | Status | Power source (+VIN or battery), bridge flags, battery voltage, +VIN voltage, error flags, age of the block |
+| `0x40` | Measurements | Sequence counter, age, length and up to 55 bytes of data from the application |
+| `0x80` | Commands | Sleep timeout of the bridge (u16, in ms: `0` keeps it awake, otherwise 250–65535), measurement request (u8) |
+
+The host reads with Write, Read Data With Stop (`2Dh`): the register address, then up to 255 bytes from it. It writes only to the command block, with Write Data With Stop (`4Bh`): the register address, then the data. The layout of the measurement data is up to the application and agreed with the host; the application writes it with `ctr_x16_set_measurements()` and answers a measurement request of the host in a callback set with `ctr_x16_set_meas_request_cb()` (API in `chester/drivers/ctr_x16.h`). The host follows the [1-Wire host requirements](#1-wire-host-requirements): it repeats a reset that found no device, sets 100 kHz after every power-up of the bridge and never sets 900 kHz.
+
+With +VIN, the driver keeps the bridge awake. It detects S1 by itself, on GP3: on battery with S1 closed, it puts the bridge to sleep once the sleep timeout (1 s by default) has passed since the last transaction, and the host's next reset wakes it; with S1 open, it keeps the bridge awake and, within 10 s by default, wakes it again after the host has put it to sleep with Enable Sleep Mode (`1Eh`). With S1 closed, GP3 is part of the host's 1-Wire bus, so no other code may use the GP pins of the module's slot (for example the `ctr_gpio` channels of the slot or the GPIO shell).
+
+The driver reads the ADS1013 at the address that the devicetree gives, `0x4a` as delivered, and tries no other address. With S2 cut, point the module node at the ADS1013 at `0x49` in the application overlay, for example in slot A:
+
+```dts
+&ctr_x16_a { io-channels = <&ctr_x16_ads1013_49 0>; };
+&ctr_x16_ads1013_49 { status = "okay"; };
+&ctr_x16_ads1013_4a { status = "disabled"; };
+```
+
+The build stops with an error when another enabled device on the system I²C bus uses the address of the ADS1013. The check sees only the modules that the CHESTER SDK describes, so the S2 rule above still applies to the others.
+
+For bring-up, the `x16` shell commands show the state of the module and the bridge (`x16 status`), measure +VIN (`x16 measure`), wake the bridge or put it to sleep (`x16 wake`, `x16 sleep`), dump the register map as the host reads it (`x16 map`) and publish test measurement data (`x16 publish <hex>`). The `chester_x16` sample uses the module in slot A: every 30 s, and whenever the host requests a measurement, it publishes the +VIN voltage and the uptime as measurement data.
 
 ## Schematic diagrams
 

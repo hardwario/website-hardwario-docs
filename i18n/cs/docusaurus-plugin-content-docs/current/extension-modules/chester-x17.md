@@ -221,14 +221,17 @@ Uzel modulu používá binding `hardwario,ctr-x17`. GPIO každého slotu nastavu
 | Vlastnost | Výchozí | Popis |
 | :--- | :--- | :--- |
 | `adc-en-gpios`, `pwr-on-gpios`, `en-12v-gpios` | GP0, GP1, GP2 slotu | ADC_EN, PWR_ON a EN_12V |
-| `adc` | `&ctr_x17_ads1013_4a` | ADS1013, který měří vstupní linku |
+| `io-channels` | `<&ctr_x17_ads1013_4a 0>` | Kanál 0 ADS1013, který měří VIN |
 | `output-12v-delay` | `10` | Čas (ms) mezi zapnutím výstupu 5 V a výstupu 12 V, když se 12 V zapíná při vypnutém výstupu 5 V |
 | `adc-settle-time` | `2` | Čas (ms) mezi připojením děliče a měřením |
+| `vin-line-threshold` | `1000` | VIN (mV), od kterého se linka počítá jako připojená; pod ním je stav `CTR_X17_VIN_STATE_NO_LINE` |
+| `vin-valid-min` | `5000` | VIN (mV), od kterého je hodnota platné napětí linky; pod ním, až k `vin-line-threshold`, je stav `CTR_X17_VIN_STATE_UNRELIABLE` |
+| `vin-valid-max` | `30000` | VIN (mV), nad kterým se vstup počítá jako přepětí |
 
-Když je S1 přeříznutá na jediném modulu, nasměrujte jeho uzel v `app.overlay` aplikace na ADS1013 na adrese `0x49`, například ve slotu A:
+Když je S1 přeříznutá na jediném modulu, nasměrujte `io-channels` jeho uzlu v `app.overlay` aplikace na ADS1013 na adrese `0x49`, například ve slotu A:
 
 ```dts
-&ctr_x17_a { adc = <&ctr_x17_ads1013_49>; };
+&ctr_x17_a { io-channels = <&ctr_x17_ads1013_49 0>; };
 &ctr_x17_ads1013_49 { status = "okay"; };
 &ctr_x17_ads1013_4a { status = "disabled"; };
 ```
@@ -236,7 +239,7 @@ Když je S1 přeříznutá na jediném modulu, nasměrujte jeho uzel v `app.over
 Se dvěma moduly CHESTER-X17 zapněte oba shieldy, na modulu ve slotu B přeřízněte S1 a na `0x49` nasměrujte jen `ctr_x17_b`; slot A zůstane na `0x4a`. Když oba sloty míří na stejný ADS1013, sestavení skončí chybou:
 
 ```dts
-&ctr_x17_b { adc = <&ctr_x17_ads1013_49>; };
+&ctr_x17_b { io-channels = <&ctr_x17_ads1013_49 0>; };
 &ctr_x17_ads1013_49 { status = "okay"; };
 ```
 
@@ -248,9 +251,21 @@ API ovladače je v `chester/drivers/ctr_x17.h`. Zařízení získáte z označen
 | :--- | :--- |
 | `ctr_x17_set_output(dev, output, is_on)` | Zapne nebo vypne `CTR_X17_OUTPUT_5V` nebo `CTR_X17_OUTPUT_12V`. Zapnutí 12 V zapne i 5 V (12 V následuje po `output-12v-delay`); vypnutí 5 V nejdřív vypne 12 V; vypnutí 12 V nechá 5 V tak, jak je. |
 | `ctr_x17_get_output(dev, output, &is_on)` | Vrátí požadovaný stav výstupu. |
-| `ctr_x17_get_line_voltage(dev, &line_voltage_mv)` | Změří vstupní napětí za ochrannou diodou v milivoltech: připojí dělič, počká `adc-settle-time`, přečte ADS1013 a dělič odpojí. První měření ADS1013 také nastaví. |
+| `ctr_x17_get_vin_voltage(dev, &vin_voltage_mv, &state)` | Změří VIN, vstupní napětí za vstupní diodou D1, v milivoltech a určí jeho stav (`state` může být `NULL`): připojí dělič, počká `adc-settle-time`, přečte ADS1013 a dělič odpojí. První měření ADS1013 také nastaví; výstupy fungují i bez něj. |
 
-Funkce vracejí `0` při úspěchu a `-EINVAL` pro neznámý výstup. Na konci rozsahu (zhruba 38,9 V) zapíše `ctr_x17_get_line_voltage` oříznutou hodnotu a vrátí `-ERANGE`.
+Funkce vracejí `0` při úspěchu a `-EINVAL` pro neznámý výstup. `ctr_x17_get_vin_voltage` vrací `0` vždy, když měření proběhlo, bez ohledu na stav, a záporný chybový kód, když selhalo (`-ENODEV`, když ADS1013 není připravený, jiný kód, když neodpovídá, například na druhé adrese); další volání to zkusí znovu.
+
+VIN je napětí na svorce +VIN zmenšené o úbytek na D1 (zhruba 0,3 až 0,7 V podle zátěže). Stav ho porovná s prahy uzlu:
+
+| Stav | VIN (výchozí) | Význam |
+| :--- | :--- | :--- |
+| `CTR_X17_VIN_STATE_NO_LINE` | pod 1,0 V | Linka není připojená |
+| `CTR_X17_VIN_STATE_UNRELIABLE` | 1,0 V až pod 5,0 V | Není to napětí linky: zbytkový náboj ještě chvíli po odpojení, napájení pod 6 V nebo ne zcela sepnutý spínač děliče |
+| `CTR_X17_VIN_STATE_VALID` | 5,0 V až 30 V | Platné napětí linky |
+| `CTR_X17_VIN_STATE_OVERVOLTAGE` | nad 30 V nebo na konci rozsahu | Přepětí: modul je mimo svůj rozsah |
+| `CTR_X17_VIN_STATE_UNKNOWN` | - | Měření selhalo |
+
+Konec rozsahu ADC na VIN je `CTR_X17_VIN_FULL_SCALE_MV` (zhruba 38,9 V); hodnota na konci rozsahu je oříznutá, takže je to dolní mez. Každé volání určí stav jen ze svého měření, bez hystereze: při periodickém měření reagujte až na dva stejné stavy po sobě.
 
 ```c
 #include <chester/drivers/ctr_x17.h>
@@ -263,7 +278,7 @@ Funkce vracejí `0` při úspěchu a `-EINVAL` pro neznámý výstup. Na konci r
 
 static const struct device *dev = DEVICE_DT_GET(DT_NODELABEL(ctr_x17_a));
 
-static int measure_with_12v_sensor(int *line_voltage_mv)
+static int measure_with_12v_sensor(int *vin_voltage_mv, enum ctr_x17_vin_state *state)
 {
 	int ret;
 
@@ -271,8 +286,9 @@ static int measure_with_12v_sensor(int *line_voltage_mv)
 		return -ENODEV;
 	}
 
-	ret = ctr_x17_get_line_voltage(dev, line_voltage_mv);
-	if (ret && ret != -ERANGE) {
+	/* VIN behind the input diode and its line state */
+	ret = ctr_x17_get_vin_voltage(dev, vin_voltage_mv, state);
+	if (ret) {
 		return ret;
 	}
 
@@ -295,13 +311,13 @@ static int measure_with_12v_sensor(int *line_voltage_mv)
 | :--- | :--- |
 | `x17 output <5v\|12v> <on\|off> [a\|b]` | Zapne nebo vypne výstup |
 | `x17 status [a\|b]` | Zobrazí požadovaný stav výstupů |
-| `x17 measure [a\|b]` | Změří napětí vstupní linky |
+| `x17 measure [a\|b]` | Změří VIN (vstupní napětí za vstupní diodou) |
 
-Argument slotu je volitelný: bez něj příkaz použije modul ve slotu A, a když ve slotu A žádný není, modul ve slotu B. `x17 status` vypíše `output 5v: on|off` a `output 12v: on|off`, `x17 measure` vypíše `line voltage: <value> millivolts`, nad rozsahem měření varování.
+Argument slotu je volitelný: bez něj příkaz použije modul ve slotu A, a když ve slotu A žádný není, modul ve slotu B. `x17 status` vypíše `output 5v: on|off` a `output 12v: on|off`, `x17 measure` vypíše `vin state: <state>` a potom u platné hodnoty nebo přepětí `vin voltage: <value> millivolts (behind the input diode)` (na konci rozsahu s `>=`), jinak `vin reading: <value> millivolts (not a line voltage)`.
 
 ### Ukázka {#sample}
 
-Ukázka `chester_x17` používá modul ve slotu A. Ve smyčce změří vstupní napětí, potom s pětisekundovými odstupy zapne 5 V, zapne 12 V, vypne 12 V a vypne 5 V a každý krok zapíše do logu; příkazy shellu jsou přitom k dispozici.
+Ukázka `chester_x17` používá modul ve slotu A. Ve smyčce změří VIN a zapíše jeho stav, potom s pětisekundovými odstupy zapne 5 V, zapne 12 V, vypne 12 V a vypne 5 V a každý krok zapíše do logu; příkazy shellu jsou přitom k dispozici.
 
 ## Schémata {#schematic-diagrams}
 

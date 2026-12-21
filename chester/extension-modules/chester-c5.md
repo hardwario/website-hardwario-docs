@@ -12,9 +12,17 @@ This article describes the **CHESTER-C5** carrier board.
 
 **CHESTER-C5** is a custom carrier board for **CHESTER-U1** designed as an **NB-IoT / LTE-M** gateway for connecting arrays of **1-Wire sensors** (e.g. DS18B20). It is equipped with a Lithium-Ion battery backup and implements a step-down DC/DC converter providing power from an external 6-28 VDC line (VIN) or a 12 V solar panel. It can measure the input DC voltage, and the QWIIC interface can be used for connecting an OLED display.
 
-The board implements the Maxim DS2482S-800+ providing 8 independent 1-Wire channels on CHESTER-X slot A. Slot B can be extended with the CHESTER-X1 providing another 8-ch 1-Wire or any other CHESTER-X module.
+The board implements the Maxim DS2482S-800+ providing 8 independent 1-Wire channels on CHESTER-X slot A, wired like a CHESTER-X1 module in that slot. Slot B takes a CHESTER-X module whose I2C addresses do not collide with the board's own devices (see the caution below), for example a CHESTER-X1 set to 0x1F with 8 more 1-Wire channels.
 
 **CHESTER-C5** fits with the Polycase WH-04-02 enclosure.
+
+:::caution
+
+Do not fit any CHESTER-X module in slot A. The terminal lines A1 to A8 of this slot are the board's own 1-Wire channels (DS2482S-800+ IO3, IO2, IO1, IO0 and IO4 to IO7), and the slot's GP0 line (GP0A) enables the TPS61046 boost converter that supplies the 1-Wire interface. A module in slot A would share these lines, and a module that drives or powers its terminals can damage the 1-Wire interface.
+
+The board's own I2C devices use the addresses 0x1E (DS2482S-800+), 0x3E (TCA9534A) and 0x49 (TLA2024), so a module in slot B must not use any of them: a CHESTER-X1 there must be set to 0x1F, a CHESTER-X16 or CHESTER-X17 must keep its default address 0x4A, and the CHESTER-X4, CHESTER-X10 and CHESTER-X12 (fixed address 0x49) cannot be used on this board.
+
+:::
 
 ## Technical specification
 
@@ -53,8 +61,7 @@ For the initial start powered from the battery without a DC input power supply, 
 | -------- | ----------- | ----------------------------------------- |
 | A1       | CHESTER-U1  | CHESTER-U1 soldering slot                 |
 | A2       | CHESTER-X A | CHESTER-X soldering slot A*               |
-| A2       | CHESTER-X B | CHESTER-X soldering slot B                |
-| A3       | CHESTER-U1  | CHESTER-U1 soldering slot                 |
+| A3       | CHESTER-X B | CHESTER-X soldering slot B                |
 | BT1      | BATTERY     | 18650 Li-Ion battery holder               |
 | JP1      | APP SWD     | Application MCU SWD / debug connector     |
 | JP2      | NET SWD     | LTE Modem SWD / debug connector           |
@@ -78,7 +85,7 @@ For the initial start powered from the battery without a DC input power supply, 
 | S1       | BUTTON      | CHESTER button                            |
 | S53      | BYPASS      | Battery protection bypass button**        |
 
-_\* CHESTER-X SLOT A is by default occupied with integrated module CHESTER-X1_
+_\* Slot A carries the board's own 1-Wire interface: do not fit any CHESTER-X module there. Slot B takes a CHESTER-X module whose I2C addresses do not collide with the board's own devices._
 
 _\** Use the BYPASS BUTTON to initiate start from the battery without DC input power_
 

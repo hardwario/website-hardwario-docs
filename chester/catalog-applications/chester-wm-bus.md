@@ -25,7 +25,7 @@ Some of the basics are not provided, as they are common for all CHESTER catalog 
 
 ## Application overview
 
-**CHESTER wM-Bus** is a **Wireless M-Bus** gateway. It **supports all wM-Bus meters of the T1 and C1 classes, regardless of manufacturer**, and forwards the received telegrams **without decoding them**: the decoding into meaningful units happens in the end IoT application.
+**CHESTER wM-Bus** is a **Wireless M-Bus** gateway. It **supports all wM-Bus meters of the T1 and C1 classes, regardless of manufacturer**, and forwards the received telegrams **without decoding them**. By default, the decoding into meaningful units happens in the end IoT application.
 
 The device listens to the wM-Bus meters in specific intervals, aggregates the raw received wM-Bus packets and sends them over the **NB-IoT/LTE-M** network. It sends either only the meters on its address list (**whitelist mode**, up to 128 meters guaranteed) or every meter it hears (**pass-thru mode**, no list to maintain and no limit on the number of meters), see [Operating modes](#operating-modes).
 
@@ -37,7 +37,7 @@ The device can be configured to do **periodic**, **daily**, **weekly** or **mont
 
 The device has a sufficiently low power consumption that it can operate from batteries for 7+ years at a daily readout. A version with an external power supply can also be ordered.
 
-CHESTER wM-Bus only receives raw hexadecimal wM-Bus telegrams. Neither the device nor HARDWARIO Cloud interprets the meter data. Each wM-Bus meter has its own representation of the encoded data, and the telegrams may also be encrypted. Decoding the raw hexadecimal values into meaningful units is up to the customer or integrator. Encrypted telegrams can optionally be decrypted on the Cloud side, see [HARDWARIO Cloud decryption keys](#hardwario-cloud--decryption-keys).
+CHESTER wM-Bus only receives raw hexadecimal wM-Bus telegrams and does not interpret the meter data. Each wM-Bus meter has its own representation of the encoded data, and the telegrams may also be encrypted. By default, HARDWARIO Cloud passes the telegrams on as they were received, and decrypting them and decoding the values into meaningful units is up to the customer or integrator. Optionally, the Cloud can do both, see [Cloud decode configuration](#cloud-decode-configuration).
 
 This device supports the newer **LTEv2** stack and the current **HARDWARIO Cloud**.
 
@@ -233,9 +233,15 @@ Useful to verify the data flow and check if sensors are sending data correctly.
 
 `app config cloud-decode false/true`
 
-- `false`: messages are sent in raw (binary) format.  
-- `true`: the cloud decodes messages into a readable (JSON) format.  
-  If the messages are encrypted, the decryption key from **Variables** is used.
+- `false` (default): HARDWARIO Cloud passes each telegram on as it was received, as a hexadecimal string in the `data` field.  
+- `true`: HARDWARIO Cloud decodes each telegram into readable JSON fields.  
+  If the telegram is encrypted, the Cloud uses the meter's key from **Variables**, see [HARDWARIO Cloud decryption keys](#hardwario-cloud--decryption-keys).
+
+Decoding in the Cloud depends on the type of the meter. With `true`, an item of the `packets` list looks like one of these:
+
+- **Decoded telegram**: the fields of the meter, for example `id`, `media`, `total_m3` and `status`, together with `rssi`. The fields differ from one meter type to another, and the raw telegram is not part of the message.
+- **Encrypted telegram with a missing or wrong key**: the `error` field and the raw telegram in `data`.
+- **Meter type the Cloud does not know, or a telegram it decoded only in part**: the `warning` field and the raw telegram in `data`.
 
 
 ### Scan configuration
@@ -372,7 +378,7 @@ import TabItem from '@theme/TabItem';
 <Tabs>
   <TabItem value="lte" label="LTE">
     
-In this example **JSON** you can see raw data from two wM-Bus sensors
+In this example **JSON** you can see raw data from two wM-Bus sensors (`cloud-decode` is `false`)
 
 Each JSON cloud message contains up to 20 wM-Bus packets. If more than 20 meters are received in one scan, the raw wM-Bus packets are split into multiple JSON messages with the same `cycle` and an increasing `part`. The `devices` field is the number of addresses on the list, in the pass-thru mode the number of different meters heard in this scan; `received` is the number of packets received in this scan.
 
@@ -467,9 +473,9 @@ Each JSON cloud message contains up to 20 wM-Bus packets. If more than 20 meters
 
 ## HARDWARIO Cloud – decryption keys
 
-The **transmitted messages from wM-Bus devices are encrypted**.  
+Many wM-Bus meters send **encrypted telegrams**. Each meter has its own **decryption key**, which you get from the supplier of the meter.  
 
-The **received data must therefore be decrypted**, which is done using **decryption keys**.  
+By default, the Cloud passes the telegrams on encrypted and your application decrypts them. If you want the Cloud to decrypt and decode them, set [`cloud-decode`](#cloud-decode-configuration) to `true` on the device and store the keys of the meters in the Cloud.  
 
 In this section, we will show **how to add individual decryption keys** into the Cloud using the **Variables** section.  
 
@@ -483,11 +489,11 @@ If you are not sure how to **get started with the Cloud**, follow this tutorial:
 2. Click the **+ NEW VARIABLE** button in the top-right corner.  
 3. Fill in the following information:  
    - **Device** → select your device  
-   - **Name of Variable** → enter the wM-Bus address of the device  
-   - **Value of Variable** → enter the decryption key assigned to your device  
+   - **Name of Variable** → enter the wM-Bus address of the meter, all 8 digits including the leading zeros  
+   - **Value of Variable** → enter the decryption key of the meter  
    - **Environment** → select `wmbus`  
    - **Comment** → optional, you may add a comment if needed  
-4. Your data should now appear **decrypted** in the Cloud.  
+4. From the next message on, the data should appear **decrypted** in the Cloud.  
 
 :::info
 There is also the option to take the incoming data from the Cloud and **manually decrypt** it using the **online tool**: [https://wmbusmeters.org/](https://wmbusmeters.org/).  
@@ -497,7 +503,7 @@ There is also the option to take the incoming data from the Cloud and **manually
 
 **CHESTER wM-Bus receives packets from any wM-Bus meter transmitting in the T1 or C1 mode, regardless of manufacturer.** There is no compatibility list to check your meters against.
 
-The device forwards the received wM-Bus telegrams to the Cloud without decoding them, and the **decoding into meaningful units happens in the end IoT application**. Optionally, the telegrams can be decrypted on the Cloud side using the [decryption keys](#hardwario-cloud--decryption-keys) stored per device.
+The device forwards the received wM-Bus telegrams to the Cloud without decoding them, and by default the **decoding into meaningful units happens in the end IoT application**. Optionally, the Cloud can decrypt and decode the telegrams of the meter types it knows, see [Cloud decode configuration](#cloud-decode-configuration).
 
 The meters listed below are the ones we have tested in-house and documented, including **water meters**, **heat meters** and **heat cost allocators** from **BMeters** and **Zenner**. They are a starting point, not a limitation.
 

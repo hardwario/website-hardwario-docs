@@ -25,7 +25,7 @@ Základy společné pro všechny katalogové aplikace CHESTER tu neopakujeme. Na
 
 ## Přehled aplikace {#application-overview}
 
-**CHESTER wM-Bus** je brána **Wireless M-Bus**. **Podporuje všechny měřiče wM-Bus tříd T1 a C1 bez ohledu na výrobce** a přijaté telegramy přeposílá **bez dekódování**: na smysluplné jednotky se dekódují až v koncové IoT aplikaci.
+**CHESTER wM-Bus** je brána **Wireless M-Bus**. **Podporuje všechny měřiče wM-Bus tříd T1 a C1 bez ohledu na výrobce** a přijaté telegramy přeposílá **bez dekódování**. Ve výchozím nastavení se na smysluplné jednotky dekódují až v koncové IoT aplikaci.
 
 Zařízení v nastavených intervalech naslouchá měřičům wM-Bus, přijaté surové pakety shromažďuje a odesílá přes síť **NB-IoT/LTE-M**. Odesílá buď jen měřiče ze svého seznamu adres (**režim whitelist**, garantováno až 128 měřičů), nebo každý měřič, který zachytí (**režim pass-thru**, bez seznamu k údržbě a bez limitu počtu měřičů), viz [Režimy provozu](#operating-modes).
 
@@ -37,7 +37,7 @@ Zařízení může podle nastavení skenovat **periodicky**, **denně**, **týdn
 
 Spotřeba zařízení je tak nízká, že při denním odečtu vydrží na baterie 7 a více let. Objednat lze i variantu s externím napájením.
 
-Zařízení CHESTER wM-Bus přijímá jen surové hexadecimální telegramy wM-Bus. Data měřičů neinterpretuje ani zařízení, ani HARDWARIO Cloud. Každý měřič wM-Bus kóduje data po svém a telegramy mohou být navíc zašifrované. Dekódování surových hexadecimálních hodnot na smysluplné jednotky je na zákazníkovi nebo integrátorovi. Zašifrované telegramy lze volitelně dešifrovat v cloudu, viz [dešifrovací klíče v HARDWARIO Cloud](#hardwario-cloud--decryption-keys).
+Zařízení CHESTER wM-Bus přijímá jen surové hexadecimální telegramy wM-Bus a data měřičů neinterpretuje. Každý měřič wM-Bus kóduje data po svém a telegramy mohou být navíc zašifrované. HARDWARIO Cloud telegramy ve výchozím nastavení předává tak, jak přišly, a jejich dešifrování a dekódování na smysluplné jednotky je na zákazníkovi nebo integrátorovi. Volitelně může obojí udělat cloud, viz [Konfigurace dekódování v cloudu](#cloud-decode-configuration).
 
 Toto zařízení podporuje novější stack **LTEv2** a aktuální **HARDWARIO Cloud**.
 
@@ -233,9 +233,15 @@ Hodí se k ověření toku dat a ke kontrole, zda senzory správně vysílají.
 
 `app config cloud-decode false/true`
 
-- `false`: zprávy se odesílají v surovém (binárním) formátu.  
-- `true`: cloud dekóduje zprávy do čitelného formátu (JSON).  
-  Pokud jsou zprávy zašifrované, použije se dešifrovací klíč ze sekce **Variables**.
+- `false` (výchozí): HARDWARIO Cloud předá každý telegram tak, jak přišel, jako hexadecimální řetězec v poli `data`.  
+- `true`: HARDWARIO Cloud dekóduje každý telegram do čitelných polí JSON.  
+  Pokud je telegram zašifrovaný, cloud použije klíč měřiče ze sekce **Variables**, viz [dešifrovací klíče v HARDWARIO Cloud](#hardwario-cloud--decryption-keys).
+
+Dekódování v cloudu závisí na typu měřiče. S hodnotou `true` vypadá položka seznamu `packets` jedním z těchto způsobů:
+
+- **Dekódovaný telegram**: pole daného měřiče, například `id`, `media`, `total_m3` a `status`, a k nim `rssi`. Pole se u jednotlivých typů měřičů liší a surový telegram ve zprávě není.
+- **Zašifrovaný telegram, ke kterému chybí klíč nebo je klíč chybný**: pole `error` a surový telegram v poli `data`.
+- **Typ měřiče, který cloud nezná, nebo telegram dekódovaný jen zčásti**: pole `warning` a surový telegram v poli `data`.
 
 
 ### Konfigurace skenování {#scan-configuration}
@@ -372,7 +378,7 @@ import TabItem from '@theme/TabItem';
 <Tabs>
   <TabItem value="lte" label="LTE">
     
-Tato ukázka **JSON** obsahuje surová data ze dvou senzorů wM-Bus
+Tato ukázka **JSON** obsahuje surová data ze dvou senzorů wM-Bus (`cloud-decode` má hodnotu `false`)
 
 Každá zpráva JSON pro cloud obsahuje až 20 paketů wM-Bus. Pokud se v jednom skenování přijme víc než 20 měřičů, surové pakety se rozdělí do více zpráv JSON se stejným `cycle` a rostoucím `part`. Pole `devices` je počet adres v seznamu, v režimu pass-thru počet různých měřičů zachycených v tomto skenování; `received` je počet paketů přijatých v tomto skenování.
 
@@ -467,9 +473,9 @@ Každá zpráva JSON pro cloud obsahuje až 20 paketů wM-Bus. Pokud se v jednom
 
 ## HARDWARIO Cloud: dešifrovací klíče {#hardwario-cloud--decryption-keys}
 
-**Zprávy ze zařízení wM-Bus se přenášejí zašifrované.**  
+Mnoho měřičů wM-Bus vysílá **zašifrované telegramy**. Každý měřič má vlastní **dešifrovací klíč**, který získáte od jeho dodavatele.  
 
-**Přijatá data je proto nutné dešifrovat**, k čemuž slouží **dešifrovací klíče**.  
+Ve výchozím nastavení předává cloud telegramy zašifrované a dešifruje je vaše aplikace. Pokud je má dešifrovat a dekódovat cloud, nastavte v zařízení [`cloud-decode`](#cloud-decode-configuration) na `true` a klíče měřičů uložte do cloudu.  
 
 V této části ukážeme, **jak přidat jednotlivé dešifrovací klíče** do cloudu v sekci **Variables**.  
 
@@ -483,11 +489,11 @@ Pokud si nejste jistí, **jak s cloudem začít**, postupujte podle návodu: [**
 2. Klikněte na tlačítko **+ NEW VARIABLE** v pravém horním rohu.  
 3. Vyplňte tyto údaje:  
    - **Device** → vyberte své zařízení  
-   - **Name of Variable** → zadejte adresu wM-Bus zařízení  
-   - **Value of Variable** → zadejte dešifrovací klíč zařízení  
+   - **Name of Variable** → zadejte adresu wM-Bus měřiče, všech 8 číslic včetně úvodních nul  
+   - **Value of Variable** → zadejte dešifrovací klíč měřiče  
    - **Environment** → vyberte `wmbus`  
    - **Comment** → volitelný komentář  
-4. Data by se teď měla v cloudu zobrazovat **dešifrovaná**.  
+4. Od příští zprávy by se data měla v cloudu zobrazovat **dešifrovaná**.  
 
 :::info
 Příchozí data z cloudu můžete také **dešifrovat ručně** v **online nástroji**: [https://wmbusmeters.org/](https://wmbusmeters.org/).  
@@ -497,7 +503,7 @@ Příchozí data z cloudu můžete také **dešifrovat ručně** v **online nás
 
 **CHESTER wM-Bus přijímá pakety z jakéhokoli měřiče wM-Bus, který vysílá v režimu T1 nebo C1, bez ohledu na výrobce.** Své měřiče tedy nemusíte ověřovat proti žádnému seznamu kompatibility.
 
-Zařízení přijaté telegramy wM-Bus přeposílá do cloudu bez dekódování a **dekódování na smysluplné jednotky probíhá v koncové IoT aplikaci**. Telegramy lze volitelně dešifrovat v cloudu pomocí [dešifrovacích klíčů](#hardwario-cloud--decryption-keys) uložených pro jednotlivá zařízení.
+Zařízení přijaté telegramy wM-Bus přeposílá do cloudu bez dekódování a **dekódování na smysluplné jednotky probíhá** ve výchozím nastavení **v koncové IoT aplikaci**. Volitelně může telegramy typů měřičů, které zná, dešifrovat a dekódovat cloud, viz [Konfigurace dekódování v cloudu](#cloud-decode-configuration).
 
 Níže uvedené měřiče jsme sami otestovali a zdokumentovali, mimo jiné **vodoměry**, **měřiče tepla** a **indikátory topných nákladů** značek **BMeters** a **Zenner**. Seznam je výchozím bodem, ne omezením.
 

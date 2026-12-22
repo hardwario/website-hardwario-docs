@@ -21,8 +21,8 @@ In the Variables section, you can upload **decryption keys** used to decode data
 
 3. Fill in the following information:  
    - **Device** → select your device  
-   - **Name of Variable** → enter the wM-Bus address of the device  
-   - **Value of Variable** → enter the decryption key assigned to your device  
+   - **Name of Variable** → enter the wM-Bus address of the meter, all 8 digits including the leading zeros  
+   - **Value of Variable** → enter the decryption key of the meter  
    - **Environment** → select `wmbus`  
    - **Comment** → optional, you may add a comment if needed  
 
@@ -33,4 +33,4 @@ If no device is selected, the key will apply **to the entire space**.
 
 ![Variables - informations](images/cloud-variables-1.webp)
 
-4. Your data should now appear **decrypted** in the Cloud.  
+4. From the next message on, the data should appear **decrypted** in the Cloud. CHESTER wM-Bus also needs [`cloud-decode`](/chester/catalog-applications/chester-wm-bus#cloud-decode-configuration) set to `true`; by default, the Cloud passes the telegrams on as they were received.  

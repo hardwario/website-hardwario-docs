@@ -1,6 +1,7 @@
 ---
 slug: install
 title: Instalace aplikace
+title_meta: "Instalace aplikace (HARDWARIO Monitor)"
 description: "Instalace aplikace HARDWARIO Monitor ve Windows, macOS nebo Linuxu, doplnění SEGGER J-Link Software a nRF Util a kontrola pomocí hwio doctor."
 ---
 

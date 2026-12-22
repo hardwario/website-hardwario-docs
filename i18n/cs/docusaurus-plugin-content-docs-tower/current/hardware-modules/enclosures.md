@@ -1,6 +1,7 @@
 ---
 slug: enclosures
 title: Krabičky
+title_meta: "Krabičky (TOWER)"
 description: "Krabičky pro 3D tisk pro sestavy modulů TOWER a nastavení tisku; jak chránit zařízení TOWER ve vlhkém prostředí a venku."
 ---
 import Image from '@theme/IdealImage';

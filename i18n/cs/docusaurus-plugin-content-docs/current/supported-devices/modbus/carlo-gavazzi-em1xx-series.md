@@ -10,7 +10,7 @@ import Image from '@theme/IdealImage';
 
 <div className="device-photo" style={{"--dp-w": "186px"}}>
 
-![Analyzátor energie Carlo Gavazzi EM111](../../../../../../chester/supported-devices/modbus/images/carlo-gavazzi-em111.png)
+![Analyzátor energie Carlo Gavazzi EM111](../../../../../../chester/supported-devices/modbus/images/carlo-gavazzi-em111.webp)
 
 </div>
 

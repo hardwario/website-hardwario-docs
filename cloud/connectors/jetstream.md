@@ -60,7 +60,7 @@ is selected. See [**Send to a device**](brokers.md#send-to-a-device).
 
 <div className="screenshot-narrow">
 
-![The To device fields and the Sending to the broker section of a NATS JetStream connector](../images/connector-jetstream-downlinks.png)
+![The To device fields and the Sending to the broker section of a NATS JetStream connector](../images/connector-jetstream-downlinks.webp)
 
 </div>
 

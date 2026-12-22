@@ -1,6 +1,7 @@
 ---
 slug: install
 title: Instalace aplikace
+title_meta: "Instalace aplikace (HARDWARIO Manager)"
 description: "Instalace aplikace HARDWARIO Manager z Google Play nebo App Store, co k ní potřebujete (NFC, Bluetooth, kamera, tajný klíč) a oprávnění."
 ---
 

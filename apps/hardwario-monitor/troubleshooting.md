@@ -1,6 +1,7 @@
 ---
 slug: troubleshooting
 title: Troubleshooting
+title_meta: "Troubleshooting (HARDWARIO Monitor)"
 description: "Fix common HARDWARIO Monitor problems: J-Link not found, no console, failed flash, LTE connector, Bluetooth pairing, and the diagnostic report."
 ---
 

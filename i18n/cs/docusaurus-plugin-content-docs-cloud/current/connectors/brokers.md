@@ -128,7 +128,7 @@ U každého toku **From device** a u výsledků (outcome) zvolte, co zpráva nes
 
 - **Transformation script**: zprávu sestaví funkce v JavaScriptu na záložce **TRANSFORMATION**.
 
-![Publish topic, pole payloadu a panel Examples konektoru MQTT](../../../../../cloud/images/connector-mqtt-topics.png)
+![Publish topic, pole payloadu a panel Examples konektoru MQTT](../../../../../cloud/images/connector-mqtt-topics.webp)
 
 ## Transformační skript {#the-transformation-script}
 
@@ -141,7 +141,7 @@ Kliknutím na **INSERT AN EXAMPLE** začnete od výchozí funkce.
 - **RUN ON THE SERVER** spustí skript v cloudu nad vybranou zprávou tak, jako by to udělal konektor, a ukáže, co by
   odeslal. Nic se neodešle. Platí tento výsledek.
 
-![Záložka Transformation se vstupní zprávou, výchozím skriptem a výstupem](../../../../../cloud/images/connector-transformation.png)
+![Záložka Transformation se vstupní zprávou, výchozím skriptem a výstupem](../../../../../cloud/images/connector-transformation.webp)
 
 Funkce dostane objekt `job` a vrátí topic a payload:
 

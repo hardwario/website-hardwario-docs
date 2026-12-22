@@ -61,7 +61,7 @@ Necháte-li pole prázdné, použije se výchozí hodnota. Proměnné uvádí č
 
 <div className="screenshot-narrow">
 
-![Pole To device a část Sending to the broker konektoru NATS JetStream](../../../../../cloud/images/connector-jetstream-downlinks.png)
+![Pole To device a část Sending to the broker konektoru NATS JetStream](../../../../../cloud/images/connector-jetstream-downlinks.webp)
 
 </div>
 

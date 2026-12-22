@@ -128,7 +128,7 @@ For each **From device** flow and for the outcomes, choose what the message carr
 
 - **Transformation script**: a JavaScript function on the **TRANSFORMATION** tab builds the message.
 
-![Publish topic, payload fields and the Examples panel of an MQTT connector](../images/connector-mqtt-topics.png)
+![Publish topic, payload fields and the Examples panel of an MQTT connector](../images/connector-mqtt-topics.webp)
 
 ## The transformation script
 
@@ -142,7 +142,7 @@ Click **INSERT AN EXAMPLE** to start from the default function.
 - **RUN ON THE SERVER** runs the script on the Cloud over the selected message, as the connector would, and
   shows what it would send. Nothing is sent. This result is the one that counts.
 
-![The Transformation tab with the input message, the default script and the output](../images/connector-transformation.png)
+![The Transformation tab with the input message, the default script and the output](../images/connector-transformation.webp)
 
 The function receives a `job` object and returns the topic and the payload:
 

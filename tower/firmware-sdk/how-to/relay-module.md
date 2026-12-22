@@ -1,6 +1,7 @@
 ---
 slug: how-to-relay-module
 title: "How to: Relay Module"
+description: "Switch small DC loads of up to 60 W with the TOWER Relay Module: I2C address, firmware example and a timed pulse, also over MQTT."
 ---
 import Image from '@theme/IdealImage';
 

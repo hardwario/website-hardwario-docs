@@ -1,6 +1,7 @@
 ---
 slug: how-to-relay-module
 title: "Jak na: Relay Module"
+description: "Spínání menších stejnosměrných zátěží do 60 W modulem Relay Module pro TOWER: adresa I2C, ukázka firmwaru a časovaný impulz, i přes MQTT."
 ---
 import Image from '@theme/IdealImage';
 

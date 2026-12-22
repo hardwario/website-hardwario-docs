@@ -1,6 +1,7 @@
 ---
 slug: troubleshooting
 title: Řešení problémů
+title_meta: "Řešení problémů (STICKER)"
 description: Časté problémy se zařízením STICKER, jejich obvyklé příčiny a co s nimi dělat.
 ---
 import LedPattern from '@site/src/components/LedPattern';

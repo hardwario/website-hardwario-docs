@@ -1,7 +1,7 @@
 ---
 slug: firmware-hardening
 title: Firmware Hardening
-description: "Harden CHESTER firmware with the CHESTER SDK secure boot snippets: your own signing key, downgrade prevention, a locked debug port and what that means in production."
+description: "Harden CHESTER firmware with the CHESTER SDK secure boot snippets: your own signing key, downgrade prevention, a locked debug port and what production needs."
 ---
 
 # Firmware Hardening

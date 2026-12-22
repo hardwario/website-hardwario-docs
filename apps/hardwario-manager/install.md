@@ -1,6 +1,7 @@
 ---
 slug: install
 title: Install the app
+title_meta: "Install the app (HARDWARIO Manager)"
 description: "Get HARDWARIO Manager from Google Play or the App Store, check what you need (NFC, Bluetooth, camera, secret key) and allow permissions."
 ---
 

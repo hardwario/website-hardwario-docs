@@ -1,6 +1,7 @@
 ---
 slug: install
 title: Install the app
+title_meta: "Install the app (HARDWARIO Monitor)"
 description: "Install HARDWARIO Monitor on Windows, macOS or Linux, add SEGGER J-Link Software and nRF Util, and check the setup with hwio doctor."
 ---
 

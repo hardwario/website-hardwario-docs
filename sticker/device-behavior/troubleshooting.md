@@ -1,6 +1,7 @@
 ---
 slug: troubleshooting
 title: Troubleshooting
+title_meta: "Troubleshooting (STICKER)"
 description: Common situations with STICKER, what usually causes them and what to do.
 ---
 import LedPattern from '@site/src/components/LedPattern';

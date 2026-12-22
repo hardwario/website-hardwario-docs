@@ -2,7 +2,7 @@
 slug: hardwario-manager-chester
 sidebar_label: CHESTER
 title: HARDWARIO Manager tutorial for CHESTER
-description: "Video tutorial: set up and manage CHESTER in the HARDWARIO Manager app, from pairing over Bluetooth to configuration, firmware update, remote support and BLE tags."
+description: "Video tutorial: set up and manage CHESTER in the HARDWARIO Manager app, from Bluetooth pairing to configuration, firmware update, remote support and BLE tags."
 title_meta: "HARDWARIO Manager tutorial for CHESTER (video tutorials)"
 ---
 

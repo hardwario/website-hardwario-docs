@@ -1,6 +1,7 @@
 ---
 slug: how-to-relay-module
 title: "Jak na: Relay Module"
+description: "Spínání menších stejnosměrných zátěží do 60 W modulem Relay Module pro TOWER: adresa I2C, ukázka firmwaru a časovaný impulz, i přes MQTT."
 ---
 import Image from '@theme/IdealImage';
 
@@ -68,7 +69,7 @@ Příklad kódu: přepínání relé na modulu Relay Module
 
 </details>
 
-## Pulz {#pulse}
+## Impulz {#pulse}
 
 `twr_module_relay_pulse()` přepne relé na zadanou dobu do daného stavu a pak zpět, například pro stisk tlačítka pohonu garážových vrat:
 
@@ -76,4 +77,4 @@ Příklad kódu: přepínání relé na modulu Relay Module
 twr_module_relay_pulse(&relay, true, 1000); // switch on for 1 s, then off
 ```
 
-Pulz je určený pro délky od 100 ms. Příkaz poslaný během pulzu se provede až po jeho skončení. Přes MQTT totéž udělá `node/{id}/relay/0:0/pulse/set` s `{"duration": 1000, "direction": true}`.
+Impulz je určený pro délky od 100 ms. Příkaz poslaný během impulzu se provede až po jeho skončení. Přes MQTT totéž udělá `node/{id}/relay/0:0/pulse/set` s `{"duration": 1000, "direction": true}`.

@@ -1,6 +1,7 @@
 ---
 slug: enclosures
 title: Enclosures
+title_meta: "Enclosures (TOWER)"
 description: "3D-printable enclosures for TOWER module stacks with their print settings, and how to protect a TOWER device in humid places and outdoors."
 ---
 import Image from '@theme/IdealImage';

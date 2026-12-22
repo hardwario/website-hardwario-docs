@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 
 <div className="device-photo" style={{"--dp-w": "162px"}}>
 
-![STICKER Clime](../../../../../sticker/catalog-applications/images/sticker-clime-top.png)
+![STICKER Clime](../../../../../sticker/catalog-applications/images/sticker-clime-top.webp)
 
 </div>
 

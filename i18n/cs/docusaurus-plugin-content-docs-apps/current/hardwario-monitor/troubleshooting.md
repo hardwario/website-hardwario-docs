@@ -1,6 +1,7 @@
 ---
 slug: troubleshooting
 title: Řešení problémů
+title_meta: "Řešení problémů (HARDWARIO Monitor)"
 description: "Řešení častých problémů aplikace HARDWARIO Monitor: J-Link nenalezen, chybí konzole, nahrání selže, konektor LTE, párování Bluetooth a diagnostická zpráva."
 ---
 

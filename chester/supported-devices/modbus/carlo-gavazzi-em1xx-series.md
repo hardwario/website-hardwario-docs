@@ -10,7 +10,7 @@ import Image from '@theme/IdealImage';
 
 <div className="device-photo" style={{"--dp-w": "186px"}}>
 
-![Carlo Gavazzi - EM111](images/carlo-gavazzi-em111.png)
+![Carlo Gavazzi - EM111](images/carlo-gavazzi-em111.webp)
 
 </div>
 

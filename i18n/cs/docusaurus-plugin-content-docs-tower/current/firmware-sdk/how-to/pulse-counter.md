@@ -1,30 +1,30 @@
 ---
 slug: how-to-pulse-counter
-title: "Jak na: čítač pulzů"
-description: "Počítání pulzů z vodoměrů, plynoměrů, elektroměrů a průtokoměrů na kanálech Sensor Module pro TOWER a čtení kontaktů, které jsou dlouho sepnuté."
+title: "Jak na: čítač impulzů"
+description: "Počítání impulzů z vodoměrů, plynoměrů, elektroměrů a průtokoměrů na kanálech Sensor Module pro TOWER a čtení kontaktů, které jsou dlouho sepnuté."
 ---
 import Image from '@theme/IdealImage';
 
-Čítač pulzů počítá pulzy na kanálech A, B a C modulu [**Sensor Module**](../../hardware-modules/about-sensor-module.md), například z výstupu S0 elektroměru, z jazýčkového kontaktu vodoměru nebo z průtokoměru.
+Čítač impulzů počítá impulzy na kanálech A, B a C modulu [**Sensor Module**](../../hardware-modules/about-sensor-module.md), například z výstupu S0 elektroměru, z jazýčkového kontaktu vodoměru nebo z průtokoměru.
 
 ## Odkazy {#references}
-- [**Modul SDK pro čítač pulzů**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_pulse_counter.h)
+- [**Modul SDK pro čítač impulzů**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_pulse_counter.h)
 - [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-pulse-counter/blob/main/src/application.c)
 
 ## Zapojení {#wiring}
 
-Kontakt nebo výstup S0 připojte mezi kanál a GND. Čítač pulzů zapne interní pull-up kanálu. Pokud spínání relé nebo solenoidů v okolí přidává falešné pulzy, použijte po inicializaci silnější pull-up 4,7 kΩ na Sensor Module: `twr_module_sensor_set_pull(TWR_MODULE_SENSOR_CHANNEL_A, TWR_MODULE_SENSOR_PULL_UP_4K7)`.
+Kontakt nebo výstup S0 připojte mezi kanál a GND. Čítač impulzů zapne interní pull-up kanálu. Pokud spínání relé nebo solenoidů v okolí přidává falešné impulzy, použijte po inicializaci silnější pull-up 4,7 kΩ na Sensor Module: `twr_module_sensor_set_pull(TWR_MODULE_SENSOR_CHANNEL_A, TWR_MODULE_SENSOR_PULL_UP_4K7)`.
 
 Ke kanálu C na Sensor Module R1.1 viz [**revize Sensor Module**](../../hardware-modules/about-sensor-module.md#revisions).
 
 ## Příklad {#example}
 
-Uzel hlásí počet každých 5 minut. Měřič může dát tisíce pulzů, proto počet hlaste v intervalech, ne po každém pulzu.
+Uzel hlásí počet každých 5 minut. Měřič může dát tisíce impulzů, proto počet hlaste v intervalech, ne po každém impulzu.
 
 <details>
 <summary>
 <b>
-Příklad kódu: čítač pulzů
+Příklad kódu: čítač impulzů
 </b>
 </summary>
 

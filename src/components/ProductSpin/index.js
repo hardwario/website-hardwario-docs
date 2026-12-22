@@ -220,7 +220,6 @@ export default function ProductSpin({product, variants, frames = 48, start = 0, 
         ref={rootRef}
         className={`${styles.stage} ${live ? styles.live : ''} ${zoomed ? styles.zoomed : ''}`}
         style={zoomed ? {aspectRatio: String(ratio)} : undefined}
-        aria-expanded={zoomed}
         role="slider"
         tabIndex={0}
         aria-label={t.label(variant.label)}

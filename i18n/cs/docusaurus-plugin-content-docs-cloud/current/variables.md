@@ -21,8 +21,8 @@ V sekci **Variables** můžete nahrát **dešifrovací klíče** k šifrovaným 
 
 3. Vyplňte tyto údaje:  
    - **Device** → vyberte své zařízení  
-   - **Name of Variable** → zadejte adresu wM-Bus zařízení  
-   - **Value of Variable** → zadejte dešifrovací klíč přidělený zařízení  
+   - **Name of Variable** → zadejte adresu wM-Bus měřiče, všech 8 číslic včetně úvodních nul  
+   - **Value of Variable** → zadejte dešifrovací klíč měřiče  
    - **Environment** → vyberte `wmbus`  
    - **Comment** → nepovinný komentář  
 
@@ -33,4 +33,4 @@ Pokud žádné zařízení nevyberete, klíč platí **pro celý prostor**.
 
 ![Sekce Variables: vyplněné údaje](../../../../cloud/images/cloud-variables-1.webp)
 
-4. Data by se teď v HARDWARIO Cloud měla zobrazovat **dešifrovaná**.
+4. Od příští zprávy by se data v HARDWARIO Cloud měla zobrazovat **dešifrovaná**. V zařízení CHESTER wM-Bus musí být navíc nastaveno [`cloud-decode`](/chester/catalog-applications/chester-wm-bus#cloud-decode-configuration) na `true`; ve výchozím nastavení předává cloud telegramy tak, jak přišly.

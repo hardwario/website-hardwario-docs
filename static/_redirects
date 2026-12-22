@@ -569,6 +569,15 @@
 /apps/videos-apps/ubidots-dashboard/                         /apps/videos-apps/videos-apps/                               301
 /apps/videos-apps/ubidots-new-device                         /apps/videos-apps/videos-apps/                               301
 /apps/videos-apps/ubidots-new-device/                        /apps/videos-apps/videos-apps/                               301
+# ThingsBoard videos live with their ThingsBoard guides (Search Console 2026-12-22)
+/apps/videos-apps/thingsboard-cloud-connection               /apps/thingsboard/cloud-connection/                          301
+/apps/videos-apps/thingsboard-cloud-connection/              /apps/thingsboard/cloud-connection/                          301
+/apps/videos-apps/thingsboard-dashboard                      /apps/thingsboard/creating-dashboard/                        301
+/apps/videos-apps/thingsboard-dashboard/                     /apps/thingsboard/creating-dashboard/                        301
+/cs/apps/videos-apps/thingsboard-cloud-connection            /cs/apps/thingsboard/cloud-connection/                       301
+/cs/apps/videos-apps/thingsboard-cloud-connection/           /cs/apps/thingsboard/cloud-connection/                       301
+/cs/apps/videos-apps/thingsboard-dashboard                   /cs/apps/thingsboard/creating-dashboard/                     301
+/cs/apps/videos-apps/thingsboard-dashboard/                  /cs/apps/thingsboard/creating-dashboard/                     301
 # CHESTER: malformed category path, and cloud pages that live in the Cloud docs
 /chester/catalog-applications/category/platform-connectivity /chester/category/platform-connectivity/                     301
 /chester/catalog-applications/category/platform-connectivity/ /chester/category/platform-connectivity/                     301
@@ -717,6 +726,10 @@
 /assets/files/sensors-25b348d0da0de01523d48690feedbd39.pdf/  /sticker/hardware-diagrams/sensors.pdf                       301
 /cs/assets/files/sensors-25b348d0da0de01523d48690feedbd39.pdf /sticker/hardware-diagrams/sensors.pdf                       301
 /cs/assets/files/sensors-25b348d0da0de01523d48690feedbd39.pdf/ /sticker/hardware-diagrams/sensors.pdf                       301
+/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json /tower/platform-integrations/dashboard.json 301
+/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json/ /tower/platform-integrations/dashboard.json 301
+/cs/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json /tower/platform-integrations/dashboard.json 301
+/cs/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json/ /tower/platform-integrations/dashboard.json 301
 
 # --- Docusaurus copies static/ into every locale, so each download also answered under
 # --- /cs/ and Google reported the pair as duplicates. The English path is the one copy;

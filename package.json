@@ -43,10 +43,10 @@
     "react-player": "^3.4.0"
   },
   "devDependencies": {
-    "@hubpav/hwio-web-worker": "0.10.10",
+    "@hubpav/hwio-web-worker": "0.20.1",
     "@types/mdast": "^4.0.4",
     "github-slugger": "^2.0.0",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.177.0"
   },
   "browserslist": {
     "production": [

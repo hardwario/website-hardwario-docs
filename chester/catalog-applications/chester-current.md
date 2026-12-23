@@ -13,7 +13,9 @@ This article describes the core functionality, hardware description, default con
 
 ## Application overview
 
-The application primarily targets non-invasive current measuring using the so-called **DC Current "Transformer"** (DCCT). It can measure up to 4 channels of both AC and DC currents. The current probes are clips around the measured line, which convert the magnetic flux (proportional to the electrical current) to a differential output voltage.
+The application primarily targets non-invasive current measuring using the so-called **DC Current "Transformer"** (DCCT). It can measure up to 4 channels of both AC and DC currents. The current probes clip around the measured wire and convert the magnetic flux (proportional to the electrical current) to a differential output voltage.
+
+> **Caution:** Clip each probe around a single wire, not around the whole cable. In a whole cable, the currents of the wires cancel out and the probe reads almost nothing.
 
 > **Tip:** The current probes require a 5 V power supply (generated using the boost converter on **CHESTER-K1**) during the measurement cycle. The boost converter and the power rails to each channel are software-controlled, so **CHESTER Current** can operate as a low-power device powered by the battery. Of course, the measurement interval plays a key role in the battery lifespan.
 

@@ -15,6 +15,8 @@ Tento článek popisuje základní funkce katalogové aplikace **CHESTER Current
 
 Aplikace je určená hlavně k neinvazivnímu měření proudu pomocí takzvaného **DC Current "Transformer"** (DCCT). Měří střídavý i stejnosměrný proud až na 4 kanálech. Proudové sondy jsou kleště, které se nasadí na měřený vodič a převádějí magnetický tok (úměrný elektrickému proudu) na diferenciální výstupní napětí.
 
+> **Pozor:** Každou sondu nasaďte na jeden vodič, ne na celý kabel. V celém kabelu se proudy vodičů navzájem vyruší a sonda neměří skoro nic.
+
 > **Tip:** Proudové sondy potřebují během měřicího cyklu napájení 5 V, které vyrábí zvyšující měnič (boost) na modulu **CHESTER-K1**. Měnič i napájecí větve jednotlivých kanálů řídí software, takže zařízení **CHESTER Current** může běžet na baterii jako zařízení s nízkou spotřebou. Na výdrž baterie má samozřejmě zásadní vliv interval měření.
 
 Kromě proudu může zařízení na přání měřit i napětí, a to až na 4 kanálech (v režimu single-ended). Měření proudu a napětí lze kombinovat, celkový počet kanálů ale nikdy nepřesáhne 4.

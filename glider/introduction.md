@@ -2,51 +2,67 @@
 slug: /
 title: GLIDER
 sidebar_label: Introduction
-description: "HARDWARIO GLIDER is a compact LTE-M / NB-IoT IoT device built around the Nordic nRF9151 SoC."
+description: "HARDWARIO GLIDER is an industrial IoT controller with isolated inputs, RS-485 and 1-Wire that reports over LTE-M to GLIDER Cloud."
 ---
-import Image from '@theme/IdealImage';
+import ProductSpin from '@site/src/components/ProductSpin';
 
 # GLIDER
 
-**HARDWARIO GLIDER** is a compact **LTE-M / NB-IoT** IoT device built around the Nordic **nRF9151** SoC. It is designed for long-term, low-power monitoring of temperature, pulse counters, dry-contact events and **Modbus RTU** devices, and ships preconfigured to talk to **HARDWARIO Cloud**.
+**HARDWARIO GLIDER** is an industrial IoT controller for monitoring and control, built on the Nordic **nRF9151**. It reads sensors, inputs and meters, switches outputs with the GLIDER-A module and reports over **LTE-M** to **GLIDER Cloud**. It mounts on a DIN rail or in an IP67 enclosure.
 
 :::tip
-### To get your GLIDER running, read the [**Quick Start Guide**](first-steps)
+### To get your GLIDER running, read the [**Quick Start Guide**](first-steps.md)
 :::
 
-<div className="device-photo" style={{"--dp-w": "331px"}}>
+<ProductSpin product="glider" variants={[{id: "din", label: "GLIDER-M"}]} width={446} ratio={1199 / 720} caption="Shown: GLIDER-M mainboard in the DIN rail holder" />
 
-<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" alt="GLIDER" />
+## Mainboard and add-on modules
 
-</div>
+GLIDER-M is the mainboard and works on its own. Add-on modules plug into its extension connector and add outputs, battery power or an interface to another HARDWARIO platform.
 
-## Quick links
+| Part | What it adds |
+|---|---|
+| **GLIDER-M** | Mainboard: 2 isolated digital inputs, isolated RS-485 bus, 1-Wire for thermometers, isolated USB-C port, 9–36 V DC power, connector for add-on modules |
+| **GLIDER-A** | 2 relays with manual control, isolated 0–10 V input, isolated 4–20 mA input, supercapacitor backup that lets the device send a last message when power fails |
+| **GLIDER-B** | Primary lithium cell of size C or D, battery state measurement |
+| **GLIDER-Z** | Li-ion 18650 backup cell with charger and state measurement, optionally 8 isolated inputs |
+| **GLIDER-T** | Interface to HARDWARIO TOWER |
+| **GLIDER-X** | Interface to HARDWARIO CHESTER, accepts CHESTER-X modules |
 
-* [**Quick Start Guide**](first-steps.md): Step-by-step setup guide.
-* [**HARDWARIO Cloud Setup**](cloud-setup.md): Pair the device with the platform.
-* [**Hardware Description**](hardware-description.md): Main parts and parameters of the GLIDER device.
-* [**External Sensors**](external-sensors/index.md): Wire and configure external sensors.
-* [**Firmware Flashing**](firmware-flashing/index.md): Options to upload device firmware.
-* [**Console Access**](category/console-access): Talk to GLIDER over USB-C or J-Link.
-* [**Configuration**](configuration.md): Fine-tune the firmware behavior.
-* [**Commands**](category/commands): What commands the device understands.
-* [**CBOR Payload**](payload.md): How the device encodes the data it sends to the cloud.
+## Connectivity
+
+GLIDER talks directly to GLIDER Cloud over LTE-M, with no gateway in between. Messages use CoAP secured with DTLS. Each device has its own key, and its identity is its IMEI.
+
+The device runs in one of two power modes:
+
+- **Low latency:** the connection stays open and commands from the cloud apply at once.
+- **Low power:** the device sleeps and wakes up at a set interval, which suits battery operation.
+
+The device updates its firmware over the air.
+
+## Applications
+
+- **GLIDER Cloud:** web application (PWA) for the device overview, settings, output control, alarms and users. It offers a REST API and webhooks, and sends notifications in the app, by Web Push and by email.
+- **glider-cli:** command line and MCP server over the GLIDER Cloud API.
 
 ## Typical use cases
 
-- Remote temperature monitoring in cold chains, warehouses, or greenhouses
-- Utility metering via pulse counting (water, gas, electricity)
-- Door, window, or other dry-contact event logging
-- Integrating Modbus RTU industrial sensors into HARDWARIO Cloud
+- Boiler rooms, heat exchanger stations and pumping stations
+- Cold rooms and warehouses
+- Electrical cabinets
+- Meter readings through pulse inputs
+- Fault contact monitoring
+- Temperature monitoring
+
+GLIDER is meant for integrators and facility managers at sites where a PLC would be too much for the job and there is no local network.
 
 ## Key features
 
 | Feature | Description |
 |---|---|
-| **Cellular connectivity** | Compact LTE-M / NB-IoT built on the Nordic nRF9151. |
-| **Long-Term Monitoring** | Low-power tracking of temperature, pulse counters, and dry-contact events. |
-| **Modbus RTU support** | Native integration with industrial Modbus RTU sensors. |
-| **HARDWARIO Cloud ready** | Ships preconfigured to connect straight to HARDWARIO Cloud. |
-| **USB-C / J-Link Consoles** | Configurable and diagnosable over either console. |
-
-
+| **Cellular connectivity** | LTE-M on the Nordic nRF9151, straight to GLIDER Cloud without a gateway. |
+| **Isolated interfaces** | The digital inputs, the RS-485 bus and the USB-C service port are galvanically isolated. |
+| **Add-on modules** | Relays, analog inputs, battery power and interfaces to TOWER and CHESTER. |
+| **Logic on the device** | Thresholds with hysteresis and alarms run on the device itself. With the GLIDER-A module, rules (event → output) and a calendar switch its outputs. |
+| **Message queue** | Messages wait in a queue while the connection is down. |
+| **Remote management** | Settings from GLIDER Cloud and firmware updates over the air. |

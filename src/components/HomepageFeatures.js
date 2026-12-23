@@ -68,13 +68,13 @@ const OurProducts = [
   },
   {
     title: 'GLIDER',
-    subtitle: translate({ id: 'home.glider.subtitle', message: 'Cellular IoT Sensor Logger' }),
+    subtitle: translate({ id: 'home.glider.subtitle', message: 'Cellular IoT Controller' }),
     link: '/glider/',
     src: '/img/glider.webp',
     aspect: 1.216,
     description: translate({
       id: 'home.glider.description',
-      message: 'Compact LTE-M/NB-IoT logger for temperature, pulse, and Modbus RTU monitoring.',
+      message: 'Industrial LTE-M controller with isolated inputs, RS-485 and 1-Wire, extended by add-on modules.',
     }),
   },
   {

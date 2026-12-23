@@ -412,10 +412,10 @@
     "message": "Průmyslové zařízení s Wi-Fi a Ethernetem, které počítá impulzy z výrobních linek; čítače lze číst přes Modbus TCP a HTTP API."
   },
   "home.glider.subtitle": {
-    "message": "Mobilní IoT datalogger"
+    "message": "Mobilní IoT řídicí jednotka"
   },
   "home.glider.description": {
-    "message": "Kompaktní logger LTE-M/NB-IoT pro monitorování teploty, impulzů a zařízení Modbus RTU."
+    "message": "Průmyslová řídicí jednotka LTE-M s izolovanými vstupy, RS-485 a 1-Wire, rozšiřitelná přídavnými moduly."
   },
   "home.tapper.subtitle": {
     "message": "Čtečka NFC tagů"

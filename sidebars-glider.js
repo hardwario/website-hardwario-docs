@@ -11,19 +11,8 @@ const sidebars = {
       collapsible: false,
       items: [
         'first-steps',
+        'wiring',
         'cloud-setup',
-        {
-          type: 'category',
-          label: 'External sensors',
-          link: {
-            type: 'doc',
-            id: 'external-sensors/index',
-          },
-          collapsed: true,
-          items: [
-            'external-sensors/temperature',
-          ],
-        },
         'configuration',
       ],
     },
@@ -33,8 +22,15 @@ const sidebars = {
       className: 'sidebar-section',
       collapsible: false,
       items: [
-        'payload',
         'hardware-description',
+        'power',
+        'connectivity',
+        'security',
+        'payload',
+        'commands-and-scripts',
+        'alarms',
+        'firmware-update',
+        'troubleshooting',
       ],
     },
     {
@@ -43,45 +39,10 @@ const sidebars = {
       className: 'sidebar-section',
       collapsible: false,
       items: [
-        {
-          type: 'category',
-          label: 'Console access',
-          link: {
-            type: 'generated-index',
-            description: 'Access the GLIDER console over USB or RTT with J-Link.',
-          },
-          collapsed: true,
-          items: [
-            'console/usb-at',
-            'console/rtt-jlink',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Commands',
-          link: {
-            type: 'generated-index',
-            description: 'AT-command and shell-command reference for GLIDER.',
-          },
-          collapsed: true,
-          items: [
-            'commands/at-commands',
-            'commands/shell-commands',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Firmware flashing',
-          link: {
-            type: 'doc',
-            id: 'firmware-flashing/index',
-          },
-          collapsed: true,
-          items: [
-            'firmware-flashing/application-over-at',
-            'firmware-flashing/application-over-j-link',
-          ],
-        },
+        'firmware',
+        'firmware-flashing',
+        'cloud-api',
+        'diagnostics',
       ],
     },
   ],

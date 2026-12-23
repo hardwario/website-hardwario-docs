@@ -1,104 +1,45 @@
 ---
-title: Nastavení HARDWARIO Cloud
-sidebar_position: 3
-description: "Připojení zařízení GLIDER k HARDWARIO Cloud: zařízení je z výroby připravené, stačí ho zaregistrovat ve webovém rozhraní pomocí dvou identifikátorů."
+title: GLIDER Cloud
+description: "Jak se zařízení GLIDER připojuje ke GLIDER Cloud, kdo dostane přístup do prostoru, co znamenají stavy zařízení a jak vám chodí oznámení."
 ---
-import Image from '@theme/IdealImage';
 
-# Připojení zařízení GLIDER k HARDWARIO Cloud {#connecting-glider-to-hardwario-cloud}
+# GLIDER Cloud {#glider-cloud}
 
-Zařízení GLIDER je z výroby připraveno komunikovat s **HARDWARIO Cloud**. Stačí ho zaregistrovat ve webovém rozhraní pomocí dvou údajů, které jsou pro každou jednotku unikátní: **sériového čísla** a **claim tokenu**.
+GLIDER Cloud je webová aplikace, ve které přidáváte zařízení GLIDER, sledujete jejich data, měníte jejich nastavení a dostáváte oznámení.
 
-:::tip
-Tato stránka se zaměřuje jen na spárování s cloudem. Celé nastavení od začátku (účet v cloudu, prostor, zařízení, zapnutí, kontrola LED) popisuje [**Rychlý průvodce**](first-steps.md).
-:::
+## Jak se zařízení GLIDER připojuje {#how-glider-connects}
 
-## Co budete potřebovat {#what-you-will-need}
+Zařízení GLIDER komunikuje s GLIDER Cloud přímo přes mobilní síť, bez brány. Zprávy se přenášejí protokolem CoAP zabezpečeným DTLS. Každé zařízení má vlastní klíč a jeho identitou je IMEI. Klíč a adresa serveru se do zařízení zapisují ve výrobě, takže v něm nic nenastavujete.
 
-- Účet v HARDWARIO Cloud: [https://cloud.hardwario.com](https://cloud.hardwario.com)
-- Zařízení GLIDER, které je **zapnuté** a připojené k mobilní síti
-- Přístup ke **konzoli RTT**, nebo ke **konzoli AT**, ze které oba údaje vyčtete
+## Přístup a prostory {#access-and-spaces}
 
-:::info
-Pokud ještě nemáte konzoli připravenou, postupujte nejprve podle jednoho z těchto návodů:
+Do GLIDER Cloud se dostanete jen na pozvánku. Přijde vám e-mailem a přihlásíte se ověřenou e-mailovou adresou, na kterou přišla.
 
-- [**Konzole RTT (J-Link)**](console/rtt-jlink.md): pro vývojové pracoviště se sondou J-Link.
-- [**Konzole AT (USB-C)**](console/usb-at.md): doporučeno pro první zprovoznění.
-:::
+Jedna instance GLIDER Cloud obsahuje více prostorů a jeden účet může být členem několika z nich. Co v prostoru smíte, určuje vaše role:
 
-## Krok 1: Vyčtěte sériové číslo a claim token {#step-1---read-the-serial-number-and-claim-token}
+| Role | Co smí |
+|---|---|
+| **Administrátor** | Spravuje všechna zařízení, uživatele a skupiny a může měnit role ostatních administrátorů. |
+| **Manažer** | Vytváří a upravuje skupiny, zařazuje do nich zařízení, mění nastavení zařízení a posílá příkazy. Nespravuje uživatele ani jejich členství ve skupinách. |
+| **Uživatel** | Vidí pouze zařízení ve skupinách, do kterých patří. |
 
-#### Pomocí konzole RTT (shell Zephyr) {#using-the-rtt-console-zephyr-shell}
+## Stav zařízení {#device-status}
 
-```text
-info show
-```
+GLIDER Cloud u každého zařízení ukazuje jeden z těchto stavů:
 
-Jednotlivé údaje můžete vypsat i samostatně:
+| Stav | Význam |
+|---|---|
+| **Zatím nepřipojeno** | Zařízení se ještě nikdy nepřipojilo. |
+| **Online** | Zařízení běží v režimu **Nízká latence** a od jeho poslední zprávy uplynulo méně než 2,5násobek hodnoty **Heartbeat interval (s)**. |
+| **Spí** | Zařízení běží v režimu **Úsporný režim** a jeho poslední zpráva přišla před kratší dobou, než je **Wake interval (s)** plus 10 min. Dashboard ukazuje, kdy se zařízení příště probudí. |
+| **Offline** | Zařízení mlčí déle, než dovoluje limit jeho režimu napájení. |
 
-```text
-info serial-number
-info claim-token
-```
+Oba intervaly se nastavují v [konfiguraci](configuration.md#power-mode).
 
-#### Pomocí konzole AT {#using-the-at-console}
+## Oznámení {#notifications}
 
-```text
-AT$INFO?
-```
+GLIDER Cloud posílá oznámení v aplikaci, přes Web Push a e-mailem. V **Nastavení oznámení** vyberete, které druhy událostí vám mají chodit, zapnete Web Push v každém prohlížeči nebo telefonu, který používáte, a zapnete nebo vypnete e-maily.
 
-Měli byste vidět výstup podobný tomuto:
+## Odebrání zařízení {#removing-a-device}
 
-```text
-$INFO: "vendor-name","HARDWARIO"
-$INFO: "product-name","GLIDER"
-$INFO: "hw-revision","R1.1"
-$INFO: "hw-variant",""
-$INFO: "serial-number","2163212289"
-$INFO: "claim-token","ab01ad36ab1234567890abcdef..."
-```
-
-Poznamenejte si hodnoty **`serial-number`** a **`claim-token`**. V dalším kroku budete potřebovat obě.
-
-## Krok 2: Vytvořte zařízení v HARDWARIO Cloud {#step-2---create-the-device-in-hardwario-cloud}
-
-1. Přihlaste se na [https://cloud.hardwario.com](https://cloud.hardwario.com).
-2. Otevřete **prostor**, ve kterém má zařízení být (nebo vytvořte nový).
-3. Klikněte na **Create new device**.
-4. Vyplňte:
- - **Name**: libovolný název, například `Warehouse-A freezer`.
- - **Serial number**: hodnota z kroku 1.
- - **Claim token**: hodnota z kroku 1.
-5. Klikněte na **Create**.
-
-Zařízení se teď zobrazí v prostoru.
-
-## Krok 3: Ověřte, že data přicházejí {#step-3---verify-that-data-arrives}
-
-1. Otevřete nové zařízení ve webovém rozhraní cloudu.
-2. Přejděte na **Show device messages**.
-
-Do několika minut by měl dorazit první payload CBOR. Zařízení GLIDER ve výchozím nastavení:
-
-- Vzorkuje senzory každých **60 sekund** (`app config interval-sample`)
-- Odesílá payload každých **300 sekund / 5 minut** (`app config interval-send`)
-
-Okamžitý uplink vynutíte takto:
-
-- **Konzole AT:** `AT$SHELL="app send"`
-- **Konzole RTT:** `app send`
-
-Strukturu payloadu popisuje stránka [**CBOR payload**](payload.md).
-
-## Řešení problémů {#troubleshooting}
-
-| Příznak | Co zkontrolovat |
-| :--- | :--- |
-| Cloud ukazuje zařízení jako **offline** | Počkejte na první uplink až 5 minut. Ověřte, že je SIM karta aktivní a má datový tarif. Vynuťte `app send`. |
-| `AT$INFO?` zobrazuje prázdný claim token | Zařízení nebylo zprovozněno. Kontaktujte podporu HARDWARIO. |
-| Zprávy přicházejí, ale datová pole vypadají chybně | Ověřte, že cloud má pro tento firmware správný dekodér CBOR. Viz [**CBOR payload**](payload.md). |
-| Zařízení se každých 36 hodin odpojí | Zařízení restartuje watchdog downlinku, viz `app config downlink-wdg-interval` na stránce [**Konfigurace**](configuration.md). |
-
-#### Čtení logů firmwaru {#reading-firmware-logs}
-
-Pokud nedokážete zjistit, proč se zařízení nepřipojí, připojte [**konzoli RTT (J-Link)**](console/rtt-jlink.md) a sledujte logy modemu. Uvidíte pokusy o připojení k síti LTE-M, vyjednávání APN a případné chyby při odesílání CBOR.
+Zařízení smí z prostoru odebrat jen administrátor. Odebráním se smažou záznamy zařízení, jeho nastavení se vrátí na výchozí hodnoty a vydá se nový claim token, takže starý QR kód přestane platit.

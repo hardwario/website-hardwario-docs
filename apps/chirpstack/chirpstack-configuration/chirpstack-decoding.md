@@ -20,13 +20,13 @@ For **STICKER**, choose **JavaScript functions** as the payload codec, then clic
 
 ![ChirpStack v4 - Payload codec](images/chirpstack-tutorial-17.webp)
 
-#### Viewing decoded data  
+## Viewing decoded data  
 
 1. Navigate to **Applications → Events**.  
 2. Select **Up** to view uplink messages.  
 3. You will now see **decoded data**.  
 
-#### Example of codec (STICKER)
+## Example of codec (STICKER)
 
 import EditCodeBlock from './edit-code-block.js';
 

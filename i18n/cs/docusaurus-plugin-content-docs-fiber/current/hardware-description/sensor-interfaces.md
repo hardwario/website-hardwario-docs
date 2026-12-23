@@ -5,7 +5,7 @@ description: "Rozhraní pro senzory zařízení FIBER: osm nezávislých portů 
 
 # Rozhraní pro senzory {#sensor-interfaces}
 
-### Vstupy 1-Wire {#1-wire-inputs}
+## Vstupy 1-Wire {#1-wire-inputs}
 
 * **Osm nezávislých portů 1-Wire** v konektorech RJ12, každý s vlastní sběrnicí (master DS2482-800
   na I2C)
@@ -17,7 +17,7 @@ description: "Rozhraní pro senzory zařízení FIBER: osm nezávislých portů 
 Jak se měření dostanou na MQTT, na displej a do Node-RED, popisuje stránka
 [Teploměry](/fiber/thermometers/).
 
-### Rádio ISM 868/915 MHz {#868-mhz-ism-radio}
+## Rádio ISM 868/915 MHz {#868-mhz-ism-radio}
 
 * Rádio sub-GHz STM32WL55 (LoRa a GFSK) s jedním konektorem pro anténu; pásmo se nastavuje
   softwarově
@@ -29,7 +29,7 @@ Jak se měření dostanou na MQTT, na displej a do Node-RED, popisuje stránka
 LoRaWAN používá samostatnou kartu koncentrátoru ve slotu mini-PCIe, nebo bránu ve vaší síti: viz
 [LoRaWAN s ChirpStack](/fiber/lorawan/).
 
-### Displej a místní ovládání {#display-and-local-interaction}
+## Displej a místní ovládání {#display-and-local-interaction}
 
 * **Podsvícený grafický LCD**, 128 × 64 pixelů
 * Tři tlačítka: nahoru, enter a dolů

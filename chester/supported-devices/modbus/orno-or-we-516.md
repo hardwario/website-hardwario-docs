@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Description
+## Description
 
 The OR-WE-516 is a compact **three-phase** energy meter designed for accurate measurement of active energy in electrical installations. It is equipped with an **RS-485 Modbus interface** for remote data reading and is MID-certified for fiscal metering applications.
 
@@ -26,9 +26,9 @@ This energy meter **does not require** any **external sensor** for current measu
 
  ---
 
-### Power installation
+## Power installation
 
-#### Example of installation: ORNO Energy Analyzer - OR-WE-516
+### Example of installation: ORNO Energy Analyzer - OR-WE-516
 
 | **ORNO Energy Analyzer OR-WE-516** | |
 |----------------------------------------|-----------------------------------------------|
@@ -40,7 +40,7 @@ This energy meter **does not require** any **external sensor** for current measu
 | Pin 4                                  | **L2 (OUT)**                                  |
 | Pin 6                                  | **L3 (OUT)**                                  |
 
-#### Connection diagram (OR-WE-516)
+### Connection diagram (OR-WE-516)
 
 ![ORNO Energy Analyzer - OR-WE-516 - Connection Diagram ](images/orno-or-we-516-connection-diagram.png)
 
@@ -52,9 +52,9 @@ In this case, it is also possible to connect the energy analyzer in single-phase
 
 ---
 
-### Modbus communication
+## Modbus communication
 
-#### Example of Modbus communication installation: ORNO Energy Analyzer - OR-WE-516
+### Example of Modbus communication installation: ORNO Energy Analyzer - OR-WE-516
 
 | **ORNO Energy Analyzer OR-WE-516** | **CHESTER Modbus** |
 |---------------------------|--------------------|
@@ -62,13 +62,13 @@ In this case, it is also possible to connect the energy analyzer in single-phase
 | Pin 21                    | Pin 7 (A)          |
 
 
-#### Connection diagram (OR-WE-516)
+### Connection diagram (OR-WE-516)
 
 ![ORNO Energy Analyzer - OR-WE-516 - Modbus Communication ](images/orno-or-we-516-modbus.png)
 
 ---
 
-### Browsing and configuration buttons
+## Browsing and configuration buttons
 
 * `➡️` **Right button**
     * Navigate right in the menu
@@ -78,14 +78,14 @@ In this case, it is also possible to connect the energy analyzer in single-phase
 
 ---
 
-### Modbus communication configuration
+## Modbus communication configuration
 
 
 You can edit the communication settings of the ORNO energy meter using one of the following methods:
 
 
 
-#### 1. Using the official ORNO software
+### 1. Using the official ORNO software
 
 Communication parameters can be configured directly via the official software provided by ORNO.  
 The configuration tool can be downloaded here:  
@@ -100,7 +100,7 @@ Then, connect the RS-485 side of the converter to the energy meter’s communica
 
 
 
-#### 2. Using the CHESTER terminal
+### 2. Using the CHESTER terminal
 
 There are multiple options to access the terminal:
 
@@ -109,12 +109,12 @@ There are multiple options to access the terminal:
 - Use the **Google Chrome terminal** at **[terminal.hardwario.com](https://terminal.hardwario.com/)**
 
 
-#### Modbus communication configuration for CHESTER
+### Modbus communication configuration for CHESTER
 
 Use the following commands to configure communication parameters via CHESTER Terminal:
 
 
-#### Configuration of CHESTER
+### Configuration of CHESTER
 
 To configure the energy meter in the CHESTER application, enter the following set of commands into the terminal. These commands set the correct serial communication mode, define the connected device, and determine the intervals for measurement and data transmission.
 
@@ -140,7 +140,7 @@ config save
 app config show
 ```
 
-##### Detailed description of configuration commands
+#### Detailed description of configuration commands
 
 <details>
 <summary><b>Show Detailed Description of Commands</b></summary>
@@ -163,7 +163,7 @@ app config show
 </details>
 ---
 
-### Default Modbus communication configuration
+## Default Modbus communication configuration
 
 | Address | Baud rate | Parity | Stop bit |
 |---------|-----------|--------|-----------|
@@ -176,7 +176,7 @@ Before applying these settings in CHESTER, you should check the actual communica
 Make sure to match the settings in CHESTER according to the values configured in the energy meter.
 :::
 
-### Measured values
+## Measured values
 
 | Measured value | Key / path                                   |
 |----------------|----------------------------------------------|

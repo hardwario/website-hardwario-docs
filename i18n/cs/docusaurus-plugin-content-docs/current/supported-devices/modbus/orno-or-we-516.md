@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Popis {#description}
+## Popis {#description}
 
 OR-WE-516 je kompaktní **třífázový** elektroměr pro přesné měření činné energie v elektrických instalacích. Data z něj lze odečítat na dálku přes rozhraní **RS-485 Modbus** a díky certifikaci MID se hodí i pro fakturační měření.
 
@@ -26,9 +26,9 @@ Tento elektroměr **nepotřebuje** k měření proudu žádný **externí senzor
 
  ---
 
-### Silové zapojení {#power-installation}
+## Silové zapojení {#power-installation}
 
-#### Příklad zapojení: elektroměr ORNO OR-WE-516 {#example-of-installation-orno-energy-analyzer---or-we-516}
+### Příklad zapojení: elektroměr ORNO OR-WE-516 {#example-of-installation-orno-energy-analyzer---or-we-516}
 
 | **Elektroměr ORNO OR-WE-516** | |
 |----------------------------------------|-----------------------------------------------|
@@ -40,7 +40,7 @@ Tento elektroměr **nepotřebuje** k měření proudu žádný **externí senzor
 | Pin 4                                  | **L2 (OUT)**                                  |
 | Pin 6                                  | **L3 (OUT)**                                  |
 
-#### Schéma zapojení (OR-WE-516) {#connection-diagram-or-we-516}
+### Schéma zapojení (OR-WE-516) {#connection-diagram-or-we-516}
 
 ![Schéma zapojení elektroměru ORNO OR-WE-516](../../../../../../chester/supported-devices/modbus/images/orno-or-we-516-connection-diagram.png)
 
@@ -52,9 +52,9 @@ Elektroměr lze zapojit i jednofázově: fázi (L) přiveďte na svorku 1, nulov
 
 ---
 
-### Komunikace Modbus {#modbus-communication}
+## Komunikace Modbus {#modbus-communication}
 
-#### Příklad zapojení komunikace Modbus: elektroměr ORNO OR-WE-516 {#example-of-modbus-communication-installation-orno-energy-analyzer---or-we-516}
+### Příklad zapojení komunikace Modbus: elektroměr ORNO OR-WE-516 {#example-of-modbus-communication-installation-orno-energy-analyzer---or-we-516}
 
 | **Elektroměr ORNO OR-WE-516** | **CHESTER Modbus** |
 |---------------------------|--------------------|
@@ -62,13 +62,13 @@ Elektroměr lze zapojit i jednofázově: fázi (L) přiveďte na svorku 1, nulov
 | Pin 21                    | Pin 7 (A)          |
 
 
-#### Schéma zapojení (OR-WE-516) {#connection-diagram-or-we-516-1}
+### Schéma zapojení (OR-WE-516) {#connection-diagram-or-we-516-1}
 
 ![Zapojení komunikace Modbus elektroměru ORNO OR-WE-516](../../../../../../chester/supported-devices/modbus/images/orno-or-we-516-modbus.png)
 
 ---
 
-### Ovládací tlačítka {#browsing-and-configuration-buttons}
+## Ovládací tlačítka {#browsing-and-configuration-buttons}
 
 * `➡️` **Pravé tlačítko**
     * Posun doprava v menu
@@ -78,14 +78,14 @@ Elektroměr lze zapojit i jednofázově: fázi (L) přiveďte na svorku 1, nulov
 
 ---
 
-### Konfigurace komunikace Modbus {#modbus-communication-configuration}
+## Konfigurace komunikace Modbus {#modbus-communication-configuration}
 
 
 Parametry komunikace elektroměru ORNO nastavíte jedním z těchto způsobů:
 
 
 
-#### 1. Pomocí oficiálního softwaru ORNO {#1-using-the-official-orno-software}
+### 1. Pomocí oficiálního softwaru ORNO {#1-using-the-official-orno-software}
 
 Ke konfiguraci slouží oficiální software ORNO.  
 Konfigurační nástroj si stáhnete zde:  
@@ -100,7 +100,7 @@ Stranu RS-485 pak připojte ke komunikačním svorkám elektroměru: **svorku A 
 
 
 
-#### 2. Pomocí terminálu CHESTER {#2-using-the-chester-terminal}
+### 2. Pomocí terminálu CHESTER {#2-using-the-chester-terminal}
 
 K terminálu se dostanete několika způsoby:
 
@@ -109,12 +109,12 @@ K terminálu se dostanete několika způsoby:
 - v **terminálu pro prohlížeč Google Chrome** na **[terminal.hardwario.com](https://terminal.hardwario.com/)**.
 
 
-#### Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
+### Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
 
 Parametry komunikace nastavíte v terminálu CHESTER těmito příkazy:
 
 
-#### Konfigurace zařízení CHESTER {#configuration-of-chester}
+### Konfigurace zařízení CHESTER {#configuration-of-chester}
 
 Chcete-li elektroměr nastavit v aplikaci CHESTER, zadejte do terminálu tuto sadu příkazů. Příkazy nastaví správný režim sériové komunikace, zaregistrují připojené zařízení a určí intervaly měření a odesílání dat.
 
@@ -140,7 +140,7 @@ config save
 app config show
 ```
 
-##### Podrobný popis konfiguračních příkazů {#detailed-description-of-configuration-commands}
+#### Podrobný popis konfiguračních příkazů {#detailed-description-of-configuration-commands}
 
 <details>
 <summary><b>Zobrazit podrobný popis příkazů</b></summary>
@@ -163,7 +163,7 @@ app config show
 </details>
 ---
 
-### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
+## Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
 
 | Adresa  | Přenosová rychlost | Parita | Stop bit |
 |---------|-----------|--------|-----------|
@@ -176,7 +176,7 @@ Než hodnoty zadáte do zařízení CHESTER, ověřte skutečné parametry komun
 Nastavení zařízení CHESTER musí odpovídat hodnotám nastaveným v elektroměru.
 :::
 
-### Měřené hodnoty {#measured-values}
+## Měřené hodnoty {#measured-values}
 
 | Měřená hodnota | Klíč / cesta                                 |
 |----------------|----------------------------------------------|

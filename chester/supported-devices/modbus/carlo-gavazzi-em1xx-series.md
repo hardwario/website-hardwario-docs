@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Description
+## Description
 
 The EM1xx series includes compact and user-friendly energy analyzers designed for **single-phase systems**. These devices are ideal for active energy metering and cost allocation in residential, commercial, and light industrial applications. With direct or indirect current measurement options and support for dual tariff management, the EM1xx series offers flexibility, precision, and easy integration.
 
@@ -26,9 +26,9 @@ This energy meter **does not require** any **external sensor** for current measu
 
  ---
 
-### Power installation
+## Power installation
 
-#### Example of installation: Carlo Gavazzi Energy Analyzer EM111
+### Example of installation: Carlo Gavazzi Energy Analyzer EM111
 
 | **Carlo Gavazzi Energy Analyzer EM111** | |
 |----------------------------------------|-----------------------------------------------|
@@ -37,15 +37,15 @@ This energy meter **does not require** any **external sensor** for current measu
 | Pin N (left)                                | **N (IN)**                                         |
 | Pin N (right)                                | **N (OUT)**                                         |
 
-#### Connection diagram (EM111)
+### Connection diagram (EM111)
 
 ![Wiring diagram of the EM111 single-phase connection with L1 and N through terminals 1, 2 and N](images/carlo-gavazzi-em111-power.png)
 
 ---
 
-### Modbus communication
+## Modbus communication
 
-#### Example of Modbus communication installation: Carlo Gavazzi Energy Analyzer EM111
+### Example of Modbus communication installation: Carlo Gavazzi Energy Analyzer EM111
 
 | **Carlo Gavazzi Energy Analyzer EM111** | **CHESTER Modbus** |
 |---------------------------|--------------------|
@@ -53,13 +53,13 @@ This energy meter **does not require** any **external sensor** for current measu
 | Pin 6                     | Pin 7 (B+)        |
 | Pin 7                    | Pin 1 (GND)        |
 
-#### Modbus communication (EM111)
+### Modbus communication (EM111)
 
 ![RS-485 bus diagram linking EM111 terminals A- 8, B+ 6, GND 7 to the Modbus master and PC](images/carlo-gavazzi-em111-modbus.png)
 
 ---
 
-### Browsing and configuration buttons
+## Browsing and configuration buttons
 
 * `◄` **Left button**
     1. Navigation through the menu
@@ -71,7 +71,7 @@ This energy meter **does not require** any **external sensor** for current measu
     2. Increasing the value
 ---
 
-### Modbus communication configuration for Energy Analyzer
+## Modbus communication configuration for Energy Analyzer
 
 1. Press and hold the `◄` **(Left)** button for 1.5 seconds.  
 2. The screen will display `PASS`.  
@@ -90,7 +90,7 @@ If long presses don’t respond, try pressing the `◄` **(Left)** button closer
 :::
 
 
-#### Default Modbus communication configuration
+### Default Modbus communication configuration
 
 | Address | Baud rate | Parity | Stop bit |
 |---------|-----------|--------|-----------|
@@ -98,7 +98,7 @@ If long presses don’t respond, try pressing the `◄` **(Left)** button closer
 
 ---
 
-### Modbus communication configuration for CHESTER
+## Modbus communication configuration for CHESTER
 
 Use the following commands to configure communication parameters via CHESTER Terminal:
 
@@ -114,7 +114,7 @@ config save
 
 ---
 
-### Measured values
+## Measured values
 
 | Measured value | Key / path                                   |
 |----------------|----------------------------------------------|

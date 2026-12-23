@@ -33,7 +33,7 @@ Kdo má odkaz, vidí data. Neposílejte odkaz na dashboard s citlivými daty.
 ---
 
 :::info
-#### ⚠️ Důležitá poznámka: práce s podřízenými zákazníky {#️-important-note-working-with-sub-customers}
+## ⚠️ Důležitá poznámka: práce s podřízenými zákazníky {#️-important-note-working-with-sub-customers}
 
 Pokud tento veřejný odkaz nastavujete pro konkrétního podřízeného zákazníka, jeho skupiny zařízení ani dashboardů možná neuvidíte, dokud jste přihlášení jako Tenant Administrator. 
 

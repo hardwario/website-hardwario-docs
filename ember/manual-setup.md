@@ -238,14 +238,14 @@ Reference: [Hotspot configuration: LoRaWAN](hotspot-configuration/lorawan.md)
 
 ## Troubleshooting (quick)
 
-#### Can't reach `172.31.255.1`
+### Can't reach `172.31.255.1`
 - Make sure you are plugged into a **LAN** port (ether2 or ether3), not WAN. After the configuration script, `172.31.255.1` is on the LAN bridge, and WAN (ether1) is only a DHCP client.
 - Set a static IP in `172.31.255.0/24` on your PC (e.g. `172.31.255.10`): the configuration script does not start a DHCP server.
 - Check the Ethernet link LEDs.
 - If you haven't run the configuration script yet, the default IP might still be `172.31.255.254`.
 - After **Remove Configuration**, EMBER has no IP address until the configuration script runs: connect by its MAC address from **Neighbors**.
 
-#### Gateway is powered, but not "seen" in the LoRaWAN server
+### Gateway is powered, but not "seen" in the LoRaWAN server
 - Check that the jumper on the board is removed. Picture is [here](hardware-setup.md#21-connect-to-ember-using-winbox-4).
 - Confirm the gateway's forwarding destination (server address / ports / protocol).
 - Verify WAN/LTE Internet connectivity.
@@ -253,8 +253,8 @@ Reference: [Hotspot configuration: LoRaWAN](hotspot-configuration/lorawan.md)
 - Verify LoRa interface is configured (check with `/iot lora print`).
 - If using the HARDWARIO managed service, confirm you are using the provided service URL and correct configuration guidance.
 
-#### Reset device
+### Reset device
 Unplug the power cable, hold the reset button and plug the power cable back in. After about 5 seconds the LED starts blinking: release the button right away. The reset button location can be found in the image [here](hardware-setup.md#21-connect-to-ember-using-winbox-4).
 
-#### Want to understand the baseline RouterOS configuration
+### Want to understand the baseline RouterOS configuration
 - Reference configuration: [Hotspot configuration](hotspot-configuration.md)

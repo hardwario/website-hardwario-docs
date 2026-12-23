@@ -12,7 +12,7 @@ sidebar_label: Úvod
 Zařízení se konfiguruje přes vestavěné webové rozhraní a ovládat ho lze také přes HTTP API. Stavy čítačů můžete číst přes Modbus TCP.
 
 :::tip
-### Jak zařízení GAUGER zprovoznit, popisuje návod [**Počáteční konfigurace**](operation-instructions/initial-configuration.md) {#to-get-your-gauger-running-read-the-initial-configuration-guide}
+## Jak zařízení GAUGER zprovoznit, popisuje návod [**Počáteční konfigurace**](operation-instructions/initial-configuration.md) {#to-get-your-gauger-running-read-the-initial-configuration-guide}
 :::
 
 <div className="device-photo" style={{"--dp-w": "300px"}}>

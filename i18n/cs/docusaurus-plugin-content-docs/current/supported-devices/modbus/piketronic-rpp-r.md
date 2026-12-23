@@ -12,7 +12,7 @@ description: "Připojení radonové sondy Piketronic RPP-R přes RS-485 Modbus R
 
 </div>
 
-### Popis {#description}
+## Popis {#description}
 
 Piketronic **RPP-R** je radonová sonda, která průběžně měří koncentraci radonu
 a také teplotu a vlhkost vzduchu ve své měřicí komoře. Naměřené hodnoty se
@@ -29,9 +29,9 @@ Nová hodnota koncentrace radonu je k dispozici **každé 4 minuty**; při čast
 
 ---
 
-### Komunikace Modbus {#modbus-communication}
+## Komunikace Modbus {#modbus-communication}
 
-#### Příklad zapojení komunikace Modbus: sonda Piketronic RPP-R {#example-of-modbus-communication-installation-piketronic-rpp-r}
+### Příklad zapojení komunikace Modbus: sonda Piketronic RPP-R {#example-of-modbus-communication-installation-piketronic-rpp-r}
 
 Sonda RPP-R má čtyřpinový konektor s vývody **B RxTx-**, **A RxTx+**, **GND** a **VCC**.
 
@@ -54,18 +54,18 @@ nepřicházejí žádná data, prohoďte vodiče **A** a **B**.
 
 ---
 
-### Ovládání a konfigurace {#browsing-and-configuration}
+## Ovládání a konfigurace {#browsing-and-configuration}
 
 Sonda RPP-R nemá **žádný displej ani tlačítka**. Adresa Modbus a parametry sériové
 linky se nastavují dvěma bloky DIP přepínačů na sondě. **Po změně kteréhokoli
 přepínače sondu restartujte (odpojte a znovu připojte napájení).**
 
-#### Adresa (blok přepínačů `ADDRESS`) {#address-switch-block-address}
+### Adresa (blok přepínačů `ADDRESS`) {#address-switch-block-address}
 
 Hodnota od **1 do 247**. Přepínač označený `1` odpovídá nejnižšímu bitu; přepínač
 v poloze **dolů** znamená logickou `0`.
 
-#### Rychlost a parita (blok přepínačů `RATE`, přepínače 4-3-2-1) {#speed-and-parity-switch-block-rate-switches-4-3-2-1}
+### Rychlost a parita (blok přepínačů `RATE`, přepínače 4-3-2-1) {#speed-and-parity-switch-block-rate-switches-4-3-2-1}
 
 | RATE (4 3 2 1) | Přenosová rychlost | Parita | Stop bit |
 |----------------|-----------|--------|----------|
@@ -85,7 +85,7 @@ v poloze **dolů** znamená logickou `0`.
 
 ---
 
-### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
+## Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
 
 | Adresa  | Přenosová rychlost | Parita | Stop bit |
 |---------|-----------|--------|----------|
@@ -100,7 +100,7 @@ vždy nastavte podle toho, jak jsou přepínače na sondě skutečně nastavené
 
 ---
 
-### Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
+## Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
 
 Aplikaci CHESTER Serial nastavíte v terminálu CHESTER těmito příkazy. Sonda se
 přidá jako zařízení Modbus typu `piketronic`.
@@ -127,7 +127,7 @@ aktuální nastavení a identifikaci sondy (zařízení, firmware, sériové č�
 
 ---
 
-### Měřené hodnoty {#measured-values}
+## Měřené hodnoty {#measured-values}
 
 Dekodér: `com.hardwario.chester.app.serial`. Hodnoty se zobrazují v poli `devices`
 (`devices → data`).

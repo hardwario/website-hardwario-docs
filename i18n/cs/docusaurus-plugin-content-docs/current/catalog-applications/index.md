@@ -43,7 +43,7 @@ Firmware ke stažení najdete v kapitole [**Firmware aplikací**](#application-f
 - Varianta **CHESTER Clime IAQ** používá pro externí napájení modul CHESTER-X10 (6–28 V)
 - **CHESTER Control** používá modul CHESTER-X4 se snižujícím měničem (step-down) a digitálními výstupy
 - **CHESTER Push** používá modul CHESTER-Z1-F, který kombinuje záložní baterii s napájecím zdrojem; zařízení může běžet i jen na baterii
-- **CHESTER wM-Bus** se dodává v bateriové variantě (6× článek D) nebo ve variantě DC s externím adaptérem 230 V
+- **CHESTER wM-Bus** se dodává v bateriové variantě (2× Saft LSH 20, velikost D) nebo ve variantě DC s externím adaptérem 230 V
 - **CHESTER Serial** používá modul CHESTER-X12 (RS-232) nebo CHESTER-X2 (RS-485) s externím napájecím vstupem (6–28 V)
 
 :::
@@ -73,7 +73,7 @@ Poté změny uložte příkazem `config save`. Zařízení se restartuje a použ
 
 Každá aplikace má dvě sestavení: **Standardní** a **Secure boot**. Zvolte to, které odpovídá firmwaru, jenž jednotka právě používá. Pokud balíček firmwaru (firmware bundle) končí na `.sb`, použijte sestavení **Secure boot**, jinak **Standardní**. Balíček vypíše příkaz `info show` na řádku `firmware bundle` a [**HARDWARIO Cloud**](/cloud/devices/#device-detail) ho zobrazuje v poli **Firmware** v detailu zařízení. Co sestavení se secure bootem přidávají, popisuje článek [**Zabezpečení firmwaru**](../firmware-sdk/firmware-hardening.md).
 
-#### Dostupná sestavení firmwaru aplikací {#available-application-firmware-builds}
+### Dostupná sestavení firmwaru aplikací {#available-application-firmware-builds}
 
 *SDK **v4.1.0** · NCS **3.4.2** · Zephyr **4.4.2** · [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.1.0)*
 

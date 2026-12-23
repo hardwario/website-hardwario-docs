@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Popis {#description}
+## Popis {#description}
 
 **Promag MF7S** je čtečka karet RFID, která komunikuje přes rozhraní **RS-232** (19200 baud, 8N1). Jakmile přiložíte kartu, čtečka sama odešle její UID. V zařízení CHESTER běží na pozadí vlákno, které načtené karty průběžně přijímá a ukládá do bufferu (max. 32 vzorků).
 
@@ -22,7 +22,7 @@ import Image from '@theme/IdealImage';
 
 ---
 
-### Hardware {#hardware}
+## Hardware {#hardware}
 
 - **Varianta:** CHESTER Serial RS-232 (`hio-chester-serial-rs232`)
 - **Modul:** CHESTER-X12-A (RS-232)
@@ -31,9 +31,9 @@ import Image from '@theme/IdealImage';
 
 ---
 
-### Konfigurace {#configuration}
+## Konfigurace {#configuration}
 
-#### Příkazy shellu {#shell-commands}
+### Příkazy shellu {#shell-commands}
 
 ```
 app config serial-mode transparent
@@ -47,7 +47,7 @@ app config interval-report 0
 app config save
 ```
 
-#### Přehled parametrů {#parameter-reference}
+### Přehled parametrů {#parameter-reference}
 
 | Parametr | Hodnota | Popis |
 |-----------|-------|-------------|
@@ -57,7 +57,7 @@ app config save
 | `mode` | `lte` nebo `lrw` | Komunikační režim |
 | `interval-report` | `0` | Režim řízený událostmi: data se odešlou hned po načtení karty |
 
-#### Režim řízený událostmi (`interval-report = 0`) {#event-driven-mode-interval-report--0}
+### Režim řízený událostmi (`interval-report = 0`) {#event-driven-mode-interval-report--0}
 
 Je-li `interval-report` nastavený na **0**, odešle zařízení CHESTER data **okamžitě** po přiložení karty:
 
@@ -68,9 +68,9 @@ Pokud je `interval-report > 0`, karty se hromadí v bufferu (max. 32) a odesíla
 
 ---
 
-### Příkazy shellu: ovladač {#shell-commands--driver}
+## Příkazy shellu: ovladač {#shell-commands--driver}
 
-#### Načtení verze firmwaru čtečky {#read-reader-firmware-version}
+### Načtení verze firmwaru čtečky {#read-reader-firmware-version}
 
 ```
 device promag_mf7s firmware
@@ -78,7 +78,7 @@ device promag_mf7s firmware
 
 Výstup: `Firmware: MF7S-1.0`
 
-#### Signalizace (LED a zvuk) {#notifications-led--sound}
+### Signalizace (LED a zvuk) {#notifications-led--sound}
 
 ```
 device promag_mf7s notify
@@ -86,7 +86,7 @@ device promag_mf7s notify
 
 Přehraje sekvenci: zelená LED zap/vyp → červená LED zap/vyp → trojí pípnutí (vysoké, střední, nízké).
 
-#### Režim vzorkování (interaktivní detekce) {#sampling-mode-interactive-detection}
+### Režim vzorkování (interaktivní detekce) {#sampling-mode-interactive-detection}
 
 ```
 device promag_mf7s sampling [timeout_s]
@@ -103,7 +103,7 @@ Card UID: AABBCCDD (dec: 2864434397)
 Sampling finished (total reads: 2)
 ```
 
-#### Další příkazy {#other-commands}
+### Další příkazy {#other-commands}
 
 ```
 device sample 0        # Show device status at index 0
@@ -113,11 +113,11 @@ app send               # Force immediate data send
 
 ---
 
-### Payload: LTE (CBOR) {#payload--lte-cbor}
+## Payload: LTE (CBOR) {#payload--lte-cbor}
 
 V režimu LTE se odesílá zpráva CBOR (max. 8 kB) se všemi nasbíranými kartami. Po úspěšném odeslání se buffer vymaže.
 
-#### Příklad dekódovaného payloadu JSON {#example-decoded-json-payload}
+### Příklad dekódovaného payloadu JSON {#example-decoded-json-payload}
 
 <details>
 <summary><b>Zobrazit příklad dekódovaného payloadu JSON</b></summary>
@@ -196,11 +196,11 @@ V režimu LTE se odesílá zpráva CBOR (max. 8 kB) se všemi nasbíranými kart
 
 ---
 
-### Payload: LoRaWAN (binární) {#payload--lorawan-binary}
+## Payload: LoRaWAN (binární) {#payload--lorawan-binary}
 
 V režimu LoRaWAN se odesílá kompaktní binární zpráva (max. 51 bajtů). Každá zpráva nese data **jednoho zařízení**.
 
-#### Struktura payloadu (22 bajtů) {#payload-structure-22-bytes}
+### Struktura payloadu (22 bajtů) {#payload-structure-22-bytes}
 
 ```
 Offset  Size  Field
@@ -219,7 +219,7 @@ Offset  Size  Field
 
 **Celková velikost: 22 bajtů**
 
-#### Příklad payloadu (hex) {#example-payload-hex}
+### Příklad payloadu (hex) {#example-payload-hex}
 
 ```
 10                     # Header: version=1, device_idx=0
@@ -234,7 +234,7 @@ D0 E0 4B 67            # Last read timestamp: 1735905488 (LE)
 02 00                  # Total reads: 2
 ```
 
-#### Dekódování v Node-RED / JavaScriptu {#decoding-in-node-red--javascript}
+### Dekódování v Node-RED / JavaScriptu {#decoding-in-node-red--javascript}
 
 <details>
 <summary><b>Zobrazit dekodér v JavaScriptu</b></summary>
@@ -278,9 +278,9 @@ function decode(payload) {
 
 ---
 
-### Typické využití {#typical-use-cases}
+## Typické využití {#typical-use-cases}
 
-#### Přístupový nebo docházkový systém (okamžité odeslání) {#access-control--attendance-system-immediate-send}
+### Přístupový nebo docházkový systém (okamžité odeslání) {#access-control--attendance-system-immediate-send}
 
 ```
 app config device-0 promag_mf7s
@@ -291,7 +291,7 @@ app config save
 
 Každá karta se odešle **okamžitě** po přiložení.
 
-#### Sběr dat s periodickým odesíláním (úspora baterie) {#data-collection-with-periodic-upload-battery-saving}
+### Sběr dat s periodickým odesíláním (úspora baterie) {#data-collection-with-periodic-upload-battery-saving}
 
 ```
 app config device-0 promag_mf7s
@@ -302,7 +302,7 @@ app config save
 
 Karty se hromadí v bufferu (max. 32) a odesílají se **každých 15 minut**.
 
-#### Režim LoRaWAN {#lorawan-mode}
+### Režim LoRaWAN {#lorawan-mode}
 
 ```
 app config device-0 promag_mf7s

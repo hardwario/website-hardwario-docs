@@ -22,11 +22,11 @@ Tato stránka vám pomůže zařízení HARDWARIO **EMBER** **zapnout**, připoj
 
 ## Než začnete {#before-you-start}
 
-#### Co je EMBER {#what-ember-is}
+### Co je EMBER {#what-ember-is}
 EMBER je průmyslová **brána LoRaWAN (IoT Hotspot)** postavená na platformě **MikroTik RBM33G** a určená pro venkovní nasazení (krabička IP67).  
 [Popis hardwaru](hardware-description.md)
 
-#### Budete potřebovat {#you-will-need}
+### Budete potřebovat {#you-will-need}
 - Bránu EMBER (Hotspot): její **antény LoRaWAN a LTE jsou už namontované uvnitř** a připojené
   z výroby, takže žádnou anténu připojovat nemusíte
 - *(Volitelně)* **externí anténu LoRaWAN** s konektorem typu N, pokud vám vnitřní anténa nezajistí
@@ -38,7 +38,7 @@ EMBER je průmyslová **brána LoRaWAN (IoT Hotspot)** postavená na platformě 
 - Backend LoRaWAN (spravovaná služba HARDWARIO / vlastní ChirpStack / TTS / jiný)
 
 
-#### Rychlé odkazy {#quick-links}
+### Rychlé odkazy {#quick-links}
 - Produktová stránka EMBER (produktový list + přehled): https://www.hardwario.com/products/ember/
 - [Konfigurace hotspotu (IP adresa LAN, přihlášení, skript RouterOS)](hotspot-configuration.md)
 - [Spravovaný síťový server (The Things Stack + Node-RED, provozuje HARDWARIO)](cloud-service.md)
@@ -47,7 +47,7 @@ EMBER je průmyslová **brána LoRaWAN (IoT Hotspot)** postavená na platformě 
 
 ## Krok 1: Nastavení zařízení EMBER {#step-1-set-up-your-ember}
 
-#### 1.1 Antény jsou už připojené {#11-antennas--already-connected}
+### 1.1 Antény jsou už připojené {#11-antennas--already-connected}
 
 EMBER se dodává se **dvěma anténami uvnitř krabičky**, jednou pro **LoRaWAN** a jednou pro **LTE**;
 obě jsou připojené z výroby. **Nic nemusíte připojovat**, rádio nikdy nezůstane bez antény,
@@ -67,7 +67,7 @@ konektoru může kartu poškodit. Krabičku pak pečlivě znovu utěsněte, záv
 
 Více informací: [Popis hardwaru → Antény](hardware-description.md#antennas)
 
-#### 1.2 Napájení brány {#12-power-the-gateway}
+### 1.2 Napájení brány {#12-power-the-gateway}
 EMBER lze napájet:
 - **napájecím adaptérem 24 V DC**
 - **napájecím zdrojem 24 V DC**
@@ -75,7 +75,7 @@ EMBER lze napájet:
 
 Více informací: [Možnosti napájení](hardware-description.md#power-supply-options)
 
-#### 1.3 Bezpečnostní poznámka k venkovní montáži {#13-outdoor-mounting-safety-note}
+### 1.3 Bezpečnostní poznámka k venkovní montáži {#13-outdoor-mounting-safety-note}
 :::danger
 
 Při venkovní instalaci musí být **EMBER Hotspot** namontovaný konektory dolů.
@@ -90,7 +90,7 @@ EMBER používá systém **MikroTik RouterOS**.
 K prvnímu přístupu a ke správě použijte rozhraní WAN (krajní levý port RJ-45) a standardní nástroje RouterOS.
 
 **Pokud ještě nemáte nainstalovaný Winbox 4, postupujte podle [návodu k instalaci Winbox 4](mikrotik/winbox-setup.md).**
-#### 2.1 Připojení k zařízení EMBER přes Winbox 4 {#21-connect-to-ember-using-winbox-4}
+### 2.1 Připojení k zařízení EMBER přes Winbox 4 {#21-connect-to-ember-using-winbox-4}
 
 Po otevření aplikace byste v seznamu měli vidět své zařízení **EMBER**.
 - Pokud je v seznamu více zařízení, podívejte se na desku EMBER. Na její levé straně jsou dva ethernetové konektory se štítkem. Na štítku najděte **MAC adresu**, tedy řetězec číslic a písmen za textem **E01** (například **E01: 48:A5:8A:4F:17:A6**).

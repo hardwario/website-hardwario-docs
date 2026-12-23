@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Popis {#description}
+## Popis {#description}
 
 Řadu iEM3200 tvoří kompaktní elektroměry na DIN lištu pro přesné a certifikované měření elektrické energie v **jednofázových** a **třífázových soustavách**. Splňují směrnici MID, a hodí se proto pro fakturační měření i pro rozúčtování nákladů v bytových, komerčních a lehkých průmyslových instalacích.
 
@@ -26,9 +26,9 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 
  ---
 
-### Silové zapojení {#power-installation}
+## Silové zapojení {#power-installation}
 
-#### Příklad zapojení: elektroměr Schneider Electric iEM3250 {#example-of-installation-schneider-electric-energy-analyzer-iem3250}
+### Příklad zapojení: elektroměr Schneider Electric iEM3250 {#example-of-installation-schneider-electric-energy-analyzer-iem3250}
 
 | **Elektroměr Schneider Electric iEM3250** | |
 |----------------------------------------|-----------------------------------------------|
@@ -45,9 +45,9 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 
 ---
 
-### Zapojení senzoru {#sensor-installation}
+## Zapojení senzoru {#sensor-installation}
 
-#### Příklad zapojení: proudový transformátor Carlo Gavazzi CTD-1X 100 5A XXX {#example-of-installation-carlo-gavazzi-ac-current-transformer-ctd-1x-100-5a-xxx}
+### Příklad zapojení: proudový transformátor Carlo Gavazzi CTD-1X 100 5A XXX {#example-of-installation-carlo-gavazzi-ac-current-transformer-ctd-1x-100-5a-xxx}
 
 
 | **Elektroměr Schneider Electric iEM3250** | **Proudový transformátor Carlo Gavazzi CTD-1X 100 5A XXX** |
@@ -55,15 +55,15 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 | Pin S1                                 | **S1 (K)**                                         |
 | Pin S2                                | **S2 (L)**                                         |
 
-#### Schéma zapojení (iEM3250) {#connection-diagram-iem3250}
+### Schéma zapojení (iEM3250) {#connection-diagram-iem3250}
 
 ![Schéma zapojení elektroměru iEM3250](../../../../../../chester/supported-devices/modbus/images/connection-diagram-iem3250.png)
 
 ---
 
-### Komunikace Modbus {#modbus-communication}
+## Komunikace Modbus {#modbus-communication}
 
-#### Příklad zapojení komunikace Modbus: elektroměr Schneider Electric iEM3250 {#example-of-modbus-communication-installation-schneider-electric-energy-analyzer-iem3250}
+### Příklad zapojení komunikace Modbus: elektroměr Schneider Electric iEM3250 {#example-of-modbus-communication-installation-schneider-electric-energy-analyzer-iem3250}
 
 | **Elektroměr Schneider Electric iEM3250** | **CHESTER Modbus** |
 |---------------------------|--------------------|
@@ -71,13 +71,13 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 | Pin D1/+                    | Pin 7 (B+)        |
 | Pin 0 V                    | Pin 1 (GND)        |
 
-#### Komunikace Modbus (iEM3250) {#modbus-communication-iem3250}
+### Komunikace Modbus (iEM3250) {#modbus-communication-iem3250}
 
 ![Zapojení komunikace Modbus elektroměru iEM3250](../../../../../../chester/supported-devices/modbus/images/modbus-communication-iem3250.png)
 
 ---
 
-### Ovládání a konfigurace {#browsing-and-configuration}
+## Ovládání a konfigurace {#browsing-and-configuration}
 
 * `▼` **Tlačítko se šipkou**
     1. Pohyb v menu
@@ -89,7 +89,7 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 
 ---
 
-### Konfigurace komunikace Modbus a převodu CT v elektroměru {#modbus-communication-and-ct-ratio-configuration-for-energy-analyzer}
+## Konfigurace komunikace Modbus a převodu CT v elektroměru {#modbus-communication-and-ct-ratio-configuration-for-energy-analyzer}
 
 1. Podržte současně tlačítka `OK` a `ESC`, dokud se nezobrazí výzva k zadání hesla.  
 2. Tlačítkem `▼` (**tlačítko se šipkou**) zadejte heslo. (Výchozí heslo nových elektroměrů je `0010`.)  
@@ -104,7 +104,7 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 7. Tlačítkem `▼` (**tlačítko se šipkou**) pokračujte až na konec menu.  
 8. U položky `Exit Config` stiskněte tlačítko `OK`; tím nastavení potvrdíte a uložíte.
 
-#### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
+### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
 
 | Adresa  | Přenosová rychlost | Parita | Stop bit |
 |---------|-----------|--------|-----------|
@@ -112,7 +112,7 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 
 ---
 
-### Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
+## Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
 
 Parametry komunikace nastavíte v terminálu CHESTER těmito příkazy:
 
@@ -128,7 +128,7 @@ config save
 
 ---
 
-### Příklad volby převodu CT {#example-of-ct-ratio-selection}
+## Příklad volby převodu CT {#example-of-ct-ratio-selection}
 
 **Proudový transformátor Carlo Gavazzi CTD-1X 100 5A XXX**
 
@@ -142,7 +142,7 @@ config save
 
 :::
 
-### Měřené hodnoty {#measured-values}
+## Měřené hodnoty {#measured-values}
 
 | Měřená hodnota | Klíč / cesta                                 |
 |----------------|----------------------------------------------|

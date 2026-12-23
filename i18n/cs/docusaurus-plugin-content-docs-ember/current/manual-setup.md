@@ -238,14 +238,14 @@ Viz: [Konfigurace hotspotu: LoRaWAN](hotspot-configuration/lorawan.md)
 
 ## Rychlé řešení problémů {#troubleshooting-quick}
 
-#### Adresa `172.31.255.1` není dostupná {#cant-reach-172312551}
+### Adresa `172.31.255.1` není dostupná {#cant-reach-172312551}
 - Zkontrolujte, že je kabel zapojený do portu **LAN** (ether2 nebo ether3), ne do WAN. Po spuštění konfiguračního skriptu je adresa `172.31.255.1` na rozhraní bridge0 (LAN) a port WAN (ether1) je jen klient DHCP.
 - Nastavte počítači statickou IP adresu z rozsahu `172.31.255.0/24` (např. `172.31.255.10`): konfigurační skript nespouští server DHCP.
 - Zkontrolujte kontrolky linky na ethernetovém portu.
 - Pokud jste ještě nespustili konfigurační skript, výchozí IP adresa může být stále `172.31.255.254`.
 - Po **Remove Configuration** nemá EMBER až do spuštění konfiguračního skriptu žádnou IP adresu: připojte se podle MAC adresy ze seznamu **Neighbors**.
 
-#### Brána je zapnutá, ale server LoRaWAN ji „nevidí“ {#gateway-is-powered-but-not-seen-in-the-lorawan-server}
+### Brána je zapnutá, ale server LoRaWAN ji „nevidí“ {#gateway-is-powered-but-not-seen-in-the-lorawan-server}
 - Zkontrolujte, zda je propojka vyjmutá. Obrázek najdete [zde](hardware-setup.md#21-connect-to-ember-using-winbox-4).
 - Ověřte, kam brána přeposílá data (adresa serveru / porty / protokol).
 - Zkontrolujte připojení k internetu přes WAN/LTE.
@@ -253,8 +253,8 @@ Viz: [Konfigurace hotspotu: LoRaWAN](hotspot-configuration/lorawan.md)
 - Ověřte, že je rozhraní LoRa nakonfigurované (příkazem `/iot lora print`).
 - Pokud používáte spravovanou službu HARDWARIO, ověřte, že používáte URL služby, kterou jste od nás dostali, a správné konfigurační pokyny.
 
-#### Reset zařízení {#reset-device}
+### Reset zařízení {#reset-device}
 Odpojte napájecí kabel, stiskněte a držte tlačítko reset a kabel znovu zapojte. Asi po 5 sekundách začne LED blikat: tlačítko hned uvolněte. Kde je tlačítko reset, ukazuje obrázek [zde](hardware-setup.md#21-connect-to-ember-using-winbox-4).
 
-#### Základní konfigurace RouterOS {#want-to-understand-the-baseline-routeros-configuration}
+### Základní konfigurace RouterOS {#want-to-understand-the-baseline-routeros-configuration}
 - Referenční konfigurace: [Konfigurace hotspotu](hotspot-configuration.md)

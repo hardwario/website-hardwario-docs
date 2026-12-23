@@ -139,7 +139,7 @@ Modul CHESTER-X13 lze použít s různými konfiguracemi základních desek CHES
 <div class="container">
 <div class="row">
 <div class="col col--6">
-<h4>CHESTER-M (CGLS)</h4>
+<h3>CHESTER-M (CGLS)</h3>
 
 <div className="device-photo" style={{"--dp-w": "298px"}}>
 
@@ -149,7 +149,7 @@ Modul CHESTER-X13 lze použít s různými konfiguracemi základních desek CHES
 
 </div>
 <div class="col col--6">
-<h4>CHESTER-C4</h4>
+<h3>CHESTER-C4</h3>
 
 <div className="device-photo" style={{"--dp-w": "347px"}}>
 

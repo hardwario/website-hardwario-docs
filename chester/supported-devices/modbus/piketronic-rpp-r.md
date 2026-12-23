@@ -12,7 +12,7 @@ description: "Connect the Piketronic RPP-R radon probe to CHESTER Serial over RS
 
 </div>
 
-### Description
+## Description
 
 The Piketronic **RPP-R** is a radon probe that continuously measures radon
 concentration along with the air temperature and humidity inside its measurement
@@ -29,9 +29,9 @@ reading more frequently returns the same value.
 
 ---
 
-### Modbus communication
+## Modbus communication
 
-#### Example of Modbus communication installation: Piketronic RPP-R
+### Example of Modbus communication installation: Piketronic RPP-R
 
 The RPP-R has a 4-pin connector labelled **B RxTx-**, **A RxTx+**, **GND**, **VCC**.
 
@@ -54,18 +54,18 @@ and **B** lines.
 
 ---
 
-### Browsing and configuration
+## Browsing and configuration
 
 The RPP-R has **no display or buttons**. Its Modbus address and serial parameters
 are set with two DIP-switch blocks on the probe. **The probe must be restarted
 (power-cycled) after changing any switch.**
 
-#### Address (switch block `ADDRESS`)
+### Address (switch block `ADDRESS`)
 
 A value from **1 to 247**. Switch labelled `1` is the least significant bit; a
 switch in the **down** position means logical `0`.
 
-#### Speed and parity (switch block `RATE`, switches 4-3-2-1)
+### Speed and parity (switch block `RATE`, switches 4-3-2-1)
 
 | RATE (4 3 2 1) | Baud rate | Parity | Stop bit |
 |----------------|-----------|--------|----------|
@@ -85,7 +85,7 @@ switch in the **down** position means logical `0`.
 
 ---
 
-### Default Modbus communication configuration
+## Default Modbus communication configuration
 
 | Address | Baud rate | Parity | Stop bit |
 |---------|-----------|--------|----------|
@@ -100,7 +100,7 @@ CHESTER to match the switches actually configured on the probe.
 
 ---
 
-### Modbus communication configuration for CHESTER
+## Modbus communication configuration for CHESTER
 
 Use the following commands to configure the CHESTER Serial application via the
 CHESTER Terminal. The probe is added as a Modbus device of type `piketronic`.
@@ -127,7 +127,7 @@ humidity, current settings, and the probe's device/firmware/serial identificatio
 
 ---
 
-### Measured values
+## Measured values
 
 Decoder: `com.hardwario.chester.app.serial`. Values appear under the `devices`
 array (`devices → data`).

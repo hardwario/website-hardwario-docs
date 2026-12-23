@@ -33,7 +33,7 @@ Anyone who has the link sees the data. Don't share a link to a dashboard with se
 ---
 
 :::info
-#### ⚠️ Important note: Working with sub-customers
+## ⚠️ Important note: Working with sub-customers
 
 If you are configuring this public link for a specific sub-customer, you might not see their Device or Dashboard groups while logged in as a Tenant Administrator. 
 

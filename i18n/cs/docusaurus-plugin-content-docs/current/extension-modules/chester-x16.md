@@ -186,7 +186,7 @@ Na nosnou desku CHESTER-C5 osazujte CHESTER-X16 jen do slotu B, nikdy do slotu A
 <div class="container">
 <div class="row">
 <div class="col col--6">
-<h4>CHESTER-M (CGLS)</h4>
+<h3>CHESTER-M (CGLS)</h3>
 
 <div className="device-photo" style={{"--dp-w": "298px"}}>
 
@@ -196,7 +196,7 @@ Na nosnou desku CHESTER-C5 osazujte CHESTER-X16 jen do slotu B, nikdy do slotu A
 
 </div>
 <div class="col col--6">
-<h4>CHESTER-C4</h4>
+<h3>CHESTER-C4</h3>
 
 <div className="device-photo" style={{"--dp-w": "347px"}}>
 

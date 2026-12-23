@@ -43,7 +43,7 @@ Firmwares are located in the [**Application Firmware**](#application-firmware) c
 - **CHESTER Clime IAQ** variant uses CHESTER-X10 for external power input (6-28 V)
 - **CHESTER Control** uses CHESTER-X4 module for step-down power supply and digital outputs
 - **CHESTER Push** uses CHESTER-Z1-F which combines backup battery with power supply; can also run from battery only
-- **CHESTER wM-Bus** is available in battery variant (6x D-cells) or DC variant with external 230 V adapter
+- **CHESTER wM-Bus** is available in battery variant (2× Saft LSH 20, size D) or DC variant with external 230 V adapter
 - **CHESTER Serial** uses CHESTER-X12 (RS-232) or CHESTER-X2 (RS-485) with external power input (6-28 V)
 
 :::
@@ -73,7 +73,7 @@ Then apply changes by typing `config save`. The device will reboot and use the c
 
 Each application comes in two builds, **Standard** and **Secure boot**. Pick the one that matches the firmware your unit runs now: if its firmware bundle ends in `.sb`, use the **Secure boot** build, otherwise the **Standard** build. The `info show` command prints the bundle on the `firmware bundle` line, and [**HARDWARIO Cloud**](/cloud/devices/#device-detail) shows it in the device's **Firmware** field. What the secure boot builds add is described in [**Firmware Hardening**](../firmware-sdk/firmware-hardening.md).
 
-#### Available application firmware builds
+### Available application firmware builds
 
 *SDK **v4.1.0** · NCS **3.4.2** · Zephyr **4.4.2** · [GitHub Release](https://github.com/hardwario/chester-sdk/releases/tag/v4.1.0)*
 

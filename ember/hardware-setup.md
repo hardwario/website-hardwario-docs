@@ -22,11 +22,11 @@ This page helps you **power up** your HARDWARIO **EMBER**, connect to it and cho
 
 ## Before you start
 
-#### What EMBER is 
+### What EMBER is 
 EMBER is an industrial **LoRaWAN gateway (IoT Hotspot)** based on **MikroTik RBM33G**, designed for outdoor deployments (IP67 enclosure).  
 [Hardware description](hardware-description.md)
 
-#### You will need
+### You will need
 - EMBER gateway (Hotspot): its **LoRaWAN and LTE antennas are already fitted inside** and connected from
   the factory, so there is no antenna to attach
 - *(Optional)* an **external LoRaWAN antenna** with an N-type connector, if the internal one will not give
@@ -38,7 +38,7 @@ EMBER is an industrial **LoRaWAN gateway (IoT Hotspot)** based on **MikroTik RBM
 - A LoRaWAN backend (HARDWARIO managed service / self-hosted ChirpStack / TTS / other)
 
 
-#### Quick links
+### Quick links
 - EMBER product page (datasheet + overview): https://www.hardwario.com/products/ember/
 - [Hotspot configuration (LAN IP, login, RouterOS script)](hotspot-configuration.md)
 - [Managed network server (The Things Stack + Node-RED operated by HARDWARIO)](cloud-service.md)
@@ -47,7 +47,7 @@ EMBER is an industrial **LoRaWAN gateway (IoT Hotspot)** based on **MikroTik RBM
 
 ## Step 1: Set up your EMBER
 
-#### 1.1 Antennas – already connected
+### 1.1 Antennas – already connected
 
 EMBER arrives with **two antennas fitted inside the enclosure**, one for **LoRaWAN** and one for **LTE**,
 both connected at the factory. **There is nothing to attach**, and the radio is never left without an
@@ -67,7 +67,7 @@ connector can damage the card. Reseal the enclosure carefully; its **IP67** rati
 
 More details: [Hardware Description → Antennas](hardware-description.md#antennas)
 
-#### 1.2 Power the gateway
+### 1.2 Power the gateway
 EMBER can be powered by:
 - **24 V DC power adapter**
 - **24 V DC power supply**
@@ -75,7 +75,7 @@ EMBER can be powered by:
 
 More details: [Power supply options](hardware-description.md#power-supply-options)
 
-#### 1.3 Outdoor mounting safety note
+### 1.3 Outdoor mounting safety note
 :::danger
 
 For outdoor installations, **EMBER Hotspot** has to be mounted with connectors facing down.
@@ -90,7 +90,7 @@ EMBER runs **MikroTik RouterOS**.
 For initial access and management, use the WAN interface (leftmost RJ-45 port) and standard RouterOS tools.
 
 **If you don't already have Winbox 4 installed, follow the [Winbox 4 Installation guide](mikrotik/winbox-setup.md).**
-#### 2.1 Connect to EMBER using Winbox 4
+### 2.1 Connect to EMBER using Winbox 4
 
 After opening the application, look at the list where you should see your **EMBER**.
 - If there is more than one device, look at the EMBER board. On its left side there are two ethernet connectors with a sticker on them. On the sticker, find the **MAC address**, a combination of numbers and letters after the text **E01** (for example: **E01: 48:A5:8A:4F:17:A6**).

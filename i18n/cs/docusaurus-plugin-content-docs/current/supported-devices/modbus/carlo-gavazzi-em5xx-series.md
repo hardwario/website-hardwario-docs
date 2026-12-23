@@ -17,7 +17,7 @@ import Image from '@theme/IdealImage';
 
 
 
-### Popis {#description}
+## Popis {#description}
 
 Řada EM5xx zahrnuje kompaktní a univerzální analyzátory energie, které sledují spotřebu a kvalitu elektrické energie v **jednofázových**, **dvoufázových** i **třífázových soustavách**. Hodí se do domácností, komerčních objektů i průmyslu, všude tam, kde záleží na přesném měření, spolehlivosti a snadné obsluze.
 
@@ -29,9 +29,9 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 
  ---
 
-### Silové zapojení {#power-installation}
+## Silové zapojení {#power-installation}
 
-#### Příklad zapojení: analyzátor energie Carlo Gavazzi EM530 {#example-of-installation-carlo-gavazzi-energy-analyzer-em530}
+### Příklad zapojení: analyzátor energie Carlo Gavazzi EM530 {#example-of-installation-carlo-gavazzi-energy-analyzer-em530}
 
 | **Analyzátor energie Carlo Gavazzi EM530** | |
 |----------------------------------------|-----------------------------------------------|
@@ -46,14 +46,14 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 
 :::
 
-#### Schéma zapojení (EM530) {#connection-diagram-em530}
+### Schéma zapojení (EM530) {#connection-diagram-em530}
 
 ![Schéma zapojení analyzátoru Carlo Gavazzi EM530](../../../../../../chester/supported-devices/modbus/images/cg-em530.png)
 
  ---
-### Zapojení senzoru {#sensor-installation}
+## Zapojení senzoru {#sensor-installation}
 
-#### Příklad zapojení: rozevírací proudový transformátor CTA6X200A5A {#example-of-installation-split-core-current-transformer-cta6x200a5a}
+### Příklad zapojení: rozevírací proudový transformátor CTA6X200A5A {#example-of-installation-split-core-current-transformer-cta6x200a5a}
 
 
 | **Analyzátor energie Carlo Gavazzi EM530** | **Rozevírací proudový transformátor CTA6X200A5A** |
@@ -62,15 +62,15 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 | Pin 14                                 | **L**                                         |
 
 
-#### Schéma zapojení (CTA6X200A5A) {#connection-diagram-cta6x200a5a}
+### Schéma zapojení (CTA6X200A5A) {#connection-diagram-cta6x200a5a}
 
 ![Schéma zapojení proudového transformátoru Carlo Gavazzi CTA6X200A5A](../../../../../../chester/supported-devices/modbus/images/cta6x200a5a.png)
 
 ---
 
-### Komunikace Modbus {#modbus-communication}
+## Komunikace Modbus {#modbus-communication}
 
-#### Příklad zapojení komunikace Modbus: analyzátor energie Carlo Gavazzi EM530 {#example-of-modbus-communication-installation-carlo-gavazzi-energy-analyzer-em530}
+### Příklad zapojení komunikace Modbus: analyzátor energie Carlo Gavazzi EM530 {#example-of-modbus-communication-installation-carlo-gavazzi-energy-analyzer-em530}
 
 | **Analyzátor energie Carlo Gavazzi EM530** | **CHESTER Modbus** |
 |---------------------------|--------------------|
@@ -78,13 +78,13 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 | Pin 8                     | Pin 7 (B+)        |
 | Pin 10                    | Pin 1 (GND)        |
 
-#### Komunikace Modbus (EM530) {#modbus-communication-em530}
+### Komunikace Modbus (EM530) {#modbus-communication-em530}
 
 ![Zapojení komunikace Modbus analyzátoru Carlo Gavazzi EM530](../../../../../../chester/supported-devices/modbus/images/cg-em530-modbus.png)
 
 ---
 
-### Ovládací tlačítka {#browsing-and-configuration-buttons}
+## Ovládací tlačítka {#browsing-and-configuration-buttons}
 
 * `▲` **Tlačítko nahoru**
     1. Pohyb v menu
@@ -99,14 +99,14 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 
 ---
 
-### Konfigurace komunikace Modbus v analyzátoru energie {#modbus-communication-configuration-for-energy-analyzer}
+## Konfigurace komunikace Modbus v analyzátoru energie {#modbus-communication-configuration-for-energy-analyzer}
 
 1. Tlačítkem **Select** otevřete menu.  
 2. Tlačítkem **Select** vyberte položku **Setting**.  
 3. Tlačítky **nahoru/dolů** vyberte položku `r5485`.  
 4. Zadejte konfigurační hodnoty podle tabulky níže.
 
-#### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
+### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
 
 | Adresa  | Přenosová rychlost | Parita | Stop bit |
 |---------|-----------|--------|-----------|
@@ -114,7 +114,7 @@ Tento elektroměr **vyžaduje** k měření proudu **externí senzor**, napřík
 
 ---
 
-### Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
+## Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
 
 Parametry komunikace nastavíte v terminálu CHESTER těmito příkazy:
 
@@ -130,7 +130,7 @@ config save
 
 ---
 
-### Konfigurace převodu CT {#ct-ratio-configuration}
+## Konfigurace převodu CT {#ct-ratio-configuration}
 
 1. Tlačítkem **Select** otevřete menu.  
 2. Tlačítkem **Select** vyberte položku **Reset**.  
@@ -145,7 +145,7 @@ Převod CT lze změnit **jen do doby**, než zařízení naměří **1 kWh** či
 Po překročení 1 kWh se převod CT **trvale uzamkne** a **nelze ho změnit** ani obnovením továrního nastavení nebo resetem MID.  
 :::
 
-### Příklad volby převodu CT {#example-of-ct-ratio-selection}
+## Příklad volby převodu CT {#example-of-ct-ratio-selection}
 
 **Rozevírací proudový transformátor Carlo Gavazzi CTA6X200A5A**
 
@@ -159,7 +159,7 @@ Po překročení 1 kWh se převod CT **trvale uzamkne** a **nelze ho změnit** a
 
 :::
 
-### Měřené hodnoty {#measured-values}
+## Měřené hodnoty {#measured-values}
 
 | Měřená hodnota | Klíč / cesta                                 |
 |----------------|----------------------------------------------|

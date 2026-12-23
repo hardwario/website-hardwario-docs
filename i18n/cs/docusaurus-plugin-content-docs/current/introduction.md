@@ -12,7 +12,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 **HARDWARIO CHESTER** je vysoce konfigurovatelná platforma IoT pro sítě **LPWAN**. Jejím hlavním úkolem je připojit k internetu co nejvíc zařízení a prostředí, a to hlavně z míst, kam nevede elektrická síť ani běžné připojení k internetu.
 
 :::tip
-### Než zařízení CHESTER uvedete do provozu, přečtěte si [**Rychlého průvodce**](first-steps.md) {#to-get-your-chester-running-read-the-quick-start-guide}
+## Než zařízení CHESTER uvedete do provozu, přečtěte si [**Rychlého průvodce**](first-steps.md) {#to-get-your-chester-running-read-the-quick-start-guide}
 :::
 
 <ProductSpin width={230} product="chester" variants={[{id: "basic", label: "CHESTER"}]} ratio={613 / 960} caption="Na ukázce: CHESTER v základní krabičce" />

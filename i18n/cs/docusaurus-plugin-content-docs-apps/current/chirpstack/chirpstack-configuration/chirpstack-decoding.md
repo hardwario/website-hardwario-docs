@@ -21,13 +21,13 @@ U zařízení **STICKER** zvolte jako payload codec **JavaScript functions** a k
 
 ![ChirpStack v4 – kodek payloadu](../../../../../../apps/chirpstack/chirpstack-configuration/images/chirpstack-tutorial-17.webp)
 
-#### Zobrazení dekódovaných dat {#viewing-decoded-data}
+## Zobrazení dekódovaných dat {#viewing-decoded-data}
 
 1. Přejděte na **Applications → Events**.  
 2. Zvolte **Up**, zobrazí se zprávy uplink.  
 3. Teď uvidíte **dekódovaná data**.  
 
-#### Ukázka kodeku (STICKER) {#example-of-codec-sticker}
+## Ukázka kodeku (STICKER) {#example-of-codec-sticker}
 
 import EditCodeBlock from '../../../../../../apps/chirpstack/chirpstack-configuration/edit-code-block.js';
 

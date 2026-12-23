@@ -372,12 +372,6 @@ Nejnovější firmware najdete na stránce Katalogové aplikace v kapitole [Firm
 
 ## Ukázková zpráva JSON {#example-json-message}
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-<Tabs>
-  <TabItem value="lte" label="LTE">
-    
 Tato ukázka **JSON** obsahuje surová data ze dvou senzorů wM-Bus (`cloud-decode` má hodnotu `false`)
 
 Každá zpráva JSON pro cloud obsahuje až 20 paketů wM-Bus. Pokud se v jednom skenování přijme víc než 20 měřičů, surové pakety se rozdělí do více zpráv JSON se stejným `cycle` a rostoucím `part`. Pole `devices` je počet adres v seznamu, v režimu pass-thru počet různých měřičů zachycených v tomto skenování; `received` je počet paketů přijatých v tomto skenování.
@@ -443,33 +437,6 @@ Každá zpráva JSON pro cloud obsahuje až 20 paketů wM-Bus. Pokud se v jednom
 ```
 
 </details>
-
-  </TabItem>
-  <TabItem value="lora" label="LoRaWAN">
-
-<details>
-<summary><b>Zobrazit ukázku JSON</b></summary>
-
-```json
-{
-  "system": {
-    "uptime": 15000,
-    "voltage_rest": 3.6
-  },
-  "wmbus": {
-    "status": 0,
-    "packet_count": 125,
-    "message": "0412345678..." 
-  }
-}
-```
-
-</details>
-
-  </TabItem>
-</Tabs>
-
-
 
 ## HARDWARIO Cloud: dešifrovací klíče {#hardwario-cloud--decryption-keys}
 

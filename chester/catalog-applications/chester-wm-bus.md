@@ -372,12 +372,6 @@ The latest firmware is available in Catalog Applications [Firmware chapter](inde
 
 ## Example JSON message
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
-<Tabs>
-  <TabItem value="lte" label="LTE">
-    
 In this example **JSON** you can see raw data from two wM-Bus sensors (`cloud-decode` is `false`)
 
 Each JSON cloud message contains up to 20 wM-Bus packets. If more than 20 meters are received in one scan, the raw wM-Bus packets are split into multiple JSON messages with the same `cycle` and an increasing `part`. The `devices` field is the number of addresses on the list, in the pass-thru mode the number of different meters heard in this scan; `received` is the number of packets received in this scan.
@@ -443,33 +437,6 @@ Each JSON cloud message contains up to 20 wM-Bus packets. If more than 20 meters
 ```
 
 </details>
-
-  </TabItem>
-  <TabItem value="lora" label="LoRaWAN">
-
-<details>
-<summary><b>Show JSON Example</b></summary>
-
-```json
-{
-  "system": {
-    "uptime": 15000,
-    "voltage_rest": 3.6
-  },
-  "wmbus": {
-    "status": 0,
-    "packet_count": 125,
-    "message": "0412345678..." 
-  }
-}
-```
-
-</details>
-
-  </TabItem>
-</Tabs>
-
-
 
 ## HARDWARIO Cloud – decryption keys
 

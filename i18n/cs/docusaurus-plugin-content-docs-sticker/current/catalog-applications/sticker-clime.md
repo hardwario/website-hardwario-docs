@@ -39,7 +39,7 @@ import Image from '@theme/IdealImage';
 
 ## Ukázková zpráva JSON {#example-json-message}
 
-Pravidelné hlášení tak, jak ho dekóduje dekodér `ttn.js` z verze v2.0.0 (fPort 2). Teplota je v °C, vlhkost v %, tlak v hPa, nadmořská výška v m a osvětlenost v lx. Zapnutý senzor bez platného měření se dekóduje jako `null`; chybějící klíč znamená, že je senzor vypnutý.
+Pravidelné hlášení tak, jak ho dekóduje dekodér `decoder.js` z verze v2.1.0 (fPort 2). Teplota je v °C, vlhkost v %, tlak v hPa, nadmořská výška v m a osvětlenost v lx. Zapnutý senzor bez platného měření se dekóduje jako `null`; chybějící klíč znamená, že je senzor vypnutý.
 
 <details>
 <summary><b>Zobrazit ukázku JSON</b></summary>

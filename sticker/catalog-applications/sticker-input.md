@@ -42,7 +42,7 @@ Here you can find information about STICKER input wiring, including DIP switch s
 
 ## Example JSON message
 
-A periodic report as decoded by the v2.0.0 `ttn.js` decoder (fPort 2). In this example input A is a `digital` input with its pulse count, input B is an `analog` input (voltage in V) and 1-Wire slot 1 holds a Dallas DS18B20 probe. An input in `pulse` mode sends `input_a_count` / `input_b_count` and an `input_a_is_active` / `input_b_is_active` that is always `false`; an `analog` input sends only `input_a_voltage` / `input_b_voltage`.
+A periodic report as decoded by the v2.1.0 `decoder.js` decoder (fPort 2). In this example input A is a `digital` input with its pulse count, input B is an `analog` input (voltage in V) and 1-Wire slot 1 holds a Dallas DS18B20 probe. An input in `pulse` mode sends `input_a_count` / `input_b_count` and an `input_a_is_active` / `input_b_is_active` that is always `false`; an `analog` input sends only `input_a_voltage` / `input_b_voltage`.
 
 <details>
 <summary><b>Show JSON Example</b></summary>

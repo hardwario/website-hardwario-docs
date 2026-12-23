@@ -29,7 +29,7 @@ Technické podrobnosti najdete v [**popisu hardwaru**](/sticker/hardware-descrip
 
 #### Užitečné odkazy {#useful-links}
 - Průvodce mobilní aplikací pro NFC: [**HARDWARIO Manager**](/sticker/hardwario-manager/)
-- Dekodér STICKER pro firmware v2.0.0: [ttn.js na GitHubu](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js). Formát payloadu ve v2.0.0 se liší od v1.4.x, takže pokud máte v síti zařízení s oběma verzemi, musíte dekodér volit podle verze firmwaru, kterou zařízení hlásí v Device Info, ne podle payloadu
+- Dekodér STICKER pro firmware v2.1.0: [decoder.js na GitHubu](https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js) (pro The Things Stack použijte minifikovaný `decoder.tts.js` z [vydání](https://github.com/hardwario/sticker-firmware/releases)). Nahrazuje `ttn.js` a dál dekóduje i uplinky z v2.0.0. Formát payloadu ve v2.x se liší od v1.4.x, takže pokud máte v síti zařízení s oběma verzemi, musíte dekodér volit podle verze firmwaru, kterou zařízení hlásí v Device Info, ne podle payloadu
 - Přehled produktových listů HARDWARIO: [hardwario.com/resources/datasheets](https://www.hardwario.com/resources/datasheets)
 
 ---
@@ -185,13 +185,13 @@ kvůli hodnotě mimo rozsah), skončí zeleně a žlutě; chybu ukáže aplikace
 | Vstup se vrátí do klidu | **Oranžová, pak zelená**. Každá 50 ms | Tentýž vstup zase rozepnul |
 | Žádná signalizace vstupů | *(zhasnuto)* | Tato pomůcka pro uvádění do provozu se **hodinu po zapnutí sama vypne**; pokud ji při testování potřebujete znovu, odpojte zařízení od napájení a znovu ho připojte |
 | Vstup do kalibrace | **Pět rychlých oranžových bliknutí** | Spouští se režim kalibrace |
-| Probíhající kalibrace | **1× oranžová každou sekundu** | Běží 120 minut, pak se zařízení samo restartuje |
+| Probíhající kalibrace | **1× oranžová každou sekundu** | Ve výchozím nastavení běží 120 minut, pak se zařízení samo restartuje |
 
 ### Potíže, které LED neukáže {#problems-the-led-does-not-show}
 
 | Příznak | Co zkontrolovat |
 |---|---|
 | **Na síťovém serveru nepřicházejí uplinky**, ale heartbeat je 1× zelená | Zařízení je připojené a běží. Zkontrolujte, že uplink dorazí až do aplikace a že je v síťovém serveru ([ChirpStack](connectivity/lorawan-chirpstack.md) nebo [The Things Stack](connectivity/lorawan-tts.md)) přiřazený dekodér payloadu |
-| **Uplinky přicházejí, ale dekódují se jako surové bajty** | Chybí kodek `ttn.js`, nebo je přiřazený pro špatný směr, viz návod k nastavení příslušného síťového serveru |
+| **Uplinky přicházejí, ale dekódují se jako surové bajty** | Chybí kodek `decoder.js`, nebo je přiřazený pro špatný směr, viz návod k nastavení příslušného síťového serveru |
 | **Telefon zařízení nikdy nepřečte** | Ověřte, že je zařízení napájené: bez baterií nebo s vybitou baterií se ukáže jako prázdný tag. Pak pomalu pohybujte telefonem okolo jeho antény NFC (obvykle v horní části zadní strany telefonu) a ověřte, že je NFC zapnuté, viz [**Instalace aplikace**](/apps/hardwario-manager/install) |
 | **Uplinky jsou příliš časté nebo příliš řídké** | Upravte intervaly vzorkování a odesílání přes NFC, nebo [**příkazem přes downlink**](connectivity/downlink-commands.md) na fPort 85 |

@@ -35,6 +35,23 @@ Na následujících funkcích a hardwarových rozšířeních se pro příští 
 <Tabs groupId="changelog-category">
 <TabItem value="all" label="Firmware a aplikace" default>
 
+### v2.1.0 (kandidát na vydání) {#v210-release-candidate}
+
+- **[FW] Aktualizace z v2.0.0 zachová konfiguraci, klíče, pravidla alarmů i historii**; nové parametry začínají na výchozích hodnotách. Použijte dekodér z v2.1.0, který se z `ttn.js` přejmenoval na `decoder.js` a dál dekóduje i uplinky z v2.0.0; pro The Things Stack použijte minifikovaný `decoder.tts.js` přiložený k vydání (formátovač přijme zhruba 40 kB)
+- **[FW] Log událostí**: každý začátek a konec alarmu se uloží do flash s pořadovým číslem a odesílá se v dávkách na fPort 4; `req_events` pošle chybějící události znovu (jen LoRaWAN, ve výchozím stavu vypnuto; `event-log-enable`, `log-split`, `event-flush-count`, `event-flush-interval`, `event-format`). `alarm-send-detail` / `alarm-send-report` umí vypnout zprávy na fPort 3 a fPort 2 posílané ke každému alarmu · [Log událostí](device-behavior/event-log.md)
+- **[FW] Historie podle čísla záznamu**: telemetrie nese `record_seq` a `req_history` umí žádat o jednotlivé záznamy nebo rozsahy; poslední záznamy se zapíšou před každým plánovaným restartem
+- **[FW] Kompaktní telemetrie pro uplinky o 11 B**: při US915 DR0 a AU915 / AS923 DR2 se hlášení posílá jako bitově zhuštěné rámce na fPort 11 místo téměř prázdného rámce protobuf
+- **[FW] Oprava privátní sítě LoRaWAN**: `lrw-network private` platí i pro připojení OTAA, takže se zařízení připojí i přes brány nastavené jen jako privátní
+- **[FW] Vysílací čas**: limit duty cycle v EU868 hlídá zásobník LoRaWAN pro každé podpásmo zvlášť; vyčítání historie a odesílání logu událostí používají jen vysílací čas, který zbude po hlášeních a rezervě pro alarmy, takže hlášení a alarmy odcházejí i během vyčítání
+- **[FW] Kalibrační režim**: magnety na obou Hallových spínačích ho spustí jen při `calibration-magnets true` (výchozí `false`, aby náhodné magnety nezastavily nasazené zařízení); délku určuje `calibration-duration`, jednorázově `enter_calibration`; vysílá vždy v EU868 DR5 s vypnutým ADR, aniž by měnil uložené nastavení rádia; při vybité baterii se přeskočí
+- **[FW] 1-Wire**: až čtyři sondy stejného typu (např. 4× DS18B20, dříve 2); sonda přiřazená ke slotu si ho ponechá bez ohledu na pořadí při skenování; selhávající TMP112 v sondě MACHINE PROBE se čte znovu
+- **[FW] Alarmy**: krátký alarm (PIR, akcelerometr, krátká hrana) jednou blikne červenou LED a jednou zahraje bzučák
+- **[FW] Příkazy a NFC**: odmítnuté pravidlo je v `fault_field` uvedené jako `400 + tag`; stránkované odpovědi označí vynechanou položku (`partial`) a při změně rozložení skončí `NOT_READY`; navazující akce příkazu přes NFC (uložení, restart) proběhne, i když se nepodaří zapsat odpověď; poškozené úložiště nastavení ukáže LED poruchy
+- **[FW] Opravy LoRaWAN**: downlinky při vysokých přenosových rychlostech (US915 DR≥2, EU868 DR6) se znovu přijímají; kontrola spojení a opětovné připojení fungují i při přenosových rychlostech s 11 B; připojení vyžádané přes shell hned po startu už zařízení neshodí
+- **[FW] Vstupy**: impulzy se počítají podle ustálené úrovně místo 20ms debounce, takže se krátké impulzy S0 už neztrácejí
+- **[Apps] STICKER Input**: až čtyři sondy DS18B20; spolehlivější počítání impulzů S0
+- **[Apps] STICKER Motion**: krátké alarmy PIR a akcelerometru bliknou LED a zahrají bzučák
+
 ### 2026-10-19: v2.0.0 {#2026-10-19--v200}
 
 - **[FW] Vydání s nekompatibilními změnami; při přechodu z v1.4.x je potřeba zasáhnout**: spolu s firmwarem aktualizujte HARDWARIO Manager, přejděte na dekodér `ttn.js` z verze v2.0.0 (ve smíšené flotile volte dekodér podle verze firmwaru v Info), znovu nahrajte pravidla alarmů a výběr kanálů historie, znovu nastavte `cap-gpio-*` a `radio-link-check-*` a jednou smažte staré záznamy NDEF v NFC. Uložená historie je po aktualizaci prázdná a návrat na starší verzi není podporovaný · [Poznámky k vydání](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/doc/version%202.0.md) · [vydání na GitHubu](https://github.com/hardwario/sticker-firmware/releases/tag/v2.0.0)

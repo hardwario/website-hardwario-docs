@@ -1,7 +1,7 @@
 ---
 slug: lorawan-chirpstack
 title: ChirpStack v4
-description: "Connect STICKER to ChirpStack v4: read its radio link keys over NFC in HARDWARIO Manager, choose OTAA or ABP and set up the device profile and ttn.js codec."
+description: "Connect STICKER to ChirpStack v4: read its radio link keys over NFC in HARDWARIO Manager, choose OTAA or ABP and set up the device profile and decoder.js codec."
 title_meta: "ChirpStack v4 (STICKER)"
 ---
 import Image from '@theme/IdealImage';
@@ -68,12 +68,12 @@ for. STICKER is read from an **Android** or **iOS** phone with NFC.
 
 When configuring your STICKER **Device Profile** in ChirpStack v4:
 
-- **Codec Driver:** Select **JavaScript** codec and paste the official STICKER decoder script (`ttn.js`).
+- **Codec Driver:** Select **JavaScript** codec and paste the official STICKER decoder script (`decoder.js`).
 - **Bidirectional Capabilities:** The codec automatically parses telemetry uplinks on fPort 2, alarm alerts on fPort 3, and formats remote JSON downlinks on **fPort 85** (see [**Downlink Commands**](downlink-commands.md)).
 - **Answers and announces on fPort 85:** Besides command answers, fPort 85 carries the **Info** and the **settings-info** that the device sends by itself after every boot or join and then every `interval-announce` hours (default 24 h). An answer that does not fit one frame is sent as several pages with the same `seq`; the decoder marks each one with `pages: "i/N"`, and a consumer that needs the whole answer merges the pages by DevEUI, fPort and `seq`.
 
 :::caution Decoder version
-Use the `ttn.js` from the same firmware release as your devices. Firmware v2.0.0 changed the alarm and 1-Wire encodings while the payload version byte stays `0x01`, so a decoder cannot tell the two formats apart by the payload alone. A fleet that mixes v1.4.x and v2.0.0 devices needs a decoder that picks the format by the firmware version reported in the device **Info**.
+Use the `decoder.js` from the same firmware release as your devices. Firmware v2.0.0 changed the alarm and 1-Wire encodings while the payload version byte stays `0x01`, so a decoder cannot tell the two formats apart by the payload alone. A fleet that mixes v1.4.x and v2.x devices needs a decoder that picks the format by the firmware version reported in the device **Info**. The v2.1.0 decoder (renamed from `ttn.js` to `decoder.js`) also decodes v2.0.0 uplinks and adds the new fPort 4 (event log) and fPort 11 (compact telemetry).
 :::
 
 ---
@@ -86,4 +86,4 @@ Use the `ttn.js` from the same firmware release as your devices. Firmware v2.0.0
 - [ChirpStack v4 Installation Guide](/apps/chirpstack/chirpstack-installation)
 - [ChirpStack End Devices Documentation](/apps/chirpstack/chirpstack-configuration/chirpstack-end-devices)
 - [ChirpStack Payload Decoders Guide](/apps/chirpstack/chirpstack-configuration/chirpstack-decoding)
-- [STICKER Payload Decoder (`ttn.js`, v2.0.0) on GitHub](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js)
+- [STICKER Payload Decoder (`decoder.js`, v2.1.0) on GitHub](https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js)

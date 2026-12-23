@@ -1,7 +1,7 @@
 ---
 slug: lorawan-chirpstack
 title: ChirpStack v4
-description: "Zařízení STICKER v ChirpStack v4: načtení klíčů rádiového spojení přes NFC v aplikaci HARDWARIO Manager, volba OTAA nebo ABP a profil zařízení s kodekem ttn.js."
+description: "Zařízení STICKER v ChirpStack v4: načtení klíčů rádiového spojení přes NFC v aplikaci HARDWARIO Manager, volba OTAA nebo ABP a profil zařízení s kodekem decoder.js."
 title_meta: "ChirpStack v4 (STICKER)"
 ---
 import Image from '@theme/IdealImage';
@@ -66,12 +66,12 @@ STICKER se čte telefonem s **Androidem** nebo **iOS** a NFC.
 
 Při nastavování profilu zařízení (**Device Profile**) pro STICKER v ChirpStack v4:
 
-- **Ovladač kodeku:** Zvolte kodek **JavaScript** a vložte oficiální dekodér STICKER (`ttn.js`).
+- **Ovladač kodeku:** Zvolte kodek **JavaScript** a vložte oficiální dekodér STICKER (`decoder.js`).
 - **Obousměrná komunikace:** Kodek automaticky dekóduje telemetrické uplinky na fPort 2 a alarmová hlášení na fPort 3 a převádí downlinky z JSON na **fPort 85** (viz [**Příkazy přes downlink**](downlink-commands.md)).
 - **Odpovědi a ohlášení na fPort 85:** Kromě odpovědí na příkazy nese fPort 85 také **Info** a **settings-info**, které zařízení posílá samo po každém startu nebo připojení k síti a pak každých `interval-announce` hodin (výchozí 24 h). Odpověď, která se nevejde do jednoho rámce, přijde jako několik stránek se stejným `seq`; dekodér každou označí `pages: "i/N"` a kdo potřebuje celou odpověď, spojí stránky podle DevEUI, fPortu a `seq`.
 
 :::caution Verze dekodéru
-Používejte `ttn.js` ze stejného vydání firmwaru, jaké mají vaše zařízení. Firmware v2.0.0 změnil kódování alarmů a 1-Wire, ale bajt verze payloadu zůstal `0x01`, takže dekodér oba formáty podle samotného payloadu nerozliší. Flotila, která kombinuje zařízení s v1.4.x a v2.0.0, potřebuje dekodér, který formát volí podle verze firmwaru hlášené v **Info** zařízení.
+Používejte `decoder.js` ze stejného vydání firmwaru, jaké mají vaše zařízení. Firmware v2.0.0 změnil kódování alarmů a 1-Wire, ale bajt verze payloadu zůstal `0x01`, takže dekodér oba formáty podle samotného payloadu nerozliší. Flotila, která kombinuje zařízení s v1.4.x a v2.x, potřebuje dekodér, který formát volí podle verze firmwaru hlášené v **Info** zařízení. Dekodér z v2.1.0 (přejmenovaný z `ttn.js` na `decoder.js`) dekóduje i uplinky z v2.0.0 a přidává nové fPorty 4 (log událostí) a 11 (kompaktní telemetrie).
 :::
 
 ---
@@ -84,4 +84,4 @@ Používejte `ttn.js` ze stejného vydání firmwaru, jaké mají vaše zaříze
 - [Instalace ChirpStack v4](/apps/chirpstack/chirpstack-installation)
 - [Koncová zařízení v ChirpStack](/apps/chirpstack/chirpstack-configuration/chirpstack-end-devices)
 - [Dekodéry payloadu v ChirpStack](/apps/chirpstack/chirpstack-configuration/chirpstack-decoding)
-- [Dekodér payloadu STICKER (`ttn.js`, v2.0.0) na GitHubu](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js)
+- [Dekodér payloadu STICKER (`decoder.js`, v2.1.0) na GitHubu](https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js)

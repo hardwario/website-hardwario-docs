@@ -44,12 +44,12 @@ Než tato nastavení změníte nebo zařízení resetujete, historii si vyčtět
 
 Zařízení historii nikdy neposílá samo. Vyčtete ji přes rádio nebo přes NFC.
 
-**Přes rádio** pošle backend příkaz `req_history` jako downlink (zprávu ze sítě do zařízení), případně jen pro zvolené časové okno. Zařízení odpoví sérií uplinků (zpráv ze zařízení do sítě).
+**Přes rádio** pošle backend příkaz `req_history` jako downlink (zprávu ze sítě do zařízení), případně jen pro zvolené časové okno. Od firmwaru v2.1.0 může žádat i podle čísla záznamu: každá zpráva telemetrie nese `record_seq`, takže backend pozná mezeru a vyžádá si jen chybějící záznamy (`seqs` nebo `ranges`). Zařízení odpoví sérií uplinků (zpráv ze zařízení do sítě).
 
 - Vyžádejte si jen časové okno, které potřebujete. Při nízké přenosové rychlosti v síti LoRaWAN může dlouhé vyčítání trvat i mnoho hodin.
-- Po restartu počkejte s požadavkem aspoň jeden interval hlášení, jinak se může ztratit první nový záznam.
+- Od firmwaru v2.1.0 zařízení před každým plánovaným restartem zapíše poslední záznamy, takže se neztratí.
 - Najednou může běžet jen jedno vyčítání. Když se spojení přeruší, pošlete požadavek znovu.
-- Telemetrie (pravidelná hlášení s naměřenými hodnotami) čeká, dokud vyčítání neskončí. Alarmové reporty nečekají.
+- Od firmwaru v2.1.0 vyčítání používá jen vysílací čas, který zbude po telemetrii a rezervě pro alarmy. Telemetrie (pravidelná hlášení s naměřenými hodnotami) i alarmové reporty odcházejí mezi rámci historie, takže vyčítání při nízké přenosové rychlosti trvá déle, ale hlášení nikdy nezdrží. Do v2.0.0 telemetrie čekala, dokud vyčítání neskončilo.
 
 **Přes NFC** historii vyčtete v aplikaci HARDWARIO Manager v části **Senzory → Historie senzorů**, a to i s vypnutým rádiem. Podrobnosti najdete na stránce [**Historie senzorů**](/apps/hardwario-manager/sticker/sensor-history) v průvodci aplikací HARDWARIO Manager.
 

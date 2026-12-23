@@ -29,7 +29,7 @@ For technical details, see the [**Hardware Description**](/sticker/hardware-desc
 
 #### Useful links
 - NFC Mobile App Guide: [**HARDWARIO Manager**](/sticker/hardwario-manager/)
-- STICKER Decoder for firmware v2.0.0: [ttn.js on GitHub](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js). The v2.0.0 payload format differs from v1.4.x, so a fleet that mixes both versions must pick the decoder by the firmware version the device reports in its Device Info, not by the payload
+- STICKER Decoder for firmware v2.1.0: [decoder.js on GitHub](https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js) (for The Things Stack use the minified `decoder.tts.js` from the [release](https://github.com/hardwario/sticker-firmware/releases)). It replaces `ttn.js` and still decodes v2.0.0 uplinks. The v2.x payload format differs from v1.4.x, so a fleet that mixes both versions must pick the decoder by the firmware version the device reports in its Device Info, not by the payload
 - HARDWARIO Datasheets Hub: [hardwario.com/resources/datasheets](https://www.hardwario.com/resources/datasheets)
 
 ---
@@ -185,13 +185,13 @@ still ends green and yellow; the app shows the error.
 | Input returns to inactive | **Orange, then green**. 50 ms each | The same input switched off again |
 | No input indication at all | *(dark)* | This commissioning aid **switches itself off one hour after power-up**; power-cycle the device to get it back while testing |
 | Entering calibration | **Five fast orange blinks** | Calibration mode is starting |
-| Calibration running | **1× orange every second** | It runs for 120 minutes, then the device reboots on its own |
+| Calibration running | **1× orange every second** | It runs for 120 minutes by default, then the device reboots on its own |
 
 ### Problems the LED does not show
 
 | Symptom | What to check |
 |---|---|
 | **No uplinks at the network server**, but the heartbeat is 1× green | The device is joined and running. Check that the uplink reaches your application, and that the payload decoder is assigned in [ChirpStack](connectivity/lorawan-chirpstack.md) or [The Things Stack](connectivity/lorawan-tts.md) |
-| **Uplinks arrive but decode as raw bytes** | The `ttn.js` codec is missing, or assigned to the wrong direction, see the setup guide for your network server |
+| **Uplinks arrive but decode as raw bytes** | The `decoder.js` codec is missing, or assigned to the wrong direction, see the setup guide for your network server |
 | **The phone never reads the device** | Check that the device is powered: with no batteries, or with a dead battery, it reads as a blank tag. Then move the phone slowly around its NFC antenna (usually near the top back of the phone), and confirm NFC is switched on, see [**Install the app**](/apps/hardwario-manager/install) |
 | **Uplinks are too frequent or too sparse** | Adjust the sample and report intervals over NFC, or with a [**downlink command**](connectivity/downlink-commands.md) on fPort 85 |

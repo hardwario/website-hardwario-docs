@@ -159,7 +159,7 @@ PIR and accelerometer are momentary sensors that only ever report an activation,
 | Entering calibration | Five fast orange blinks, 100 ms on / 100 ms off |
 | Calibration running | One orange flash every second |
 
-Calibration is entered by holding a magnet to **both** Hall sensors within **30 minutes** of power-up. It runs for **120 minutes** and then the device reboots on its own. Orange is used for both states so calibration is never mistaken for one of the yellow network warnings.
+Calibration is entered from HARDWARIO Manager over NFC. From firmware v2.1.0 the magnet gesture (a magnet on **both** Hall sensors within **30 minutes** of power-up) works only with `calibration-magnets true`; up to v2.0.0 it was always on. It runs for **120 minutes** by default (`calibration-duration`) and then the device reboots on its own. Orange is used for both states so calibration is never mistaken for one of the yellow network warnings.
 
 ### Deep sleep
 

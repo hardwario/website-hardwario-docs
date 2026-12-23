@@ -187,7 +187,7 @@ On the CHESTER-C5 carrier board, put the CHESTER-X16 only in slot B, never in sl
 <div class="container">
 <div class="row">
 <div class="col col--6">
-<h4>CHESTER-M (CGLS)</h4>
+<h3>CHESTER-M (CGLS)</h3>
 
 <div className="device-photo" style={{"--dp-w": "298px"}}>
 
@@ -197,7 +197,7 @@ On the CHESTER-C5 carrier board, put the CHESTER-X16 only in slot B, never in sl
 
 </div>
 <div class="col col--6">
-<h4>CHESTER-C4</h4>
+<h3>CHESTER-C4</h3>
 
 <div className="device-photo" style={{"--dp-w": "347px"}}>
 

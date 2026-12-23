@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Popis {#description}
+## Popis {#description}
 
 **OR-WE-504** je kompaktní **jednofázový** elektroměr pro sledování elektrických parametrů a spotřeby činné energie.
 Data z něj lze odečítat na dálku přes rozhraní **RS-485 Modbus RTU**.
@@ -30,9 +30,9 @@ Proud i napětí měří přímo vlastními obvody.
 
 ---
 
-### Silové zapojení {#power-installation}
+## Silové zapojení {#power-installation}
 
-#### Příklad zapojení: elektroměr ORNO OR-WE-504 {#example-of-installation-orno-energy-analyzer---or-we-504}
+### Příklad zapojení: elektroměr ORNO OR-WE-504 {#example-of-installation-orno-energy-analyzer---or-we-504}
 
 | **Elektroměr ORNO OR-WE-504** | |
 |-------------------------------------|----------------|
@@ -40,7 +40,7 @@ Proud i napětí měří přímo vlastními obvody.
 | Pin N                               | **N (IN)**     |
 | Pin 3                               | **L (OUT)**    |
 
-#### Schéma zapojení (OR-WE-504) {#connection-diagram-or-we-504}
+### Schéma zapojení (OR-WE-504) {#connection-diagram-or-we-504}
 
 ![Schéma zapojení elektroměru ORNO OR-WE-504](../../../../../../chester/supported-devices/modbus/images/orno-or-we-504-connection-diagram.webp)
 
@@ -52,9 +52,9 @@ Nulový vodič lze připojit buď přímo ke **svorce N** elektroměru, nebo na 
 
 ---
 
-### Komunikace Modbus {#modbus-communication}
+## Komunikace Modbus {#modbus-communication}
 
-#### Příklad zapojení komunikace Modbus: elektroměr ORNO OR-WE-504 {#example-of-modbus-communication-installation-orno-energy-analyzer---or-we-504}
+### Příklad zapojení komunikace Modbus: elektroměr ORNO OR-WE-504 {#example-of-modbus-communication-installation-orno-energy-analyzer---or-we-504}
 
 | **Elektroměr ORNO OR-WE-504** | **CHESTER Modbus** |
 |-------------------------------------|--------------------|
@@ -62,7 +62,7 @@ Nulový vodič lze připojit buď přímo ke **svorce N** elektroměru, nebo na 
 | Pin 25                              | Pin 6 (B)          |
 | Pin 24 (volitelně)                  | GND (volitelně)   |
 
-#### Schéma zapojení (OR-WE-504) {#connection-diagram-or-we-504-1}
+### Schéma zapojení (OR-WE-504) {#connection-diagram-or-we-504-1}
 
 ![Zapojení komunikace Modbus elektroměru ORNO OR-WE-504](../../../../../../chester/supported-devices/modbus/images/orno-or-we-504-modbus.webp)
 
@@ -74,13 +74,13 @@ Pokud převodník RS-485 nemá svorku GND, **pin 24 nemusíte zapojovat**.
 
 ---
 
-### Konfigurace komunikace Modbus {#modbus-communication-configuration}
+## Konfigurace komunikace Modbus {#modbus-communication-configuration}
 
 Parametry komunikace elektroměru OR-WE-504 nastavíte jedním z těchto způsobů.
 
 ---
 
-#### 1. Pomocí oficiálního softwaru ORNO {#1-using-the-official-orno-software}
+### 1. Pomocí oficiálního softwaru ORNO {#1-using-the-official-orno-software}
 
 Ke konfiguraci slouží oficiální konfigurační software ORNO.
 
@@ -99,7 +99,7 @@ Vodiče RS-485 připojte k elektroměru:
 
 ---
 
-#### 2. Pomocí terminálu CHESTER {#2-using-the-chester-terminal}
+### 2. Pomocí terminálu CHESTER {#2-using-the-chester-terminal}
 
 K terminálu CHESTER se dostanete jedním z těchto způsobů:
 
@@ -109,11 +109,11 @@ K terminálu CHESTER se dostanete jedním z těchto způsobů:
 
 ---
 
-#### Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
+### Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
 
 Parametry komunikace nastavíte v terminálu CHESTER těmito příkazy:
 
-#### Konfigurace zařízení CHESTER {#configuration-of-chester}
+### Konfigurace zařízení CHESTER {#configuration-of-chester}
 
 ```
 app config modbus-baud "9600"
@@ -126,7 +126,7 @@ config save
 
 ---
 
-### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
+## Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
 
 | Adresa | Přenosová rychlost | Parita | Stop bit |
 |--------|-----------|--------|----------|
@@ -146,7 +146,7 @@ Konfigurace zařízení CHESTER musí **odpovídat konfiguraci elektroměru**.
 
 ---
 
-### Měřené hodnoty {#measured-values}
+## Měřené hodnoty {#measured-values}
 
 | Měřená hodnota | Klíč / cesta |
 |---------------|------------|

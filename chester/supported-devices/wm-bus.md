@@ -16,7 +16,7 @@ The gateway sends either only the meters on its address list (**whitelist mode**
 The list below is therefore not a compatibility list. It contains the meters we have tested in-house and documented; any other T1/C1 wM-Bus device on the market works with the gateway as well.
 :::
 
-### BMeters
+## BMeters
 
 | Name                                                                 | Type                   | Resources                                                                                                  |
 |----------------------------------------------------------------------|------------------------|------------------------------------------------------------------------------------------------------------|
@@ -26,7 +26,7 @@ The list below is therefore not a compatibility list. It contains the meters we 
 | BMeters HYDROCAL-M4 | Thermal energy meter | [Documentation](./wm-bus/bmeters-hydrocal-m4.md) · [Web](https://www.bmeters.com/en/products/hydrocal-m4/) |
 | BMeters HYDROCLIMA-2 | Heat cost allocator   | [Documentation](./wm-bus/bmeters-hydroclima-2.md) · [Web](https://www.bmeters.com/en/products/hydroclima-2/) |
 
-### Zenner
+## Zenner
 
 | Name                                                                 | Type                 | Resources                                                                                                  |
 |----------------------------------------------------------------------|----------------------|------------------------------------------------------------------------------------------------------------|

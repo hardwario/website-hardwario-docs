@@ -29,22 +29,22 @@ Návod níže ukazuje, jak nahrát aplikační firmware do zařízení CHESTER p
 
 ## 4. Přidání zařízení do HARDWARIO Cloud {#4-add-the-device-to-cloud-v2}
 
-#### 1. Přejděte na [HARDWARIO Cloud](https://hardwario.cloud/) {#1-go-to-hardwario-cloud-v2}
+### 1. Přejděte na [HARDWARIO Cloud](https://hardwario.cloud/) {#1-go-to-hardwario-cloud-v2}
 - Otevřete v prohlížeči rozhraní [HARDWARIO Cloud](https://hardwario.cloud/).
 
-#### 2. Vytvořte nový prostor {#2-create-a-new-space}
+### 2. Vytvořte nový prostor {#2-create-a-new-space}
 - Nejprve vytvořte nový prostor (**Space**).
 Klikněte na tlačítko + NEW SPACE v pravém horním rohu.
 
 ![Cloud – vytvoření nového prostoru](../../../../chester/images/cloud-0.webp)
 
-#### 3. Vytvořte nové zařízení {#3-create-a-new-device}
+### 3. Vytvořte nové zařízení {#3-create-a-new-device}
 - Jakmile prostor vytvoříte, můžete do něj přidat nové zařízení.
 Klikněte na tlačítko + NEW DEVICE v pravém horním rohu.
 
 ![Cloud – vytvoření nového zařízení](../../../../chester/images/cloud-2.webp)
 
-#### 4. Zadejte údaje o zařízení {#4-enter-device-details}
+### 4. Zadejte údaje o zařízení {#4-enter-device-details}
 
 - Name
 - Serial Number
@@ -61,7 +61,7 @@ Každý tag má **název** a **barvu**.
 
  ![Cloud – zadání údajů o zařízení](../../../../chester/images/cloud-3.webp)
 
-#### 5. Zařízení přidáno {#5-device-added}
+### 5. Zařízení přidáno {#5-device-added}
 Zařízení je teď **úspěšně přidané** do HARDWARIO Cloud.
 
 :::info

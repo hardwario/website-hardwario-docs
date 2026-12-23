@@ -29,22 +29,22 @@ In this guide, you will learn how to flash application firmware to the CHESTER d
 
 ## 4. Add the device to HARDWARIO Cloud {#4-add-the-device-to-cloud-v2}
 
-#### 1. Go to [HARDWARIO Cloud](https://hardwario.cloud/) {#1-go-to-hardwario-cloud-v2}
+### 1. Go to [HARDWARIO Cloud](https://hardwario.cloud/) {#1-go-to-hardwario-cloud-v2}
 - Open the [HARDWARIO Cloud](https://hardwario.cloud/) interface in your browser.
 
-#### 2. Create a new space
+### 2. Create a new space
 - First, you need to create a new Space.
 Click the button in the top-right corner labeled + NEW SPACE.
 
 ![Cloud - Create a New Space](images/cloud-0.webp)
 
-#### 3. Create a new device
+### 3. Create a new device
 - Once the Space is created, you can add a new device.
 Click the button in the top-right corner labeled + NEW DEVICE.
 
 ![Cloud - Create a New Device](images/cloud-2.webp)
 
-#### 4. Enter device details
+### 4. Enter device details
 
 - Name
 - Serial Number
@@ -61,7 +61,7 @@ Each tag has a **name** and **color**.
 
  ![Cloud - Enter Device Details](images/cloud-3.webp)
 
-#### 5. Device added
+### 5. Device added
 Your device is now **successfully added** to HARDWARIO Cloud.
 
 :::info

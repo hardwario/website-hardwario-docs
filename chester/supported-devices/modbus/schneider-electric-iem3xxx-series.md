@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Description
+## Description
 
 The iEM3200 series consists of compact, DIN-rail mounted energy meters designed for accurate and certified measurement of electrical energy in **single-phase** and **three-phase systems**. These meters are MID-compliant, making them suitable for both fiscal metering and cost allocation applications in residential, commercial, and light industrial installations.
 
@@ -26,9 +26,9 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 
  ---
 
-### Power installation
+## Power installation
 
-#### Example of installation: Schneider Electric Energy Analyzer iEM3250
+### Example of installation: Schneider Electric Energy Analyzer iEM3250
 
 | **Schneider Electric Energy Analyzer iEM3250** | |
 |----------------------------------------|-----------------------------------------------|
@@ -45,9 +45,9 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 
 ---
 
-### Sensor installation
+## Sensor installation
 
-#### Example of installation: Carlo Gavazzi AC current transformer CTD-1X 100 5A XXX
+### Example of installation: Carlo Gavazzi AC current transformer CTD-1X 100 5A XXX
 
 
 | **Schneider Electric Energy Analyzer iEM3250** | **Carlo Gavazzi AC current transformer CTD-1X 100 5A XXX** |
@@ -55,15 +55,15 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 | Pin S1                                 | **S1 (K)**                                         |
 | Pin S2                                | **S2 (L)**                                         |
 
-#### Connection diagram (iEM3250)
+### Connection diagram (iEM3250)
 
 ![Connection Diagram (iEM3250)](images/connection-diagram-iem3250.png)
 
 ---
 
-### Modbus communication
+## Modbus communication
 
-#### Example of Modbus communication installation: Schneider Electric Energy Analyzer iEM3250
+### Example of Modbus communication installation: Schneider Electric Energy Analyzer iEM3250
 
 | **Schneider Electric Energy Analyzer iEM3250** | **CHESTER Modbus** |
 |---------------------------|--------------------|
@@ -71,13 +71,13 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 | Pin D1/+                    | Pin 7 (B+)        |
 | Pin 0 V                    | Pin 1 (GND)        |
 
-#### Modbus communication (iEM3250)
+### Modbus communication (iEM3250)
 
 ![Modbus communication (iEM3250)](images/modbus-communication-iem3250.png)
 
 ---
 
-### Browsing and configuration
+## Browsing and configuration
 
 * `▼` **Arrow button**
     1. Navigation through the menu
@@ -89,7 +89,7 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 
 ---
 
-### Modbus communication and CT ratio configuration for Energy Analyzer
+## Modbus communication and CT ratio configuration for Energy Analyzer
 
 1. Press and hold the `OK` and `ESC` buttons until the password prompt appears.  
 2. Enter the password using the `▼` (**Arrow button**) button. (Default password for new meters is `0010`.)  
@@ -104,7 +104,7 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 7. Continue using the `▼` (**Arrow button**) button to scroll to the end of the menu.  
 8. At the `Exit Config` option, press the `OK` button to confirm and save the settings.
 
-#### Default Modbus communication configuration
+### Default Modbus communication configuration
 
 | Address | Baud rate | Parity | Stop bit |
 |---------|-----------|--------|-----------|
@@ -112,7 +112,7 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 
 ---
 
-### Modbus communication configuration for CHESTER
+## Modbus communication configuration for CHESTER
 
 Use the following commands to configure communication parameters via CHESTER Terminal:
 
@@ -128,7 +128,7 @@ config save
 
 ---
 
-### Example of CT ratio selection
+## Example of CT ratio selection
 
 **Carlo Gavazzi AC Current Transformer CTD-1X 100 5A XXX**
 
@@ -142,7 +142,7 @@ config save
 
 :::
 
-### Measured values
+## Measured values
 
 | Measured value | Key / path                                   |
 |----------------|----------------------------------------------|

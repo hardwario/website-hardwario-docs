@@ -12,7 +12,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 **EMBER** je průmyslová platforma LoRaWAN, která přenáší a zpracovává měřené hodnoty ze senzorů a řídí akční členy v průmyslových areálech. Každou lokalitu tvoří venkovní brána **EMBER Hotspot**, zařízení LoRaWAN (například **CHESTER**), páteřní připojení **LTE** přes **Onomondo** a síťový server LoRaWAN (**ChirpStack** nebo **The Things Stack** na vlastním serveru zákazníka, nebo **The Things Stack** jako spravovaná služba **HARDWARIO**) s **Node-RED** pro low-code integrace přes REST. Data tak můžete vizualizovat a zpracovávat v cloudu i na vlastních serverech (on-premise).
 
 :::tip
-### Než zařízení EMBER zprovozníte, přečtěte si [**První kroky**](getting-started.md) {#to-get-your-ember-running-read-the-first-steps}
+## Než zařízení EMBER zprovozníte, přečtěte si [**První kroky**](getting-started.md) {#to-get-your-ember-running-read-the-first-steps}
 :::
 
 <ProductSpin width={291} product="ember" variants={[{id: "basic", label: "EMBER"}]} ratio={906 / 960} caption="Na ukázce: EMBER, konektory dolů jako při montáži" />

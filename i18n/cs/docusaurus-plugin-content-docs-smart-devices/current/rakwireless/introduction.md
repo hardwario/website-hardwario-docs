@@ -13,7 +13,7 @@ import Image from '@theme/IdealImage';
 
 Společnost RAKwireless je známá odolnými infrastrukturními produkty **LoRaWAN®**, modulárním systémem pro stavbu koncových zařízení (WisBlock) a ekosystémem vstřícným k vývojářům. Její produkty pokrývají vše od rychlého prototypování po rozsáhlé komerční nasazení v náročném průmyslovém prostředí.
 
-### Hlavní kategorie produktů {#key-product-categories}
+## Hlavní kategorie produktů {#key-product-categories}
 
 Produkty RAKwireless, které popisuje tato dokumentace, spadají do těchto kategorií:
 
@@ -21,13 +21,13 @@ Produkty RAKwireless, které popisuje tato dokumentace, spadají do těchto kate
 * **Senzory a koncová zařízení:** Hotové senzory pro monitorování prostředí, sledování polohy a chytré měření.
 * **Modulární IoT (WisBlock):** Modulární systém, ve kterém si vlastní senzorová zařízení sestavíte z výpočetních, senzorových a komunikačních bloků jako z kostek LEGO®.
 
-### Proč zvolit RAKwireless? {#why-choose-rakwireless}
+## Proč zvolit RAKwireless? {#why-choose-rakwireless}
 
 * **Zaměření na vývojáře:** Rozsáhlá dokumentace, open-source knihovny a aktivní podpora komunity.
 * **Škálovatelnost:** Plynulý přechod od prototypu WisBlock k hotovému komerčnímu produktu v průmyslové krabičce.
 * **Univerzálnost:** Řešení pro privátní sítě i pro veřejné sítě operátorské třídy.
 
-### Oblasti využití {#applications}
+## Oblasti využití {#applications}
 
 Hardware RAKwireless se používá v těchto oblastech:
 * **Chytré zemědělství:** Monitorování půdy a precizní zemědělství.

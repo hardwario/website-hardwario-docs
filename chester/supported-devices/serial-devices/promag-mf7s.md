@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Description
+## Description
 
 The **Promag MF7S** is an RFID card reader that communicates via **RS-232** (19200 baud, 8N1). The reader automatically transmits the card UID when a card is presented. CHESTER runs a background listener thread that continuously receives cards and stores them in a buffer (max 32 samples).
 
@@ -22,7 +22,7 @@ The **Promag MF7S** is an RFID card reader that communicates via **RS-232** (192
 
 ---
 
-### Hardware
+## Hardware
 
 - **Variant:** CHESTER Serial RS-232 (`hio-chester-serial-rs232`)
 - **Module:** CHESTER-X12-A (RS-232)
@@ -31,9 +31,9 @@ The **Promag MF7S** is an RFID card reader that communicates via **RS-232** (192
 
 ---
 
-### Configuration
+## Configuration
 
-#### Shell commands
+### Shell commands
 
 ```
 app config serial-mode transparent
@@ -47,7 +47,7 @@ app config interval-report 0
 app config save
 ```
 
-#### Parameter reference
+### Parameter reference
 
 | Parameter | Value | Description |
 |-----------|-------|-------------|
@@ -57,7 +57,7 @@ app config save
 | `mode` | `lte` or `lrw` | Communication mode |
 | `interval-report` | `0` | Event-driven = immediate send on card detection |
 
-#### Event-driven mode (`interval-report = 0`)
+### Event-driven mode (`interval-report = 0`)
 
 When `interval-report` is set to **0**, CHESTER sends data **immediately** after a card is presented:
 
@@ -68,9 +68,9 @@ When `interval-report > 0`, cards accumulate in the buffer (max 32) and are sent
 
 ---
 
-### Shell commands – driver
+## Shell commands – driver
 
-#### Read reader firmware version
+### Read reader firmware version
 
 ```
 device promag_mf7s firmware
@@ -78,7 +78,7 @@ device promag_mf7s firmware
 
 Output: `Firmware: MF7S-1.0`
 
-#### Notifications (LED + sound)
+### Notifications (LED + sound)
 
 ```
 device promag_mf7s notify
@@ -86,7 +86,7 @@ device promag_mf7s notify
 
 Performs the sequence: green LED on/off → red LED on/off → triple beep (high, medium, low).
 
-#### Sampling mode (interactive detection)
+### Sampling mode (interactive detection)
 
 ```
 device promag_mf7s sampling [timeout_s]
@@ -103,7 +103,7 @@ Card UID: AABBCCDD (dec: 2864434397)
 Sampling finished (total reads: 2)
 ```
 
-#### Other commands
+### Other commands
 
 ```
 device sample 0        # Show device status at index 0
@@ -113,11 +113,11 @@ app send               # Force immediate data send
 
 ---
 
-### Payload – LTE (CBOR)
+## Payload – LTE (CBOR)
 
 LTE mode sends a CBOR message (max 8 KB) with all collected cards. The buffer is cleared after a successful send.
 
-#### Example decoded JSON payload
+### Example decoded JSON payload
 
 <details>
 <summary><b>Show Example Decoded JSON Payload</b></summary>
@@ -196,11 +196,11 @@ LTE mode sends a CBOR message (max 8 KB) with all collected cards. The buffer is
 
 ---
 
-### Payload – LoRaWAN (binary)
+## Payload – LoRaWAN (binary)
 
 LoRaWAN sends a compact binary message (max 51 bytes). Each message contains **one device**.
 
-#### Payload structure (22 bytes)
+### Payload structure (22 bytes)
 
 ```
 Offset  Size  Field
@@ -219,7 +219,7 @@ Offset  Size  Field
 
 **Total size: 22 bytes**
 
-#### Example payload (hex)
+### Example payload (hex)
 
 ```
 10                     # Header: version=1, device_idx=0
@@ -234,7 +234,7 @@ D0 E0 4B 67            # Last read timestamp: 1735905488 (LE)
 02 00                  # Total reads: 2
 ```
 
-#### Decoding in Node-RED / JavaScript
+### Decoding in Node-RED / JavaScript
 
 <details>
 <summary><b>Show JavaScript Decoder</b></summary>
@@ -278,9 +278,9 @@ function decode(payload) {
 
 ---
 
-### Typical use cases
+## Typical use cases
 
-#### Access control / attendance system (immediate send)
+### Access control / attendance system (immediate send)
 
 ```
 app config device-0 promag_mf7s
@@ -291,7 +291,7 @@ app config save
 
 Each card is sent **immediately** after being presented.
 
-#### Data collection with periodic upload (battery saving)
+### Data collection with periodic upload (battery saving)
 
 ```
 app config device-0 promag_mf7s
@@ -302,7 +302,7 @@ app config save
 
 Cards accumulate in the buffer (max 32) and are sent **every 15 minutes**.
 
-#### LoRaWAN mode
+### LoRaWAN mode
 
 ```
 app config device-0 promag_mf7s

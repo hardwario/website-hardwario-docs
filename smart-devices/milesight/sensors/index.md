@@ -31,7 +31,7 @@ For sensor configuration, use the **Milesight ToolBox** mobile application, avai
 - Apple App Store: https://apps.apple.com/us/app/milesight-toolbox/id1518748039  
 - Google Play Store: https://play.google.com/store/apps/details?id=com.ursalinknfc&hl=en&pli=1  
 
-#### QR code – Milesight ToolBox
+### QR code – Milesight ToolBox
 <div class="container">
   <div class="row">
     <div class="col col--8">

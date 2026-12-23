@@ -5,7 +5,7 @@ description: "FIBER sensor interfaces: eight independent 1-Wire ports with switc
 
 # Sensor interfaces
 
-### 1-Wire inputs
+## 1-Wire inputs
 
 * **Eight independent 1-Wire ports** on RJ12 sockets, one bus each (a DS2482-800 master on I2C)
 * For DS18B20 temperature probes and similar 1-Wire sensors, several on one port if you like
@@ -15,7 +15,7 @@ description: "FIBER sensor interfaces: eight independent 1-Wire ports with switc
 
 See [Thermometers](/fiber/thermometers/) for how the readings reach MQTT, the display and Node-RED.
 
-### 868/915 MHz ISM radio {#868-mhz-ism-radio}
+## 868/915 MHz ISM radio {#868-mhz-ism-radio}
 
 * An STM32WL55 sub-GHz radio (LoRa and GFSK), with one antenna jack; the band is set by software
 * A gateway for **HARDWARIO TOWER** radio nodes, see [TOWER nodes](/fiber/tower-nodes/)
@@ -26,7 +26,7 @@ See [Thermometers](/fiber/thermometers/) for how the readings reach MQTT, the di
 LoRaWAN uses a separate concentrator card in the mini-PCIe slot, or a gateway on your network: see
 [LoRaWAN with ChirpStack](/fiber/lorawan/).
 
-### Display and local interaction
+## Display and local interaction
 
 * **Backlit graphic LCD**, 128 × 64 pixels
 * Three buttons: up, enter and down

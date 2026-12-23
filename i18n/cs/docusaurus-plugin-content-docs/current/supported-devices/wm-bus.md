@@ -16,7 +16,7 @@ Brána odesílá buď jen měřiče ze svého seznamu adres (**režim whitelist*
 Seznam níže proto není výčtem kompatibilních měřičů. Obsahuje měřiče, které jsme sami otestovali a zdokumentovali; s bránou funguje i jakékoli jiné zařízení wM-Bus T1/C1 na trhu.
 :::
 
-### BMeters {#bmeters}
+## BMeters {#bmeters}
 
 | Název                                                                 | Typ                   | Odkazy                                                                                                  |
 |----------------------------------------------------------------------|------------------------|------------------------------------------------------------------------------------------------------------|
@@ -26,7 +26,7 @@ Seznam níže proto není výčtem kompatibilních měřičů. Obsahuje měřič
 | BMeters HYDROCAL-M4 | Měřič tepelné energie | [Dokumentace](./wm-bus/bmeters-hydrocal-m4.md) · [Web](https://www.bmeters.com/en/products/hydrocal-m4/) |
 | BMeters HYDROCLIMA-2 | Indikátor topných nákladů   | [Dokumentace](./wm-bus/bmeters-hydroclima-2.md) · [Web](https://www.bmeters.com/en/products/hydroclima-2/) |
 
-### Zenner {#zenner}
+## Zenner {#zenner}
 
 | Název                                                                 | Typ                 | Odkazy                                                                                                  |
 |----------------------------------------------------------------------|----------------------|------------------------------------------------------------------------------------------------------------|

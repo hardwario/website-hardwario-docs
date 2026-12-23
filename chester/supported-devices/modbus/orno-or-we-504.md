@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Description
+## Description
 
 The **OR-WE-504** is a compact **single-phase** energy meter designed for monitoring electrical parameters and active energy consumption.
 It is equipped with an **RS-485 Modbus RTU interface** for remote data reading.
@@ -30,9 +30,9 @@ Current and voltage are measured directly via internal circuitry.
 
 ---
 
-### Power installation
+## Power installation
 
-#### Example of installation: ORNO Energy Analyzer - OR-WE-504
+### Example of installation: ORNO Energy Analyzer - OR-WE-504
 
 | **ORNO Energy Analyzer OR-WE-504** | |
 |-------------------------------------|----------------|
@@ -40,7 +40,7 @@ Current and voltage are measured directly via internal circuitry.
 | Pin N                               | **N (IN)**     |
 | Pin 3                               | **L (OUT)**    |
 
-#### Connection diagram (OR-WE-504)
+### Connection diagram (OR-WE-504)
 
 ![ORNO Energy Analyzer - OR-WE-504 - Connection Diagram](images/orno-or-we-504-connection-diagram.webp)
 
@@ -52,9 +52,9 @@ The neutral conductor can be connected either directly to the meter’s **N term
 
 ---
 
-### Modbus communication
+## Modbus communication
 
-#### Example of Modbus communication installation: ORNO Energy Analyzer - OR-WE-504
+### Example of Modbus communication installation: ORNO Energy Analyzer - OR-WE-504
 
 | **ORNO Energy Analyzer OR-WE-504** | **CHESTER Modbus** |
 |-------------------------------------|--------------------|
@@ -62,7 +62,7 @@ The neutral conductor can be connected either directly to the meter’s **N term
 | Pin 25                              | Pin 6 (B)          |
 | Pin 24 (optional)                  | GND (optional)    |
 
-#### Connection diagram (OR-WE-504)
+### Connection diagram (OR-WE-504)
 
 ![ORNO Energy Analyzer - OR-WE-504 - Modbus Communication](images/orno-or-we-504-modbus.webp)
 
@@ -74,13 +74,13 @@ If the RS-485 converter does not support a GND terminal, **Pin 24 does not need 
 
 ---
 
-### Modbus communication configuration
+## Modbus communication configuration
 
 The communication parameters of the OR-WE-504 can be configured using one of the following methods.
 
 ---
 
-#### 1. Using the official ORNO software
+### 1. Using the official ORNO software
 
 Communication parameters can be configured via the official ORNO configuration software.
 
@@ -99,7 +99,7 @@ Connect the RS-485 lines to the energy meter:
 
 ---
 
-#### 2. Using the CHESTER terminal
+### 2. Using the CHESTER terminal
 
 You can access the CHESTER Terminal using one of the following options:
 
@@ -109,11 +109,11 @@ You can access the CHESTER Terminal using one of the following options:
 
 ---
 
-#### Modbus communication configuration for CHESTER
+### Modbus communication configuration for CHESTER
 
 Use the following commands to configure communication parameters via the CHESTER Terminal:
 
-#### Configuration of CHESTER
+### Configuration of CHESTER
 
 ```
 app config modbus-baud "9600"
@@ -126,7 +126,7 @@ config save
 
 ---
 
-### Default Modbus communication configuration
+## Default Modbus communication configuration
 
 | Address | Baud rate | Parity | Stop bit |
 |--------|-----------|--------|----------|
@@ -146,7 +146,7 @@ Make sure the CHESTER configuration **matches the meter configuration**.
 
 ---
 
-### Measured values
+## Measured values
 
 | Measured value | Key / path |
 |---------------|------------|

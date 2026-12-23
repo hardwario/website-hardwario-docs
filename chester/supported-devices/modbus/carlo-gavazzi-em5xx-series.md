@@ -17,7 +17,7 @@ import Image from '@theme/IdealImage';
 
 
 
-### Description
+## Description
 
 The EM5xx series offers a range of compact and versatile energy analyzers designed for monitoring electrical consumption and quality in **single-phase**, **two-phase**, and **three-phase systems**. These devices are ideal for use in residential, commercial, and industrial environments where accurate measurement, reliability, and ease of use are essential.
 
@@ -29,9 +29,9 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 
  ---
 
-### Power installation
+## Power installation
 
-#### Example of installation: Carlo Gavazzi Energy Analyzer EM530
+### Example of installation: Carlo Gavazzi Energy Analyzer EM530
 
 | **Carlo Gavazzi Energy Analyzer EM530** | |
 |----------------------------------------|-----------------------------------------------|
@@ -46,14 +46,14 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 
 :::
 
-#### Connection diagram (EM530)
+### Connection diagram (EM530)
 
 ![Carlo Gavazzi - EM530 - Connection Diagram](images/cg-em530.png)
 
  ---
-### Sensor installation
+## Sensor installation
 
-#### Example of installation: Split core current transformer CTA6X200A5A
+### Example of installation: Split core current transformer CTA6X200A5A
 
 
 | **Carlo Gavazzi Energy Analyzer EM530** | **Split core current transformer CTA6X200A5A** |
@@ -62,15 +62,15 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 | Pin 14                                 | **L**                                         |
 
 
-#### Connection diagram (CTA6X200A5A)
+### Connection diagram (CTA6X200A5A)
 
 ![Carlo Gavazzi - CTA6X200A5A - Connection Diagram ](images/cta6x200a5a.png)
 
 ---
 
-### Modbus communication
+## Modbus communication
 
-#### Example of Modbus communication installation: Carlo Gavazzi Energy Analyzer EM530
+### Example of Modbus communication installation: Carlo Gavazzi Energy Analyzer EM530
 
 | **Carlo Gavazzi Energy Analyzer EM530** | **CHESTER Modbus** |
 |---------------------------|--------------------|
@@ -78,13 +78,13 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 | Pin 8                     | Pin 7 (B+)        |
 | Pin 10                    | Pin 1 (GND)        |
 
-#### Modbus communication (EM530)
+### Modbus communication (EM530)
 
 ![Carlo Gavazzi - EM530 - Modbus communication](images/cg-em530-modbus.png)
 
 ---
 
-### Browsing and configuration buttons
+## Browsing and configuration buttons
 
 * `▲` **Up button**
     1. Navigation through the menu
@@ -99,14 +99,14 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 
 ---
 
-### Modbus communication configuration for Energy Analyzer
+## Modbus communication configuration for Energy Analyzer
 
 1. Press the **Select** button to open the menu.  
 2. Use the **Select** button to choose the **Setting** option.  
 3. Use the **Up/Down** buttons to select the menu item: `r5485`.  
 4. Enter the configuration values according to the table below.
 
-#### Default Modbus communication configuration
+### Default Modbus communication configuration
 
 | Address | Baud rate | Parity | Stop bit |
 |---------|-----------|--------|-----------|
@@ -114,7 +114,7 @@ This energy meter **requires** the use of an **external sensor**, such as a curr
 
 ---
 
-### Modbus communication configuration for CHESTER
+## Modbus communication configuration for CHESTER
 
 Use the following commands to configure communication parameters via CHESTER Terminal:
 
@@ -130,7 +130,7 @@ config save
 
 ---
 
-### CT ratio configuration
+## CT ratio configuration
 
 1. Press the **Select** button to open the menu.  
 2. Use the **Select** button to choose the **Reset** option.  
@@ -145,7 +145,7 @@ The CT ratio can be changed **only before** the device registers **1 kWh** of ac
 After exceeding 1 kWh, the CT ratio becomes **permanently locked** and **cannot be modified**, even with a factory reset or MID reset.  
 :::
 
-### Example of CT ratio selection
+## Example of CT ratio selection
 
 **Carlo Gavazzi Split Core Current Transformer CTA6X200A5A**
 
@@ -159,7 +159,7 @@ After exceeding 1 kWh, the CT ratio becomes **permanently locked** and **cannot 
 
 :::
 
-### Measured values
+## Measured values
 
 | Measured value | Key / path                                   |
 |----------------|----------------------------------------------|

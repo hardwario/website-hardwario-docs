@@ -14,7 +14,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-### Popis {#description}
+## Popis {#description}
 
 Řada EM1xx zahrnuje kompaktní a snadno ovladatelné analyzátory energie pro **jednofázové soustavy**. Hodí se k měření činné energie a k rozúčtování nákladů v bytech, komerčních objektech a lehkém průmyslu. Díky přímému nebo nepřímému měření proudu a podpoře dvou tarifů je řada EM1xx flexibilní, přesná a snadno se integruje.
 
@@ -26,9 +26,9 @@ Tento elektroměr **nepotřebuje** k měření proudu žádný **externí senzor
 
  ---
 
-### Silové zapojení {#power-installation}
+## Silové zapojení {#power-installation}
 
-#### Příklad zapojení: analyzátor energie Carlo Gavazzi EM111 {#example-of-installation-carlo-gavazzi-energy-analyzer-em111}
+### Příklad zapojení: analyzátor energie Carlo Gavazzi EM111 {#example-of-installation-carlo-gavazzi-energy-analyzer-em111}
 
 | **Analyzátor energie Carlo Gavazzi EM111** | |
 |----------------------------------------|-----------------------------------------------|
@@ -37,15 +37,15 @@ Tento elektroměr **nepotřebuje** k měření proudu žádný **externí senzor
 | Pin N (vlevo)                                | **N (IN)**                                         |
 | Pin N (vpravo)                                | **N (OUT)**                                         |
 
-#### Schéma zapojení (EM111) {#connection-diagram-em111}
+### Schéma zapojení (EM111) {#connection-diagram-em111}
 
 ![Schéma jednofázového zapojení EM111: L1 a N přes svorky 1, 2 a N](../../../../../../chester/supported-devices/modbus/images/carlo-gavazzi-em111-power.png)
 
 ---
 
-### Komunikace Modbus {#modbus-communication}
+## Komunikace Modbus {#modbus-communication}
 
-#### Příklad zapojení komunikace Modbus: analyzátor energie Carlo Gavazzi EM111 {#example-of-modbus-communication-installation-carlo-gavazzi-energy-analyzer-em111}
+### Příklad zapojení komunikace Modbus: analyzátor energie Carlo Gavazzi EM111 {#example-of-modbus-communication-installation-carlo-gavazzi-energy-analyzer-em111}
 
 | **Analyzátor energie Carlo Gavazzi EM111** | **CHESTER Modbus** |
 |---------------------------|--------------------|
@@ -53,13 +53,13 @@ Tento elektroměr **nepotřebuje** k měření proudu žádný **externí senzor
 | Pin 6                     | Pin 7 (B+)        |
 | Pin 7                    | Pin 1 (GND)        |
 
-#### Komunikace Modbus (EM111) {#modbus-communication-em111}
+### Komunikace Modbus (EM111) {#modbus-communication-em111}
 
 ![Schéma sběrnice RS-485 spojující svorky EM111 A- 8, B+ 6, GND 7 s masterem Modbus a PC](../../../../../../chester/supported-devices/modbus/images/carlo-gavazzi-em111-modbus.png)
 
 ---
 
-### Ovládací tlačítka {#browsing-and-configuration-buttons}
+## Ovládací tlačítka {#browsing-and-configuration-buttons}
 
 * `◄` **Levé tlačítko**
     1. Pohyb v menu
@@ -71,7 +71,7 @@ Tento elektroměr **nepotřebuje** k měření proudu žádný **externí senzor
     2. Zvýšení hodnoty
 ---
 
-### Konfigurace komunikace Modbus v analyzátoru energie {#modbus-communication-configuration-for-energy-analyzer}
+## Konfigurace komunikace Modbus v analyzátoru energie {#modbus-communication-configuration-for-energy-analyzer}
 
 1. Podržte tlačítko `◄` **(levé)** 1,5 sekundy.  
 2. Na displeji se zobrazí `PASS`.  
@@ -90,7 +90,7 @@ Pokud elektroměr na dlouhý stisk nereaguje, tiskněte tlačítko `◄` **(lev�
 :::
 
 
-#### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
+### Výchozí konfigurace komunikace Modbus {#default-modbus-communication-configuration}
 
 | Adresa | Přenosová rychlost | Parita | Stop bit |
 |---------|-----------|--------|-----------|
@@ -98,7 +98,7 @@ Pokud elektroměr na dlouhý stisk nereaguje, tiskněte tlačítko `◄` **(lev�
 
 ---
 
-### Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
+## Konfigurace komunikace Modbus v zařízení CHESTER {#modbus-communication-configuration-for-chester}
 
 Parametry komunikace nastavíte v terminálu CHESTER těmito příkazy:
 
@@ -114,7 +114,7 @@ config save
 
 ---
 
-### Měřené hodnoty {#measured-values}
+## Měřené hodnoty {#measured-values}
 
 | Měřená hodnota | Klíč / cesta                                   |
 |----------------|----------------------------------------------|

@@ -21,7 +21,7 @@
     "verify:redirects": "node scripts/check-redirects.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/faster": "^3.10.2",
     "@docusaurus/module-type-aliases": "^3.10.2",
@@ -43,7 +43,7 @@
     "react-player": "^3.4.0"
   },
   "devDependencies": {
-    "@hubpav/hwio-web-worker": "0.20.1",
+    "@hubpav/hwio-web-worker": "0.21.0",
     "@types/mdast": "^4.0.4",
     "github-slugger": "^2.0.0",
     "wrangler": "^4.177.0"

@@ -18,17 +18,19 @@
   stroke: #6b6a6a !important;
   stroke-dasharray: 4 3;
 }
-.container :global(.node.ext) :is(text, tspan, .nodeLabel, p, span) {
+.container :global(.node.ext text) {
   fill: #6b6a6a !important;
-  color: #6b6a6a !important;
 }
-/* Edge labels: Gray, as in the guidelines' block diagrams. Their Bold is set in the Mermaid config (themeCSS in
-   docusaurus.config.js), so Mermaid measures the labels in Bold; repeated here for labels outside the SVG style. */
-.container :global(.edgeLabel) :is(text, tspan, .edgeLabel, p, span) {
+/* Edge labels: Gray and Bold without a frame, as in the guidelines' block diagrams. Mermaid 13 draws each one as
+   a framed tag; the frame goes, its room stays. Mermaid measures the text in Regular and leaves 8 px on each side,
+   which holds the Bold: it is up to 4 % wider, so about 4 px stay free beside the longest label (200 px). */
+.container :global(.edgeLabel rect) {
+  stroke: none;
+}
+.container :global(.edgeLabel text) {
   fill: #6b6a6a !important;
-  color: #6b6a6a !important;
   font-weight: 700;
 }
 :global(html[data-theme='dark']) .container :global(.node.ext) :is(rect, polygon, path, circle, ellipse) { stroke: #d1d5db !important; }
-:global(html[data-theme='dark']) .container :global(.node.ext) :is(text, tspan, .nodeLabel, p, span),
-:global(html[data-theme='dark']) .container :global(.edgeLabel) :is(text, tspan, .edgeLabel, p, span) { fill: #d1d5db !important; color: #d1d5db !important; }
+:global(html[data-theme='dark']) .container :global(.node.ext text),
+:global(html[data-theme='dark']) .container :global(.edgeLabel text) { fill: #d1d5db !important; }

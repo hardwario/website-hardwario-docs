@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useRef} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import ErrorBoundary from '@docusaurus/ErrorBoundary';
 import {ErrorBoundaryErrorMessageFallback, useColorMode} from '@docusaurus/theme-common';
 import {
@@ -8,11 +8,12 @@ import {
 } from '@docusaurus/theme-mermaid/client';
 import styles from './styles.module.css';
 
-// Ejected from @docusaurus/theme-mermaid 3.10 only to give dark mode its own
-// colours: themeConfig.mermaid.options is shared by both modes, so the light
-// palette in docusaurus.config.js also painted the dark diagrams (edge labels
-// on light boxes, message text dark on the dark page). These values replace the
-// light ones in dark mode; the rest of the component is the original.
+// Ejected from @docusaurus/theme-mermaid 3.10 for three things: the colours of
+// dark mode, the frame of the key node and the wait for the font (both below).
+// themeConfig.mermaid.options is shared by both modes, so the light palette in
+// docusaurus.config.js also painted the dark diagrams (edge labels on light
+// boxes, message text dark on the dark page). These values replace the light
+// ones in dark mode; the rest of the component is the original.
 const DARK_THEME_VARIABLES = {
   // Brand dark mode (proposal): the #16161D ground, Ink nodes with the dark
   // Hairline, Mist zones and notes, White type, light-gray wires.
@@ -86,7 +87,28 @@ function MermaidRenderResult({renderResult}) {
   );
 }
 
+// Mermaid measures every label in the font the browser has at that moment and
+// sizes the boxes from it, once. Until Inter is there it would measure Arial, so
+// a diagram waits for the Inter files its own text needs. A file that fails to
+// load does not hold it back: the diagram is then drawn, and measured, in Arial.
+function useFontReady(text) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let current = true;
+    const done = () => current && setReady(true);
+    document.fonts.load('16px Inter', text).then(done, done);
+    return () => {
+      current = false;
+    };
+  }, [text]);
+  return ready;
+}
+
 function MermaidRenderer({value}) {
+  return useFontReady(value) ? <MermaidDiagram value={value} /> : null;
+}
+
+function MermaidDiagram({value}) {
   const config = useColorModeMermaidConfig();
   const renderResult = useMermaidRenderResult({text: value, config});
   if (renderResult === null) {

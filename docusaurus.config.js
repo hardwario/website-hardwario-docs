@@ -352,17 +352,13 @@ const config = {
       mermaid: {
         theme: { light: 'base', dark: 'base' },
         options: {
-          // Mermaid 12 changed the defaults (ELK layout, the "neo" look, flowchart labels
-          // wrapped at 120 px with a 120 px minimum node width). Keep the Mermaid 11
-          // rendering the diagrams were written for.
-          layout: 'dagre',
-          look: 'classic',
+          // Mermaid 13 measures the labels in the font named here, so it has to be the real family:
+          // with `inherit` it measured another font and the text ran out of the boxes.
+          fontFamily: 'Inter, Arial, sans-serif',
+          // Mermaid wraps labels at 120 px and makes every node at least 120 px wide unless told otherwise;
+          // the diagrams were written for 200 px and nodes as wide as their text. Its default wires, right-angled
+          // with rounded corners, are the guidelines' orthogonal ones, so `curve` is left alone.
           flowchart: { wrappingWidth: 200, minNodeWidth: 0 },
-          // Edge labels are Bold (the guidelines' block diagrams), with a little air on both sides so the line
-          // and the arrowhead keep clear of the text. Both have to reach Mermaid's own stylesheet, which is in place
-          // while it measures the labels and lays out the edges; set only in src/theme/Mermaid's CSS, the Bold
-          // applied after measuring, so a label was wider than its box: clipped and touching the arrowhead.
-          themeCSS: '.edgeLabel, .edgeLabel p, .edgeLabel span { font-weight: 700; } .edgeLabel p { padding: 0 0.4em; }',
           // Brand block-diagram style (HBG.261028.01, chapter 06): White nodes with a
           // Hairline frame, Ink type, Gray wires, Panel zones (subgraphs) and notes.
           // The part HARDWARIO provides takes `class X hero`: the gradient frame,
@@ -370,7 +366,7 @@ const config = {
           // takes `class X ext` (a dashed Gray frame). Values follow company/docs templates/mermaid.json:
           // Panel #f7f7f7 (guidelines revision 4 and later), notes without a frame.
           themeVariables: {
-            fontFamily: 'inherit',
+            fontFamily: 'Inter, Arial, sans-serif',
             primaryColor: '#ffffff',
             primaryBorderColor: '#dcdcdc',
             primaryTextColor: '#252532',

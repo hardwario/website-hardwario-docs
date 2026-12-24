@@ -12,6 +12,7 @@ samostatný server a žádný cloud. Vaše zařízení LoRaWAN, jako **STICKER**
 dostanou přes bránu a jejich data přicházejí do brokeru MQTT na zařízení FIBER.
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 22, "wrappingWidth": 120}}}%%
 flowchart LR
   D[LoRaWAN devices] -->|LoRa| GW[Gateway on your network]
   D -->|LoRa| K

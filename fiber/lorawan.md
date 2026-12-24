@@ -12,6 +12,7 @@ FIBER itself: no separate server and no cloud. Your LoRaWAN devices, such as **S
 **CHESTER**, reach it through a gateway, and their data arrives on the FIBER's MQTT broker.
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 22, "wrappingWidth": 120}}}%%
 flowchart LR
   D[LoRaWAN devices] -->|LoRa| GW[Gateway on your network]
   D -->|LoRa| K

@@ -13,7 +13,7 @@ import Image from '@theme/IdealImage';
 The gateway sends either only the meters on its address list (**whitelist mode**) or every meter it hears (**pass-thru mode**), see [Operating modes](/chester/catalog-applications/chester-wm-bus#operating-modes).
 
 :::info
-The list below is therefore not a compatibility list. It contains the meters we have tested in-house and documented; any other T1/C1 wM-Bus device on the market works with the gateway as well.
+The list below is therefore not a compatibility list. It contains the meters we have tested in-house and documented; any other T1/C1 wM-Bus device on the market works with the gateway as well. Meters from other manufacturers, with the mode their data sheets state, are listed in [Wireless M-Bus meters with T1 or C1](https://www.hardwario.com/blog/wireless-m-bus-meters-t1-c1/) on hardwario.com.
 :::
 
 ## BMeters

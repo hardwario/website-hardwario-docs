@@ -13,7 +13,7 @@ import Image from '@theme/IdealImage';
 Brána odesílá buď jen měřiče ze svého seznamu adres (**režim whitelist**), nebo každý měřič, který zachytí (**režim pass-thru**), viz [Režimy provozu](/chester/catalog-applications/chester-wm-bus#operating-modes).
 
 :::info
-Seznam níže proto není výčtem kompatibilních měřičů. Obsahuje měřiče, které jsme sami otestovali a zdokumentovali; s bránou funguje i jakékoli jiné zařízení wM-Bus T1/C1 na trhu.
+Seznam níže proto není výčtem kompatibilních měřičů. Obsahuje měřiče, které jsme sami otestovali a zdokumentovali; s bránou funguje i jakékoli jiné zařízení wM-Bus T1/C1 na trhu. Měřiče dalších výrobců s režimem, který uvádějí jejich technické listy, najdete v článku [Měřidla s bezdrátovým M-Bus T1 a C1](https://www.hardwario.com/cs/blog/wireless-m-bus-meters-t1-c1/) na hardwario.com.
 :::
 
 ## BMeters {#bmeters}

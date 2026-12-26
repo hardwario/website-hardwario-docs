@@ -24,7 +24,7 @@ The enclosure and connectors are **water-proof and dust-proof**, providing **IP6
 The device is equipped with high-quality connectors for power, networking, and wireless communication.
 
 ### Antennas
-- **LRW (LoRaWAN):** One N-type connector for an **optional external** LoRa antenna.
+- **LRW (LoRaWAN):** One SMA connector for an **optional external** LoRa antenna.
 - **LTE1 & LTE2:** Two connectors for LTE antennas (Main and Diversity). Used if the LTE modem is installed to provide cellular backhaul (supports 2G / 3G / 4G).
 
 #### EMBER ships with two internal antennas

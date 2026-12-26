@@ -29,7 +29,7 @@ EMBER is an industrial **LoRaWAN gateway (IoT Hotspot)** based on **MikroTik RBM
 ### You will need
 - EMBER gateway (Hotspot): its **LoRaWAN and LTE antennas are already fitted inside** and connected from
   the factory, so there is no antenna to attach
-- *(Optional)* an **external LoRaWAN antenna** with an N-type connector, if the internal one will not give
+- *(Optional)* an **external LoRaWAN antenna** with an SMA connector, if the internal one will not give
   you the range you need. It is ordered separately, and fitting it means opening the enclosure
 - Power source:
   - 24 V DC adapter / 24 V DC power supply, or

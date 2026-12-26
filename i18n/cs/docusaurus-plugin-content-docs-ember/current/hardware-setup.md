@@ -29,7 +29,7 @@ EMBER je průmyslová **brána LoRaWAN (IoT Hotspot)** postavená na platformě 
 ### Budete potřebovat {#you-will-need}
 - Bránu EMBER (Hotspot): její **antény LoRaWAN a LTE jsou už namontované uvnitř** a připojené
   z výroby, takže žádnou anténu připojovat nemusíte
-- *(Volitelně)* **externí anténu LoRaWAN** s konektorem typu N, pokud vám vnitřní anténa nezajistí
+- *(Volitelně)* **externí anténu LoRaWAN** s konektorem SMA, pokud vám vnitřní anténa nezajistí
   potřebný dosah. Objednává se zvlášť a při její montáži je třeba otevřít krabičku
 - Napájení:
   - adaptér 24 V DC / napájecí zdroj 24 V DC, nebo

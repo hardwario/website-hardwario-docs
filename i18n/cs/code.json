@@ -510,6 +510,18 @@
   "home.section.cloudAndApps": {
     "message": "Cloud a aplikace"
   },
+  "notFound.text": {
+    "message": "Stránka se možná přesunula. Zkuste dokumentaci prohledat, nebo si níže vyberte produkt.",
+    "description": "The text of the 404 page"
+  },
+  "notFound.search": {
+    "message": "Hledat v dokumentaci",
+    "description": "The search button of the 404 page"
+  },
+  "notFound.home": {
+    "message": "Přejít na hlavní stránku",
+    "description": "The homepage button of the 404 page"
+  },
   "home.tagline": {
     "message": "Technické podklady k produktům a službám"
   },

@@ -33,6 +33,14 @@
   hyphens: none;
 }
 
+/* The two buttons of the 404 page (src/theme/NotFound/Content). */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
 [data-theme='dark'] .bar {
   background: linear-gradient(90deg, #f43f5e, #009cfa);
 }

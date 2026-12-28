@@ -12,7 +12,7 @@ import ProductSpin from '@site/src/components/ProductSpin';
 **STICKER** is an open IoT platform based on STM32WL with integrated LoRaWAN connectivity and a software-selectable proprietary **LoRa P2P** mode. Since firmware **v2.0.0**, P2P is part of the standard firmware: it talks directly to a **HARDWARIO FIBER** modem and a **ProXimos Hub**, for sites with no LoRaWAN network. It is a compact, battery-powered device with long lifetime and ready-to-use applications such as STICKER Clime, Input, and Motion.
 
 :::tip
-### To get your STICKER running, read the [**Quick Start Guide**](first-steps)
+To get your STICKER running, read the [**Quick Start Guide**](first-steps).
 :::
 
 <ProductSpin width={176} product="sticker" variants={[{id: "clime", label: "STICKER Clime"}]} caption="Shown: STICKER Clime" />

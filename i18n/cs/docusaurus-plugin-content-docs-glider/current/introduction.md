@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 **HARDWARIO GLIDER** je kompaktní IoT zařízení **LTE-M / NB-IoT** postavené na SoC Nordic **nRF9151**. Je určené k dlouhodobému a úspornému monitorování teploty, čítačů impulzů, událostí bezpotenciálových kontaktů a zařízení **Modbus RTU**. Z výroby je nastavené pro komunikaci s **HARDWARIO Cloud**.
 
 :::tip
-### Než zařízení GLIDER zprovozníte, přečtěte si [**Rychlého průvodce**](first-steps) {#to-get-your-glider-running-read-the-quick-start-guide}
+Než zařízení GLIDER zprovozníte, přečtěte si [**Rychlého průvodce**](first-steps).
 :::
 
 <div className="device-photo" style={{"--dp-w": "331px"}}>

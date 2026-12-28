@@ -797,3 +797,26 @@ html[data-theme='dark'] {
 [data-theme='dark'] .medium-zoom-overlay {
   background: rgba(18, 18, 20, 0.96) !important;
 }
+
+/* Phones: the menu button stood 11 px from the logo. Under 360 px the logo gives way, or its last letter touches the
+   search button. */
+@media (max-width: 996px) {
+  .navbar__toggle {
+    margin-right: 0.875rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .navbar__toggle {
+    margin-right: 0.625rem;
+  }
+
+  .navbar__logo {
+    height: 1.625rem;
+  }
+}
+
+/* The language icon sits on the text's baseline, 2 px above the middle of the bar. */
+.navbar [class*='iconLanguage'] {
+  translate: 0 0.125rem;
+}

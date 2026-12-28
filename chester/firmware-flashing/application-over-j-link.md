@@ -126,7 +126,7 @@ Usually, the firmware application is distributed via the **HARDWARIO Cloud** and
 
 :::note
 
-Catalog application units that run a secure boot build (the firmware bundle ends in `.sb`) have a locked debug port, and J-Link cannot program them. See [**Firmware Hardening**](../firmware-sdk/firmware-hardening.md#catalog-application-units).
+Catalog application units that run a secure boot build (the firmware bundle ends in `.sb`) have a locked debug port, and J-Link cannot program them. See [**Secure boot firmware**](../catalog-applications/secure-boot.md); for hardening your own firmware, see [**Firmware Hardening**](../firmware-sdk/firmware-hardening.md).
 
 :::
 

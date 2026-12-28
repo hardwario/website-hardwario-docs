@@ -71,7 +71,7 @@ Poté změny uložte příkazem `config save`. Zařízení se restartuje a použ
 
 :::
 
-Každá aplikace má dvě sestavení: **Standardní** a **Secure boot**. Zvolte to, které odpovídá firmwaru, jenž jednotka právě používá. Pokud balíček firmwaru (firmware bundle) končí na `.sb`, použijte sestavení **Secure boot**, jinak **Standardní**. Balíček vypíše příkaz `info show` na řádku `firmware bundle` a [**HARDWARIO Cloud**](/cloud/devices/#device-detail) ho zobrazuje v poli **Firmware** v detailu zařízení. Co sestavení se secure bootem přidávají, popisuje článek [**Zabezpečení firmwaru**](../firmware-sdk/firmware-hardening.md).
+Každá aplikace má dvě sestavení: **Standardní** a **Secure boot**. Použijte to, které odpovídá vaší jednotce. Pokud její balíček firmwaru (firmware bundle) končí na `.sb`, stáhněte sestavení **Secure boot**, jinak **Standardní**. Kde balíček najdete, ukazuje článek [**Firmware se secure bootem**](secure-boot.md).
 
 ### Dostupná sestavení firmwaru aplikací {#available-application-firmware-builds}
 
@@ -79,7 +79,7 @@ Každá aplikace má dvě sestavení: **Standardní** a **Secure boot**. Zvolte 
 
 <div className="firmware-builds-table">
 
-| Název aplikace | Verze | Standardní | Secure boot | Datum sestavení | Poznámka |
+| Název aplikace | Verze | Standardní | Secure boot <a href="/cs/chester/catalog-applications/secure-boot/" className="th-hint" title="Co je firmware se secure bootem?" aria-label="Co je firmware se secure bootem?">?</a> | Datum sestavení | Poznámka |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | [**CHESTER Clime**](chester-clime.md#chester-clime) | v4.1.0 | [**Stáhnout**](https://firmware.hardwario.com/chester/a21329ca7fb04c5e98a5d43ba74914ac)<br /><small>`a21329ca7fb04c5e98a5d43ba74914ac`</small> | [**Stáhnout**](https://firmware.hardwario.com/chester/6fb6caf8856f4ca2b7730fc8ff45e3d7)<br /><small>`6fb6caf8856f4ca2b7730fc8ff45e3d7`</small> | 2026-12-08 |  |
 | [**CHESTER Clime IAQ**](chester-clime.md#chester-clime-iaq) | v4.1.0 | [**Stáhnout**](https://firmware.hardwario.com/chester/ef784af6d4024a31a1b93ec1f3e4944b)<br /><small>`ef784af6d4024a31a1b93ec1f3e4944b`</small> | [**Stáhnout**](https://firmware.hardwario.com/chester/76d17b3721274b19bcb3b337d5d760d4)<br /><small>`76d17b3721274b19bcb3b337d5d760d4`</small> | 2026-12-08 |  |

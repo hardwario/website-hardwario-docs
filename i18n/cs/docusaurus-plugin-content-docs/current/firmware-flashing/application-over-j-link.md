@@ -126,7 +126,7 @@ Aplikační firmware se obvykle distribuuje přes **HARDWARIO Cloud** a funkci *
 
 :::note
 
-Jednotky s katalogovými aplikacemi, na kterých běží sestavení se secure bootem (balíček firmwaru končí na `.sb`), mají uzamčený ladicí port a J-Link do nich firmware nenahraje. Viz [**Zabezpečení firmwaru**](../firmware-sdk/firmware-hardening.md#catalog-application-units).
+Jednotky s katalogovými aplikacemi, na kterých běží sestavení se secure bootem (balíček firmwaru končí na `.sb`), mají uzamčený ladicí port a J-Link do nich firmware nenahraje. Viz [**Firmware se secure bootem**](../catalog-applications/secure-boot.md). Zabezpečení vlastního firmwaru popisuje článek [**Zabezpečení firmwaru**](../firmware-sdk/firmware-hardening.md).
 
 :::
 

@@ -71,7 +71,7 @@ Then apply changes by typing `config save`. The device will reboot and use the c
 
 :::
 
-Each application comes in two builds, **Standard** and **Secure boot**. Pick the one that matches the firmware your unit runs now: if its firmware bundle ends in `.sb`, use the **Secure boot** build, otherwise the **Standard** build. The `info show` command prints the bundle on the `firmware bundle` line, and [**HARDWARIO Cloud**](/cloud/devices/#device-detail) shows it in the device's **Firmware** field. What the secure boot builds add is described in [**Firmware Hardening**](../firmware-sdk/firmware-hardening.md).
+Each application comes in two builds, **Standard** and **Secure boot**. Use the one that matches your unit: if its firmware bundle ends in `.sb`, take the **Secure boot** build, otherwise the **Standard** build. [**Secure boot firmware**](secure-boot.md) shows where to find the bundle.
 
 ### Available application firmware builds
 
@@ -79,7 +79,7 @@ Each application comes in two builds, **Standard** and **Secure boot**. Pick the
 
 <div className="firmware-builds-table">
 
-| Application name | Version | Standard | Secure boot | Build date | Remark |
+| Application name | Version | Standard | Secure boot <a href="/chester/catalog-applications/secure-boot/" className="th-hint" title="What is secure boot firmware?" aria-label="What is secure boot firmware?">?</a> | Build date | Remark |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | [**CHESTER Clime**](chester-clime.md#chester-clime) | v4.1.0 | [**Download**](https://firmware.hardwario.com/chester/a21329ca7fb04c5e98a5d43ba74914ac)<br /><small>`a21329ca7fb04c5e98a5d43ba74914ac`</small> | [**Download**](https://firmware.hardwario.com/chester/6fb6caf8856f4ca2b7730fc8ff45e3d7)<br /><small>`6fb6caf8856f4ca2b7730fc8ff45e3d7`</small> | 2026-12-08 |  |
 | [**CHESTER Clime IAQ**](chester-clime.md#chester-clime-iaq) | v4.1.0 | [**Download**](https://firmware.hardwario.com/chester/ef784af6d4024a31a1b93ec1f3e4944b)<br /><small>`ef784af6d4024a31a1b93ec1f3e4944b`</small> | [**Download**](https://firmware.hardwario.com/chester/76d17b3721274b19bcb3b337d5d760d4)<br /><small>`76d17b3721274b19bcb3b337d5d760d4`</small> | 2026-12-08 |  |

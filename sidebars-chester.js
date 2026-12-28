@@ -30,6 +30,7 @@ const sidebars = {
               collapsed: true,
               items: [
                 'catalog-applications/ble-tags',
+                'catalog-applications/secure-boot',
                 'catalog-applications/changelog',
               ],
             },

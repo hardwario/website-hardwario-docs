@@ -48,9 +48,9 @@ const SITE_TEXT = {
 function legalLinks(locale) {
   const www = locale === 'cs' ? 'https://www.hardwario.com/cs' : 'https://www.hardwario.com';
   return [
-    { label: 'Privacy Notice', href: `${www}/legal/privacy/` },
-    { label: 'Terms of Sale', href: `${www}/legal/terms-of-sale/` },
-    { label: 'Cookie Policy', href: `${www}/legal/cookies/` },
+    { label: 'Privacy notice', href: `${www}/legal/privacy/` },
+    { label: 'Terms of sale', href: `${www}/legal/terms-of-sale/` },
+    { label: 'Cookie policy', href: `${www}/legal/cookies/` },
     { label: 'Recycling', href: `${www}/legal/take-back/` },
     { label: 'All legal documents', href: `${www}/legal/` },
   ];

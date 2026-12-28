@@ -1749,5 +1749,9 @@
   "theme.editCodeBlock.label": {
     "message": "Upravitelný kód",
     "description": "The accessible name of an editable code box"
+  },
+  "mermaid.diagram": {
+    "message": "Diagram",
+    "description": "What a screen reader says for a diagram, before the name of its section"
   }
 }

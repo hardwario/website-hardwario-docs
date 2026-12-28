@@ -1,6 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import ErrorBoundary from '@docusaurus/ErrorBoundary';
 import {ErrorBoundaryErrorMessageFallback, useColorMode} from '@docusaurus/theme-common';
+import {translate} from '@docusaurus/Translate';
 import {
   MermaidContainerClassName,
   useMermaidConfig,
@@ -8,8 +9,9 @@ import {
 } from '@docusaurus/theme-mermaid/client';
 import styles from './styles.module.css';
 
-// Ejected from @docusaurus/theme-mermaid 3.10 for three things: the colours of
-// dark mode, the frame of the key node and the wait for the font (both below).
+// Ejected from @docusaurus/theme-mermaid 3.10 for four things: the colours of
+// dark mode, the frame of the key node, the wait for the font and the name a
+// screen reader says (all below).
 // themeConfig.mermaid.options is shared by both modes, so the light palette in
 // docusaurus.config.js also painted the dark diagrams (edge labels on light
 // boxes, message text dark on the dark page). These values replace the light
@@ -71,11 +73,27 @@ function useColorModeMermaidConfig() {
   );
 }
 
+// A diagram has no text alternative of its own, so it is named after the section
+// it stands in: "Diagram: Permissions". Its labels stay readable one by one.
+function diagramName(div) {
+  const headings = [...document.querySelectorAll('article :is(h1, h2, h3, h4)')];
+  const above = headings.filter((h) => h.compareDocumentPosition(div) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+  const name = translate({id: 'mermaid.diagram', message: 'Diagram', description: 'What a screen reader says for a diagram, before the name of its section'});
+  const section = [...(above?.childNodes ?? [])]
+    .filter((node) => !node.classList?.contains('hash-link'))
+    .map((node) => node.textContent)
+    .join('')
+    .trim();
+  return section ? `${name}: ${section}` : name;
+}
+
 function MermaidRenderResult({renderResult}) {
   const ref = useRef(null);
   useEffect(() => {
     const div = ref.current;
     renderResult.bindFunctions?.(div);
+    const svg = div.querySelector('svg');
+    if (svg && !svg.hasAttribute('aria-labelledby')) svg.setAttribute('aria-label', diagramName(div));
   }, [renderResult]);
   return (
     <div

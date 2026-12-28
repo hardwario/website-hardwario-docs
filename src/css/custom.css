@@ -70,7 +70,6 @@
   --ifm-heading-color: #252532;
   --ifm-link-color: #016ad4; /* Blue */
   --ifm-link-hover-color: #06367a; /* Navy */
-  --ifm-footer-background-color: #252532; /* Ink */
   --ifm-code-font-size: 95%;
 }
 
@@ -82,7 +81,6 @@ html[data-theme='dark'] {
   --ifm-background-color: #16161d;
   --ifm-background-surface-color: #252532;
   --ifm-navbar-background-color: #16161d;
-  --ifm-footer-background-color: #252532;
   --ifm-font-color-base: #ffffff;
   --ifm-heading-color: #ffffff;
   --ifm-color-primary: #f43f5e; /* light red */
@@ -520,6 +518,48 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
    Reversed logo's Red does not read on Navy. Hover underlines instead of turning red. */
 .footer {
   padding-bottom: 0;
+}
+/* The ground is Ink, as on the other HARDWARIO sites. Infima gives its dark footer a grey of its own on this very
+   class, so the value has to stand here, not on :root. */
+.footer--dark {
+  --ifm-footer-background-color: #252532;
+}
+/* An entry of two lines reads as one: tight inside, a gap between the entries. */
+.footer__link-item {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.25rem 1.125rem 0.25rem 0;
+  line-height: 1.4;
+}
+/* The external-link glyph stays with the last word: out of the flow, in the room kept for it on the right. */
+.footer__link-item svg {
+  position: absolute;
+  margin-top: 0.2em;
+}
+/* Below the desktop layout the columns stand side by side, two on a phone, not one under another. */
+@media (max-width: 996px) {
+  .footer__links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.5rem 0;
+  }
+  .footer__links .footer__col {
+    max-width: none;
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 640px) {
+  .footer__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* A last column without a neighbour takes the whole row. */
+  .footer__col:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .footer__link-item {
+    padding-block: 0.5rem;
+  }
 }
 .footer__copyright {
   margin-top: 1.5rem;

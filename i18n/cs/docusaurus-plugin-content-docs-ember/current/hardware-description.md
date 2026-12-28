@@ -25,7 +25,7 @@ Zařízení má kvalitní konektory pro napájení, síťové připojení a bezd
 
 ### Antény {#antennas}
 - **LRW (LoRaWAN):** Jeden konektor SMA pro **volitelnou externí** anténu LoRa.
-- **LTE1 a LTE2:** Dva konektory pro antény LTE (Main a Diversity). Používají se, pokud je osazený modem LTE pro páteřní připojení přes mobilní síť (podporuje 2G / 3G / 4G).
+- **LTE1 a LTE2:** Dva konektory SMA pro antény LTE (Main a Diversity). Používají se, pokud je osazený modem LTE pro páteřní připojení přes mobilní síť (podporuje 2G / 3G / 4G).
 
 #### EMBER se dodává se dvěma vnitřními anténami {#ember-ships-with-two-internal-antennas}
 

@@ -405,19 +405,21 @@ const config = {
           srcDark: 'img/logo-dark.svg',
         },
         items: [
+          // Each activeBaseRegex starts at the root (with or without /cs), so that /apps/hardwario-manager/chester/
+          // lights up Apps only, not Products as well.
           // 1) PRODUCTS (podmenu)
           {
             label: 'Products',
             position: 'left',
             items: [
-              { to: '/chester/', label: 'CHESTER', activeBaseRegex: `/chester/` },
-              { to: '/sticker/', label: 'STICKER', activeBaseRegex: `/sticker/` },
-              { to: '/ember/',   label: 'EMBER',   activeBaseRegex: `/ember/` },
-              { to: '/fiber/',   label: 'FIBER',   activeBaseRegex: `/fiber/` },
-              { to: '/gauger/',  label: 'GAUGER',  activeBaseRegex: `/gauger/` },
-              { to: '/glider/',  label: 'GLIDER',  activeBaseRegex: `/glider/` },
-              { to: '/tapper/',  label: 'TAPPER',  activeBaseRegex: `/tapper/` },
-              { to: '/tower/',   label: 'TOWER',   activeBaseRegex: `/tower/` },
+              { to: '/chester/', label: 'CHESTER', activeBaseRegex: `^/(cs/)?chester/` },
+              { to: '/sticker/', label: 'STICKER', activeBaseRegex: `^/(cs/)?sticker/` },
+              { to: '/ember/',   label: 'EMBER',   activeBaseRegex: `^/(cs/)?ember/` },
+              { to: '/fiber/',   label: 'FIBER',   activeBaseRegex: `^/(cs/)?fiber/` },
+              { to: '/gauger/',  label: 'GAUGER',  activeBaseRegex: `^/(cs/)?gauger/` },
+              { to: '/glider/',  label: 'GLIDER',  activeBaseRegex: `^/(cs/)?glider/` },
+              { to: '/tapper/',  label: 'TAPPER',  activeBaseRegex: `^/(cs/)?tapper/` },
+              { to: '/tower/',   label: 'TOWER',   activeBaseRegex: `^/(cs/)?tower/` },
             ],
           },
           // 2) SMART DEVICES (podmenu)
@@ -439,7 +441,7 @@ const config = {
             to: '/cloud/',
             label: 'Cloud',
             position: 'left',
-            activeBaseRegex: `/cloud/`,
+            activeBaseRegex: `^/(cs/)?cloud/`,
           },
           // 4) APPS (podmenu)
           {

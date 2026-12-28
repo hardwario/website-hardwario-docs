@@ -277,8 +277,12 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
    fitting, measured in Chromium on macOS, plus 17 px for a classic scrollbar
    and a few pixels of reserve. The upper bound 1499 px covers the common
    1366 px laptop and the widest row (it fits from 1473 px, 1490 px with a
-   classic scrollbar). From 1500 px up nothing here applies. */
-@media (min-width: 997px) and (max-width: 1499px) {
+   classic scrollbar). From 1500 px up nothing here applies.
+   The upper bounds are in rem (16 px each), because the row grows with the
+   text size set in the browser. With 1280 px and that size at 150 % there is
+   less room than 997 px, where Docusaurus would show its phone header but
+   does not (it counts pixels): the last rule draws the row a fifth smaller. */
+@media (min-width: 997px) and (max-width: 93.6875rem) {
   /* The left side is as wide as its items and never narrower; the right side
      takes the rest, and only its search field may shrink. */
   .navbar__inner {
@@ -343,7 +347,7 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   }
 }
 
-@media (min-width: 997px) and (max-width: 1279px) {
+@media (min-width: 997px) and (max-width: 79.9375rem) {
   .navbar__search kbd {
     display: none;
   }
@@ -388,8 +392,19 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   }
 }
 
-@media (min-width: 997px) and (max-width: 1139px) {
+@media (min-width: 997px) and (max-width: 71.1875rem) {
   .navbar__link .navbar-dropdown-current {
+    display: none;
+  }
+}
+
+@media (min-width: 997px) and (max-width: 62.25rem) {
+  .navbar__inner {
+    zoom: 0.8;
+  }
+
+  /* Its place is measured in the pixels of the page, not of the smaller row. */
+  .navbar-active-indicator {
     display: none;
   }
 }

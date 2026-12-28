@@ -17,6 +17,9 @@ import styles from './styles.module.css';
 // instead of leaving the page (the click is the visitor's consent, as with
 // the play button). Without JavaScript the link simply opens YouTube there.
 
+// A visitor who asked the system for less motion is taken there at once.
+const scrollBehavior = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
 // Returns the start in seconds when `href` is a YouTube link to video `id`
 // with a time (t=64, t=1m4s), else null.
 function linkedStart(href, id) {
@@ -75,7 +78,7 @@ export default function YouTubeEmbed({id, title, params = ''}) {
         );
       });
       setJump((prev) => ({start, n: (prev?.n ?? 0) + 1}));
-      rootRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'});
+      rootRef.current?.scrollIntoView({behavior: scrollBehavior(), block: 'center'});
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

@@ -264,6 +264,11 @@ function dismissTeaser() {
   }
 }
 
+// A visitor who asked the system for less motion sees the list jump, not glide.
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 function exitDelay() {
   try {
     // With motion switched off there is no animation to wait for, and waiting
@@ -615,11 +620,11 @@ export default function ChatWidget() {
       const msg = lastMsgRef.current.getBoundingClientRect();
       // Relative, not scrollIntoView: this scrolls the panel only, and never
       // moves the documentation page behind it.
-      listRef.current.scrollBy({ top: msg.top - list.top, behavior: 'smooth' });
+      listRef.current.scrollBy({ top: msg.top - list.top, behavior: scrollBehavior() });
       return;
     }
 
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ behavior: scrollBehavior() });
   }, [messages, loading]);
 
   // `text` is how an opener sends itself; typing still goes through `input`.

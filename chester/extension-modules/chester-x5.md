@@ -136,7 +136,7 @@ The CHESTER-X5 module itself has no TVS diodes on its inputs. The protection is 
 - each input terminal conducts to the CHESTER ground below about −0.7 V and above about +31 V;
 - the voltage between the terminals of one channel is clamped at about ±32 V, so the ±50 V range of channel 1 cannot be used.
 
-**CHESTER-M for CHESTER-X5.** To keep the inputs galvanically isolated and to use the full input range, the CHESTER-M mainboard with a CHESTER-X5 module must have modified input protection. The TVS diodes of the slot must be removed, and one bidirectional TVS diode **SMF51CA** (SOD-123F) must be fitted per channel **between INP and INM**, not to the ground. The SMF51CA sits across the cathode pads of two adjacent removed diodes (the cathode is on the stripe side, closer to the terminal block); the anode pads are all ground and stay free.
+**CHESTER-M for CHESTER-X5.** To keep the inputs galvanically isolated and to use the full input range, the CHESTER-M mainboard with a CHESTER-X5 module must have modified input protection. Order the module together with a CHESTER-M and we make this modification for you; if you already have a mainboard, [contact us](https://www.hardwario.com/contact/) first. The TVS diodes of the slot must be removed, and one bidirectional TVS diode **SMF51CA** (SOD-123F) must be fitted per channel **between INP and INM**, not to the ground. The SMF51CA sits across the cathode pads of two adjacent removed diodes (the cathode is on the stripe side, closer to the terminal block); the anode pads are all ground and stay free.
 
 | Slot | Channel | Terminals (+ / −) | SMF51CA on the cathode pads of |
 | :---: | :--- | :--- | :--- |

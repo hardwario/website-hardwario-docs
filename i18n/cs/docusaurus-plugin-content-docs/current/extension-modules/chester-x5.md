@@ -136,7 +136,7 @@ Samotný modul CHESTER-X5 nemá na vstupech diody TVS. Ochrana je na základní 
 - každá vstupní svorka vede proti zemi CHESTER pod asi −0,7 V a nad asi +31 V;
 - napětí mezi svorkami jednoho kanálu se omezí asi na ±32 V, takže rozsah ±50 V kanálu 1 nejde využít.
 
-**CHESTER-M pro CHESTER-X5.** Aby vstupy zůstaly galvanicky oddělené a šlo využít celý vstupní rozsah, musí mít základní deska CHESTER-M s modulem CHESTER-X5 upravenou ochranu vstupů. Diody TVS daného slotu je nutné odpájet a na každý kanál osadit jednu obousměrnou diodu TVS **SMF51CA** (SOD-123F) **mezi INP a INM**, ne proti zemi. SMF51CA je osazená přes plošky katod dvou sousedních odpájených diod (katoda je na straně proužku, blíž ke svorkovnici); plošky anod jsou všechny na zemi a zůstávají volné.
+**CHESTER-M pro CHESTER-X5.** Aby vstupy zůstaly galvanicky oddělené a šlo využít celý vstupní rozsah, musí mít základní deska CHESTER-M s modulem CHESTER-X5 upravenou ochranu vstupů. Objednejte modul spolu s deskou CHESTER-M a tuto úpravu uděláme za vás; pokud už desku máte, nejdřív nás prosím [kontaktujte](https://www.hardwario.com/cs/contact/). Diody TVS daného slotu je nutné odpájet a na každý kanál osadit jednu obousměrnou diodu TVS **SMF51CA** (SOD-123F) **mezi INP a INM**, ne proti zemi. SMF51CA je osazená přes plošky katod dvou sousedních odpájených diod (katoda je na straně proužku, blíž ke svorkovnici); plošky anod jsou všechny na zemi a zůstávají volné.
 
 | Slot | Kanál | Svorky (+ / −) | SMF51CA na plošky katod |
 | :---: | :--- | :--- | :--- |

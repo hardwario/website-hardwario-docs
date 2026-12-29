@@ -101,6 +101,6 @@ Hodnoty níže berte jako ověřená referenční nastavení, ne jako záruku po
 | Tchaj-wan              | NB-IoT        | FarEasTone Taiwan                 | `46601`  | `hardwario` |
 | Spojené království     | NB-IoT        | Vodafone United Kingdom           | `23415`  | `hardwario` |
 | Spojené státy          | NB-IoT, LTE-M | T-Mobile United States            | `310260` | `hardwario` |
-| Spojené státy          | NB-IoT, LTE-M | AT&T                              | `310410` | `hardwario` |
+| Spojené státy          | LTE-M         | AT&T                              | `310410` | `hardwario` |
 | Vatikán                | NB-IoT, LTE-M | Vodafone Italy                    | `22210`  | `hardwario` |
 | Vietnam                | NB-IoT        | Viettel Vietnam                   | `45204`  | `hardwario` |

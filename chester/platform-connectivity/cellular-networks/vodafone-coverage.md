@@ -101,6 +101,6 @@ Treat the values below as known-working reference settings rather than as a cove
 | Taiwan                 | NB-IoT        | FarEasTone Taiwan                 | `46601`  | `hardwario` |
 | United Kingdom         | NB-IoT        | Vodafone United Kingdom           | `23415`  | `hardwario` |
 | United States          | NB-IoT, LTE-M | T-Mobile United States            | `310260` | `hardwario` |
-| United States          | NB-IoT, LTE-M | AT&T                              | `310410` | `hardwario` |
+| United States          | LTE-M         | AT&T                              | `310410` | `hardwario` |
 | Vatican                | NB-IoT, LTE-M | Vodafone Italy                    | `22210`  | `hardwario` |
 | Vietnam                | NB-IoT        | Viettel Vietnam                   | `45204`  | `hardwario` |

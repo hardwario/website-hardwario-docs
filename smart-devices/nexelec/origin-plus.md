@@ -1,7 +1,7 @@
 ---
 slug: origin-plus
 title: "ORIGIN+"
-description: Nexelec ORIGIN+ multi-sensor LoRaWAN fire detector with smoke, heat and CO detection, NF and CE certified.
+description: Nexelec ORIGIN+ is a LoRaWAN smoke detector certified to EN 14604 that also measures temperature and humidity. It does not detect carbon monoxide.
 ---
 
 # Nexelec ORIGIN+
@@ -12,40 +12,48 @@ description: Nexelec ORIGIN+ multi-sensor LoRaWAN fire detector with smoke, heat
 
 </div>
 
-The **ORIGIN+** is a multi-sensor LoRaWAN fire detector from [Nexelec](https://nexelec.fr/), combining smoke, heat, and CO detection in a single certified device. It is designed for building fire safety monitoring with remote alarm management via LoRaWAN.
+The **ORIGIN+** is a LoRaWAN smoke detector from [Nexelec](https://nexelec.eu/en/), certified to EN 14604. It also measures the temperature and the humidity of the room, and it reports the state of the detector and its batteries over LoRaWAN, so nobody has to inspect every unit in person.
+
+:::caution
+
+The ORIGIN+ does not detect carbon monoxide (CO), and heat alone does not trigger its alarm. As supplied, it sounds its alarm on the spot but does not send the fire alarm over the network: the manufacturer leaves this off, and you turn it on in the settings of the device. Test it before you rely on it.
+
+:::
 
 ## Key specifications
 
 | Parameter | Value |
 |---|---|
-| Detection | Optical smoke (EN 14604), heat, CO |
+| Detection | Smoke, optical sensor (EN 14604) |
+| Measurement | Temperature and relative humidity |
 | Connectivity | LoRaWAN Class A (EU868) |
-| Battery | 10-year battery life (non-replaceable) |
-| Alarm output | Local buzzer + LoRaWAN uplink |
-| Certifications | NF (French standard), CE, EN 14604 |
-| Mounting | Ceiling-mount (magnetic or screw) |
-| Dimensions | Compact round form factor |
+| Battery | 2 sealed lithium batteries, up to 10 years (non-replaceable) |
+| Alarm output | Siren, at least 85 dB at 3 m; LoRaWAN uplink when turned on in the settings |
+| Interconnection | Up to 25 detectors and accessories |
+| Certifications | CE, EN 14604, UKCA |
+| Mounting | Wall or ceiling, with screws or approved 3M adhesive tape |
+| Dimensions | 105 × 105 × 35 mm |
+| Operating temperature | −10 °C to +50 °C |
 
 ## LoRaWAN data
 
-The ORIGIN+ sends uplinks on alarm events and periodic status reports containing:
+The ORIGIN+ sends these messages:
 
-- **Alarm status**: Smoke / heat / CO alarm state
-- **Battery level**: Remaining battery percentage
-- **Self-test result**: Periodic automatic self-test status
-- **Temperature**: Ambient temperature reading
+- **Product status**: State of the smoke sensor and of the temperature and humidity sensor, battery level and voltage
+- **Smoke alarm**: Start and end of a smoke alarm and tests of the detector, when sending the alarm is turned on
+- **Temperature and humidity**: Current readings and daily minimum, maximum and average
 
 ## HARDWARIO integration
 
 The ORIGIN+ integrates with HARDWARIO deployments via LoRaWAN:
 
 1. **LoRaWAN Network Server**: Register the ORIGIN+ in [ChirpStack](/apps/chirpstack/index) or [The Things Stack](/apps/the-things-stack/index).
-2. **HARDWARIO Cloud**: Forward decoded payloads to HARDWARIO Cloud for alarm management and reporting.
+2. **HARDWARIO Cloud**: Forward decoded payloads to HARDWARIO Cloud for monitoring and reporting.
 3. **Multi-building deployment**: Monitor ORIGIN+ devices across multiple floors or buildings from a single dashboard.
 
 ## Resources
 
-- [Nexelec ORIGIN+ product page](https://nexelec.fr/)
+- [Nexelec ORIGIN+ product page](https://nexelec.eu/en/produit/origin-2/)
 - [Nexelec products in HARDWARIO Store](https://www.hardwario.store/nexelec)
 - [ChirpStack integration](/apps/chirpstack/index)
 - [The Things Stack integration](/apps/the-things-stack/index)

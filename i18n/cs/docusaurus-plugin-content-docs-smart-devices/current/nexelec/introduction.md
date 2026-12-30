@@ -10,19 +10,19 @@ description: "Nexelec je francouzský výrobce bezpečnostních senzorů IoT pro
 
 ---
 
-Senzory Nexelec komunikují přes **LoRaWAN** a do systémů správy budov přinášejí certifikovanou detekci požáru a CO. Alarmy tak můžete sledovat a spravovat na dálku i ve velkých instalacích.
+Senzory Nexelec komunikují přes **LoRaWAN** a do systémů správy budov hlásí stav certifikovaných hlásičů kouře. Na dálku se tak postaráte i o velké množství kusů.
 
 ## Klíčové produkty {#key-products}
 
 | Produkt | Popis |
 |---|---|
-| [**ORIGIN+**](/smart-devices/nexelec/origin-plus) | Multisenzorový detektor požáru LoRaWAN, který v jednom zařízení spojuje detekci kouře (EN 14604), tepla a CO. Certifikace NF a CE. Výdrž baterie 10 let. |
+| [**ORIGIN+**](/smart-devices/nexelec/origin-plus) | Hlásič kouře s LoRaWAN (EN 14604), který měří i teplotu a vlhkost. Oxid uhelnatý nedetekuje. Výdrž baterie až 10 let. |
 
 ## Typické využití s HARDWARIO {#typical-use-cases-with-hardwario}
 
-- **Monitorování požární bezpečnosti budov**: Detektory ORIGIN+ rozmístíte na více podlažích a alarmy přijímáte přes LoRaWAN na síťový server propojený s HARDWARIO Cloud.
-- **Správa objektů**: Stav detektorů požáru, stav baterií a historie alarmů na jednom dashboardu.
-- **Sledování souladu s předpisy**: Auditní záznamy o testech detektorů a alarmech, které dokládají plnění předpisů.
+- **Monitorování požární bezpečnosti budov**: Hlásiče ORIGIN+ rozmístíte na více podlažích a jejich stav sledujete přes LoRaWAN na síťovém serveru propojeném s HARDWARIO Cloud.
+- **Správa objektů**: Stav hlásičů kouře, stav baterií a historie alarmů na jednom dashboardu.
+- **Sledování souladu s předpisy**: Auditní záznamy o zkouškách hlásičů a alarmech, které dokládají plnění předpisů.
 
 ## Zdroje {#resources}
 

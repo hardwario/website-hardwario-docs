@@ -176,7 +176,7 @@ const SmartDevices = [
     invertDark: true,
     description: translate({
       id: 'home.nexelec.description',
-      message: 'LoRaWAN-connected fire and CO detection sensors compliant with European safety standards.',
+      message: 'LoRaWAN-connected smoke detectors compliant with European safety standards.',
     }),
   },
 ];

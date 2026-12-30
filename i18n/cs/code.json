@@ -469,7 +469,7 @@
     "message": "Bezpečnostní IoT senzory"
   },
   "home.nexelec.description": {
-    "message": "Požární senzory a detektory CO připojené přes LoRaWAN, odpovídající evropským bezpečnostním normám."
+    "message": "Hlásiče kouře připojené přes LoRaWAN, které odpovídají evropským bezpečnostním normám."
   },
   "home.cloud.subtitle": {
     "message": "Middlewarová IoT služba"

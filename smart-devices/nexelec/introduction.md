@@ -10,17 +10,17 @@ description: "Nexelec is a French manufacturer of connected safety sensors for f
 
 ---
 
-Nexelec sensors use **LoRaWAN** connectivity to deliver certified fire and CO detection to building management systems, enabling remote monitoring and alarm management at scale.
+Nexelec sensors use **LoRaWAN** connectivity to report the state of certified smoke detectors to building management systems, so you can look after many of them remotely.
 
 ## Key products
 
 | Product | Description |
 |---|---|
-| [**ORIGIN+**](/smart-devices/nexelec/origin-plus) | Multi-sensor LoRaWAN fire detector combining smoke detection (EN 14604), heat detection, and CO detection in a single device. NF and CE certified. 10-year battery life. |
+| [**ORIGIN+**](/smart-devices/nexelec/origin-plus) | LoRaWAN smoke detector (EN 14604) that also measures temperature and humidity. It does not detect carbon monoxide. Up to 10 years of battery life. |
 
 ## Typical use cases with HARDWARIO
 
-- **Building fire safety monitoring**: Deploying ORIGIN+ detectors across multiple floors and receiving alarms via LoRaWAN to a network server connected to HARDWARIO Cloud.
+- **Building fire safety monitoring**: Deploying ORIGIN+ detectors across multiple floors and watching their state over LoRaWAN on a network server connected to HARDWARIO Cloud.
 - **Facility management**: Centralizing fire detector status, battery levels, and alarm history in a single dashboard.
 - **Compliance monitoring**: Maintaining audit logs of detector tests and alarms for regulatory compliance.
 

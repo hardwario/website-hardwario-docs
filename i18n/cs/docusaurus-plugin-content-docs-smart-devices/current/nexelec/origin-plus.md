@@ -1,7 +1,7 @@
 ---
 slug: origin-plus
 title: "ORIGIN+"
-description: Multisenzorový požární detektor Nexelec ORIGIN+ s LoRaWAN, který detekuje kouř, teplo i CO a má certifikaci NF a CE.
+description: Nexelec ORIGIN+ je hlásič kouře s LoRaWAN certifikovaný podle EN 14604, který měří i teplotu a vlhkost. Oxid uhelnatý nedetekuje.
 ---
 
 # Nexelec ORIGIN+ {#nexelec-origin}
@@ -12,40 +12,48 @@ description: Multisenzorový požární detektor Nexelec ORIGIN+ s LoRaWAN, kter
 
 </div>
 
-**ORIGIN+** je multisenzorový požární detektor LoRaWAN od společnosti [Nexelec](https://nexelec.fr/), který v jednom certifikovaném zařízení spojuje detekci kouře, tepla a CO. Je určený k monitorování požární bezpečnosti budov a alarmy se přes LoRaWAN spravují na dálku.
+**ORIGIN+** je hlásič kouře s LoRaWAN od společnosti [Nexelec](https://nexelec.eu/en/), certifikovaný podle EN 14604. Měří také teplotu a vlhkost v místnosti a přes LoRaWAN hlásí svůj stav i stav baterií, takže nikdo nemusí každý kus osobně obcházet.
+
+:::caution
+
+ORIGIN+ nedetekuje oxid uhelnatý (CO) a samotné teplo jeho alarm nespustí. Tak, jak ho dostanete, houká na místě, ale požární alarm do sítě neposílá: výrobce to nechává vypnuté a zapnete to v nastavení zařízení. Než se na to spolehnete, vyzkoušejte to.
+
+:::
 
 ## Klíčové parametry {#key-specifications}
 
 | Parametr | Hodnota |
 |---|---|
-| Detekce | Optická detekce kouře (EN 14604), teplo, CO |
+| Detekce | Kouř, optický senzor (EN 14604) |
+| Měření | Teplota a relativní vlhkost |
 | Konektivita | LoRaWAN třídy A (EU868) |
-| Baterie | Výdrž baterie 10 let (nevyměnitelná) |
-| Výstup alarmu | Místní bzučák + uplink přes LoRaWAN |
-| Certifikace | NF (francouzská norma), CE, EN 14604 |
-| Montáž | Na strop (magneticky nebo šrouby) |
-| Rozměry | Kompaktní kulaté provedení |
+| Baterie | 2 zapečetěné lithiové baterie, až 10 let (nevyměnitelné) |
+| Výstup alarmu | Siréna, nejméně 85 dB ve vzdálenosti 3 m; uplink přes LoRaWAN, je-li zapnutý v nastavení |
+| Propojení | Až 25 hlásičů a příslušenství |
+| Certifikace | CE, EN 14604, UKCA |
+| Montáž | Na stěnu nebo na strop, šrouby nebo schválenou lepicí páskou 3M |
+| Rozměry | 105 × 105 × 35 mm |
+| Provozní teplota | −10 °C až +50 °C |
 
 ## Data přes LoRaWAN {#lorawan-data}
 
-Detektor ORIGIN+ posílá uplink při každém alarmu a také pravidelné stavové zprávy. Zprávy obsahují:
+Hlásič ORIGIN+ posílá tyto zprávy:
 
-- **Stav alarmu**: stav alarmu kouře / tepla / CO
-- **Úroveň baterie**: zbývající kapacita baterie v procentech
-- **Výsledek autotestu**: výsledek pravidelného automatického autotestu
-- **Teplota**: naměřená okolní teplota
+- **Stav zařízení**: stav senzoru kouře a senzoru teploty a vlhkosti, úroveň a napětí baterie
+- **Kouřový alarm**: začátek a konec alarmu a zkoušky hlásiče, je-li posílání alarmu zapnuté
+- **Teplota a vlhkost**: aktuální hodnoty a denní minimum, maximum a průměr
 
 ## Integrace s HARDWARIO {#hardwario-integration}
 
-Detektor ORIGIN+ se do řešení HARDWARIO začlení přes LoRaWAN:
+Hlásič ORIGIN+ se do řešení HARDWARIO začlení přes LoRaWAN:
 
-1. **Síťový server LoRaWAN**: Zaregistrujte detektor ORIGIN+ v [ChirpStack](/apps/chirpstack/index) nebo [The Things Stack](/apps/the-things-stack/index).
-2. **HARDWARIO Cloud**: Dekódované payloady přeposílejte do HARDWARIO Cloud, kde spravujete alarmy a reporty.
-3. **Nasazení ve více budovách**: Detektory ORIGIN+ na více podlažích nebo v několika budovách sledujete z jednoho dashboardu.
+1. **Síťový server LoRaWAN**: Zaregistrujte hlásič ORIGIN+ v [ChirpStack](/apps/chirpstack/index) nebo [The Things Stack](/apps/the-things-stack/index).
+2. **HARDWARIO Cloud**: Dekódované payloady přeposílejte do HARDWARIO Cloud, kde je sledujete a vytváříte z nich reporty.
+3. **Nasazení ve více budovách**: Hlásiče ORIGIN+ na více podlažích nebo v několika budovách sledujete z jednoho dashboardu.
 
 ## Zdroje {#resources}
 
-- [Produktová stránka Nexelec ORIGIN+](https://nexelec.fr/)
+- [Produktová stránka Nexelec ORIGIN+](https://nexelec.eu/en/produit/origin-2/)
 - [Produkty Nexelec v e-shopu HARDWARIO Store](https://www.hardwario.store/cs/nexelec)
 - [Integrace s ChirpStack](/apps/chirpstack/index)
 - [Integrace s The Things Stack](/apps/the-things-stack/index)

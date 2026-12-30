@@ -70,10 +70,10 @@ Firmware build variant: `west chester-update scale --variant "CHESTER Scale Z"`
 
 ### Weight measurement
 
-- Weight sensors are **sampled** with a configurable period (parameter `interval-sample`).
-- Samples are then **aggregated** in the configurable interval (parameter `interval-aggreg`). Minimum, maximum, average, and median are computed from buffered samples for each channel.
-- Each aggregated value has its timestamp; the values are sent in a batch every report interval (parameter `interval-report`).
-- The `weight-measurement-interval` parameter controls how often the weight measurement cycle runs.
+- Every enabled channel is **measured** with a configurable period (parameter `weight-measurement-interval`).
+- Each reading is stored with its timestamp as a raw value of the converter (`raw_result_a1` and so on), up to 128 readings between two reports. Your application converts the raw values to weight by the calibration of the connected load cells.
+- Over NB-IoT/LTE-M, all the readings are sent in a batch every report interval (parameter `interval-report`). Over LoRaWAN, the report carries only the latest reading of each channel.
+- The parameters `interval-sample` and `interval-aggreg` do not affect the weight. They set how often [**BLE tags**](ble-tags.md) are sampled and how often their samples are aggregated to the minimum, maximum, average, and median.
 
 ### Channel configuration
 

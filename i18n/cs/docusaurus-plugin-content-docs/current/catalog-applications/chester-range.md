@@ -1,7 +1,7 @@
 ---
 slug: chester-range
 title: CHESTER Range
-description: "Katalogová aplikace CHESTER Range: vzdálenost z ultrazvukového senzoru MaxBotix MB7066 na modulu CHESTER-X0A, teplota, vlhkost, varianta Range Z a JSON."
+description: "Katalogová aplikace CHESTER Range: vzdálenost z ultrazvukového senzoru MaxBotix MB7066 na modulu CHESTER-X0A, teplota, varianta Range Z a JSON."
 ---
 import Image from '@theme/IdealImage';
 
@@ -22,7 +22,7 @@ Základy společné pro všechny katalogové aplikace CHESTER tu neopakujeme. Na
 
 ## Přehled aplikace {#application-overview}
 
-Zařízení **CHESTER Range** měří vzdálenost ultrazvukovým senzorem [MaxBotix MB7066](https://www.hardwario.store/cs/accessories/ultrasonic-sensor). Umí také měřit teplotu senzorem DS18B20 na sběrnici 1-Wire a vlhkost modulem **CHESTER-S2**.
+Zařízení **CHESTER Range** měří vzdálenost ultrazvukovým senzorem [MaxBotix MB7066](https://www.hardwario.store/cs/accessories/ultrasonic-sensor). Umí také měřit teplotu senzorem DS18B20 na sběrnici 1-Wire. Data posílá přes NB-IoT/LTE-M; LoRaWAN nepodporuje.
 
 ## Varianty aplikace {#application-variants}
 
@@ -131,7 +131,7 @@ import TabItem from '@theme/TabItem';
 <Tabs>
   <TabItem value="lte" label="LTE">
     
-Tato ukázka **JSON** obsahuje data ze všech tří variant
+Tato ukázka **JSON** obsahuje data ze všech senzorů aplikace
 
 Každý dostupný senzor má jedno agregované měření s minimem, maximem, průměrem a mediánem.
 
@@ -197,31 +197,6 @@ Každý dostupný senzor má jedno agregované měření s minimem, maximem, pr�
       ]
     }
   },
-  "hygrometer": {
-    "temperature": {
-      "events": [],
-      "measurements": [
-        {
-          "timestamp": 1685093569,
-          "min": 24.9,
-          "max": 25.03,
-          "avg": 24.99,
-          "mdn": 25.01
-        }
-      ]
-    },
-    "humidity": {
-      "measurements": [
-        {
-          "timestamp": 1685093569,
-          "min": 35.18,
-          "max": 35.81,
-          "avg": 35.45,
-          "mdn": 35.36
-        }
-      ]
-    }
-  },
   "w1_thermometers": [
     {
       "serial_number": 222768959,
@@ -254,13 +229,6 @@ Každý dostupný senzor má jedno agregované měření s minimem, maximem, pr�
 </details>
 
   </TabItem>
-  <TabItem value="lora" label="LoRaWAN">
-
-:::info
-Zařízení **CHESTER Range** kóduje zprávy pro LoRaWAN ve formátu CBOR. Dekódovaná zpráva má stejný formát jako zpráva LTE výše.
-:::
-
-  </TabItem>
 </Tabs>
 
 ---
@@ -269,7 +237,6 @@ Zařízení **CHESTER Range** kóduje zprávy pro LoRaWAN ve formátu CBOR. Dek�
 
 ### v3.5.0: 2025-12-03 {#v350--2025-12-03}
 
-- **Přidáno**: Podpora LoRaWAN: jediný binární soubor firmwaru pro LTE i LoRaWAN; režim se volí příkazem `app config mode lte` / `app config mode lrw`
 - **Přidáno**: Nová varianta: **CHESTER Range Z** s podporou záložního modulu CHESTER-Z1
 - **Změněno**: Přechod na protokol HARDWARIO Cloud (kódování CBOR, nové endpointy API); předchozí firmware pro Cloud Legacy zůstává dostupný samostatně
 

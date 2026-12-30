@@ -1,7 +1,7 @@
 ---
 slug: chester-range
 title: CHESTER Range
-description: "CHESTER Range catalog application: distance from a MaxBotix MB7066 ultrasonic sensor on CHESTER-X0A, temperature, humidity, Range Z variant and JSON."
+description: "CHESTER Range catalog application: distance from a MaxBotix MB7066 ultrasonic sensor on CHESTER-X0A, temperature, Range Z variant and JSON."
 ---
 import Image from '@theme/IdealImage';
 
@@ -22,7 +22,7 @@ Some of the basics are not provided, as they are common for all CHESTER catalog 
 
 ## Application overview
 
-**CHESTER Range** measures distance using the [MaxBotix MB7066](https://www.hardwario.store/accessories/ultrasonic-sensor) ultrasonic sensor. It can also measure temperature using the DS18B20 one-wire sensor and humidity using **CHESTER-S2**.
+**CHESTER Range** measures distance using the [MaxBotix MB7066](https://www.hardwario.store/accessories/ultrasonic-sensor) ultrasonic sensor. It can also measure temperature using the DS18B20 one-wire sensor. The data is sent over NB-IoT/LTE-M; LoRaWAN is not supported.
 
 ## Application variants
 
@@ -131,7 +131,7 @@ import TabItem from '@theme/TabItem';
 <Tabs>
   <TabItem value="lte" label="LTE">
     
-In this example **JSON** you can see data from all three variants
+In this example **JSON** you can see data from every sensor of the application
 
 Every available sensor has one aggregated measurement, which contains the minimum, maximum, average and median value.
 
@@ -197,31 +197,6 @@ Every available sensor has one aggregated measurement, which contains the minimu
       ]
     }
   },
-  "hygrometer": {
-    "temperature": {
-      "events": [],
-      "measurements": [
-        {
-          "timestamp": 1685093569,
-          "min": 24.9,
-          "max": 25.03,
-          "avg": 24.99,
-          "mdn": 25.01
-        }
-      ]
-    },
-    "humidity": {
-      "measurements": [
-        {
-          "timestamp": 1685093569,
-          "min": 35.18,
-          "max": 35.81,
-          "avg": 35.45,
-          "mdn": 35.36
-        }
-      ]
-    }
-  },
   "w1_thermometers": [
     {
       "serial_number": 222768959,
@@ -254,13 +229,6 @@ Every available sensor has one aggregated measurement, which contains the minimu
 </details>
 
   </TabItem>
-  <TabItem value="lora" label="LoRaWAN">
-
-:::info
-**CHESTER Range** uses CBOR encoding for LoRaWAN communication. The decoded message format is identical to the LTE format shown above.
-:::
-
-  </TabItem>
 </Tabs>
 
 ---
@@ -269,7 +237,6 @@ Every available sensor has one aggregated measurement, which contains the minimu
 
 ### v3.5.0 – 2025-12-03
 
-- **Added**: LoRaWAN support: single firmware binary for both LTE and LoRaWAN; mode selectable via `app config mode lte` / `app config mode lrw`
 - **Added**: New variant: **CHESTER Range Z** with CHESTER-Z1 backup module support
 - **Changed**: HARDWARIO Cloud protocol adopted (CBOR encoding, new API endpoints); previous Cloud Legacy firmware remains separately available
 

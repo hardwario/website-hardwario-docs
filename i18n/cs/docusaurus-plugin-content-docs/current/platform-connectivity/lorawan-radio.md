@@ -25,7 +25,6 @@ Nastavení `app mode` aktuálně vyžadují tyto katalogové aplikace:
 - [CHESTER Current](/chester/catalog-applications/chester-current)
 - [CHESTER Scale](/chester/catalog-applications/chester-scale)
 - [CHESTER Meteo](/chester/catalog-applications/chester-meteo)
-- [CHESTER Range](/chester/catalog-applications/chester-range)
 
 Ve výchozím stavu zařízení **nepoužívá žádné rádio** (režim `none`) a je potřeba nastavit konfigurační parametr **mode**.
 

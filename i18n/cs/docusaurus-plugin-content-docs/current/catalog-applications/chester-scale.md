@@ -70,10 +70,10 @@ Varianta sestavení firmwaru: `west chester-update scale --variant "CHESTER Scal
 
 ### Měření hmotnosti {#weight-measurement}
 
-- Snímače hmotnosti se **vzorkují** s nastavitelnou periodou (parametr `interval-sample`).
-- Vzorky se pak **agregují** v nastavitelném intervalu (parametr `interval-aggreg`): z uložených vzorků se pro každý kanál spočítá minimum, maximum, průměr a medián.
-- Každá agregovaná hodnota má svou časovou značku; hodnoty se odesílají v dávkách v intervalu hlášení (parametr `interval-report`).
-- Parametr `weight-measurement-interval` určuje, jak často se cyklus měření hmotnosti spouští.
+- Každý zapnutý kanál se **měří** s nastavitelnou periodou (parametr `weight-measurement-interval`).
+- Každé měření se uloží s časovou značkou jako surová hodnota převodníku (`raw_result_a1` a další), mezi dvěma hlášeními nejvýše 128 měření. Na hmotnost surové hodnoty převádí vaše aplikace podle kalibrace připojených snímačů.
+- Přes NB-IoT/LTE-M se všechna měření odesílají v dávce v intervalu hlášení (parametr `interval-report`). Přes LoRaWAN hlášení obsahuje jen poslední měření každého kanálu.
+- Parametry `interval-sample` a `interval-aggreg` na hmotnost nemají vliv. Určují, jak často se čtou [**BLE tagy**](ble-tags.md) a jak často se z jejich vzorků počítá minimum, maximum, průměr a medián.
 
 ### Konfigurace kanálů {#channel-configuration}
 

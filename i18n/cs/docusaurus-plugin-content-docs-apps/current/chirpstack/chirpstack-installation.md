@@ -45,7 +45,7 @@ postgresql
    sudo -u postgres psql
    ```
 
-2. Spusťte potřebné databázové příkazy:
+2. Vytvořte roli, databázi a rozšíření:
 
    ```sql
    CREATE ROLE chirpstack WITH LOGIN PASSWORD 'chirpstack';
@@ -61,7 +61,7 @@ postgresql
 
   :::warning
   
-  Následující příkazy SQL spouštějte v PostgreSQL CLI **jeden po druhém**.
+  Příkazy SQL uvedené výše spouštějte v PostgreSQL CLI **jeden po druhém**.
   
   :::
 
@@ -210,7 +210,7 @@ Hlavně pro testování a ladění.
 
 1. Po spuštění služby ChirpStack otevřete webové rozhraní v prohlížeči na adrese:
 
-   ```arduino
+   ```text
    http://localhost:8080
    ```
 

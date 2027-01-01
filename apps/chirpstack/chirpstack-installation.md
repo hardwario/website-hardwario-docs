@@ -45,7 +45,7 @@ postgresql
    sudo -u postgres psql
    ```
 
-2. Run the required database requirements:
+2. Create the role, the database and the extension:
 
    ```sql
    CREATE ROLE chirpstack WITH LOGIN PASSWORD 'chirpstack';
@@ -61,7 +61,7 @@ postgresql
 
   :::warning
   
-  Run the following SQL commands **one by one** in the PostgreSQL CLI.
+  Run the SQL commands above **one by one** in the PostgreSQL CLI.
   
   :::
 
@@ -210,7 +210,7 @@ Mainly for testing and debug purposes
 
 1. After starting the ChirpStack service, access the web interface using a web browser at:
 
-   ```arduino
+   ```text
    http://localhost:8080
    ```
 

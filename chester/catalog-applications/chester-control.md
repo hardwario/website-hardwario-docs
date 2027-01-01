@@ -34,7 +34,7 @@ The application **CHESTER Control** is used to measure and observe analog and di
 
 :::caution
 
-By default, all four channels are `disabled`. Set the mode of every channel you use with the parameters `channel-mode-1` to `channel-mode-4`, see [**Specific commands**](#specific-commands).
+By default, all four channels are `disabled`. If you ordered the device with accessories for its inputs, we have already set the channels they use. Set the mode of every other channel you use with the parameters `channel-mode-1` to `channel-mode-4`, see [**Specific commands**](#specific-commands).
 
 :::
 

@@ -34,7 +34,7 @@ Zařízení **CHESTER Control** má čtyři vstupní kanály. Každý pracuje v 
 
 :::caution
 
-Ve výchozím nastavení jsou všechny čtyři kanály vypnuté (`disabled`). Každému kanálu, který používáte, nastavte režim parametry `channel-mode-1` až `channel-mode-4`, viz [**Příkazy aplikace**](#specific-commands).
+Ve výchozím nastavení jsou všechny čtyři kanály vypnuté (`disabled`). Pokud jste zařízení objednali s příslušenstvím pro jeho vstupy, kanály, které toto příslušenství používá, jsme už nastavili. Každému dalšímu kanálu, který používáte, nastavte režim parametry `channel-mode-1` až `channel-mode-4`, viz [**Příkazy aplikace**](#specific-commands).
 
 :::
 

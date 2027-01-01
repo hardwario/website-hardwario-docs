@@ -3,7 +3,7 @@ slug: hardwario-manager-sticker
 sidebar_label: STICKER
 title: HARDWARIO Manager tutorial for STICKER
 description: "Video tutorial: set up and manage STICKER in the HARDWARIO Manager app over NFC, from claiming and sharing to configuration, templates, alarms and tools."
-title_meta: "HARDWARIO Manager tutorial for STICKER (video tutorials)"
+title_meta: "HARDWARIO Manager for STICKER (video)"
 ---
 
 # HARDWARIO Manager tutorial for STICKER

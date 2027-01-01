@@ -3,6 +3,7 @@ slug: thingsboard-07-time-window
 title: "07 Time window"
 sidebar_label: "07 Time window"
 description: "ThingsBoard video tutorial 07: Time window. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 07: Time window"
 ---
 
 # ThingsBoard tutorial 07: Time window

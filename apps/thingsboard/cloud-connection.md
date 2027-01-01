@@ -2,7 +2,7 @@
 slug: cloud-connection
 title: Connect devices
 description: "Bring HARDWARIO Cloud devices into ThingsBoard automatically: add one tagged connector with your device group ID, and every tagged device appears by itself."
-title_meta: "Connect devices from HARDWARIO Cloud (ThingsBoard)"
+title_meta: "Connect HARDWARIO Cloud devices (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 import ThingsBoardConnector from '@site/src/components/ThingsBoardConnector';

@@ -3,7 +3,7 @@ slug: hardwario-manager-chester
 sidebar_label: CHESTER
 title: Videonávod HARDWARIO Manager pro CHESTER
 description: "Videonávod: nastavení a správa CHESTER v aplikaci HARDWARIO Manager: párování přes Bluetooth, konfigurace, aktualizace firmwaru, vzdálená podpora a BLE tagy."
-title_meta: "Videonávod HARDWARIO Manager pro CHESTER (videonávody)"
+title_meta: "HARDWARIO Manager pro CHESTER (video)"
 ---
 
 # Videonávod HARDWARIO Manager pro CHESTER {#hardwario-manager-tutorial-for-chester}

@@ -3,6 +3,7 @@ slug: thingsboard-02-connect-your-devices
 title: "02 Connect your devices"
 sidebar_label: "02 Connect your devices"
 description: "ThingsBoard video tutorial 02: Connect your devices. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 02: Connect your devices"
 ---
 
 # ThingsBoard tutorial 02: Connect your devices

@@ -3,6 +3,7 @@ slug: thingsboard-04-managing-devices
 title: "04 Managing devices"
 sidebar_label: "04 Managing devices"
 description: "ThingsBoard video tutorial 04: Managing devices. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 04: Managing devices"
 ---
 
 # ThingsBoard tutorial 04: Managing devices

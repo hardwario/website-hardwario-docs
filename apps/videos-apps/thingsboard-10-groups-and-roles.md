@@ -3,6 +3,7 @@ slug: thingsboard-10-groups-and-roles
 title: "10 Groups and roles"
 sidebar_label: "10 Groups and roles"
 description: "ThingsBoard video tutorial 10: Groups and roles. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 10: Groups and roles"
 ---
 
 # ThingsBoard tutorial 10: Groups and roles

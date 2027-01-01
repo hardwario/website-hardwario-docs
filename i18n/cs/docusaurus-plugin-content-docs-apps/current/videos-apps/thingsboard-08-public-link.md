@@ -3,6 +3,7 @@ slug: thingsboard-08-public-link
 title: "08 Veřejný odkaz"
 sidebar_label: "08 Veřejný odkaz"
 description: "Videonávod ThingsBoard 08: Veřejný odkaz. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 08: Veřejný odkaz"
 ---
 
 # Videonávod ThingsBoard 08: Veřejný odkaz {#thingsboard-tutorial-08}

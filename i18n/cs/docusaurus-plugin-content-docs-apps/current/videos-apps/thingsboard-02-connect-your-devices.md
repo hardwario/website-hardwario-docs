@@ -3,6 +3,7 @@ slug: thingsboard-02-connect-your-devices
 title: "02 Připojení zařízení"
 sidebar_label: "02 Připojení zařízení"
 description: "Videonávod ThingsBoard 02: Připojení zařízení. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 02: Připojení zařízení"
 ---
 
 # Videonávod ThingsBoard 02: Připojení zařízení {#thingsboard-tutorial-02}

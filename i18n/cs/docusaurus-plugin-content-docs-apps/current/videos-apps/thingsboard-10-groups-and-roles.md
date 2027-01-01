@@ -3,6 +3,7 @@ slug: thingsboard-10-groups-and-roles
 title: "10 Skupiny a role"
 sidebar_label: "10 Skupiny a role"
 description: "Videonávod ThingsBoard 10: Skupiny a role. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 10: Skupiny a role"
 ---
 
 # Videonávod ThingsBoard 10: Skupiny a role {#thingsboard-tutorial-10}

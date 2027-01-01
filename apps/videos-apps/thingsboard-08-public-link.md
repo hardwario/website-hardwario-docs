@@ -3,6 +3,7 @@ slug: thingsboard-08-public-link
 title: "08 Public link"
 sidebar_label: "08 Public link"
 description: "ThingsBoard video tutorial 08: Public link. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 08: Public link"
 ---
 
 # ThingsBoard tutorial 08: Public link

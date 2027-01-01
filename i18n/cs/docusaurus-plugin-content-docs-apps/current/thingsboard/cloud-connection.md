@@ -2,7 +2,7 @@
 slug: cloud-connection
 title: Připojení zařízení
 description: "Automatické připojení zařízení z HARDWARIO Cloud do ThingsBoard: jeden konektor s tagem a ID skupiny a každé otagované zařízení se objeví samo."
-title_meta: "Připojení zařízení z HARDWARIO Cloud (ThingsBoard)"
+title_meta: "Zařízení z HARDWARIO Cloud (ThingsBoard)"
 ---
 import Image from '@theme/IdealImage';
 import ThingsBoardConnector from '@site/src/components/ThingsBoardConnector';

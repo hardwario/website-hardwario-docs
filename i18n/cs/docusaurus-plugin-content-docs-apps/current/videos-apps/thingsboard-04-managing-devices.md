@@ -3,6 +3,7 @@ slug: thingsboard-04-managing-devices
 title: "04 Správa zařízení"
 sidebar_label: "04 Správa zařízení"
 description: "Videonávod ThingsBoard 04: Správa zařízení. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 04: Správa zařízení"
 ---
 
 # Videonávod ThingsBoard 04: Správa zařízení {#thingsboard-tutorial-04}

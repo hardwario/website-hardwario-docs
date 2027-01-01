@@ -202,8 +202,6 @@ Na nosnou desku CHESTER-C5 osazujte CHESTER-X17 jen do slotu B, nikdy do slotu A
 
 V [CHESTER SDK](https://github.com/hardwario/chester-sdk) se modul CHESTER-X17 používá přes shieldy `ctr_x17_a` a `ctr_x17_b`, jeden pro každý slot: modul objednaný jako `CHESTER-X17:A` (viz [Objednací kódy](../ordering-codes.md#chester-x17)) se používá se shieldem `ctr_x17_a`.
 
-- [Ukázka použití v SDK](https://github.com/hardwario/chester-sdk/tree/main/samples/chester_x17)
-
 ### Zapnutí modulu {#enabling-the-module}
 
 Shield slotu přidejte do souboru `CMakeLists.txt` aplikace, před `find_package(Zephyr ...)`:

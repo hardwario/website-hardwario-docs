@@ -171,10 +171,7 @@ Surová binární data (RAW) správně dekódujete jen dekodérem, který vrací
 
 Dekodéry HARDWARIO fungují v CHIRPSTACK i v Node-RED. Jako příklad poslouží složka [codec](https://github.com/hardwario/chester-sdk/tree/main/applications/clime/codec) aplikace CHESTER Clime.
 
-Obsahuje soubory:
-
-- [cs-decoder.js](https://github.com/hardwario/chester-sdk/blob/main/applications/clime/codec/cs-decoder.js): dekodér pro CHIRPSTACK
-- [nr-decoder.js](https://github.com/hardwario/chester-sdk/blob/main/applications/clime/codec/nr-decoder.js): dekodér pro Node-RED
+Dekodér pro CHIRPSTACK je v souboru [cs-decoder.js](https://github.com/hardwario/chester-sdk/blob/main/applications/clime/codec/cs-decoder.js).
 
 ### Dekodér pro CHIRPSTACK {#chirpstack-decoder}
 

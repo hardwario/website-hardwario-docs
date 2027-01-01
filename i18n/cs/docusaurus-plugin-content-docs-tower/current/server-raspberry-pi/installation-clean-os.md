@@ -7,30 +7,11 @@ import Image from '@theme/IdealImage';
 
 Tento návod ukazuje, jak na **Raspberry Pi s nainstalovaným systémem Raspberry Pi OS** nainstalovat všechny nástroje potřebné pro práci se zařízeními HARDWARIO TOWER.
 
-:::tip
-
-Pokud se nechcete zdržovat instalací, stáhněte si náš [**předinstalovaný obraz**](./installation-os.md) a hned ho začněte používat.
-
-:::
-
 ## Příprava {#set-up}
 
 Pokud jste to ještě neudělali, nainstalujte systém Raspberry Pi OS na kartu SD podle [**úvodního návodu**](https://www.raspberrypi.com/documentation/computers/getting-started.html#installing-the-operating-system).
 
 Po dokončení instalace se stačí [**přihlásit k zařízení přes SSH**](./login-guide.md).
-
-:::tip
-
-Můžete také použít náš [**instalační skript**](https://github.com/hardwario/hio-raspbian/blob/master/install.sh), který Raspberry Pi pro práci s platformou TOWER připraví sám.
-
-Skript spustíte tak, že se k Raspberry Pi připojíte a zadáte tyto příkazy:
-
-```
-wget https://raw.githubusercontent.com/hardwario/hio-raspbian/master/install.sh
-chmod +x install.sh
-./install.sh
-```
-:::
 
 - Aktualizujte všechny balíčky
 

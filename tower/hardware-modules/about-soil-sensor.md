@@ -22,12 +22,6 @@ It is also possible to use the sensor to **measure water level**.
 
 :::
 
-:::info
-
-[**Arduino Library for Soil Sensor**](https://github.com/hardwario/SoilSensor) is also available (you will also need the [**DS28E17 library**](https://github.com/hardwario/arduino-DS28E17)).
-
-:::
-
 <div class="container">
   <div class="row">
     <div class="col col--4">

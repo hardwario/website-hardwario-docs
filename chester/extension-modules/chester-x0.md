@@ -126,4 +126,4 @@ A schematic diagram is useful if you program low-level hardware-related code or 
 
 * [samples/chester_x0](https://github.com/hardwario/chester-sdk/tree/main/samples/chester_x0)
 * [samples/ctr_edge_x0](https://github.com/hardwario/chester-sdk/tree/main/samples/ctr_edge_x0)
-* [applications/input](https://github.com/hardwario/chester-sdk/tree/main/applications/input)
+* [applications/_legacy/input](https://github.com/hardwario/chester-sdk/tree/main/applications/_legacy/input)

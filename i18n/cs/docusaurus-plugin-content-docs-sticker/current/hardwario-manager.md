@@ -48,7 +48,7 @@ Celou sérii zařízení před instalací připravíte tak, že zapnutá zaříz
 přes NFC (stejné nastavení pro všechna zajistí
 [**šablona**](/apps/hardwario-manager/sticker/templates)), nebo je zprovozníte
 přes SWD programátorem J-Link a aplikací
-[**HARDWARIO STICKER Flash Tool**](https://github.com/hardwario/sticker-configuration).
+**HARDWARIO STICKER Flash Tool**.
 
 Nové zařízení se dodává s vypnutým rádiem (`radio-mode off`) a nevysílá, dokud
 rádio nezapnete: viz [**Funkce**](features.md).

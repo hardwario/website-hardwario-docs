@@ -15,7 +15,7 @@ This page is a focused walk-through of the cloud pairing. For the full end-to-en
 
 ## What you will need
 
-- A HARDWARIO Cloud account: [https://cloud.hardwario.com](https://cloud.hardwario.com)
+- A HARDWARIO Cloud account: [https://hardwario.cloud](https://hardwario.cloud)
 - A GLIDER that is **powered on** and connected to a cellular network
 - Access to either the **RTT console** or the **AT console** to read out the credentials
 
@@ -62,7 +62,7 @@ Write down the values for **`serial-number`** and **`claim-token`**. You need bo
 
 ## Step 2 - create the device in HARDWARIO Cloud
 
-1. Sign in at [https://cloud.hardwario.com](https://cloud.hardwario.com).
+1. Sign in at [https://hardwario.cloud](https://hardwario.cloud).
 2. Open the **space** you want the device to live in (or create a new one).
 3. Press **Create new device**.
 4. Fill in:

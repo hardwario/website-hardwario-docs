@@ -131,5 +131,5 @@ Podporované platformy síťových serverů LoRaWAN popisuje část [**Možnosti
 
 ## Zdroje {#resources}
 
-* [Produktový list RAK7268V2](https://docs.rakwireless.com/Product-Categories/WisGate/RAK7268V2/Datasheet/)
-* [Rychlý průvodce](https://docs.rakwireless.com/Product-Categories/WisGate/RAK7268V2/Quickstart/)
+* [Produktový list RAK7268V2](https://docs.rakwireless.com/product-categories/wisgate/rak7268v2/datasheet/)
+* [Rychlý průvodce](https://docs.rakwireless.com/product-categories/wisgate/rak7268v2/quickstart/)

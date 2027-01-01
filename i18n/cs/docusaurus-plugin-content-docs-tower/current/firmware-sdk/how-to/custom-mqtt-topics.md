@@ -10,7 +10,7 @@ Uzel komunikuje po rádiu s bránou (Radio Dongle se [**službou brány**](../..
 ## Odkazy {#references}
 - [**Modul SDK pro rádio**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio.h)
 - [**Funkce pro publikování přes rádio**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h)
-- [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-modbus-relay/blob/main/src/application.c)
+- [**Příklad v repozitáři na GitHubu**](https://github.com/hardwario/twr-radio-modbus-relay/blob/master/src/application.c)
 
 ## Publikování hodnot {#publishing-values}
 

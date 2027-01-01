@@ -171,10 +171,7 @@ To correctly decode RAW binary data you have to use a decoder that outputs value
 
 HARDWARIO is using decoders that can be used in CHIRPSTACK or Node-RED. Let's take a look for example at CHESTER Clime [codec](https://github.com/hardwario/chester-sdk/tree/main/applications/clime/codec) folder.
 
-It contains files:
-
-- [cs-decoder.js](https://github.com/hardwario/chester-sdk/blob/main/applications/clime/codec/cs-decoder.js): CHIRPSTACK decoder
-- [nr-decoder.js](https://github.com/hardwario/chester-sdk/blob/main/applications/clime/codec/nr-decoder.js): Node-RED decoder
+The CHIRPSTACK decoder is in the file [cs-decoder.js](https://github.com/hardwario/chester-sdk/blob/main/applications/clime/codec/cs-decoder.js).
 
 ### CHIRPSTACK decoder
 

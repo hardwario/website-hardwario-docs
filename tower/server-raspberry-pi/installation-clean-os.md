@@ -7,30 +7,11 @@ import Image from '@theme/IdealImage';
 
 This tutorial demonstrates how to install all the needed tools for working with HARDWARIO TOWER devices onto your **Raspberry Pi with a Raspberry Pi OS installed**.
 
-:::tip
-
-If you don't want to bother with the installation, you can download our [**Pre-Installed Image**](./installation-os.md) and start using it right away.
-
-:::
-
 ## Set up
 
 If you didn't already, you should follow the [**Getting Started Tutorial**](https://www.raspberrypi.com/documentation/computers/getting-started.html#installing-the-operating-system) for how to install the Raspberry Pi OS onto an SD Card.
 
 After the installation is done, you can just [**log into your device with SSH**](./login-guide.md).
-
-:::tip
-
-You can also use our [**Install script**](https://github.com/hardwario/hio-raspbian/blob/master/install.sh) which will do all the needed steps to prepare the Raspberry for use with TOWER.
-
-To run the script, just run the following commands after connecting to the Raspberry.
-
-```
-wget https://raw.githubusercontent.com/hardwario/hio-raspbian/master/install.sh
-chmod +x install.sh
-./install.sh
-```
-:::
 
 - Update and Upgrade all the packages
 

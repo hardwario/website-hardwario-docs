@@ -10,9 +10,7 @@ Pak potřebujete trvalé řešení, které poběží většinu času, samostatn�
 
 Zvolili jsme **Raspberry Pi**: rozšířený, snadno dostupný a cenově příznivý minipočítač, ze kterého jednoduše uděláte server, jaký potřebujete.
 
-Aby to bylo ještě snazší, připravili jsme [**systémový obraz, který stačí nahrát na kartu microSD**](../server-raspberry-pi/installation-os.md) a hned ho používat.
-
-Pokud už [**své Raspberry Pi**](../server-raspberry-pi/installation-clean-os.md) máte nainstalované a spuštěné, stačí na něj doinstalovat potřebné nástroje.
+Jakmile máte nainstalovaný a spuštěný systém [**Raspberry Pi OS**](../server-raspberry-pi/installation-clean-os.md), stačí do něj doinstalovat potřebné nástroje.
 
 :::tip
 

@@ -22,12 +22,6 @@ Senzor je také možné použít pro **měření hladiny vody**.
 
 :::
 
-:::info
-
-K dispozici je také [**Arduino knihovna pro Soil Sensor**](https://github.com/hardwario/SoilSensor) (budete potřebovat i [**knihovnu DS28E17**](https://github.com/hardwario/arduino-DS28E17)).
-
-:::
-
 <div class="container">
   <div class="row">
     <div class="col col--4">

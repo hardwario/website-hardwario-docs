@@ -9,24 +9,24 @@ you can control it using Siri.
 
 :::info
 
-At the end of the article, you will ask Siri for the temperature in your bedroom and she will tell you back the temperature from your HARDWARIO temperature sensor.
+At the end of the article, you will ask Siri for the temperature in your bedroom and it will answer with the temperature from your HARDWARIO temperature sensor.
 
 :::
 
 ## Installation
 
-If you want to use the following integration on [**HARDWARIO Hub**](../server-raspberry-pi/installation-os.md) or Debian and Ubuntu system, you have to install few dependencies.
-Connect to the command line of **HARDWARIO Hub** and use the article [**Raspberry Pi Login**](../server-raspberry-pi/login-guide.md).
+If you want to use the following integration on [**HARDWARIO Hub**](../server-raspberry-pi/installation-os.md) or on a Debian or Ubuntu system, you have to install a few dependencies.
+Connect to the command line of **HARDWARIO Hub** as the article [**Raspberry Pi Login**](../server-raspberry-pi/login-guide.md) describes.
 
-After you login in, copy, paste and run the following commands.
+After you log in, copy, paste and run the following commands.
 
 ```bash showLineNumbers
 sudo apt-get update
 sudo apt-get install libavahi-compat-libdnssd-dev
 ```
 
-Open **HARDWARIO Hub in your Browser** (Linux and macOS can use `hub.local`, on Windows you have to use the IP address of HARDWARIO Hub).
-In the menu select functions and in the top right corner click on the **hamburger menu**. Click on **manage palette** and select the **Install** tab, where you search for:
+Open **HARDWARIO Hub** in your browser (Linux and macOS can use `hub.local`, on Windows you have to use the IP address of HARDWARIO Hub).
+In the menu, select **Functions** and in the top right corner click on the **hamburger menu**. Click on **manage palette** and select the **Install** tab, where you search for:
 
 ```
 node-red-contrib-homekit-bridged
@@ -45,7 +45,7 @@ node-red-contrib-homekit-bridged
 
 :::info
 
-When a message with the title Installing **'node-red-contrib-homekit-bridged'** pops up, just click **Install**. After Installation, you should see **module** in the **advanced group**.
+When a message with the title **Installing 'node-red-contrib-homekit-bridged'** pops up, click **Install**. After the installation, you should see the **module** in the **advanced group**.
 
 :::
 
@@ -64,9 +64,9 @@ When a message with the title Installing **'node-red-contrib-homekit-bridged'** 
 #### Flash firmware
 
 - Open [**HARDWARIO Playground**](../desktop-programming/about-playground.md) on your computer.
-- Connect [**Core Module**](../hardware-modules/about-core-module.md) to computer via micro USB cable.
+- Connect [**Core Module**](../hardware-modules/about-core-module.md) to the computer via a micro USB cable.
 - Click on the [**Firmware**](../desktop-programming/firmware-flashing.md) tab in the side menu.
-- Use `hardwario/twr-radio-push-button` and Click **Flash**.
+- Select `hardwario/twr-radio-push-button` and click **Flash**.
 
 <div class="container">
   <div class="row">
@@ -80,7 +80,7 @@ When a message with the title Installing **'node-red-contrib-homekit-bridged'** 
 
 #### Pair the device
 
-Open **HARDWARIO Hub** page in the browser, same as in the chapter **Installation** and select the **Devices** tab in the side menu and click on **Start pairing** button.
+Open the **HARDWARIO Hub** page in the browser, same as in the chapter **Installation**, select the **Devices** tab in the side menu and click the **Start pairing** button.
 
 <div class="container">
   <div class="row">
@@ -112,7 +112,7 @@ You should see the device now (it should be paired). You can look at the **Messa
 
 ## Connect it all together
 
-#### Open the **functions tab** in the side menu. open the **hamburger menu**, select **import > clipboard** and paste the following code
+#### Open the **Functions** tab in the side menu, open the **hamburger menu**, select **Import > Clipboard** and paste the following code {#open-the-functions-tab-in-the-side-menu-open-the-hamburger-menu-select-import--clipboard-and-paste-the-following-code}
 
 ```json
     [{"id":"c10a49.8c0905b8","type":"mqtt in","z":"2c41a2bd.aa36ae","name":"Temperature from Core Module","topic":"node/push-button:0/thermometer/0:1/temperature","qos":"2","broker":"29fba84a.b2af58","x":230,"y":180,"wires":[["d7033322.3f2d5"]]},{"id":"d7033322.3f2d5","type":"template","z":"2c41a2bd.aa36ae","name":"Convert payload to HomeKit JSON format","field":"payload","fieldType":"msg","format":"handlebars","syntax":"mustache","template":"{\n\"CurrentTemperature\": \"{{payload}}\"\n}","output":"str","x":600,"y":180,"wires":[[]]},{"id":"29fba84a.b2af58","type":"mqtt-broker","z":"","broker":"127.0.0.1","port":"1883","clientid":"","usetls":false,"compatmode":true,"keepalive":"60","cleansession":true,"birthTopic":"","birthQos":"0","birthPayload":"","willTopic":"","willQos":"0","willPayload":""}]
@@ -120,7 +120,7 @@ You should see the device now (it should be paired). You can look at the **Messa
 
 :::info
 
-The imported flow should look like the following
+The imported flow should look like this:
 
 :::
 
@@ -146,7 +146,7 @@ The imported flow should look like the following
   </div>
 </div>
 
-#### Double-click on the **HomeKit node** in flow the settings window should popup
+#### Double-click the **HomeKit node** in the flow to open the settings window {#double-click-on-the-homekit-node-in-flow-the-settings-window-should-popup}
 
 <div class="container">
   <div class="row">
@@ -158,15 +158,15 @@ The imported flow should look like the following
   </div>
 </div>
 
-#### Setup the bridge
+#### Set up the bridge {#setup-the-bridge}
 
 :::info
 
-This will be the Bridge between our **Hardware sensors** and your **iPhones**, **iPads**, **macs**, etc.
+This will be the bridge between our **hardware sensors** and your **iPhones**, **iPads**, **Macs**, etc.
 
 :::
 
-Click on the **little pencil icon** next to the bridge part of the setting and fill it as follows and click **Add**
+Click on the **little pencil icon** next to the bridge part of the settings, fill it in as follows and click **Add**.
 
 <div class="container">
   <div class="row">
@@ -178,7 +178,7 @@ Click on the **little pencil icon** next to the bridge part of the setting and f
   </div>
 </div>
 
-#### Fill in the rest of the settings according to the screenshot below. click done and then deploy
+#### Fill in the rest of the settings according to the screenshot below, click **Done** and then **Deploy** {#fill-in-the-rest-of-the-settings-according-to-the-screenshot-below-click-done-and-then-deploy}
 
 <div class="container">
   <div class="row">
@@ -192,9 +192,9 @@ Click on the **little pencil icon** next to the bridge part of the setting and f
 
 #### Pairing
 
-Now as you can see on your screen and screenshot below. The device is waiting for pairing with code `111-11-111`.
+As you can see on your screen and in the screenshot below, the device is waiting for pairing with the code `111-11-111`.
 Open the **Home app** on your iPhone or iPad and click **Add Accessory > Don't Have a Code or Can't Scan > HARDWARIO Bridge**.
-Select **Add anyway** on the next screen. On the screen where you have to input code, input the number `1` to all boxes.
+Select **Add anyway** on the next screen. On the screen where you have to enter the code, enter the number `1` in all the boxes.
 
 <div class="container">
   <div class="row">
@@ -208,7 +208,7 @@ Select **Add anyway** on the next screen. On the screen where you have to input 
 
 #### Setup
 
-Now just setup where is your bridge and temperature sensor.
+Now just set where your bridge and temperature sensor are.
 
 <div class="container">
   <div class="row">
@@ -224,11 +224,11 @@ Now just setup where is your bridge and temperature sensor.
 
 :::info
 
-If you have some device in the **Home app**, you can control it or get information from it via Siri.
+If you have a device in the **Home app**, you can control it or get information from it via Siri.
 
 :::
 
-So if you want to get the temperature from **Core Module** which we just set up, just ask Siri for example: "**what's the temperature in the bedroom?**".
+So if you want to get the temperature from **Core Module** which we just set up, ask Siri, for example: "**What's the temperature in the bedroom?**".
 
 <div class="container">
   <div class="row">
@@ -247,11 +247,11 @@ This plugin can also control things. So you can use it to control the [**Relay M
 
 :::caution
 
-This plugin has a little issue. Every time, you **Deploy** flow, you have to **reset all Node-RED**, or the HomeKit plugin won't work.
+This plugin has a little issue. Every time you **deploy** the flow, you have to **restart Node-RED**, or the HomeKit plugin won't work.
 
 :::
 
-You can do it by following the command (you have to do it on **HARDWARIO hub** if the plugin is installed there):
+You can do it with the following command (run it on **HARDWARIO Hub** if the plugin is installed there):
 
 ```bash
 pm2 restart node-red

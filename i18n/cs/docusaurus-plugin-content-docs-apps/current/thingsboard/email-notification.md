@@ -125,6 +125,7 @@ Tento uzel sestaví předmět a tělo e-mailu. Můžete poslat jednoduchý e-mai
 * **Subject:** `Alert: Device ${deviceName} - Low Temperature`
 
 **Varianta A: e-mail v prostém textu**
+
 Pokud chcete jednoduchý e-mail bez zvláštního formátování, zvolte Plain Text. Zalomení řádků (klávesou Enter) se zachová.
 * **Mail body type:** Zvolte `Plain Text` (nebo podle verze platformy odškrtněte volbu HTML)
 * **Body:**
@@ -141,6 +142,7 @@ Your HARDWARIO IoT Team
 ```
 
 **Varianta B: e-mail v HTML**
+
 Pokud chcete text formátovat, zvolte HTML. Pozor, v HTML se běžná zalomení řádků ignorují, takže nový řádek musíte vytvořit tagem `<br>`. Můžete použít i tagy jako `<b>text</b>` pro **tučný** text nebo `<i>text</i>` pro *kurzivu*.
 * **Mail body type:** Zvolte `HTML`
 * **Body:**

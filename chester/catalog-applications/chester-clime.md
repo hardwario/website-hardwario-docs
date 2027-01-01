@@ -95,7 +95,7 @@ Firmware build variant: `west chester-update clime --variant "CHESTER Clime IAQ"
 
 ### CHESTER Clime 1W
 
-The catalog application **CHESTER Clime 1W** supports multiple external DS18B20 1-Wire temperature sensors.
+The catalog application **CHESTER Clime 1W** supports up to ten external DS18B20 1-Wire temperature sensors.
 
 The hardware of this application consists of the following ordering codes:
 
@@ -108,7 +108,7 @@ Firmware build variant: `west chester-update clime --variant "CHESTER Clime"` (D
 
 ### CHESTER Clime 1WH
 
-The catalog application **CHESTER Clime 1WH** supports **CHESTER-S2** + multiple external DS18B20 1-Wire temperature sensors.
+The catalog application **CHESTER Clime 1WH** supports **CHESTER-S2** + up to ten external DS18B20 1-Wire temperature sensors.
 
 The hardware of this application consists of the following ordering codes:
 
@@ -204,9 +204,11 @@ app config iaq-led-hst 50.0
 When equipped with **backup** (CHESTER-Z1) or **external power** (CHESTER-X10), you can immediately report changes of the external power events:
 
 ```
-app config backup-report-connected true
-app config backup-report-disconnected true
+power config report-connected true
+power config report-disconnected true
 ```
+
+In firmware older than v4.1.0, these two commands are `app config backup-report-connected` and `app config backup-report-disconnected`.
 
 ## Specific commands
 

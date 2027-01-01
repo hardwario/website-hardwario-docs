@@ -95,7 +95,7 @@ Varianta sestavení firmwaru: `west chester-update clime --variant "CHESTER Clim
 
 ### CHESTER Clime 1W {#chester-clime-1w}
 
-Katalogová aplikace **CHESTER Clime 1W** podporuje více externích teplotních senzorů DS18B20 1-Wire.
+Katalogová aplikace **CHESTER Clime 1W** podporuje až deset externích teplotních senzorů DS18B20 1-Wire.
 
 Hardware této aplikace tvoří tyto položky (objednací kódy):
 
@@ -108,7 +108,7 @@ Varianta sestavení firmwaru: `west chester-update clime --variant "CHESTER Clim
 
 ### CHESTER Clime 1WH {#chester-clime-1wh}
 
-Katalogová aplikace **CHESTER Clime 1WH** podporuje modul **CHESTER-S2** a více externích teplotních senzorů DS18B20 1-Wire.
+Katalogová aplikace **CHESTER Clime 1WH** podporuje modul **CHESTER-S2** a až deset externích teplotních senzorů DS18B20 1-Wire.
 
 Hardware této aplikace tvoří tyto položky (objednací kódy):
 
@@ -204,9 +204,11 @@ app config iaq-led-hst 50.0
 Se **záložním modulem** (CHESTER-Z1) nebo modulem **externího napájení** (CHESTER-X10) může zařízení okamžitě hlásit změny externího napájení:
 
 ```
-app config backup-report-connected true
-app config backup-report-disconnected true
+power config report-connected true
+power config report-disconnected true
 ```
+
+Ve firmwaru starším než v4.1.0 jsou to příkazy `app config backup-report-connected` a `app config backup-report-disconnected`.
 
 ## Příkazy aplikace {#specific-commands}
 

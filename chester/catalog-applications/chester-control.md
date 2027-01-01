@@ -23,7 +23,7 @@ Some of the basics are not provided, as they are common for all CHESTER catalog 
 
 The application **CHESTER Control** is used to measure and observe analog and digital inputs. The sampled analog values are aggregated, the aggregate measurements are buffered, and scheduled for later data transfer in the form of buffered data altogether with the timestamp annotations. Also, the changes on digital input (type **trigger**) can be tracked with the type of change and timestamp. The buffering strategy allows a higher number of events to be recorded while conserving data bandwidth and power required for data transfer.
 
-**CHESTER Control** has these four inputs:
+**CHESTER Control** has four input channels. Each channel works in the mode you set for it: trigger, counter, voltage or current. The table shows a typical setup with one channel in each mode:
 
 | **Type** | **Channel** | **Terminal** | **Input type**    | **Input range** | **Typical use-case**                  |
 | :------- | :---------- | :----------- | :---------------- | :-------------- | :------------------------------------ |
@@ -31,6 +31,12 @@ The application **CHESTER Control** is used to measure and observe analog and di
 | Counter  | CH2         | A4           | Digital (NPN/PNP) | 0 to 28 V       | Energy meter pulse outputs (e.g., S0) |
 | Voltage  | CH3         | A5           | Analog (voltage)  | 0 to 28 V       | Various voltage transmitters          |
 | Current  | CH4         | A7           | Analog (current)  | 0 to 24 mA      | Various current transmitters          |
+
+:::caution
+
+By default, all four channels are `disabled`. Set the mode of every channel you use with the parameters `channel-mode-1` to `channel-mode-4`, see [**Specific commands**](#specific-commands).
+
+:::
 
 All these inputs and their options are explained in more detail in the article [**Input Parameters and Behavior**](#input-parameters-and-behavior).
 
@@ -131,7 +137,7 @@ This input measures the analog current in the range from **0-24 mA** (overlaps t
 
 * When the DC power input changes, the timestamp of the change event is stored altogether with the **connected**/**disconnected** state, this information is buffered, and the buffer of the events is sent (at the latest) with the regular report (parameter `interval-report`).
 
-* Optionally, DC power input changes to the **connected** (parameter `backup-report-connected`) or **disconnected** (parameter `backup-report-disconnected`) states can be reported **immediately** or with a configurable **delay** (parameter `event-report-delay`) to allow capturing multiple subsequent input changes.
+* Optionally, DC power input changes to the **connected** (parameter `report-connected`) or **disconnected** (parameter `report-disconnected`) states can be reported **immediately** or with a configurable **delay** (parameter `event-report-delay`) to allow capturing multiple subsequent input changes.
 
 * The maximum number of reports per hour is configurable (parameter `event-report-rate`). The event throttling limits communication bandwidth and preserves the battery lifespan.
 
@@ -147,7 +153,7 @@ The optional hygrometer in the **CHESTER Control** application represents an ext
 
 ## Default configuration
 
-This is the default configuration (printed using the `app config show` command):
+This is the default configuration of firmware v4.1.0 (printed using the `app config show` command):
 
 ```
 app config interval-report 1800
@@ -155,18 +161,21 @@ app config interval-poll 0
 app config downlink-wdg-interval 129600
 app config event-report-delay 5
 app config event-report-rate 30
-app config channel-mode-1 "trigger"
-app config channel-mode-2 "counter"
-app config channel-mode-3 "voltage"
-app config channel-mode-4 "current"
+app config channel-mode-1 "disabled"
+app config channel-mode-2 "disabled"
+app config channel-mode-3 "disabled"
+app config channel-mode-4 "disabled"
 app config trigger-input-type "npn"
 app config counter-input-type "npn"
 app config trigger-duration-active 100
 app config trigger-duration-inactive 100
 app config trigger-cooldown-time 10
-app config trigger-report-active false
-app config trigger-report-inactive false
+app config trigger-report-active true
+app config trigger-report-inactive true
+app config trigger-buffer-threshold 10
 app config counter-interval-aggreg 300
+app config counter-series false
+app config counter-series-confirmed false
 app config counter-duration-active 2
 app config counter-duration-inactive 2
 app config counter-cooldown-time 10
@@ -174,8 +183,19 @@ app config analog-interval-sample 60
 app config analog-interval-aggreg 300
 app config w1-therm-interval-sample 60
 app config w1-therm-interval-aggreg 300
-app config mode "lte"
+app config lrw-report "regular"
+app config failsafe-timeout 0
+app config failsafe-mask 15
+app config failsafe-states 0
+app config mode "none"
+app config sensor-1 ""
+app config sensor-2 ""
+app config sensor-3 ""
+app config sensor-4 ""
+app config sensor-ld81-threshold 1100
 ```
+
+In firmware older than v4.1.0, `trigger-report-active` and `trigger-report-inactive` are `false` by default.
 
 ## Specific commands
 
@@ -215,12 +235,23 @@ This feature helps to conserve power in the battery-operated device and optimize
 
 :::
 
+Use these commands to set the mode of each channel. The valid values are `disabled`, `trigger`, `counter`, `voltage` and `current`. This example sets one channel to each mode:
+
+```
+app config channel-mode-1 trigger
+app config channel-mode-2 counter
+app config channel-mode-3 voltage
+app config channel-mode-4 current
+```
+
 Use these commands to enable/disable reporting of the backup module power input connect/disconnect events:
 
 ```
-app config backup-report-connected false
-app config backup-report-disconnected false
+power config report-connected <true/false>
+power config report-disconnected <true/false>
 ```
+
+In firmware older than v4.1.0, these two commands are `app config backup-report-connected` and `app config backup-report-disconnected`.
 
 Use these commands to set the input type for **trigger** and **counter** inputs. The valid values are `npn` or `pnp`:
 

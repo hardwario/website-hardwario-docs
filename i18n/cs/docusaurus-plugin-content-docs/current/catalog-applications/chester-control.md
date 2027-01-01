@@ -23,7 +23,7 @@ Základy společné pro všechny katalogové aplikace CHESTER tu neopakujeme. Na
 
 Aplikace **CHESTER Control** měří a sleduje analogové a digitální vstupy. Navzorkované analogové hodnoty agreguje, agregovaná měření ukládá do bufferu a později je odešle najednou i s časovými značkami. Na digitálním vstupu (typ **trigger**) navíc zaznamenává změny, jejich typ a časovou značku. Díky bufferování zaznamená více událostí a přitom šetří přenosové pásmo i energii potřebnou k přenosu dat.
 
-Zařízení **CHESTER Control** má tyto čtyři vstupy:
+Zařízení **CHESTER Control** má čtyři vstupní kanály. Každý pracuje v režimu, který mu nastavíte: trigger, counter, voltage nebo current. Tabulka ukazuje typické nastavení, každý kanál v jiném režimu:
 
 | **Typ**  | **Kanál**   | **Svorka**   | **Typ vstupu**    | **Rozsah vstupu** | **Typické použití**                   |
 | :------- | :---------- | :----------- | :---------------- | :-------------- | :------------------------------------ |
@@ -31,6 +31,12 @@ Zařízení **CHESTER Control** má tyto čtyři vstupy:
 | Counter  | CH2         | A4           | Digitální (NPN/PNP) | 0 až 28 V      | Impulzní výstupy měřičů energie (např. S0) |
 | Voltage  | CH3         | A5           | Analogový (napětí) | 0 až 28 V       | Různé napěťové převodníky             |
 | Current  | CH4         | A7           | Analogový (proud) | 0 až 24 mA      | Různé proudové převodníky             |
+
+:::caution
+
+Ve výchozím nastavení jsou všechny čtyři kanály vypnuté (`disabled`). Každému kanálu, který používáte, nastavte režim parametry `channel-mode-1` až `channel-mode-4`, viz [**Příkazy aplikace**](#specific-commands).
+
+:::
 
 Vstupy a jejich možnosti podrobně popisuje kapitola [**Parametry a chování vstupů**](#input-parameters-and-behavior).
 
@@ -131,7 +137,7 @@ Zařízení **CHESTER Control Z** (s modulem **CHESTER-Z1**) navíc hlásí stav
 
 * Při změně na napájecím vstupu DC se do bufferu uloží časová značka změny spolu se stavem **connected**/**disconnected** a buffer událostí se odešle nejpozději s pravidelným hlášením (parametr `interval-report`).
 
-* Změny napájecího vstupu DC do stavu **connected** (parametr `backup-report-connected`) nebo **disconnected** (parametr `backup-report-disconnected`) lze volitelně hlásit **okamžitě** nebo s nastavitelným **zpožděním** (parametr `event-report-delay`), aby se do hlášení vešlo i více změn krátce po sobě.
+* Změny napájecího vstupu DC do stavu **connected** (parametr `report-connected`) nebo **disconnected** (parametr `report-disconnected`) lze volitelně hlásit **okamžitě** nebo s nastavitelným **zpožděním** (parametr `event-report-delay`), aby se do hlášení vešlo i více změn krátce po sobě.
 
 * Maximální počet hlášení za hodinu lze nastavit (parametr `event-report-rate`). Omezení počtu hlášení šetří komunikační pásmo a prodlužuje výdrž baterie.
 
@@ -147,7 +153,7 @@ Volitelný vlhkoměr je v aplikaci **CHESTER Control** externí senzor teploty a
 
 ## Výchozí konfigurace {#default-configuration}
 
-Výchozí konfigurace, jak ji vypíše příkaz `app config show`:
+Výchozí konfigurace firmwaru v4.1.0, jak ji vypíše příkaz `app config show`:
 
 ```
 app config interval-report 1800
@@ -155,18 +161,21 @@ app config interval-poll 0
 app config downlink-wdg-interval 129600
 app config event-report-delay 5
 app config event-report-rate 30
-app config channel-mode-1 "trigger"
-app config channel-mode-2 "counter"
-app config channel-mode-3 "voltage"
-app config channel-mode-4 "current"
+app config channel-mode-1 "disabled"
+app config channel-mode-2 "disabled"
+app config channel-mode-3 "disabled"
+app config channel-mode-4 "disabled"
 app config trigger-input-type "npn"
 app config counter-input-type "npn"
 app config trigger-duration-active 100
 app config trigger-duration-inactive 100
 app config trigger-cooldown-time 10
-app config trigger-report-active false
-app config trigger-report-inactive false
+app config trigger-report-active true
+app config trigger-report-inactive true
+app config trigger-buffer-threshold 10
 app config counter-interval-aggreg 300
+app config counter-series false
+app config counter-series-confirmed false
 app config counter-duration-active 2
 app config counter-duration-inactive 2
 app config counter-cooldown-time 10
@@ -174,8 +183,19 @@ app config analog-interval-sample 60
 app config analog-interval-aggreg 300
 app config w1-therm-interval-sample 60
 app config w1-therm-interval-aggreg 300
-app config mode "lte"
+app config lrw-report "regular"
+app config failsafe-timeout 0
+app config failsafe-mask 15
+app config failsafe-states 0
+app config mode "none"
+app config sensor-1 ""
+app config sensor-2 ""
+app config sensor-3 ""
+app config sensor-4 ""
+app config sensor-ld81-threshold 1100
 ```
+
+Ve firmwaru starším než v4.1.0 mají parametry `trigger-report-active` a `trigger-report-inactive` výchozí hodnotu `false`.
 
 ## Příkazy aplikace {#specific-commands}
 
@@ -215,12 +235,23 @@ Limit šetří baterii zařízení a snižuje objem přenášených dat. Pravide
 
 :::
 
+Těmito příkazy nastavíte režim jednotlivých kanálů. Platné hodnoty jsou `disabled`, `trigger`, `counter`, `voltage` a `current`. Příklad nastaví každý kanál do jiného režimu:
+
+```
+app config channel-mode-1 trigger
+app config channel-mode-2 counter
+app config channel-mode-3 voltage
+app config channel-mode-4 current
+```
+
 Těmito příkazy zapnete nebo vypnete hlášení připojení a odpojení napájení na vstupu záložního modulu:
 
 ```
-app config backup-report-connected false
-app config backup-report-disconnected false
+power config report-connected <true/false>
+power config report-disconnected <true/false>
 ```
+
+Ve firmwaru starším než v4.1.0 jsou to příkazy `app config backup-report-connected` a `app config backup-report-disconnected`.
 
 Těmito příkazy nastavíte typ vstupů **trigger** a **counter**. Platné hodnoty jsou `npn` a `pnp`:
 

@@ -129,7 +129,7 @@ dalších evropských národních prostředí Windows zapisuje Excel při *Ulož
 CSV* jako oddělovač **středníky**:
 
 ```csv
-serial;name;secret_key          ← tohle aplikace NEPŘEČTE
+serial;name;secret_key
 ```
 
 Import pak selže s hlášením `V hlavičce chybí sloupec "serial".` Před importem
@@ -171,7 +171,7 @@ naimportujete beze změn a vlastní sloupce jako `location` nebo `note` odstraň
 nemusíte.
 
 ```csv
-Note,SECRET_KEY,Serial,Tags     ← v pořádku
+Note,SECRET_KEY,Serial,Tags
 ```
 
 ### 4. Kódování a konce řádků {#4-encoding-and-line-endings}

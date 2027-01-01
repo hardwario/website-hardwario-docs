@@ -38,7 +38,7 @@ After a factory reset or a vendor reset, the device counts its join requests fro
 
 ### Can STICKER use a private LoRaWAN network?
 
-Yes, any LoRaWAN 1.0.x network server works, including your own ChirpStack. The **private network** setting (`lrw-network`) only changes the sync word, a radio marker that gateways listen for. Most gateways use the public one, so keep the default unless your gateways are set to private.
+Yes, any LoRaWAN 1.0.x network server works, including your own ChirpStack. The **private network** setting (`lrw-network`) only changes the sync word, a radio marker that gateways listen for. Most gateways use the public one, so keep the default unless your gateways are set to private. Up to firmware v2.0.0 the join request always went out with the public sync word, so an OTAA device never joined through a private-only gateway; firmware v2.1.0 applies the setting to the join too.
 
 ### Can the report interval be one minute?
 

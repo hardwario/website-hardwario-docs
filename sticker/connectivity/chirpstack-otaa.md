@@ -16,7 +16,7 @@ Useful HARDWARIO docs:
   https://docs.hardwario.com/apps/chirpstack/chirpstack-configuration/chirpstack-end-devices
 - ChirpStack v4: Data Decoding (STICKER codec example)  
   https://docs.hardwario.com/apps/chirpstack/chirpstack-configuration/chirpstack-decoding
-- STICKER Decoder: https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
+- STICKER Decoder: https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js
 
 :::info
 Before registering your STICKER, make sure **ChirpStack v4 is installed and running**.
@@ -64,7 +64,7 @@ Go to the **Join (OTAA / ABP)** tab and verify that **Device supports OTAA** is 
 ![Chirpstack profile OTAA](images/chirpstack-profile-join.png)
 
 As the final step, add a codec to the device profile. Switch to the Codec tab, select JavaScript functions in the Payload codec dropdown, and paste the codec linked below into the input field:
-- https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js
+- https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js
 ![Chirpstack create device codec](images/chirpstack-profile-codec.webp)
 
 Save the device profile by clicking **Submit**.

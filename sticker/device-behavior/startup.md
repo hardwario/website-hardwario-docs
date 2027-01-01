@@ -47,13 +47,13 @@ The device has switched itself off and stays off even if the battery recovers. *
 
 Calibration mode is a service mode for factory tests, not for normal use.
 
-- **How it starts:** magnets on both Hall sensors while the device starts, or **Tools → Calibration mode** in HARDWARIO Manager.
+- **How it starts:** **Tools → Calibration mode** in HARDWARIO Manager (the `enter_calibration` command over NFC). From firmware v2.1.0, magnets on both Hall sensors start it only when `calibration-magnets` is `true` (default `false`).
 - **What you see:** five fast orange blinks, then a short orange flash every second.
-- **What it does:** it sends its sensor values every 30 s, unless the radio mode is off. Normal reports, alarms, history and NFC are off.
-- **How it ends:** after 120 min the device restarts normally. To end it sooner, remove and reinsert the batteries.
+- **What it does:** it sends its sensor values every 30 s on fPort 10, always over LoRaWAN EU868 at DR5 with ADR off, whatever the stored radio settings (they are not changed). Normal reports, alarms, history and NFC are off. With a depleted battery the device skips calibration and switches off.
+- **How it ends:** after `calibration-duration` minutes (default 120, `enter_calibration` can set a one-off length) the device restarts normally. To end it sooner, remove and reinsert the batteries.
 
 :::caution
-Magnets on both Hall sensors at the same time during the first 30 min after startup also start calibration mode. Remove the magnets once it runs. Otherwise it starts again at the next restart.
+With `calibration-magnets true`, magnets on both Hall sensors at the same time during the first 30 min after startup also start calibration mode. Remove the magnets once it runs. Otherwise it starts again at the next restart. Up to firmware v2.0.0 the magnets always started it.
 :::
 
 ## When startup fails

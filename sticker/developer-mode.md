@@ -25,8 +25,8 @@ To set up the firmware locally, flash a debug image, and open the console, follo
 
 ---
 
-:::info Firmware v2.0.0
-The pages below describe **STICKER firmware v2.0.0**. Coming from v1.4.x, note the changes to the shell:
+:::info Firmware v2.1.0
+The pages below describe **STICKER firmware v2.1.0**, which keeps the v2.0.0 shell and adds new parameters (event log, calibration). Coming from v1.4.x, note the changes to the shell:
 - **Renamed parameters:** `lrw-deveui` / `lrw-appkey` are now `radio-deveui` / `radio-appkey`, `lrw-link-check-*` is now `radio-link-check-*`, and `cap-input-a/-b` and `cap-pir-detector` are replaced by `cap-gpio-mode` and `cap-gpio-input-a/-b`. There are no aliases, so update your scripts.
 - **Alarm rules** address a sensor value by slot and channel (`alarm set 0 mb temperature lo 2 hi 8`), see [**Alarm Rules**](developer-access/alarm-rules.md).
 - **Sensor history** selects its channels with `history-channels`, which replaces `history-sensors`.

@@ -11,7 +11,7 @@ This page explains how STICKER Input finds its 1-Wire probes and what you see wh
 
 ## Supported probes
 
-STICKER supports DS18B20 temperature probes and the [**MACHINE PROBE**](../sticker-input-wiring/machine-probe.md). It has four slots for probes (`s1` to `s4`) and uses at most two probes of each type, so in practice 2 DS18B20 plus 2 MACHINE PROBE. Wiring and setup are on [**1-Wire temperature probes (Dallas)**](../sticker-input-wiring/one-wire-dallas.md).
+STICKER supports DS18B20 temperature probes and the [**MACHINE PROBE**](../sticker-input-wiring/machine-probe.md). It has four slots for probes (`s1` to `s4`) and from firmware v2.1.0 any mix of up to four probes works, for example 4 DS18B20 (up to v2.0.0 at most two probes of each type delivered data). Wiring and setup are on [**1-Wire temperature probes (Dallas)**](../sticker-input-wiring/one-wire-dallas.md).
 
 Each slot remembers the serial number (ROM) of its probe and gives its values their name in telemetry (the regular measurement messages), history and alarm rules. Keep the slot order the same across your devices.
 

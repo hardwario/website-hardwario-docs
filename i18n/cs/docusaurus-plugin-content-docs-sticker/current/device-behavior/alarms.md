@@ -59,6 +59,7 @@ Příklad: průtokoměr na vstupu A nesmí za 15 s dodat 100 impulzů. Alarm za
 - **Mimořádná telemetrie:** první změna navíc do 10 s vyvolá telemetrii (pravidelné hlášení s měřením) s aktuálními hodnotami.
 - **Stav alarmů:** každá telemetrie nese stav alarmů, takže ho backend zjistí, i když se alarmový report ztratí.
 - <LedPattern pattern="red" /> **LED:** dokud je aktivní některý alarm a zařízení je ve stavu Připojeno, LED každé 3 s velmi krátce blikne červeně.
+- **Krátké alarmy:** od firmwaru v2.1.0 alarm, který začne i skončí během jedné třísekundové kontroly (událost PIR nebo akcelerometru, krátká hrana), přesto jednou blikne červenou LED a jednou zahraje melodii bzučáku.
 - **Bzučák:** zařízení ve variantě s bzučákem zahraje při začátku alarmu krátkou melodii, jednou nebo opakovaně, dokud neskončí poslední alarm. Chování určuje režim bzučáku (`alarm-buzzer-mode`, výchozí vypnuto).
 
 ## Spolehlivost {#reliability}

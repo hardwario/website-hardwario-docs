@@ -1,7 +1,7 @@
 ---
 slug: lorawan-tts
 title: The Things Stack
-description: "Zařízení STICKER v The Things Stack: načtení klíčů rádiového spojení přes NFC v aplikaci HARDWARIO Manager, volba OTAA nebo ABP a formátovače payloadu ttn.js."
+description: "Zařízení STICKER v The Things Stack: načtení klíčů rádiového spojení přes NFC v aplikaci HARDWARIO Manager, volba OTAA nebo ABP a formátovače payloadu decoder.js."
 title_meta: "The Things Stack (STICKER)"
 ---
 import Image from '@theme/IdealImage';
@@ -66,12 +66,16 @@ STICKER se čte telefonem s **Androidem** nebo **iOS** a NFC.
 
 Při registraci koncového zařízení STICKER v TTS:
 
-- **Formátovač uplinku:** V **Payload Formatters → Uplink** přiřaďte oficiální dekodér payloadu STICKER (`ttn.js`). Ten dekóduje standardní data ze senzorů na fPort 2 a systémové a alarmové zprávy na fPort 3.
-- **Formátovač downlinku:** V **Payload Formatters → Downlink** přiřaďte `ttn.js`, aby se payloady v JSON pro správu na dálku kódovaly na **fPort 85** (viz [**Příkazy přes downlink**](downlink-commands.md)).
+- **Formátovač uplinku:** V **Payload Formatters → Uplink** přiřaďte oficiální dekodér payloadu STICKER (`decoder.tts.js`, viz tip níže). Ten dekóduje standardní data ze senzorů na fPort 2 a 11, systémové a alarmové zprávy na fPort 3 a log událostí na fPort 4.
+- **Formátovač downlinku:** V **Payload Formatters → Downlink** přiřaďte tentýž soubor, aby se payloady v JSON pro správu na dálku kódovaly na **fPort 85** (viz [**Příkazy přes downlink**](downlink-commands.md)).
 - **Odpovědi a ohlášení na fPort 85:** Kromě odpovědí na příkazy nese fPort 85 také **Info** a **settings-info**, které zařízení posílá samo po každém startu nebo připojení k síti a pak každých `interval-announce` hodin (výchozí 24 h). Odpověď, která se nevejde do jednoho rámce, přijde jako několik stránek se stejným `seq`; dekodér každou označí `pages: "i/N"` a kdo potřebuje celou odpověď, spojí stránky podle DevEUI, fPortu a `seq`.
 
 :::caution Verze dekodéru
-Používejte `ttn.js` ze stejného vydání firmwaru, jaké mají vaše zařízení. Firmware v2.0.0 změnil kódování alarmů a 1-Wire, ale bajt verze payloadu zůstal `0x01`, takže dekodér oba formáty podle samotného payloadu nerozliší. Flotila, která kombinuje zařízení s v1.4.x a v2.0.0, potřebuje dekodér, který formát volí podle verze firmwaru hlášené v **Info** zařízení.
+Používejte `decoder.js` ze stejného vydání firmwaru, jaké mají vaše zařízení. Firmware v2.0.0 změnil kódování alarmů a 1-Wire, ale bajt verze payloadu zůstal `0x01`, takže dekodér oba formáty podle samotného payloadu nerozliší. Flotila, která kombinuje zařízení s v1.4.x a v2.x, potřebuje dekodér, který formát volí podle verze firmwaru hlášené v **Info** zařízení. Dekodér z v2.1.0 (přejmenovaný z `ttn.js` na `decoder.js`) dekóduje i uplinky z v2.0.0 a přidává nové fPorty 4 (log událostí) a 11 (kompaktní telemetrie).
+:::
+
+:::tip Limit velikosti v The Things Stack
+The Things Stack přijme formátovač v JavaScriptu nejvýš o velikosti zhruba 40 kB a `decoder.js` je větší. Od firmwaru v2.1.0 obsahuje každé [vydání na GitHubu](https://github.com/hardwario/sticker-firmware/releases) soubor **`decoder.tts.js`**, minifikované sestavení téhož dekodéru (uplink i downlink). Do The Things Stack vložte tento soubor; ChirpStack použije `decoder.js` tak, jak je.
 :::
 
 ---
@@ -82,4 +86,4 @@ Používejte `ttn.js` ze stejného vydání firmwaru, jaké mají vaše zaříze
 - [Rychlý průvodce aplikací HARDWARIO Manager](/apps/hardwario-manager/first-steps)
 - [Čtení klíčů rádiového spojení přes NFC](/apps/hardwario-manager/sticker/radio)
 - [Koncová zařízení v TTS](/apps/the-things-stack/tts-configuration/tts-end-devices)
-- [Dekodér payloadu STICKER (`ttn.js`, v2.0.0) na GitHubu](https://github.com/hardwario/sticker-firmware/blob/v2.0.0/app/decoder/ttn.js)
+- [Dekodér payloadu STICKER (`decoder.js`, v2.1.0) na GitHubu](https://github.com/hardwario/sticker-firmware/blob/v2.1.0/app/decoder/decoder.js)

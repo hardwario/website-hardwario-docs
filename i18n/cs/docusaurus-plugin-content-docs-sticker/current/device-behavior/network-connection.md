@@ -71,7 +71,7 @@ Dokud zařízení není připojené, dál měří, ale nic neposílá.
 - **Naměřené hodnoty**, které nedorazily, se samy znovu neodešlou. Pokud je zapnutá historie senzorů (`history-enable`, ve výchozím nastavení vypnutá), chybějící hodnoty můžete dodatečně vyčíst; viz [**Historie a čítače**](history-and-counters.md).
 - **Alarmové reporty** počkají a odejdou po dalším připojení k síti. Restart čekající reporty smaže, ale alarmy, které stále trvají, zařízení nahlásí znovu.
 
-V pásmu EU868 může zprávu zdržet i zákonný limit vysílacího času 1 % (36 s za hodinu). Pravidelná hlášení ve výchozím intervalu zůstávají hluboko pod ním.
+V pásmu EU868 může zprávu zdržet i zákonný limit vysílacího času 1 % (36 s za hodinu). Pravidelná hlášení ve výchozím intervalu zůstávají hluboko pod ním. Od firmwaru v2.1.0 se limit hlídá pro každé podpásmo zvlášť, tak jak ho počítá zásobník LoRaWAN, takže s doplňkovými kanály EU868 může zařízení celkem využít víc vysílacího času. Vyčítání historie a odesílání logu událostí používají jen vysílací čas, který zbude po hlášeních a rezervě pro alarmy.
 
 ## LoRa P2P {#lora-p2p}
 

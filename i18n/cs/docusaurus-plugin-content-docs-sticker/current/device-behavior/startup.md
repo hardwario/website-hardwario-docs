@@ -47,13 +47,13 @@ Zařízení se samo vypnulo a zůstane vypnuté, i když se baterie zotaví. Chc
 
 Kalibrační režim je servisní režim pro testy ve výrobě a pro běžné používání není určený.
 
-- **Jak se spustí:** přiložením magnetů k oběma Hallovým spínačům při startu zařízení nebo volbou **Nástroje → Režim kalibrace** v aplikaci HARDWARIO Manager.
+- **Jak se spustí:** volbou **Nástroje → Režim kalibrace** v aplikaci HARDWARIO Manager (příkaz `enter_calibration` přes NFC). Od firmwaru v2.1.0 ho magnety na obou Hallových spínačích spustí jen tehdy, když je `calibration-magnets` nastavené na `true` (výchozí `false`).
 - **Co uvidíte:** pět rychlých oranžových bliknutí, potom každou sekundu krátké oranžové bliknutí.
-- **Co dělá:** každých 30 s odešle hodnoty ze senzorů, pokud režim rádia není nastavený na Vypnuto. Běžná hlášení, alarmy, historie senzorů a NFC jsou vypnuté.
-- **Jak skončí:** po 120 min se zařízení restartuje do běžného provozu. Dřív režim ukončíte tak, že baterie vyjmete a znovu vložíte.
+- **Co dělá:** každých 30 s odešle hodnoty ze senzorů na fPort 10, vždy přes LoRaWAN EU868 při DR5 s vypnutým ADR bez ohledu na uložené nastavení rádia (to se nemění). Běžná hlášení, alarmy, historie senzorů a NFC jsou vypnuté. Při vybité baterii zařízení kalibraci přeskočí a vypne se.
+- **Jak skončí:** po `calibration-duration` minutách (výchozí 120, `enter_calibration` může nastavit jednorázovou délku) se zařízení restartuje do běžného provozu. Dřív režim ukončíte tak, že baterie vyjmete a znovu vložíte.
 
 :::caution
-Kalibrační režim spustí i magnety přiložené současně k oběma Hallovým spínačům během prvních 30 min po startu. Jakmile režim běží, magnety odeberte. Jinak se při dalším restartu spustí znovu.
+Při `calibration-magnets true` spustí kalibrační režim i magnety přiložené současně k oběma Hallovým spínačům během prvních 30 min po startu. Jakmile režim běží, magnety odeberte. Jinak se při dalším restartu spustí znovu. Do firmwaru v2.0.0 ho magnety spouštěly vždy.
 :::
 
 ## Když se start nepovede {#when-startup-fails}

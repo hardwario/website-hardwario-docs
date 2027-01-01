@@ -196,6 +196,27 @@ Podrobnosti k zapojení (přepínače DIP, 1-Wire, bezpotenciálový kontakt, an
 | `config alarm-buzzer-mode` | `off` / `once` / `slow` / `normal` / `fast` / `continuous` | Melodie bzučáku během aktivního alarmu. Každý režim kromě `off` zahraje melodii, když se aktivuje nový alarm; `once` ji neopakuje, `slow` / `normal` / `fast` ji opakují každých 120 / 30 / 10 s, dokud alarm trvá, `continuous` ji hraje bez přestávky. Vyžaduje variantu s bzučákem a `cap-gpio-mode buzzer`. Výchozí `off`. |
 | `config radio-alarm-ack` | `true` / `false` | Odesílat alarmy na obou rádiích jako potvrzované uplinky: každý alarm čeká na potvrzení ze sítě a odešle se až třikrát znovu. Výchozí `false`. |
 | `config battery-level` | `1000`-`3600` (mV) | Práh alarmu slabé baterie. Výchozí `2400`. |
+| `config alarm-send-detail` | `true` / `false` | Při každém začátku a konci alarmu poslat alarmový report (fPort 3). Když ho nahrazuje log událostí, nastavte `false`. Výchozí `true`. *(v2.1.0+)* |
+| `config alarm-send-report` | `true` / `false` | Při každém začátku a konci alarmu poslat navíc hlášení telemetrie (fPort 2). Výchozí `true`. *(v2.1.0+)* |
+
+### Log událostí (v2.1.0+) {#event-log}
+
+Viz [**Log událostí**](../device-behavior/event-log.md). Jen LoRaWAN.
+
+| Příkaz | Argument | Popis |
+|---|---|---|
+| `config event-log-enable` | `true` / `false` | Zapisovat každý začátek a konec alarmu do logu událostí. Výchozí `false`. |
+| `config log-split` | `0` / `25` / `50` / `75` / `100` (%) | Podíl 32KB flash pro historii, který dostane log událostí. Aby log fungoval, musí být aspoň `25`. Projeví se po restartu a **smaže historii i log událostí**. Výchozí `0`. |
+| `config event-flush-count` | `0`-`250` | Odeslat po tolika nových událostech, `0` = vypnuto. Výchozí `20`. |
+| `config event-flush-interval` | `0`-`86400` (sekundy) | Odesílat čekající události aspoň takto často, `0` = vypnuto. Výchozí `3600`. |
+| `config event-format` | `full` / `compact` / `raw` | Formát fPort 4: všechna pole, jen čas/událost/pravidlo, nebo 3 B na událost. Výchozí `full`. |
+
+### Kalibrace (v2.1.0+) {#calibration}
+
+| Příkaz | Argument | Popis |
+|---|---|---|
+| `config calibration-duration` | `1`-`840` (minuty) | Délka kalibračního režimu. Výchozí `120`. |
+| `config calibration-magnets` | `true` / `false` | Povolit spuštění kalibračního režimu magnety na obou Hallových spínačích. Jen přes shell a NFC. Výchozí `false`. |
 
 ---
 

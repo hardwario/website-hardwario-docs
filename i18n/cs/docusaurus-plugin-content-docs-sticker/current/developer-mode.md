@@ -25,8 +25,8 @@ Jak firmware připravit na svém počítači, nahrát image debug a otevřít ko
 
 ---
 
-:::info Firmware v2.0.0
-Stránky níže popisují **firmware STICKER v2.0.0**. Pokud přecházíte z v1.4.x, všimněte si změn v shellu:
+:::info Firmware v2.1.0
+Stránky níže popisují **firmware STICKER v2.1.0**, který zachovává shell z v2.0.0 a přidává nové parametry (log událostí, kalibrace). Pokud přecházíte z v1.4.x, všimněte si změn v shellu:
 - **Přejmenované parametry:** z `lrw-deveui` / `lrw-appkey` jsou `radio-deveui` / `radio-appkey`, z `lrw-link-check-*` je `radio-link-check-*` a místo `cap-input-a/-b` a `cap-pir-detector` jsou `cap-gpio-mode` a `cap-gpio-input-a/-b`. Staré názvy nefungují ani jako aliasy, takže upravte své skripty.
 - **Pravidla alarmů** určují hodnotu senzoru slotem a kanálem (`alarm set 0 mb temperature lo 2 hi 8`), viz [**Pravidla alarmů**](developer-access/alarm-rules.md).
 - **Historie senzorů** vybírá kanály parametrem `history-channels`, který nahrazuje `history-sensors`.

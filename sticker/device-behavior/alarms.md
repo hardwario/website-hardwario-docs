@@ -59,6 +59,7 @@ Example: a flow meter on input A must not deliver 100 pulses within 15 s. The a
 - **Extra telemetry:** the first change also triggers a telemetry report (the regular measurement message) with the current values, within 10 s.
 - **Alarm status:** every telemetry report carries the alarm status, so your backend learns the state even when an alarm report is lost.
 - <LedPattern pattern="red" /> **LED:** a very short red flash every 3 s while any alarm is active and the device is Connected.
+- **Short alarms:** from firmware v2.1.0 an alarm that starts and ends within one 3 s check (a PIR or accelerometer event, a brief edge) still blinks the red LED once and plays the buzzer melody once.
 - **Buzzer:** on the buzzer variant, the buzzer mode (`alarm-buzzer-mode`, default off) plays a short melody when an alarm starts, once or repeated until the last alarm ends.
 
 ## Reliability

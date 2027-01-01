@@ -71,7 +71,7 @@ While the device is not connected, it keeps measuring but sends nothing.
 - **Measurements** that did not arrive are not sent again on their own. If sensor history (`history-enable`, off by default) is on, you can read the missing values out afterwards; see [**History and counters**](history-and-counters.md).
 - **Alarm reports** wait and are sent after the next join. A restart clears the waiting reports, but alarms that are still active are reported again.
 
-In the EU868 band a message can also be delayed by the legal airtime limit of 1 % (36 s per hour); regular reports at the default interval stay well below it.
+In the EU868 band a message can also be delayed by the legal airtime limit of 1 % (36 s per hour); regular reports at the default interval stay well below it. From firmware v2.1.0 the limit is kept per sub-band, as the LoRaWAN stack counts it, so with the EU868 extra channels the device can use more airtime in total. History readouts and event log uploads use only the airtime left after the reports and a reserve for alarms.
 
 ## LoRa P2P
 

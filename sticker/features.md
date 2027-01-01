@@ -7,8 +7,8 @@ title_meta: "Features (STICKER)"
 import Image from '@theme/IdealImage';
 
 
-:::info Firmware v2.0.0
-This page describes **STICKER firmware v2.0.0**. Most of these features were introduced in v1.4.0 and extended in v2.0.0.
+:::info Firmware v2.1.0
+This page describes **STICKER firmware v2.1.0**. Most of these features were introduced in v1.4.0 and extended in v2.0.0 and v2.1.0.
 :::
 
 # Firmware features

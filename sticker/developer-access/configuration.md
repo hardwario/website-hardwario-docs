@@ -196,6 +196,27 @@ For wiring details (DIP switches, 1-Wire, dry contact, analog), see [**STICKER I
 | `config alarm-buzzer-mode` | `off` / `once` / `slow` / `normal` / `fast` / `continuous` | Buzzer melody while an alarm is active. Every mode except `off` plays the melody when a new alarm activates; `once` does not repeat it, `slow` / `normal` / `fast` repeat it every 120 / 30 / 10 s while an alarm stays active, `continuous` plays it back to back. Needs the buzzer variant and `cap-gpio-mode buzzer`. Default `off`. |
 | `config radio-alarm-ack` | `true` / `false` | Send alarms as confirmed uplinks on both radios: each alarm waits for the network's acknowledgement and is sent again up to 3 times. Default `false`. |
 | `config battery-level` | `1000`-`3600` (mV) | Low-battery alarm threshold. Default `2400`. |
+| `config alarm-send-detail` | `true` / `false` | Send the alarm report (fPort 3) at each alarm start and end. Set `false` when the event log replaces it. Default `true`. *(v2.1.0+)* |
+| `config alarm-send-report` | `true` / `false` | Send an extra telemetry report (fPort 2) at each alarm start and end. Default `true`. *(v2.1.0+)* |
+
+### Event log (v2.1.0+) {#event-log}
+
+See [**Event log**](../device-behavior/event-log.md). LoRaWAN only.
+
+| Command | Argument | Description |
+|---|---|---|
+| `config event-log-enable` | `true` / `false` | Record every alarm start and end in the event log. Default `false`. |
+| `config log-split` | `0` / `25` / `50` / `75` / `100` (%) | Share of the 32 KB history flash given to the event log. Must be at least `25` for the log to work. Applies after a restart and **erases the history and the event log**. Default `0`. |
+| `config event-flush-count` | `0`-`250` | Upload after this many new events, `0` = off. Default `20`. |
+| `config event-flush-interval` | `0`-`86400` (seconds) | Upload waiting events at least this often, `0` = off. Default `3600`. |
+| `config event-format` | `full` / `compact` / `raw` | fPort 4 format: all fields, time/event/rule only, or 3 B per event. Default `full`. |
+
+### Calibration (v2.1.0+) {#calibration}
+
+| Command | Argument | Description |
+|---|---|---|
+| `config calibration-duration` | `1`-`840` (minutes) | Length of calibration mode. Default `120`. |
+| `config calibration-magnets` | `true` / `false` | Let magnets on both Hall sensors start calibration mode. Shell and NFC only. Default `false`. |
 
 ---
 

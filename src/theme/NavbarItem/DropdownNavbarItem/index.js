@@ -41,8 +41,13 @@ export default function DropdownNavbarItemWrapper(props) {
       {props.label}
       {activeSubItem && (
         // Keyed by the entry, so a change of entry remounts the span and
-        // replays its fade-in.
+        // replays its fade-in. The separator and the spaces around it are real
+        // text: the search index takes this link's text as the first part of
+        // the path it shows with a result ("Products › CHESTER › User guide").
+        // Both spans are inline blocks, so the spaces take no width.
         <span key={activeSubItem.label} className="navbar-dropdown-current">
+          {' '}
+          <span className="navbar-dropdown-separator">{'› '}</span>
           {activeSubItem.label}
         </span>
       )}

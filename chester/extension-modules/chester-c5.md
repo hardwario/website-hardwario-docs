@@ -36,7 +36,7 @@ The board's own I2C devices use the addresses 0x1E (DS2482S-800+), 0x3E (TCA9534
 
 _\*Optimal photovoltaic solar panel for CHESTER: 12 V / 10 W_
 
-_\**Appropriate for solar panel application, charging temperature range -20 to +45 °C, discharging -20 to +70°C_
+_\**Appropriate for solar panel application, charging temperature range -20 to +45 °C, discharging -20 to +70 °C_
 
 ## Battery charger and protection circuit
 **CHESTER-C5** implements the MCP73833 charger IC and the AP9101C protection IC protecting the battery by detecting overcharge voltage, overdischarge voltage, overcharge/discharge current.

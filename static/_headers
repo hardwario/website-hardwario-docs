@@ -57,6 +57,6 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
   Reporting-Endpoints: csp-endpoint="/csp-report"
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'sha256-VSjX2aDQTt9NLoldfwitmTdwi/Q1Ul2H+D/aNhI0EuM=' 'sha256-0MUyFJhUwQbJbxdRddDw1q7CMNQ//leUWFbuI6XcmZo=' 'sha256-/KdKZA1Dc/wxVzoVs+p7ovq4sZz0sO9WUYUsYJE7e4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://docs-chatbot-beta.vercel.app https://docs.google.com https://app.hardwario.cloud; frame-src https://www.youtube-nocookie.com https://app.hardwario.cloud; report-uri /csp-report; report-to csp-endpoint

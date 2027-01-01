@@ -15,7 +15,7 @@ Tato stránka se zaměřuje jen na spárování s cloudem. Celé nastavení od z
 
 ## Co budete potřebovat {#what-you-will-need}
 
-- Účet v HARDWARIO Cloud: [https://cloud.hardwario.com](https://cloud.hardwario.com)
+- Účet v HARDWARIO Cloud: [https://hardwario.cloud](https://hardwario.cloud)
 - Zařízení GLIDER, které je **zapnuté** a připojené k mobilní síti
 - Přístup ke **konzoli RTT**, nebo ke **konzoli AT**, ze které oba údaje vyčtete
 
@@ -62,7 +62,7 @@ Poznamenejte si hodnoty **`serial-number`** a **`claim-token`**. V dalším krok
 
 ## Krok 2: Vytvořte zařízení v HARDWARIO Cloud {#step-2---create-the-device-in-hardwario-cloud}
 
-1. Přihlaste se na [https://cloud.hardwario.com](https://cloud.hardwario.com).
+1. Přihlaste se na [https://hardwario.cloud](https://hardwario.cloud).
 2. Otevřete **prostor**, ve kterém má zařízení být (nebo vytvořte nový).
 3. Klikněte na **Create new device**.
 4. Vyplňte:

@@ -3,6 +3,7 @@ slug: thingsboard-01-overview
 title: "01 Přehled"
 sidebar_label: "01 Přehled"
 description: "Videonávod ThingsBoard 01: Přehled. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 01: Přehled"
 ---
 
 # Videonávod ThingsBoard 01: Přehled {#thingsboard-tutorial-01}

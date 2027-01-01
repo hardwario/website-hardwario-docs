@@ -3,6 +3,7 @@ slug: thingsboard-03-manual-connection
 title: "03 Ruční připojení"
 sidebar_label: "03 Ruční připojení"
 description: "Videonávod ThingsBoard 03: Ruční připojení. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 03: Ruční připojení"
 ---
 
 # Videonávod ThingsBoard 03: Ruční připojení {#thingsboard-tutorial-03}

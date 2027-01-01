@@ -23,13 +23,13 @@ The RFM-TX1.1 is a radio module suitable for the consumption data transmission a
 
 :::info
 
-The device is delivered **pre-configured**, but it can be reprogrammed and customized through [**BMetering Software**](http://keygenerator.bmetering.com/API/DownloadBMetering).
+The device is delivered **pre-configured**, but it can be reprogrammed and customized through [**BMetering Software**](https://keygenerator.bmetering.com/API/DownloadBMetering).
 
 :::
 
 ### Configuration procedure
 
-1. Configure the radio module using the [**RFM-RX2 receiver**](https://www.bmeters.com/en/products/rfm-rx2/) and [**BMetering Software**](http://keygenerator.bmetering.com/API/DownloadBMetering).  
+1. Configure the radio module using the [**RFM-RX2 receiver**](https://www.bmeters.com/en/products/rfm-rx2/) and [**BMetering Software**](https://keygenerator.bmetering.com/API/DownloadBMetering).  
 2. Press the **red button** located on the lower plate of the module to start the configuration.  
 3. Observe the **red LED**:  
    - If it blinks continuously for about **20 seconds**, the configuration is successful.  

@@ -3,6 +3,7 @@ slug: thingsboard-05-your-first-dashboard
 title: "05 Your first dashboard"
 sidebar_label: "05 Your first dashboard"
 description: "ThingsBoard video tutorial 05: Your first dashboard. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 05: Your first dashboard"
 ---
 
 # ThingsBoard tutorial 05: Your first dashboard

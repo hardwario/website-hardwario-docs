@@ -10,7 +10,7 @@ A node talks over the radio to the gateway (the Radio Dongle with the [**gateway
 ## References
 - [**Radio SDK Module**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio.h)
 - [**Radio Publish Functions**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_radio_pub.h)
-- [**GitHub Repository Example**](https://github.com/hardwario/twr-radio-modbus-relay/blob/main/src/application.c)
+- [**GitHub Repository Example**](https://github.com/hardwario/twr-radio-modbus-relay/blob/master/src/application.c)
 
 ## Publishing values
 

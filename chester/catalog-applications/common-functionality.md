@@ -182,7 +182,7 @@ Starting from firmware **v3.5.0**, all applications include the following diagno
 
 When upgrading an older **v1.x.x** firmware to **v2.x.x**, it is necessary to back up the application configuration. This step is most important for the **CHESTER Current** application, whose configuration holds the **current transformer calibration coefficients**.
 
-If you forget to back up the data, they are not lost unless you executed `config save` command in newer firmware. However, you need to temporarily downgrade to [older firmware](https://github.com/hardwario/docs/blob/33661ca486dda9e6883d3a82edf0128ab32173d2/chester/catalog-applications/index.md#application-firmware) that can read the old configuration and apply the same configuration after the firmware is updated.
+If you forget to back up the data, they are not lost unless you executed `config save` command in newer firmware. However, you need to temporarily downgrade to [older firmware](https://github.com/hardwario/website-hardwario-docs/blob/33661ca486dda9e6883d3a82edf0128ab32173d2/chester/catalog-applications/index.md#application-firmware) that can read the old configuration and apply the same configuration after the firmware is updated.
 
 In the old firmware type `app config show` to the console. Then you need to copy all configuration items. If you use **HARDWARIO Manager** phone app or **HARDWARIO CLI** on your computer, you can highlight and copy current configuration text to your clipboard or text editor.
 

@@ -3,6 +3,7 @@ slug: thingsboard-11-add-a-user
 title: "11 Add a user"
 sidebar_label: "11 Add a user"
 description: "ThingsBoard video tutorial 11: Add a user. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 11: Add a user"
 ---
 
 # ThingsBoard tutorial 11: Add a user

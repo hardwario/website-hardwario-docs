@@ -24,13 +24,13 @@ HYDROCLIMA-2 je indikátor topných nákladů se dvěma teplotními senzory, kte
 
 :::info
 
-Zařízení se dodává **předkonfigurované**, ale v programu [**BMetering Software**](http://keygenerator.bmetering.com/API/DownloadBMetering) ho můžete přeprogramovat a upravit.
+Zařízení se dodává **předkonfigurované**, ale v programu [**BMetering Software**](https://keygenerator.bmetering.com/API/DownloadBMetering) ho můžete přeprogramovat a upravit.
 
 :::
 
 ### Postup konfigurace {#configuration-procedure}
 
-Indikátor se programuje a nastavuje rádiem pomocí [**přijímače RFM-RX2**](https://www.bmeters.com/en/products/rfm-rx2/) a programu [**BMetering Software**](http://keygenerator.bmetering.com/API/DownloadBMetering).
+Indikátor se programuje a nastavuje rádiem pomocí [**přijímače RFM-RX2**](https://www.bmeters.com/en/products/rfm-rx2/) a programu [**BMetering Software**](https://keygenerator.bmetering.com/API/DownloadBMetering).
 
 Program BMetering musí být správně nastavený. Konfiguraci pak spustíte tlačítkem na indikátoru:
 

@@ -3,6 +3,7 @@ slug: thingsboard-12-notifications
 title: "12 Upozornění"
 sidebar_label: "12 Upozornění"
 description: "Videonávod ThingsBoard 12: Upozornění. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 12: Upozornění"
 ---
 
 # Videonávod ThingsBoard 12: Upozornění {#thingsboard-tutorial-12}

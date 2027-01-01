@@ -29,7 +29,7 @@ The module needs no backup battery: the SDK keeps the backup supply of the recei
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/gps-module)
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-gps)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-gps)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_gps.c)

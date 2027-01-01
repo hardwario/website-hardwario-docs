@@ -3,6 +3,7 @@ slug: thingsboard-09-embed-a-dashboard
 title: "09 Embed a dashboard"
 sidebar_label: "09 Embed a dashboard"
 description: "ThingsBoard video tutorial 09: Embed a dashboard. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 09: Embed a dashboard"
 ---
 
 # ThingsBoard tutorial 09: Embed a dashboard

@@ -2,6 +2,7 @@
 slug: chirpstack-decoding
 title: Decoding data
 description: "Video tutorial on decoding LoRaWAN payloads in ChirpStack v4 and checking the decoded values in the application events."
+title_meta: "Decoding data (ChirpStack video tutorial)"
 ---
 
 import Image from '@theme/IdealImage';

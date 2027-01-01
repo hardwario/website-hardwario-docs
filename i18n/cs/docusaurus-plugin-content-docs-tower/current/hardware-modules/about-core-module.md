@@ -94,5 +94,5 @@ Jako rádiová brána potřebuje Core Module R1.x gateway firmware sestavený pr
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/core-module)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-core)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-core)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73681)

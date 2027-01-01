@@ -45,7 +45,7 @@ Carbon dioxide (or CO₂) is a colorless and odorless gas that is vital to life 
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/co2-module)
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-co2)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-co2)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_co2.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_co2.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_co2.c)

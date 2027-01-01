@@ -3,6 +3,7 @@ slug: thingsboard-07-time-window
 title: "07 Časové okno"
 sidebar_label: "07 Časové okno"
 description: "Videonávod ThingsBoard 07: Časové okno. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 07: Časové okno"
 ---
 
 # Videonávod ThingsBoard 07: Časové okno {#thingsboard-tutorial-07}

@@ -3,6 +3,7 @@ slug: thingsboard-05-your-first-dashboard
 title: "05 První dashboard"
 sidebar_label: "05 První dashboard"
 description: "Videonávod ThingsBoard 05: První dashboard. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 05: První dashboard"
 ---
 
 # Videonávod ThingsBoard 05: První dashboard {#thingsboard-tutorial-05}

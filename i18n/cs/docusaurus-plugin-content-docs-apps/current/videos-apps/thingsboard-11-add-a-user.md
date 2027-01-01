@@ -3,6 +3,7 @@ slug: thingsboard-11-add-a-user
 title: "11 Přidání uživatele"
 sidebar_label: "11 Přidání uživatele"
 description: "Videonávod ThingsBoard 11: Přidání uživatele. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 11: Přidání uživatele"
 ---
 
 # Videonávod ThingsBoard 11: Přidání uživatele {#thingsboard-tutorial-11}

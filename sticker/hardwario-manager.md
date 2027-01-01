@@ -47,7 +47,7 @@ Configuring a device with no batteries inserted is no longer possible.
 To prepare a batch of devices before installation, configure powered units over
 NFC (a [**template**](/apps/hardwario-manager/sticker/templates) gives them all
 the same settings), or provision them over SWD with a J-Link and the
-[**HARDWARIO STICKER Flash Tool**](https://github.com/hardwario/sticker-configuration).
+**HARDWARIO STICKER Flash Tool**.
 
 A new device ships radio-silent (`radio-mode off`) and does not transmit until
 the radio is switched on: see [**Features**](features.md).

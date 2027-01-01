@@ -3,6 +3,7 @@ slug: thingsboard-01-overview
 title: "01 Overview"
 sidebar_label: "01 Overview"
 description: "ThingsBoard video tutorial 01: Overview. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 01: Overview"
 ---
 
 # ThingsBoard tutorial 01: Overview

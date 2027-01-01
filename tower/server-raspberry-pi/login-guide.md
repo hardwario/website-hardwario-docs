@@ -26,7 +26,7 @@ Every method mentioned below assumes that you are on the same network as the Ras
 
 There are several ways to find out what address the DHCP server assigned to your devices:
 - Login to your router and go to DHCP Clients, LAN Status or something like that, this varies depending on the router
-- Use computer utilities like [**Advanced IP Scanner (Windows)**](https://www.advanced-ip-scanner.com/cz/), [**IP Scanner(macOS)**](https://apps.apple.com/us/app/ip-scanner/id404167149?mt=12) or some [**Linux utility**](https://www.techrepublic.com/article/how-to-scan-for-ip-addresses-on-your-network-with-linux/)
+- Use computer utilities like [**Advanced IP Scanner (Windows)**](https://www.advanced-ip-scanner.com/cz/) or some [**Linux utility**](https://www.techrepublic.com/article/how-to-scan-for-ip-addresses-on-your-network-with-linux/)
 - Use a mobile app like [**Fing**](https://www.fing.com)
 
 :::tip

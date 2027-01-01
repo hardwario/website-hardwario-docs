@@ -35,7 +35,7 @@ You can use the sensor to **detect day and night** or it could be used as auxili
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/lux-meter-tag)
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-lux-meter)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-lux-meter)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_lux_meter.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_lux_meter.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_tag_lux_meter.c)

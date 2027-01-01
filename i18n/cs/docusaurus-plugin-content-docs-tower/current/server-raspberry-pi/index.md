@@ -11,6 +11,4 @@ Potřebujete tedy **server**, který poběží většinu času, bude sbírat dat
 
 Jako server můžete použít několik různých zařízení. Pro začátek doporučujeme [**Raspberry Pi**](https://www.raspberrypi.org), protože jde o poměrně **cenově dostupný** a **kvalitní produkt**.
 
-Pokud už Raspberry Pi máte a chcete si zachovat svoje nastavení, server HARDWARIO TOWER zprovozníte i tak, stačí postupovat podle [**kapitoly Čistá instalace**](./installation-clean-os.md).
-
-Pokud máte své první Raspberry Pi nebo nějaké nepoužívané, můžete podle [**kapitoly Předinstalovaný obraz**](./installation-os.md) stáhnout a nainstalovat náš připravený obraz.
+Server HARDWARIO TOWER zprovozníte na novém i už používaném Raspberry Pi podle [**kapitoly Čistá instalace**](./installation-clean-os.md). Používané Raspberry Pi si přitom zachová svoje nastavení.

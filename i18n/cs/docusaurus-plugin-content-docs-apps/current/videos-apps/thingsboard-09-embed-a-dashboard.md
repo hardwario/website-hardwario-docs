@@ -3,6 +3,7 @@ slug: thingsboard-09-embed-a-dashboard
 title: "09 Vložení dashboardu do webu"
 sidebar_label: "09 Vložení dashboardu do webu"
 description: "Videonávod ThingsBoard 09: Vložení dashboardu do webu. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 09: Vložení do webu"
 ---
 
 # Videonávod ThingsBoard 09: Vložení dashboardu do webu {#thingsboard-tutorial-09}

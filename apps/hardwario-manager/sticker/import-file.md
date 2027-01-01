@@ -127,7 +127,7 @@ This is the single most common failure. In Czech, German, French and most other
 European Windows locales, Excel's *Save as CSV* writes **semicolons**:
 
 ```csv
-serial;name;secret_key          ← the app will NOT read this
+serial;name;secret_key
 ```
 
 The import then fails with `No "serial" column in the header row.` Before
@@ -168,7 +168,7 @@ order. Columns the app does not know are ignored, so an existing spreadsheet
 imports as-is, with no need to strip your own `location` or `note` columns.
 
 ```csv
-Note,SECRET_KEY,Serial,Tags     ← all fine
+Note,SECRET_KEY,Serial,Tags
 ```
 
 ### 4. Encoding and line endings

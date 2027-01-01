@@ -52,7 +52,7 @@ In the firmware, pass the revision of your tag to `twr_tag_humidity_init()`, e.g
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/humidity-tag)
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-tag-humidity)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-humidity)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_tag_humidity.c)

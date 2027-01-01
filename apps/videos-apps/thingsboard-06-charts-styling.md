@@ -3,6 +3,7 @@ slug: thingsboard-06-charts-styling
 title: "06 Charts & styling"
 sidebar_label: "06 Charts & styling"
 description: "ThingsBoard video tutorial 06: Charts & styling. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 06: Charts & styling"
 ---
 
 # ThingsBoard tutorial 06: Charts & styling

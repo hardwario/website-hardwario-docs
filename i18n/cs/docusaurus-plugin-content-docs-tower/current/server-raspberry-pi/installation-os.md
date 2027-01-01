@@ -7,14 +7,14 @@ import Image from '@theme/IdealImage';
 
 Tento návod ukazuje, jak na kartu microSD pro **Raspberry Pi** nahrát náš připravený obraz systému, který už obsahuje všechny nástroje potřebné pro práci se zařízeními HARDWARIO TOWER.
 
-:::tip
+:::warning
 
-Pokud vám Raspberry Pi už běží se systémem **Raspberry Pi OS** a chcete jen doinstalovat potřebné nástroje, postupujte podle [**kapitoly Čistá instalace**](./installation-clean-os.md).
+Obraz **HARDWARIO Raspbian** už není ke stažení. Pokud ho ještě nemáte, nainstalujte systém Raspberry Pi OS a postupujte podle [**kapitoly Čistá instalace**](./installation-clean-os.md).
 
 :::
 
 ## Požadavky {#requirements}
-- [**HARDWARIO Raspbian**](https://github.com/hardwario/bc-raspbian/releases/latest)
+- Obraz **HARDWARIO Raspbian** stažený dříve
 - [**Raspberry Pi Imager**](https://www.raspberrypi.com/software/)
 - Raspberry Pi 3B+ nebo lepší
 - Karta microSD s kapacitou alespoň 4 GB

@@ -130,5 +130,5 @@ Podporované platformy síťových serverů LoRaWAN popisuje část [**Možnosti
 
 ## Zdroje {#resources}
 
-* [Produktový list RAK7289V2](https://docs.rakwireless.com/Product-Categories/WisGate/RAK7289V2/Datasheet/)
-* [Rychlý průvodce](https://docs.rakwireless.com/Product-Categories/WisGate/RAK7289V2/Quickstart/)
+* [Produktový list RAK7289V2](https://docs.rakwireless.com/product-categories/wisgate/rak7289v2/datasheet/)
+* [Rychlý průvodce](https://docs.rakwireless.com/product-categories/wisgate/rak7289v2/quickstart/)

@@ -427,8 +427,8 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   color: var(--ifm-color-primary);
 }
 
-.navbar-dropdown-current::before {
-  content: '›';
+.navbar-dropdown-separator {
+  display: inline-block;
   margin-right: 0.4em;
   font-weight: var(--ifm-font-weight-normal);
   opacity: 0.5;

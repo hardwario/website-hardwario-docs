@@ -18,15 +18,15 @@ CHESTER je univerzální platforma, na které běží velmi různé aplikace, a 
 
 ## Možnosti baterií {#battery-options}
 
-Pokud potřebujete dlouhou výdrž baterie nebo venkovní provoz (široký rozsah provozních teplot), je zásadní zvolit správnou chemii článků. Zařízení CHESTER jsme navrhli pro články s chemií LiSoCl<sub>2</sub>. Ty mají ze všech lithiových baterií nejvyšší hustotu energie, zanedbatelné samovybíjení (tedy kolik procent kapacity baterie ztratí, když leží ve skladu) a fungují v rozsahu teplot od -60 do +85 °C (údaje pocházejí z katalogového listu Saft LS 26500).
+Pokud potřebujete dlouhou výdrž baterie nebo venkovní provoz (široký rozsah provozních teplot), je zásadní zvolit správnou chemii článků. Zařízení CHESTER jsme navrhli pro články s chemií Li-SOCl<sub>2</sub>. Ty mají ze všech lithiových baterií nejvyšší hustotu energie, zanedbatelné samovybíjení (tedy kolik procent kapacity baterie ztratí, když leží ve skladu) a fungují v rozsahu teplot od -60 do +85 °C (údaje pocházejí z katalogového listu Saft LS 26500).
 
 :::caution
 
-Články LiSoCl<sub>2</sub> mají velmi plochou vybíjecí křivku: napětí na svorkách baterie zůstává po celou dobu její životnosti téměř stejné. Na první pohled je to výhoda, jenže odhad zbývající kapacity je pak obtížnější.
+Články Li-SOCl<sub>2</sub> mají velmi plochou vybíjecí křivku: napětí na svorkách baterie zůstává po celou dobu její životnosti téměř stejné. Na první pohled je to výhoda, jenže odhad zbývající kapacity je pak obtížnější.
 
 :::
 
-Další nevýhodou článků LiSoCl<sub>2</sub> je jejich poměrně vyšší cena.
+Další nevýhodou článků Li-SOCl<sub>2</sub> je jejich poměrně vyšší cena.
 
 :::tip
 
@@ -40,7 +40,7 @@ Základní deska CHESTER (CHESTER-M) se podle osazení držákem baterie dodáv�
 
 1. Osazená jedním držákem baterie velikosti „C“.
 
-   Tato varianta se používá s primárním článkem Saft LS 26500 (chemie LiSoCl<sub>2</sub>) se jmenovitým napětím 3,6 V a kapacitou 7 700 mAh. Článek uchová celkem 27 Wh energie.
+   Tato varianta se používá s primárním článkem Saft LS 26500 (chemie Li-SOCl<sub>2</sub>) se jmenovitým napětím 3,6 V a kapacitou 7 700 mAh. Článek uchová celkem 27 Wh energie.
 
    :::tip
 
@@ -50,7 +50,7 @@ Základní deska CHESTER (CHESTER-M) se podle osazení držákem baterie dodáv�
 
 1. Osazená dvěma držáky baterií velikosti „AA“.
 
-   Tato varianta se používá s primárními články Saft LS 14500 (chemie LiSoCl<sub>2</sub>) se jmenovitým napětím 3,6 V a kapacitou 2 600 mAh. Články jsou zapojené paralelně a celkem uchovají 18 Wh energie. Výhodou této varianty je menší výška.
+   Tato varianta se používá s primárními články Saft LS 14500 (chemie Li-SOCl<sub>2</sub>) se jmenovitým napětím 3,6 V a kapacitou 2 600 mAh. Články jsou zapojené paralelně a celkem uchovají 18 Wh energie. Výhodou této varianty je menší výška.
 
    :::tip
 
@@ -68,7 +68,7 @@ Pokud potřebujete primární (nedobíjecí) články a větší kapacitu, než 
 
 * Rozšiřující modul CHESTER-B1 (ve formátu nosné desky) lze osadit:
 
-  * Šesti držáky baterií velikosti „D“ pro primární články Saft LS 33600 (chemie LiSoCl<sub>2</sub>) se jmenovitým napětím 3,6 V a kapacitou 17 000 mAh. Plně osazená sada uchová celkem 367 Wh energie. Tato varianta se vejde do krabičky s vysokým profilem o rozměrech 200 x 280 x 65 mm.
+  * Šesti držáky baterií velikosti „D“ pro primární články Saft LS 33600 (chemie Li-SOCl<sub>2</sub>) se jmenovitým napětím 3,6 V a kapacitou 17 000 mAh. Plně osazená sada uchová celkem 367 Wh energie. Tato varianta se vejde do krabičky s vysokým profilem o rozměrech 200 x 280 x 65 mm.
 
     :::caution
 
@@ -76,7 +76,7 @@ Pokud potřebujete primární (nedobíjecí) články a větší kapacitu, než 
 
     :::
 
-  * Osmi držáky baterií velikosti „C“ pro primární články Saft LS 26500 (chemie LiSoCl<sub>2</sub>) se jmenovitým napětím 3,6 V a kapacitou 7 700 mAh. Plně osazená sada uchová celkem 201 Wh energie. Tato varianta se vejde do krabičky s nízkým profilem o rozměrech 200 x 280 x 45 mm.
+  * Osmi držáky baterií velikosti „C“ pro primární články Saft LS 26500 (chemie Li-SOCl<sub>2</sub>) se jmenovitým napětím 3,6 V a kapacitou 7 700 mAh. Plně osazená sada uchová celkem 201 Wh energie. Tato varianta se vejde do krabičky s nízkým profilem o rozměrech 200 x 280 x 45 mm.
 
     :::caution
 
@@ -98,7 +98,7 @@ Pokud potřebujete primární (nedobíjecí) články a větší kapacitu, než 
 
   :::caution
 
-  V HARDWARIO používáme speciální model lithium-iontové baterie 18650 s rozšířeným rozsahem provozních teplot -20 °C až +50 °C. Pokud potřebujete širší rozsah, zvolte některý z napájecích zdrojů s články LiSoCl<sub>2</sub> popsaných výše.
+  V HARDWARIO používáme speciální model lithium-iontové baterie 18650 s rozšířeným rozsahem provozních teplot -20 °C až +50 °C. Pokud potřebujete širší rozsah, zvolte některý z napájecích zdrojů s články Li-SOCl<sub>2</sub> popsaných výše.
 
   :::
 

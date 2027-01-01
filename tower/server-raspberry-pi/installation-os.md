@@ -7,14 +7,14 @@ import Image from '@theme/IdealImage';
 
 This tutorial demonstrates how to flash our prepared system image, which already includes all the needed tools for working with HARDWARIO TOWER devices, onto a microSD card for your **Raspberry Pi**.
 
-:::tip
+:::warning
 
-If you already have your Raspberry Pi running with **Raspberry Pi OS** and you just want to add all the needed tools, you can follow the [**Clean Installation chapter**](./installation-clean-os.md).
+The **HARDWARIO Raspbian** image is no longer available for download. If you do not have it already, install Raspberry Pi OS and follow the [**Clean Installation chapter**](./installation-clean-os.md).
 
 :::
 
 ## Requirements
-- [**HARDWARIO Raspbian**](https://github.com/hardwario/bc-raspbian/releases/latest)
+- **HARDWARIO Raspbian** image, downloaded earlier
 - [**Raspberry Pi Imager**](https://www.raspberrypi.com/software/)
 - Raspberry Pi 3B+ or better
 - MicroSD card with a minimum capacity of 4 GB

@@ -125,6 +125,7 @@ This node constructs the actual email subject and body. You can choose whether t
 * **Subject:** `Alert: Device ${deviceName} - Low Temperature`
 
 **Option A: Plain Text Email**
+
 If you want a simple email without any special formatting, select Plain Text. Line breaks (pressing Enter) will work naturally.
 * **Mail body type:** Select `Plain Text` (or uncheck the HTML option depending on the platform version)
 * **Body:**
@@ -141,6 +142,7 @@ Your HARDWARIO IoT Team
 ```
 
 **Option B: HTML Email**
+
 If you want to use formatting, select HTML. Note that in HTML, normal line breaks are ignored, so you must use the `<br>` tag to create a new line. You can also use tags like `<b>text</b>` for **bold** text or `<i>text</i>` for *italics*.
 * **Mail body type:** Select `HTML`
 * **Body:**

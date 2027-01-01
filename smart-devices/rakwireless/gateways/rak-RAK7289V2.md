@@ -130,5 +130,5 @@ For information about supported LoRaWAN network server platforms, see [**LoRaWAN
 
 ## Resources
 
-* [RAK7289V2 Datasheet](https://docs.rakwireless.com/Product-Categories/WisGate/RAK7289V2/Datasheet/)
-* [Quick Start Guide](https://docs.rakwireless.com/Product-Categories/WisGate/RAK7289V2/Quickstart/)
+* [RAK7289V2 Datasheet](https://docs.rakwireless.com/product-categories/wisgate/rak7289v2/datasheet/)
+* [Quick Start Guide](https://docs.rakwireless.com/product-categories/wisgate/rak7289v2/quickstart/)

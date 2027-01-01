@@ -22,12 +22,6 @@ Senzor je také možné použít pro **měření hladiny vody**.
 
 :::
 
-:::info
-
-K dispozici je také [**Arduino knihovna pro Soil Sensor**](https://github.com/hardwario/SoilSensor) (budete potřebovat i [**knihovnu DS28E17**](https://github.com/hardwario/arduino-DS28E17)).
-
-:::
-
 <div class="container">
   <div class="row">
     <div class="col col--4">
@@ -68,7 +62,7 @@ K dispozici je také [**Arduino knihovna pro Soil Sensor**](https://github.com/h
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/soil-sensor-set)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-soil-sensor)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-soil-sensor)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_soil_sensor.c)

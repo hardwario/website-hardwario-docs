@@ -203,8 +203,6 @@ On the CHESTER-C5 carrier board, put the CHESTER-X17 only in slot B, never in sl
 
 CHESTER-X17 can be used as part of the [CHESTER SDK](https://github.com/hardwario/chester-sdk) using the `ctr_x17_a` and `ctr_x17_b` shields, one for each slot: a module ordered as `CHESTER-X17:A` (see [Ordering codes](../ordering-codes.md#chester-x17)) is used with `ctr_x17_a`.
 
-- [Example SDK usage](https://github.com/hardwario/chester-sdk/tree/main/samples/chester_x17)
-
 ### Enabling the module
 
 Add the shield of the slot to the `CMakeLists.txt` of the application, before `find_package(Zephyr ...)`:

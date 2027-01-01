@@ -3,6 +3,7 @@ slug: thingsboard-12-notifications
 title: "12 Notifications"
 sidebar_label: "12 Notifications"
 description: "ThingsBoard video tutorial 12: Notifications. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 12: Notifications"
 ---
 
 # ThingsBoard tutorial 12: Notifications

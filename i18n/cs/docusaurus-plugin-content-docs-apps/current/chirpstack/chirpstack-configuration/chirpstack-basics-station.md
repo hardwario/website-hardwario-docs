@@ -202,9 +202,9 @@ Najděte řádek v logu Gateway Bridge nebo serveru ChirpStack a vyhledejte ho v
 | ChirpStack | `Object does not exist` u brány | brána není zaregistrovaná | přidejte bránu (krok 3) |
 | ChirpStack | od brány nic nepřichází, bridge hlásí connected | nesedí témata MQTT | témata `eu868/…` podle regionu |
 
-Řádky z logu brány vysvětluje stránka brány, pro EMBER [EMBER: Řešení problémů podle logu](/ember/lorawan-network-server/lorawan-chirpstack-basics-station#troubleshooting-by-log-line).
+Řádky z logu brány vysvětluje stránka příslušné brány; pro EMBER je to [Řešení problémů podle logu](/ember/lorawan-network-server/lorawan-chirpstack-basics-station#troubleshooting-by-log-line).
 
 ---
 
 ## Další krok: nastavení brány {#next-step-configure-the-gateway}
-Když je server připravený, nastavte bránu: pro EMBER postupujte podle návodu [EMBER: Basics Station a mTLS](/ember/lorawan-network-server/lorawan-chirpstack-basics-station) (příkazy RouterOS pro ws, wss a mTLS, ověření a obnova certifikátu).
+Když je server připravený, nastavte bránu: pro EMBER postupujte podle návodu [Basics Station a mTLS](/ember/lorawan-network-server/lorawan-chirpstack-basics-station) (příkazy RouterOS pro ws, wss a mTLS, ověření a obnova certifikátu).

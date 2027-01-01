@@ -50,7 +50,7 @@ SDK revizi rozpozná samo (`twr_module_sensor_get_revision()`). Zapojení 1-Wire
 
 ## Dělič napětí {#voltage-divider}
 
-Vstupy Sensor Module měří asi do 3 V. Pro vyšší napětí osaďte dělič přímo na desce Sensor Module R1.1 (viz [**schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)):
+Vstupy Sensor Module měří asi do 3 V. Pro vyšší napětí osaďte dělič přímo na desce Sensor Module R1.1 (viz [**schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)):
 
 - **Kanál A:** nulový rezistor R15 nahraďte horním rezistorem děliče a jako dolní osaďte R4 (z výroby neosazený).
 - **Kanál B:** stejně R16 a R11.
@@ -59,7 +59,7 @@ Jak rezistory zvolit, popisuje [**Jak na: Analogově-digitální převodník**](
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/sensor-module)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_sensor.c)

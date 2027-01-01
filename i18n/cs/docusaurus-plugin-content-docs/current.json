@@ -109,7 +109,7 @@
   },
   "sidebar.docs.link.API reference": {
     "message": "Reference API",
-    "description": "The label for link 'API Reference' in sidebar 'docs', linking to 'https://hardwario.github.io/chester-sdk'"
+    "description": "The label for link 'API Reference' in sidebar 'docs', linking to 'https://hardwario.github.io/chester-sdk/'"
   },
   "sidebar.docs.doc.Changelog": {
     "message": "Seznam změn",

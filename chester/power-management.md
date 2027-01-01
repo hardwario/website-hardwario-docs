@@ -18,15 +18,15 @@ As CHESTER is a generic platform with a vast range of applications running on it
 
 ## Battery options
 
-When a long battery lifespan or outdoor use (wide operational temperature range) is required, the proper battery chemistry selection is crucial. We have designed CHESTER to be compatible with the LiSoCl<sub>2</sub> chemistry. This type of battery provides the highest energy density among lithium batteries, a negligible self-discharge current (i.e. how much percentage of the capacity is lost when the battery is left on the shelf), and works in the temperature range from -60 to +85 °C (the figures have been taken from the Saft LS 26500 datasheet).
+When a long battery lifespan or outdoor use (wide operational temperature range) is required, the proper battery chemistry selection is crucial. We have designed CHESTER to be compatible with the Li-SOCl<sub>2</sub> chemistry. This type of battery provides the highest energy density among lithium batteries, a negligible self-discharge current (i.e. how much percentage of the capacity is lost when the battery is left on the shelf), and works in the temperature range from -60 to +85 °C (the figures have been taken from the Saft LS 26500 datasheet).
 
 :::caution
 
-The LiSoCl<sub>2</sub> chemistry has a very flat discharge curve. That means the voltage on the battery terminals is very steady across the battery lifespan. While this is a good thing at the first sight, it complicates the remaining capacity estimation.
+The Li-SOCl<sub>2</sub> chemistry has a very flat discharge curve. That means the voltage on the battery terminals is very steady across the battery lifespan. While this is a good thing at the first sight, it complicates the remaining capacity estimation.
 
 :::
 
-Another disadvantage of LiSoCl<sub>2</sub> chemistry is its relatively higher cost.
+Another disadvantage of Li-SOCl<sub>2</sub> chemistry is its relatively higher cost.
 
 :::tip
 
@@ -40,7 +40,7 @@ CHESTER mainboard (CHESTER-M) is provided in 3 variants from the battery holder 
 
 1. Fitted with one battery holder of the size "C".
 
-   This variant is used together with the primary cell Saft LS 26500 (chemistry LiSoCl<sub>2</sub>) with a nominal voltage of 3.6 V and cell capacity of 7 700 mAh. The cell provides total energy storage of 27 Wh.
+   This variant is used together with the primary cell Saft LS 26500 (chemistry Li-SOCl<sub>2</sub>) with a nominal voltage of 3.6 V and cell capacity of 7 700 mAh. The cell provides total energy storage of 27 Wh.
 
    :::tip
 
@@ -50,7 +50,7 @@ CHESTER mainboard (CHESTER-M) is provided in 3 variants from the battery holder 
 
 1. Fitted with two battery holders of the size "AA".
 
-   This variant is used together with the primary cell Saft LS 14500 (chemistry LiSoCl<sub>2</sub>) with a nominal voltage of 3.6 V and cell capacity of 2 600 mAh. The cells are connected in parallel and the total energy storage is 18 Wh. The advantage of this variant is its thinner height profile.
+   This variant is used together with the primary cell Saft LS 14500 (chemistry Li-SOCl<sub>2</sub>) with a nominal voltage of 3.6 V and cell capacity of 2 600 mAh. The cells are connected in parallel and the total energy storage is 18 Wh. The advantage of this variant is its thinner height profile.
 
    :::tip
 
@@ -68,7 +68,7 @@ If you need to use primary (non-rechargeable) cells and more battery capacity th
 
 * The CHESTER-B1 expansion module (in the carrier board format) can be fitted with:
 
-  * Six battery holders of size "D" for primary cell Saft LS 33600 (chemistry LiSoCl<sub>2</sub>) with a nominal voltage of 3.6 V and cell capacity of 17 000 mAh. All cells installed will provide total energy storage of 367 Wh. This variant fits in a high-profile enclosure with dimensions of 200 x 280 x 65 mm.
+  * Six battery holders of size "D" for primary cell Saft LS 33600 (chemistry Li-SOCl<sub>2</sub>) with a nominal voltage of 3.6 V and cell capacity of 17 000 mAh. All cells installed will provide total energy storage of 367 Wh. This variant fits in a high-profile enclosure with dimensions of 200 x 280 x 65 mm.
 
     :::caution
 
@@ -76,7 +76,7 @@ If you need to use primary (non-rechargeable) cells and more battery capacity th
 
     :::
 
-  * Eight battery holders of size "C" for primary cell Saft LS 26500 (chemistry LiSoCl<sub>2</sub>) with a nominal voltage of 3.6 V and cell capacity of 7 700 mAh. All cells installed will provide total energy storage of 201 Wh. This variant fits in a low-profile enclosure with dimensions of 200 x 280 x 45 mm.
+  * Eight battery holders of size "C" for primary cell Saft LS 26500 (chemistry Li-SOCl<sub>2</sub>) with a nominal voltage of 3.6 V and cell capacity of 7 700 mAh. All cells installed will provide total energy storage of 201 Wh. This variant fits in a low-profile enclosure with dimensions of 200 x 280 x 45 mm.
 
     :::caution
 
@@ -98,7 +98,7 @@ If you need to use primary (non-rechargeable) cells and more battery capacity th
 
   :::caution
 
-  In HARDWARIO, we source a special model of lithium-ion 18650 battery with an extended operating temperature range of -20 °C to +50 °C. If a higher range is required, look into the LiSoCl<sub>2</sub>-based power source options described above.
+  In HARDWARIO, we source a special model of lithium-ion 18650 battery with an extended operating temperature range of -20 °C to +50 °C. If a higher range is required, look into the Li-SOCl<sub>2</sub>-based power source options described above.
 
   :::
 

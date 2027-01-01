@@ -3,6 +3,7 @@ slug: thingsboard-06-charts-styling
 title: "06 Grafy a jejich vzhled"
 sidebar_label: "06 Grafy a jejich vzhled"
 description: "Videonávod ThingsBoard 06: Grafy a jejich vzhled. Krátké video se stejnými kroky jako podrobný návod."
+title_meta: "Videonávod ThingsBoard 06: Grafy a jejich vzhled"
 ---
 
 # Videonávod ThingsBoard 06: Grafy a jejich vzhled {#thingsboard-tutorial-06}

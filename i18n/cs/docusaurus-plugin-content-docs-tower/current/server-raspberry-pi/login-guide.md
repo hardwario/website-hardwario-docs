@@ -26,7 +26,7 @@ Všechny níže uvedené postupy předpokládají, že jste ve stejné síti jak
 
 Adresu, kterou DHCP server zařízením přidělil, zjistíte několika způsoby:
 - Přihlaste se do routeru a otevřete sekci DHCP Clients, LAN Status nebo podobnou; její název se u různých routerů liší
-- Použijte nástroj pro počítač, například [**Advanced IP Scanner (Windows)**](https://www.advanced-ip-scanner.com/cz/), [**IP Scanner (macOS)**](https://apps.apple.com/us/app/ip-scanner/id404167149?mt=12) nebo některý [**nástroj pro Linux**](https://www.techrepublic.com/article/how-to-scan-for-ip-addresses-on-your-network-with-linux/)
+- Použijte nástroj pro počítač, například [**Advanced IP Scanner (Windows)**](https://www.advanced-ip-scanner.com/cz/) nebo některý [**nástroj pro Linux**](https://www.techrepublic.com/article/how-to-scan-for-ip-addresses-on-your-network-with-linux/)
 - Použijte mobilní aplikaci, například [**Fing**](https://www.fing.com)
 
 :::tip

@@ -3,6 +3,7 @@ slug: thingsboard-03-manual-connection
 title: "03 Manual connection"
 sidebar_label: "03 Manual connection"
 description: "ThingsBoard video tutorial 03: Manual connection. A short video with the same steps as the guide."
+title_meta: "ThingsBoard tutorial 03: Manual connection"
 ---
 
 # ThingsBoard tutorial 03: Manual connection

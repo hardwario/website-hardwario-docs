@@ -40,7 +40,7 @@ Se **2 bateriemi** ovšem vydrží kratší dobu.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/battery-module)
-- [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-battery)
+- [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-battery)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_battery.c)

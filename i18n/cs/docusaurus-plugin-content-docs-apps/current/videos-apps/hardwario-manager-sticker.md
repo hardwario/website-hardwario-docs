@@ -3,7 +3,7 @@ slug: hardwario-manager-sticker
 sidebar_label: STICKER
 title: Videonávod HARDWARIO Manager pro STICKER
 description: "Videonávod: nastavení a správa zařízení STICKER v aplikaci HARDWARIO Manager přes NFC, od přidání a sdílení zařízení po konfiguraci, šablony, alarmy a nástroje."
-title_meta: "Videonávod HARDWARIO Manager pro STICKER (videonávody)"
+title_meta: "HARDWARIO Manager pro STICKER (video)"
 ---
 
 # Videonávod HARDWARIO Manager pro STICKER {#hardwario-manager-tutorial-for-sticker}

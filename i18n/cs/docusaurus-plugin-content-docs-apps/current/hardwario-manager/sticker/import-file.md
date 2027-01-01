@@ -13,7 +13,7 @@ najednou a nemusíte každé zařízení zadávat ručně.
 Podporované jsou dva formáty se stejným výsledkem:
 
 - **CSV**: pro seznam vedený v tabulkovém procesoru (Excel, Google Sheets,
-  LibreOffice). Jako jediný formát umí přenést i **tagy**.
+  LibreOffice). Jako jediný formát umí přenést i **štítky**.
 - **JSON**: pro seznam vytvořený jiným systémem nebo skriptem.
 
 Import zapisuje jen do seznamu uložených zařízení, viz
@@ -106,15 +106,15 @@ se naopak **přijímá**, protože u vendor tokenu samé nuly oprávněně zname
 
 ### tags {#tags}
 
-Tagy se oddělují středníky, takže `warehouse-a;installed;q3` jsou tři tagy.
+Štítky se oddělují středníky, takže `warehouse-a;installed;q3` jsou tři štítky.
 Aplikace u nich ořízne okrajové mezery, zkrátí je na 32 znaků, odstraní duplicity
-bez ohledu na velikost písmen a seřadí je. Tag, který telefon ještě nezná, se
-během importu vytvoří; potvrzovací dialog uvede, kolik tagů bude nových. Viz
-[**Organizace zařízení tagy**](./tags.md).
+bez ohledu na velikost písmen a seřadí je. Štítek, který telefon ještě nezná, se
+během importu vytvoří; potvrzovací dialog uvede, kolik štítků bude nových. Viz
+[**Organizace zařízení štítky**](./tags.md).
 
-:::caution Tagy se přenášejí jen v CSV
+:::caution Štítky se přenášejí jen v CSV
 Pole `tags` v souboru JSON se bez upozornění ignoruje, a to v obou směrech: ani
-export aplikace do JSON tagy nezapisuje. Pokud váš seznam tagy obsahuje, použijte
+export aplikace do JSON štítky nezapisuje. Pokud váš seznam štítky obsahuje, použijte
 CSV.
 :::
 
@@ -129,7 +129,7 @@ dalších evropských národních prostředí Windows zapisuje Excel při *Ulož
 CSV* jako oddělovač **středníky**:
 
 ```csv
-serial;name;secret_key          ← the app will NOT read this
+serial;name;secret_key          ← tohle aplikace NEPŘEČTE
 ```
 
 Import pak selže s hlášením `V hlavičce chybí sloupec "serial".` Před importem
@@ -147,7 +147,7 @@ Jak soubor uložit s čárkami:
   data, času nebo čísel › Další nastavení* → nastavte **Oddělovač seznamu** na
   `,` a soubor uložte znovu.
 - **Nebo nahraďte ručně**: otevřete uložený soubor v textovém editoru a každý
-  znak `;` nahraďte znakem `,`. Dělejte to jen tehdy, když žádný z názvů ani tagů
+  znak `;` nahraďte znakem `,`. Dělejte to jen tehdy, když žádný z názvů ani štítků
   neobsahuje čárku nebo středník, jinak rozdělíte i buňky, které rozdělit nechcete.
 
 ### 2. Názvy s čárkou potřebují uvozovky {#2-names-with-a-comma-need-quotes}
@@ -171,7 +171,7 @@ naimportujete beze změn a vlastní sloupce jako `location` nebo `note` odstraň
 nemusíte.
 
 ```csv
-Note,SECRET_KEY,Serial,Tags     ← all fine
+Note,SECRET_KEY,Serial,Tags     ← v pořádku
 ```
 
 ### 4. Kódování a konce řádků {#4-encoding-and-line-endings}
@@ -199,7 +199,7 @@ Nejvýše 2 MB, tedy tisíce řádků; skutečný seznam se k limitu ani nepřib
 <img className="app-screenshot" src="/img/hw-manager/cs/hw-manager-saved-sticker-more.webp" alt="Nabídka ⋮ seznamu Uložená zařízení STICKER s položkami Štítky, Importovat, Exportovat, Exportovat protokoly, Smazat všechny protokoly a Smazat" width="320" height="632" />
 
 Před zápisem aplikace shrne, co našla: kolik zařízení se naimportuje, kolik
-z nich má secret key, kolik nových tagů vznikne a které řádky musela přeskočit.
+z nich má secret key, kolik nových štítků vznikne a které řádky musela přeskočit.
 Import potvrdíte klepnutím na **Importovat**.
 
 Stejná nabídka obsahuje také **Importovat z QR kódu**, která slouží ke stejnému
@@ -215,7 +215,7 @@ zařízení.
   přidá; to, které tam už je, se aktualizuje. Import nikdy nic nemaže.
 - **Prázdné pole `name` existující název zachová** a nevymaže ho, takže částečný
   seznam můžete naimportovat znovu, aniž byste přišli o názvy nastavené v telefonu.
-- **Tagy se přidávají, ne nahrazují**: tagy ze souboru se sloučí s tagy, které
+- **Štítky se přidávají, ne nahrazují**: štítky ze souboru se sloučí se štítky, které
   položka už má.
 - **Klíče se ukládají do zabezpečeného úložiště telefonu** (Keychain nebo
   Keystore), nikdy do běžného seznamu, stejně jako ručně zadaný klíč.

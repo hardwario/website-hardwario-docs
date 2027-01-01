@@ -50,7 +50,7 @@ The SDK detects the revision itself (`twr_module_sensor_get_revision()`). The 1-
 
 ## Voltage divider
 
-The inputs of the Sensor Module measure up to about 3 V. For a higher voltage, fit a divider on the board of Sensor Module R1.1 (see the [**schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)):
+The inputs of the Sensor Module measure up to about 3 V. For a higher voltage, fit a divider on the board of Sensor Module R1.1 (see the [**schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)):
 
 - **Channel A:** replace the 0 Ω resistor R15 with the upper resistor of the divider and fit R4 (not fitted from the factory) as the lower one.
 - **Channel B:** R16 and R11 in the same way.
@@ -59,7 +59,7 @@ How to choose the resistors is described in [**How to: Analog/digital converter*
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/sensor-module)
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-sensor)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_sensor.c)

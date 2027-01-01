@@ -29,7 +29,7 @@ Modul nepotřebuje záložní baterii: SDK drží záložní napájení přijím
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/gps-module)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-gps)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-gps)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_gps.c)

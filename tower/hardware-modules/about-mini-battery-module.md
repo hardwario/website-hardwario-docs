@@ -38,7 +38,7 @@ If you want your device to last even longer and don't care about the footprint, 
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/mini-battery-module)
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-battery-mini)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-battery-mini)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_battery.c)

@@ -29,4 +29,4 @@ Pokud používáte větší moduly, použijte místo něj náš standardní [**C
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/mini-cover-module)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-cover-mini)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-cover-mini)

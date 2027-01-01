@@ -30,7 +30,7 @@ Energii relé spotřebuje jen při přepnutí. Jakmile se nový stav nastaví, <
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/relay-module)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-relay)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-relay)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_relay.c)

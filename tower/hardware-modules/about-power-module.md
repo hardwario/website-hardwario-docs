@@ -47,7 +47,7 @@ The relay and the LED strip output are powered from the 5 V DC adapter.
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/power-module)
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-power)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-power)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_power.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_power.c)

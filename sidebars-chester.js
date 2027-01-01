@@ -317,7 +317,7 @@ const sidebars = {
             {
               type: 'link',
               label: 'API reference',
-              href: 'https://hardwario.github.io/chester-sdk',
+              href: 'https://hardwario.github.io/chester-sdk/',
             },
             'firmware-sdk/licenses',
           ],

@@ -182,7 +182,7 @@ Od firmwaru **v3.5.0** obsahují všechny aplikace tyto diagnostické příkazy 
 
 Před aktualizací staršího firmwaru **v1.x.x** na **v2.x.x** je nutné zálohovat konfiguraci aplikace. Nejdůležitější je to u aplikace **CHESTER Current**, jejíž konfigurace obsahuje **kalibrační koeficienty proudových transformátorů**.
 
-Pokud zálohu zapomenete udělat, data se neztratí, dokud v novějším firmwaru nespustíte příkaz `config save`. Musíte ale dočasně nahrát zpět [starší firmware](https://github.com/hardwario/docs/blob/33661ca486dda9e6883d3a82edf0128ab32173d2/chester/catalog-applications/index.md#application-firmware), který starou konfiguraci přečte, a po aktualizaci firmwaru stejnou konfiguraci zadat znovu.
+Pokud zálohu zapomenete udělat, data se neztratí, dokud v novějším firmwaru nespustíte příkaz `config save`. Musíte ale dočasně nahrát zpět [starší firmware](https://github.com/hardwario/website-hardwario-docs/blob/33661ca486dda9e6883d3a82edf0128ab32173d2/chester/catalog-applications/index.md#application-firmware), který starou konfiguraci přečte, a po aktualizaci firmwaru stejnou konfiguraci zadat znovu.
 
 Ve starém firmwaru zadejte do konzole `app config show` a zkopírujte všechny konfigurační položky. V mobilní aplikaci **HARDWARIO Manager** i v nástroji **HARDWARIO CLI** na počítači stačí text aktuální konfigurace označit a zkopírovat do schránky nebo do textového editoru.
 

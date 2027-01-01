@@ -24,7 +24,7 @@ Modul LoRa Module nejsnáze nakonfigurujete v naší konzoli [**HARDWARIO Consol
 
 :::
 
-Můžete také použít emulátor terminálu, například [**Hterm**](http://der-hammer.info/pages/terminal.html), [**Putty**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html), [**Picocom**](https://pkgs.org/download/picocom).
+Můžete také použít emulátor terminálu, například [**Hterm**](https://www.der-hammer.info/pages/terminal.html), [**Putty**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html), [**Picocom**](https://pkgs.org/download/picocom).
 
 Parametry připojení:
 - Rychlost **115200**

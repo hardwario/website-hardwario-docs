@@ -23,13 +23,13 @@ RFM-TX1.1 je rádiový modul pro přenos dat o spotřebě, určený pro jednovto
 
 :::info
 
-Zařízení se dodává **předkonfigurované**, ale v programu [**BMetering Software**](http://keygenerator.bmetering.com/API/DownloadBMetering) ho můžete přeprogramovat a upravit.
+Zařízení se dodává **předkonfigurované**, ale v programu [**BMetering Software**](https://keygenerator.bmetering.com/API/DownloadBMetering) ho můžete přeprogramovat a upravit.
 
 :::
 
 ### Postup konfigurace {#configuration-procedure}
 
-1. Rádiový modul nastavte pomocí [**přijímače RFM-RX2**](https://www.bmeters.com/en/products/rfm-rx2/) a programu [**BMetering Software**](http://keygenerator.bmetering.com/API/DownloadBMetering).  
+1. Rádiový modul nastavte pomocí [**přijímače RFM-RX2**](https://www.bmeters.com/en/products/rfm-rx2/) a programu [**BMetering Software**](https://keygenerator.bmetering.com/API/DownloadBMetering).  
 2. Konfiguraci spustíte stiskem **červeného tlačítka** na spodní desce modulu.  
 3. Sledujte **červenou LED**:  
    - Pokud bliká nepřetržitě přibližně **20 sekund**, konfigurace proběhla úspěšně.  

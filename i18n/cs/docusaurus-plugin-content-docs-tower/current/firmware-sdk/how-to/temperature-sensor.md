@@ -8,7 +8,7 @@ Modul [**Core Module**](../../hardware-modules/about-core-module.md) má integro
 
 :::note
 
-  Jak je senzor **TMP112** zapojený, ukazují [**schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-core).
+  Jak je senzor **TMP112** zapojený, ukazují [**schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-core).
 
 :::
 

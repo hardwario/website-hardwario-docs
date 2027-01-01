@@ -41,7 +41,7 @@ Modul **LCD Module** můžete použít například pro bezdrátový termostat ne
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/lcd-module-bg)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-lcd)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-lcd)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_lcd.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_lcd.c)

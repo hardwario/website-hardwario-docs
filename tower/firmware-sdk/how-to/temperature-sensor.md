@@ -8,7 +8,7 @@ The [**Core Module**](../../hardware-modules/about-core-module.md) comes with an
 
 :::note
 
-  If you want to take a look at how **TMP112** is connected, please take a look at the [**schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-core).
+  If you want to take a look at how **TMP112** is connected, please take a look at the [**schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-core).
 
 :::
 

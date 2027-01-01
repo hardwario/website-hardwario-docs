@@ -38,7 +38,7 @@ Pokud má zařízení vydržet ještě déle a nezáleží vám na rozměrech, p
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/mini-battery-module)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-battery-mini)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-battery-mini)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_battery.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_battery.c)

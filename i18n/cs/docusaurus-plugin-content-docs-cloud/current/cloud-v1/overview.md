@@ -29,7 +29,7 @@ Zde vidíte **skupiny** v **organizaci** a pro každou skupinu tu také nastaví
 
 ## Callbacky {#callbacks}
 
-V **callbacích** můžete nastavit URL a parametry HTTP. Můžete také použít pravidla [JSONata](http://docs.jsonata.org/simple) a zcela změnit strukturu JSON. Hodnoty z původního JSON lze použít i v URL zápisem:
+V **callbacích** můžete nastavit URL a parametry HTTP. Můžete také použít pravidla [JSONata](https://docs.jsonata.org/simple) a zcela změnit strukturu JSON. Hodnoty z původního JSON lze použít i v URL zápisem:
 
 ```
 http://my.callback.cloud/?temperature={{data.hygrometer.temperature.measurements.0.avg}}&humidity={{data.hygrometer.humidity.measurements.0.avg}}

@@ -21,7 +21,7 @@ The <b>1-Wire Slave Module</b> allows you to connect I²C devices over a distanc
 - Mechanical dimensions: 33 x 55 mm
 
 ## References
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-1-wire)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-1-wire)
 - [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_onewire.h)
 - [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_onewire.h)
 - [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_onewire.c)

@@ -24,7 +24,7 @@ The easiest way to configure the LoRa Module is with our [**HARDWARIO Console**]
 
 :::
 
-You can also use a terminal emulator application such as [**Hterm**](http://der-hammer.info/pages/terminal.html), [**Putty**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html), [**Picocom**](https://pkgs.org/download/picocom).
+You can also use a terminal emulator application such as [**Hterm**](https://www.der-hammer.info/pages/terminal.html), [**Putty**](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html), [**Picocom**](https://pkgs.org/download/picocom).
 
 Parameters for the configuration are:
 - Baud **115200**

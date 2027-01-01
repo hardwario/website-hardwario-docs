@@ -24,13 +24,13 @@ HYDROCLIMA-2 is a heat cost allocator with dual temperature sensors and ambient 
 
 :::info
 
-The device is delivered **pre-configured**, but it can be reprogrammed and customized through [**BMetering Software**](http://keygenerator.bmetering.com/API/DownloadBMetering).
+The device is delivered **pre-configured**, but it can be reprogrammed and customized through [**BMetering Software**](https://keygenerator.bmetering.com/API/DownloadBMetering).
 
 :::
 
 ### Configuration procedure
 
-Programming and configuration of the device is carried out by radio, using an [**RFM-RX2 receiver**](https://www.bmeters.com/en/products/rfm-rx2/) and [**BMetering Software**](http://keygenerator.bmetering.com/API/DownloadBMetering). 
+Programming and configuration of the device is carried out by radio, using an [**RFM-RX2 receiver**](https://www.bmeters.com/en/products/rfm-rx2/) and [**BMetering Software**](https://keygenerator.bmetering.com/API/DownloadBMetering). 
 
 The BMetering software must be properly configured. Then trigger the configuration procedure with the allocator's button:
 

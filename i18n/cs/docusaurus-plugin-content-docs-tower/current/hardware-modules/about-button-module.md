@@ -22,7 +22,7 @@ import Image from '@theme/IdealImage';
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/button-module)
-- [**Schéma**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-button)
+- [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-button)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_button.c)

@@ -35,7 +35,7 @@ Hliníkový knoflík na fotografii není součástí modulu a prodává se samos
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/encoder-module)
-- [**Schémata**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-encoder)
+- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-encoder)
 - [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)
 - [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_encoder.h)
 - [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_encoder.c)

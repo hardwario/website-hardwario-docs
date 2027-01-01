@@ -94,5 +94,5 @@ As a radio gateway, the Core Module R1.x needs the gateway firmware built for th
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/core-module)
-- [**Schematics**](https://github.com/hardwario/bc-hardware/tree/master/out/bc-module-core)
+- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-core)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73681)

@@ -29,7 +29,7 @@ Here you can see **groups** within the **organization**. Here you can also set t
 
 ## Callbacks
 
-In **callbacks**, you can set URL and HTTP parameters. You can also apply [JSONata](http://docs.jsonata.org/simple) rules and completely change the structure of the JSON. You can also use values from the original JSON in the URL by typing:
+In **callbacks**, you can set URL and HTTP parameters. You can also apply [JSONata](https://docs.jsonata.org/simple) rules and completely change the structure of the JSON. You can also use values from the original JSON in the URL by typing:
 
 ```
 http://my.callback.cloud/?temperature={{data.hygrometer.temperature.measurements.0.avg}}&humidity={{data.hygrometer.humidity.measurements.0.avg}}

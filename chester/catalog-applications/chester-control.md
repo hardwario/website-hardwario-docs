@@ -304,9 +304,10 @@ app config hygro-interval-aggreg <value>
 
 ## Output control
 
-Please see the Cloud documentation, specifically [Downlink data](/cloud/downlink) and [API examples](/cloud/downlink).
+You control the outputs by sending this JSON to the device:
 
-You control outputs by sending this JSON to the cloud API endpoint (`https://api.prod.hardwario.cloud/v2/messages`) or in the HARDWARIO Cloud by going to the device's messages and clicking on "Create new downlink message"
+- In HARDWARIO Cloud: open the **Messages** of the device and click **+ SCHEDULE DOWNLINK**, see [**Data downlink**](/cloud/downlink/data).
+- Over the API: `POST https://api.hardwario.cloud/v2/spaces/<space-id>/devices/<device-id>/downlinks`, see [**Sending downlinks**](/cloud/api/downlinks).
 
 ```
 {

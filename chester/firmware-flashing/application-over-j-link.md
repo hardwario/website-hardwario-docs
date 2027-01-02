@@ -158,6 +158,6 @@ Follow these steps to flash application firmware in the CHESTER device:
      hardwario chester app flash <APPLICATION-UNIQUE-ID>
      ```
 
-     Example: `hardwario chester app flash 071ea903ae29053ee96e0124c3454238`
+     Example: `hardwario chester app flash a21329ca7fb04c5e98a5d43ba74914ac`
 
 1. Disconnect the SEGGER J-Link adapter.

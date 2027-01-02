@@ -158,6 +158,6 @@ Firmware aplikace nahrajete do zařízení CHESTER takto:
      hardwario chester app flash <APPLICATION-UNIQUE-ID>
      ```
 
-     Příklad: `hardwario chester app flash 071ea903ae29053ee96e0124c3454238`
+     Příklad: `hardwario chester app flash a21329ca7fb04c5e98a5d43ba74914ac`
 
 1. Odpojte adaptér SEGGER J-Link.

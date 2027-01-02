@@ -25,7 +25,7 @@ Jednoduchý příklad, ke kterému stačí základní deska CHESTER-M: posílá 
 
 Až [aktualizujete firmware modemu LTE](#flash-lte-modem-firmware) na verzi `v1.7.0` nebo vyšší, nahrajte do MCU APP/BLE aplikaci CHESTER Demo nástrojem [HARDWARIO CLI](../developer-tools/command-line-tools.md) příkazem:
 
-`hardwario chester app flash f702b81a61a54cd984b4ee0e594e65df`
+`hardwario chester app flash 24a007023e674cc593fbfc12a32a142d`
 
 https://github.com/hardwario/chester-sdk/tree/main/applications/demo
 
@@ -35,16 +35,18 @@ Jde o vylepšenou aplikaci [CHESTER Input](../catalog-applications/legacy/cheste
 
 Až [aktualizujete firmware modemu LTE](#flash-lte-modem-firmware) na verzi `v1.7.0` nebo vyšší, nahrajte do MCU APP/BLE aplikaci CHESTER Control nástrojem [HARDWARIO CLI](../developer-tools/command-line-tools.md) příkazem:
 
-`hardwario chester app flash a1201384db424cb394b5e9130293f708`
+`hardwario chester app flash 28f44091be2d4f6e9e1ccf76304d920d`
+
+Pak v konzoli zapněte rádio LTE příkazy `app config mode lte` a `config save`.
 
 https://github.com/hardwario/chester-sdk/tree/main/applications/control
 
 - Přidány rekonfigurovatelné vstupy: kterýkoli ze 4 vstupů můžete přenastavit na měření napětí nebo proudu, čítání impulzů nebo reakci na změnu logické úrovně.
 - Přidána možnost řízení: modul [CHESTER-X4](../extension-modules/chester-x4.md) ve slotu B spíná 4 výstupy napájené z externího stejnosměrného zdroje.
 
-Projekt obsahuje i [ukázkové skripty](https://github.com/hardwario/chester-sdk/tree/main/applications/control/codec), které ukazují, jak pomocí `curl` posílat downlinkem konfiguraci a zprávy.
+Jak zařízení poslat konfiguraci a zprávy pomocí `curl`, popisuje stránka [**Odesílání downlinků**](/cloud/api/downlinks).
 
-Konfigurace je v aplikaci CHESTER Control definovaná makry: parametry definujete jen v souboru `app_config.h` a obsluhu nastavení, příkazy shellu a nápovědu z nich vygenerují makra.
+Konfigurace je v aplikaci CHESTER Control má konfigurační volby v souboru `project.yaml`. [Project Generator](how-to-project-generator.md) z něj vytvoří nastavení, příkazy shellu i jejich nápovědu.
 
 ### Ostatní katalogové aplikace {#other-catalogue-apps}
 

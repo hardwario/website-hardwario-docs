@@ -940,3 +940,17 @@ html[data-theme='dark'] {
 .navbar__logo img {
   aspect-ratio: auto 381.74 / 60;
 }
+
+/* A picture written as <img width height> keeps its proportions in a column narrower than that width: without
+   this only the width shrank, and the CHESTER boards in HARDWARIO Monitor stood stretched, most on a phone. */
+.theme-doc-markdown img[width][height] {
+  height: auto;
+}
+
+/* Such a picture stands alone between two paragraphs (not in a <p> like a Markdown picture): the space under it is
+   that of every other picture. */
+.theme-doc-markdown :not(p) > .framed-image:not([style]),
+.theme-doc-markdown > .framed-image:not([style]) {
+  display: block;
+  margin-bottom: var(--ifm-leading);
+}

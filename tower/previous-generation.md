@@ -626,7 +626,7 @@ git -c protocol.file.allow=always submodule update --init
 | A relay does not react | The payload has to be `true` or `false`, not `on` or `1`. The node needs permanent power and firmware that listens, such as `twr-radio-power-controller`. |
 | A temperature comes only now and then | It is normal: see [how often nodes report](#node-topics). |
 | CO₂ is too high or too low | Calibrate it (firmware `twr-radio-co2-monitor`): take the node outdoors and hold its button. The LED blinks for about 36 minutes; leave the node there until it stops. Another hold ends it early. |
-| The list on the **Firmware** tab is empty | It is no longer online. [Install the firmware from a file](#installing-firmware). |
+| Firmware from the list on the **Firmware** tab does not install | Its files are no longer there. [Install the firmware from a file](#installing-firmware). |
 | A flow does not start, or the app reports the port 1883 | Another broker runs on the computer, TOWER Playground too. Close one of them. |
 | The LED of a board repeats short and long flashes as SOS | The firmware stopped on an error. Look at the reason with `bcf log`. |
 | `bcg` does not install | It needs Python 3.11 or older: `uv tool install --python 3.11 bcg`. |

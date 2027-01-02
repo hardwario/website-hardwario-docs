@@ -112,9 +112,11 @@ When equipped with **backup** (CHESTER-Z1):
 ```
 app config event-report-delay 1
 app config event-report-rate 30
-app config backup-report-connected true
-app config backup-report-disconnected true
+power config report-connected true
+power config report-disconnected true
 ```
+
+In firmware older than v4.1.0, these two commands are `app config backup-report-connected` and `app config backup-report-disconnected`.
 
 ## Specific commands
 
@@ -201,13 +203,13 @@ app config event-report-rate <1-3600>
 Command to enable/disable reporting when backup is **connected**:
 
 ```
-app config backup-report-connected <true/false>
+power config report-connected <true/false>
 ```
 
 Command to enable/disable reporting when backup is **disconnected**:
 
 ```
-app config backup-report-disconnected <true/false>
+power config report-disconnected <true/false>
 ```
 
 ## Firmware
@@ -215,6 +217,12 @@ app config backup-report-disconnected <true/false>
 The latest firmware is available in the Catalog Applications [Firmware chapter](index.md#application-firmware).
 
 ## Example JSON message
+
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `system`, and the external power source is in `power.external`, which replaces `backup`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -21,14 +21,10 @@ Získáte tak spolehlivé bezdrátové měření podmínek prostředí pro nejr�
 tag config enabled true
 ```
 
-Po zapnutí subsystému uložte konfiguraci a restartujte zařízení **CHESTER**, aby se změna projevila:
+Po zapnutí subsystému uložte konfiguraci. Zařízení **CHESTER** se restartuje a změnu použije:
 
 ```
 config save
-```
-
-```
-device restart
 ```
 
 ---
@@ -61,7 +57,7 @@ Než je možné senzory používat, musí je zařízení nejprve **zaregistrovat
 
 Postup registrace tagu:
 1. Položte tag do blízkosti zařízení **CHESTER**.
-2. Spusťte příkaz níže a počkejte až 10 sekund, než zařízení tag najde.
+2. Spusťte příkaz níže a počkejte 12 sekund, než zařízení tag najde.
 
 ```
 tag enroll
@@ -89,8 +85,10 @@ config save
 Seznam všech aktuálně zaregistrovaných tagů vypíšete příkazem:
 
 ```
-tag list
+tag config devices list
 ```
+
+Od firmwaru **v4.1.0** vypíše příkaz `tag list show` i poslední hodnoty každého tagu.
 
 ---
 
@@ -125,6 +123,8 @@ Příklad:
 ```
 tag config devices remove 7cd9f413e360
 ```
+
+Od firmwaru **v4.1.0** dělají totéž příkazy `tag list add <MAC_ADDRESS>` a `tag list remove <MAC_ADDRESS>`. Starší příkazy uvedené výše fungují dál.
 
 Po přidání nebo odebrání tagů uložte konfiguraci:
 

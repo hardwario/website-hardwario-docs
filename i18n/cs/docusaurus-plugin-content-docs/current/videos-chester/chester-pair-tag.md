@@ -69,7 +69,7 @@ Tento návod ukazuje, jak se zařízením CHESTER spárovat a spravovat až osm 
 
 18. Pokud párování stále nefunguje, musíte MAC adresu uložit ručně.
 
-19. Použijte příkaz tag config device add MAC_address; adresu najdete na tagu nebo v QR kódu.
+19. Použijte příkaz tag config devices add MAC_address; adresu najdete na tagu nebo v QR kódu.
 
 20. Po zadání se tag automaticky přidá do prvního volného slotu.
 

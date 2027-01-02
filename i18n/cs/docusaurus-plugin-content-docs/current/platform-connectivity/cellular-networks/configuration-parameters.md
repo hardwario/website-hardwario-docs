@@ -37,7 +37,7 @@ Určuje preferované režimy síťového připojení a jejich prioritu:
 Omezuje modem na podmnožinu podporovaných frekvenčních pásem:
 
 - Ponechte prázdné (`""`), aby modem **prohledával všechna podporovaná pásma**. To je výchozí a doporučené nastavení.
-- Zadejte čísla pásem oddělená mezerami (například `"3 8 20"`) a modem bude používat jen tato pásma.
+- Zadejte čísla pásem oddělená čárkami bez mezer (například `"3,8,20"`) a modem bude používat jen tato pásma.
 
 Uzamčení pásem zkracuje počáteční vyhledávání sítě, ale zařízení se **nezaregistruje**, pokud operátor používá pásmo, které v seznamu není. Nastavujte je až poté, co si u operátora ověříte pásma používaná v místě nasazení.
 

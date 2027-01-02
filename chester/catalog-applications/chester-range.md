@@ -125,6 +125,12 @@ The latest firmware is available in Catalog Applications [Firmware chapter](inde
 
 ## Example JSON message
 
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `system`, and the external power source is in `power.external`, which replaces `backup`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

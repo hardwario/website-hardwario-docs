@@ -112,9 +112,11 @@ Se **záložním modulem** (CHESTER-Z1):
 ```
 app config event-report-delay 1
 app config event-report-rate 30
-app config backup-report-connected true
-app config backup-report-disconnected true
+power config report-connected true
+power config report-disconnected true
 ```
+
+Ve firmwaru starším než v4.1.0 jsou to příkazy `app config backup-report-connected` a `app config backup-report-disconnected`.
 
 ## Příkazy aplikace {#specific-commands}
 
@@ -201,13 +203,13 @@ app config event-report-rate <1-3600>
 Tímto příkazem zapnete nebo vypnete hlášení **připojení** napájení záložního modulu:
 
 ```
-app config backup-report-connected <true/false>
+power config report-connected <true/false>
 ```
 
 Tímto příkazem zapnete nebo vypnete hlášení **odpojení** napájení záložního modulu:
 
 ```
-app config backup-report-disconnected <true/false>
+power config report-disconnected <true/false>
 ```
 
 ## Firmware {#firmware}
@@ -215,6 +217,12 @@ app config backup-report-disconnected <true/false>
 Nejnovější firmware najdete na stránce Katalogové aplikace v kapitole [Firmware aplikací](index.md#application-firmware).
 
 ## Ukázková zpráva JSON {#example-json-message}
+
+:::info Firmware v4.1.0 a novější
+
+Příklad níže pochází ze staršího firmwaru. Od verze **v4.1.0** jsou hodnoty `voltage_rest`, `voltage_load` a `current_load` ve skupině `power.system` místo `system` a údaje o externím napájení ve skupině `power.external`, která nahrazuje `backup`. Viz [**poznámky ke kompatibilitě**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

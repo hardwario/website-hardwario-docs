@@ -89,19 +89,12 @@ Příkaz `config save` se z cloudu neposílá.
 
 ## Detekce CHESTER-Z za běhu {#runtime-chester-z-detection}
 
-Od firmwaru **v3.5.4** umí některé aplikace rozpoznat záložní modul CHESTER-Z **za běhu**. Stejný binární soubor firmwaru tak funguje s nainstalovaným modulem CHESTER-Z i bez něj.
+Od firmwaru **v4.1.0** rozpozná každá katalogová aplikace záložní modul CHESTER-Z **za běhu**. Stejný firmware funguje s modulem i bez něj, samostatné varianty „Z“ proto už nejsou potřeba. Aplikace CHESTER Clime to umí od verze **v3.5.4**.
 
 - Když zařízení při startu modul CHESTER-Z najde, automaticky zapne funkce záložního napájení (sledování vstupu DC, napětí záložní baterie, události připojení a odpojení).
 - Když modul CHESTER-Z chybí, funkce záložního napájení se bez hlášení vynechají a na ostatní funkce to nemá žádný vliv.
-- Samostatné varianty firmwaru „Z“ proto už nejsou potřeba: například **CHESTER Clime** teď pokrývá i to, co dřív obstarával **CHESTER Clime Z**.
 
-Aplikace s detekcí CHESTER-Z za běhu:
-
-- [CHESTER Clime](chester-clime.md)
-
-:::note
-Ostatní aplikace dostanou detekci modulu Z za běhu postupně v dalších verzích firmwaru.
-:::
+Pokud dnes používáte variantu „Z“, aktualizujte ji na firmware bez „Z“ v názvu. Viz [**poznámky ke kompatibilitě v4.1.0**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
 
 ## Cloudové metriky {#cloud-metrics}
 
@@ -144,7 +137,6 @@ Available commands:
   accel    :Accelerometer commands.
   aggreg   :Aggregate data immediately
   app      :Application commands.
-  backup   :Backup module commands
   batt     :Battery commands.
   ble      :BLE commands.
   button   :Button commands.
@@ -162,6 +154,7 @@ Available commands:
   lrw      :LoRaWAN commands.
   lte      :LTE commands.
   mcuboot  :MCUboot commands
+  power    :Power commands.
   rtc      :RTC commands for date/time operations.
   sample   :Sample immediately.
   send     :Send data immediately.
@@ -175,7 +168,7 @@ Od firmwaru **v3.5.0** obsahují všechny aplikace tyto diagnostické příkazy 
 - **`mcuboot`**: příkazy bootloaderu MCUboot pro správu firmwaru
 - **`gpio`**: ovládání a kontrola pinů GPIO
 - **`w1`**: skenování sběrnice 1-Wire a výpis zařízení
-- **`backup`**: stav záložního modulu CHESTER-Z (sériové číslo, revize HW, napětí, stav vstupu DC)
+- **`power`**: zdroj externího napájení (CHESTER-Z, CHESTER-X4 nebo CHESTER-X10), jeho stav a napětí; od firmwaru v4.1.0 místo staršího příkazu `backup`
 - **`cloud`**: příkazy pro komunikaci s cloudem včetně `cloud metrics` pro diagnostiku připojení
 
 ## Záloha konfigurace v1.x.x → v2.x.x {#configuration-backup}

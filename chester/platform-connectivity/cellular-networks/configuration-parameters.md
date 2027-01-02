@@ -37,7 +37,7 @@ Specifies the preferred network connectivity modes and their priority:
 Restricts the modem to a subset of the supported frequency bands:
 
 - Leave empty (`""`) to let the modem **scan all supported bands**. This is the default and the recommended setting.
-- Enter a space-separated list of band numbers (for example `"3 8 20"`) to lock the modem to those bands only.
+- Enter the band numbers separated by commas, without spaces (for example `"3,8,20"`), to lock the modem to those bands only.
 
 Locking the bands shortens the initial network search, but the device will **not** register if the operator uses a band that is not in the list. Only set it once you have confirmed the bands used at the deployment site with your operator.
 

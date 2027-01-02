@@ -372,6 +372,12 @@ The latest firmware is available in Catalog Applications [Firmware chapter](inde
 
 ## Example JSON message
 
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `battery`, and the external power source is in `power.external`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
+
 In this example **JSON** you can see raw data from two wM-Bus sensors (`cloud-decode` is `false`)
 
 Each JSON cloud message contains up to 20 wM-Bus packets. If more than 20 meters are received in one scan, the raw wM-Bus packets are split into multiple JSON messages with the same `cycle` and an increasing `part`. The `devices` field is the number of addresses on the list, in the pass-thru mode the number of different meters heard in this scan; `received` is the number of packets received in this scan.

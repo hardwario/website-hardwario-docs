@@ -92,7 +92,7 @@ Zařízení **CHESTER Current Z** (s modulem **CHESTER-Z1**) navíc hlásí stav
 
 - Aktuální **napětí baterie** a **napětí externího zdroje DC** se posílají v každém hlášení.
 - Při změně na napájecím vstupu DC se do bufferu uloží časová značka změny spolu se stavem **connected**/**disconnected** a buffer událostí se odešle nejpozději s pravidelným hlášením (parametr `interval-report`).
-- Změny napájecího vstupu DC do stavu **connected** (parametr `backup-report-connected`) nebo **disconnected** (parametr `backup-report-disconnected`) lze volitelně hlásit **okamžitě** nebo s nastavitelným **zpožděním** (parametr `event-report-delay`), aby se do hlášení vešlo i více změn krátce po sobě.
+- Změny napájecího vstupu DC do stavu **connected** (parametr `power config report-connected`) nebo **disconnected** (parametr `power config report-disconnected`) lze volitelně hlásit **okamžitě** nebo s nastavitelným **zpožděním** (parametr `event-report-delay`), aby se do hlášení vešlo i více změn krátce po sobě.
 - Maximální počet hlášení za hodinu lze nastavit (parametr `event-report-rate`). Omezení počtu hlášení šetří komunikační pásmo a prodlužuje výdrž baterie.
 
 > **Pozor:** Interval do dalšího hlášení se počítá na začátku vysílacího cyklu jako hodnota parametru `interval-report` (v sekundách) s rozptylem ±20 %. Rozptyl je záměrně náhodný: zařízení provozovaná na stejném místě (např. napájená ze stejného vedení DC) tak nevysílají souběžně. Bez rozptylu by se jejich vysílání mohlo pravidelně překrývat.
@@ -109,8 +109,6 @@ app config interval-poll 0
 app config downlink-wdg-interval 129600
 app config event-report-delay 1
 app config event-report-rate 30
-app config backup-report-connected true
-app config backup-report-disconnected true
 app config channel-active-1 false
 app config channel-active-2 false
 app config channel-active-3 false
@@ -141,7 +139,7 @@ app config channel-calib-mode-3 "rms"
 app config channel-calib-mode-4 "rms"
 app config w1-therm-interval-sample 60
 app config w1-therm-interval-aggreg 300
-app config mode "lte"
+app config mode "none"
 ```
 
 ## Příkazy aplikace {#specific-commands}
@@ -191,9 +189,11 @@ app config event-report-rate <value>
 Těmito příkazy zapnete nebo vypnete hlášení připojení a odpojení napájení na vstupu záložního modulu:
 
 ```
-app config backup-report-connected <true/false>
-app config backup-report-disconnected <true/false>
+power config report-connected <true/false>
+power config report-disconnected <true/false>
 ```
+
+Ve firmwaru starším než v4.1.0 jsou to příkazy `app config backup-report-connected` a `app config backup-report-disconnected`.
 
 ### Analogové kanály {#analog-channels}
 
@@ -236,12 +236,12 @@ app config channel-calib-y1-<n> <value>
 Tímto příkazem nastavíte **kalibrační režim** kanálu `n` (index 1–4):
 
 ```
-app config channel-calib-mode-<n> <avg/rms>
+app config channel-calib-mode-<n> <mean/rms>
 ```
 
 | Režim | Popis | Použití |
 |------|-------------|----------|
-| `avg` | Střední (průměrná) hodnota | Stejnosměrné signály, pomalu se měnící hodnoty |
+| `mean` | Střední (průměrná) hodnota | Stejnosměrné signály, pomalu se měnící hodnoty |
 | `rms` | Efektivní hodnota (Root Mean Square) | Střídavé signály, proudové transformátory |
 
 ### Příkazy kanálů {#channel-commands}
@@ -282,6 +282,12 @@ Nejnovější firmware najdete na stránce Katalogové aplikace v kapitole [Firm
 | **CHESTER Current** | v4.1.0 | [Stáhnout](https://firmware.hardwario.com/chester/4fa7b8226df249b987ca175a06da6ec4) |
 
 ## Ukázková zpráva JSON {#example-json-message}
+
+:::info Firmware v4.1.0 a novější
+
+Příklad níže pochází ze staršího firmwaru. Od verze **v4.1.0** jsou hodnoty `voltage_rest`, `voltage_load` a `current_load` ve skupině `power.system` místo `system` a údaje o externím napájení ve skupině `power.external`, která nahrazuje `backup`. Viz [**poznámky ke kompatibilitě**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 ### LTE {#lte}
 
@@ -412,11 +418,11 @@ Kalibrace převádí surové hodnoty v mV na kalibrované hodnoty (např. v amp�
 |-----------|------|-------|---------|-------------|
 | `channel-active-<1..4>` | bool | true/false | false | Zapnutí kanálu |
 | `channel-differential-<1..4>` | bool | true/false | false | Diferenciální režim |
-| `channel-calib-x0-<1..4>` | float | -10000..10000 | 0.00 | Surové mV v bodě 0 |
-| `channel-calib-x1-<1..4>` | float | -10000..10000 | 0.00 | Surové mV v bodě 1 |
-| `channel-calib-y0-<1..4>` | float | -10000..10000 | 0.00 | Skutečná hodnota v bodě 0 |
-| `channel-calib-y1-<1..4>` | float | -10000..10000 | 0.00 | Skutečná hodnota v bodě 1 |
-| `channel-calib-mode-<1..4>` | enum | avg/rms | rms | Kalibrační režim |
+| `channel-calib-x0-<1..4>` | float | -1000000..1000000 | 0.00 | Surové mV v bodě 0 |
+| `channel-calib-x1-<1..4>` | float | -1000000..1000000 | 0.00 | Surové mV v bodě 1 |
+| `channel-calib-y0-<1..4>` | float | -1000000..1000000 | 0.00 | Skutečná hodnota v bodě 0 |
+| `channel-calib-y1-<1..4>` | float | -1000000..1000000 | 0.00 | Skutečná hodnota v bodě 1 |
+| `channel-calib-mode-<1..4>` | enum | mean/rms | rms | Kalibrační režim |
 
 ### Postup kalibrace {#calibration-procedure}
 
@@ -560,16 +566,16 @@ Nahraďte `<n>` číslem cílového kanálu (1–4):
 
 ```shell
 # Define linear approximation points
-app config channel-calib-x0 <n> 0
-app config channel-calib-y0 <n> 0
-app config channel-calib-x1 <n> 625
-app config channel-calib-y1 <n> 300
+app config channel-calib-x0-<n> 0
+app config channel-calib-y0-<n> 0
+app config channel-calib-x1-<n> 625
+app config channel-calib-y1-<n> 300
 
 # Set measurement mode to RMS (Root Mean Square)
-app config channel-calib-mode <n> rms
+app config channel-calib-mode-<n> rms
 
 # Enable differential input mode
-app config channel-differential <n> true
+app config channel-differential-<n> true
 ```
 
 :::caution

@@ -89,19 +89,12 @@ In cloud you don't send the `config save` command.
 
 ## Runtime CHESTER-Z detection
 
-Starting from firmware **v3.5.4**, some applications support **runtime detection** of the CHESTER-Z backup module. This means a single firmware binary works both with and without the CHESTER-Z module installed.
+Since firmware **v4.1.0**, every catalog application detects the CHESTER-Z backup module **at runtime**. One firmware works both with and without the module, so the separate "Z" firmware variants are no longer needed. CHESTER Clime can do this since **v3.5.4**.
 
 - If CHESTER-Z is detected at boot, backup functionality (DC input monitoring, backup battery voltage, connection/disconnection events) is automatically enabled.
 - If CHESTER-Z is not present, backup features are silently skipped with no impact on other functionality.
-- This eliminates the need for separate "Z" firmware variants: for example, **CHESTER Clime** now covers what was previously **CHESTER Clime Z**.
 
-Applications with runtime CHESTER-Z detection:
-
-- [CHESTER Clime](chester-clime.md)
-
-:::note
-Other applications will gradually adopt runtime Z detection in future firmware releases.
-:::
+If you use a "Z" variant now, update it to the firmware without "Z" in the name. See the [**v4.1.0 compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
 
 ## Cloud metrics
 
@@ -144,7 +137,6 @@ Available commands:
   accel    :Accelerometer commands.
   aggreg   :Aggregate data immediately
   app      :Application commands.
-  backup   :Backup module commands
   batt     :Battery commands.
   ble      :BLE commands.
   button   :Button commands.
@@ -162,6 +154,7 @@ Available commands:
   lrw      :LoRaWAN commands.
   lte      :LTE commands.
   mcuboot  :MCUboot commands
+  power    :Power commands.
   rtc      :RTC commands for date/time operations.
   sample   :Sample immediately.
   send     :Send data immediately.
@@ -175,7 +168,7 @@ Starting from firmware **v3.5.0**, all applications include the following diagno
 - **`mcuboot`**: MCUboot bootloader commands for firmware management
 - **`gpio`**: GPIO pin control and inspection
 - **`w1`**: 1-Wire bus scanning and device enumeration
-- **`backup`**: CHESTER-Z backup module status (serial number, HW revision, voltages, DC input state)
+- **`power`**: external power source (CHESTER-Z, CHESTER-X4 or CHESTER-X10), its state and voltages; since firmware v4.1.0, in place of the older `backup`
 - **`cloud`**: Cloud communication commands including `cloud metrics` for connectivity diagnostics
 
 ## Configuration backup v1.x.x → v2.x.x {#configuration-backup}

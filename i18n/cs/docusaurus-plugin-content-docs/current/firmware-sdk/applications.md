@@ -17,19 +17,18 @@ Co který soubor projektu dělá, popisuje tabulka níže.
 
 | Soubor                             | Popis                                                                                       |
 | ---------------------------------- | ------------------------------------------------------------------------------------------- |
-| app_backup.c <br /> app_backup.h   | Funkce záložní baterie modulu CHESTER-Z1                                                    |
-| app_cbor.c <br /> app_cbor.h       | Kódování binárních dat do CBOR, převod do JSON pak udělá cloud (jen LTE)                    |
-| app_config.c <br /> app_config.h   | Konfigurační volby pro příkaz shellu `app config` + obsluha vlastních příkazů shellu         |
+| app_cbor.c <br /> app_cbor.h       | Kódování naměřených dat do CBOR, HARDWARIO Cloud je pak převede do JSON (jen LTE)           |
+| app_codec.h                        | Automaticky generováno příkazem `west build` ze souboru `codec/cbor-decoder.yaml`           |
+| app_config.c <br /> app_config.h   | Konfigurační volby příkazu shellu `app config`                                              |
 | app_data.c <br /> app_data.h       | Struktury s naměřenými daty připravenými k odeslání                                         |
-| app_handler.c <br /> app_handler.h | Obsluha callbacků pro LTE nebo CHESTER-Z1                                                   |
+| app_handler.c <br /> app_handler.h | Obsluha událostí: tlačítko, LoRaWAN, externí napájení a další                               |
 | app_init.c <br /> app_init.h       | Inicializace aplikace                                                                       |
-| app_power.c <br /> app_power.h     | Měření napětí vnitřní baterie desky CHESTER-M                                               |
-| app_send.c <br /> app_send.h       | Funkce LTE/LoRaWAN pro odeslání dat                                                         |
+| app_lrw.c <br /> app_lrw.h         | Kódování naměřených dat do payloadu LoRaWAN                                                 |
+| app_send.c <br /> app_send.h       | Odeslání dat přes LTE nebo LoRaWAN                                                          |
 | app_sensor.c <br /> app_sensor.h   | Vzorkování a agregace dat ze senzorů aplikace                                               |
 | app_shell.c                        | Příkazy shellu                                                                              |
 | app_work.c <br /> app_work.h       | Workery a časovače, které spouštějí měření                                                  |
 | main.c                             | Vstupní bod aplikace, blikání LED                                                           |
-| msg_key.h                          | Automaticky generováno příkazem `west build` na základě `codec/cbor-decoder.yaml`           |
 
 ## Průběh aplikace {#application-flow}
 
@@ -37,7 +36,7 @@ Co který soubor projektu dělá, popisuje tabulka níže.
 Běh programu začíná v `main.c` voláním funkce `app_init()`. Ta vytvoří všechna ostatní vlákna; `main.c` pak už jen obnovuje watchdog a bliká LED.
 
 ### app_init.c {#appinitc}
-Tento soubor inicializuje všechny subsystémy a hardware. Zároveň rozsvítí červenou LED a čeká, dokud se zařízení úspěšně nepřipojí k síti LTE (LTE Attach). Pak červená LED zhasne a kód pokračuje.
+Tento soubor inicializuje všechny subsystémy a hardware. Zároveň rozsvítí červenou LED a v režimu `lte` čeká, dokud není připravené spojení s HARDWARIO Cloud. Pak červená LED zhasne a kód pokračuje.
 
 Důležitá je funkce `app_work_init()`, která vytváří časovače pro odesílání reportů a pro vzorkování a agregaci dat ze senzorů.
 
@@ -64,7 +63,7 @@ int app_sensor_hygro_clear(void);
 
 Tyto funkce volají workery v `app_work.c`.
 
-Funkce `*_sample` změří hodnotu a přidá ji do svého interního bufferu (viz struktura `app_data_hygro` a pole `sample_*` v `app_data.h`).
+Funkce `*_sample` změří hodnotu a přidá ji do svého interního bufferu (viz struktura `app_data_hygro` a pole `samples_*` v `app_data.h`).
 
 Funkce `*_aggreg` agreguje naměřená data v bufferu: počítá minimum, maximum, průměr a medián.
 Tyto 4 hodnoty uloží spolu s aktuálním časovým razítkem do struktury `measurements` ve struktuře `app_data_hygro` v `app_data.h`.
@@ -75,30 +74,30 @@ Když vyprší časovač reportu, zavolá se funkce `app_send()` z `app_send.c`.
 
 ### app_send.c {#appsendc}
 
-V některých aplikacích se tato funkce větví podle varianty (LTE nebo LoRaWAN), viz funkce `compose()`.
+Funkce `app_send()` odesílá data podle volby `mode` příkazu `app config`: `lte`, `lrw`, nebo `none`.
 
-U LTE/NB-IoT se volá funkce `app_cbor_encode()` ze souboru `app_cbor.c`. Ta zakóduje všechna data ze struktur měření do CBOR a HARDWARIO Cloud
+V režimu `lte` se volá funkce `app_cbor_encode()` ze souboru `app_cbor.c`. Ta zakóduje všechna data ze struktur měření do CBOR a HARDWARIO Cloud
 je později převede do JSON.
 
-Ve variantě aplikace pro LoRaWAN vytváříme binární data funkcemi `ctr_buf`. CBOR u LoRaWAN nepoužíváme, protože payload LoRaWAN musí být v některých regionech opravdu malý a data je potřeba kódovat co nejúsporněji.
+V režimu `lrw` vytváří binární data pro LoRaWAN funkce `app_lrw_encode()` ze souboru `app_lrw.c` pomocí funkcí `ctr_buf`. CBOR u LoRaWAN nepoužíváme, protože payload LoRaWAN musí být v některých regionech opravdu malý a data je potřeba kódovat co nejúsporněji.
 
 ## Přidání senzoru {#adding-sensor}
 
-- Povolte senzor v `prj.conf` nebo přidejte shield v `CMakeLists.txt`
+- Přidejte funkci senzoru (feature) do `project.yaml` a spusťte `west chester-update`, viz [**Jak na: Project Generator**](how-to-project-generator.md)
 - Přidejte inicializaci senzoru do `app_init()`
 - Vytvořte datové struktury senzoru pro vzorky a měření v `app_data.h`
 - Vytvořte funkce `*_sample`, `*_aggreg` a `*_clear` v `app_sensor.c/h`
 - Použijte existující nebo vytvořte nové časovače v `app_work.c`, které volají výše uvedené funkce `app_sensor`
 - Zavolejte funkci `*_clear` v `send_work_handler()`
-- V případě potřeby vytvořte nové položky YAML v `codec/cbor-decoder.yaml`. Soubor `msg_key.h` se po `west build` vygeneruje znovu
-- Nahrajte aktualizovaný kodek do HARDWARIO Cloud příkazem `hardwario cloud codec upload ...`
+- V případě potřeby vytvořte nové položky YAML v `codec/cbor-decoder.yaml`. Příkaz `west build` znovu vygeneruje `app_codec.h`
 - Zakódujte naměřená data do CBOR v `app_cbor.c`
+
+Kodek do HARDWARIO Cloud nahrávat nemusíte. CHESTER ho pošle sám, když se s novým firmwarem připojí.
 
 ## Přidání konfigurační volby do shellu {#adding-shell-config-option}
 
-- Přidejte novou položku do struktury `app_config` v `app_config.h`
-- Chcete-li nastavit jinou výchozí hodnotu než nula/false, přidejte inicializaci do `m_app_config_interim` v `app_config.c`
-- Vytvořte definici a implementaci nové funkce `app_config_cmd_config_*` v souborech `app_config.c/h`
-- Přidejte do `app_shell.c` nový příkaz shellu pomocí `SHELL_CMD_ARG`
-- Vytvořte novou funkci pro výpis a přidejte ji do `app_config_cmd_config_show`, která se volá po zadání příkazu shellu `app config show`
-- Přidejte vytvořenou proměnnou do seznamu ukládaných a načítaných konfiguračních voleb pomocí `SETTINGS_SET_SCALAR` a `EXPORT_FUNC_SCALAR`
+- Přidejte volbu do části `parameters` v `project.yaml`: název, typ, rozsah, výchozí hodnotu a text nápovědy, viz [**Konfigurační volby**](how-to-project-generator.md#config-options)
+- Spusťte `west chester-update`. Příkaz zapíše volbu do `app_config.c` a `app_config.h` a příkazy shellu `app config` a `app config show` ji budou znát
+- Hodnotu čtěte v kódu z `g_app_config`, například `g_app_config.interval_sample`
+
+Vlastní kód pište v generovaných souborech mezi komentáře `Preserved code … (begin)` a `(end)`. Tyto části generátor zachová.

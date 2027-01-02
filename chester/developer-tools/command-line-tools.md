@@ -1,7 +1,7 @@
 ---
 slug: command-line-tools
 title: Command line tools
-description: "Install the HARDWARIO CLI with pip to flash CHESTER application, LTE and LoRaWAN modem firmware, open the console, read the PIB and manage codecs."
+description: "Install the HARDWARIO CLI with pip to flash CHESTER application and LTE modem firmware, open the console, and read or write the PIB."
 title_meta: "Command Line Tools (CHESTER)"
 ---
 import Image from '@theme/IdealImage';
@@ -56,9 +56,7 @@ hardwario --version
 you should get a similar response:
 
 ```
-hardwario.chester v1.23.0
-hardwario.cloud v1.4.1
-hardwario.common v1.7.2
+hardwario, version 1.7.2
 ```
 
 ## APP/BLE application firmware
@@ -77,7 +75,7 @@ Use the command `hardwario chester app flash <parameter>` to flash the firmware.
 
 The `<parameter>` can be:
 
-- A **BIN** or **HEX** file.
+- A **HEX** file.
 - A unique ID that was sent to you by email or from our [Catalog Application firmwares](../catalog-applications/index.md#application-firmware). It has this format `34677881d57f4b0eb85507f176627bee`.
 
 ### Processor reset
@@ -112,7 +110,11 @@ Use the command `hardwario chester lte flash firmware.zip` to flash the modem fi
 
 ### Flash erasing
 
+Use the command `hardwario chester lte erase` to erase the modem firmware.
+
 ### Processor reset
+
+Use the command `hardwario chester lte reset` to reset the modem.
 
 ### Modem trace
 
@@ -120,86 +122,7 @@ Use the command `hardwario chester lte trace --file trace.bin` to record the tra
 
 ## LoRaWAN modem firmware
 
-### Image flashing
-
-### Flash erasing
-
-### Processor reset
-
-## Cloud codec commands
-
-:::caution
-
-In HARDWARIO Cloud, CHESTER will send the codec itself. You don't need to follow this step anymore.
-
-:::
-
-When you assign your device to the **HARDWARIO Cloud** group, you have to assign a codec to the group, so the Cloud knows how to interpret received binary data and convert them to the **JSON**. Codec could also be assigned to a specific device, but we suggest assigning them to the whole group. Only then new devices will use the same codec automatically.
-
-:::tip
-
-If you develop your own firmware and change the codec **YAML** file, the `msg_key.h` header file is now automatically regenerated when you type `west build`.
-
-:::
-
-Working with codecs needs your **API token** to be set in the command itself or in your environment. You get your **API token** in [**HARDWARIO Cloud Legacy in your profile**](https://legacy.hardwario.cloud/#/profile).
-
-```
-hardwario cloud --token <your_token> commands...
-```
-
-Or set command line environment variable
-
-```
-export HARDWARIO_CLOUD_TOKEN=<your_token>
-```
-
-By typing `hardwario cloud` the tool shows you all possible commands, so you can explore more functions.
-
-
-```
-Usage: hardwario cloud codec [OPTIONS] COMMAND [ARGS]...
-
-  Codec commands.
-
-Options:
-  --help  Show this message and exit.
-
-Commands:
-  attach  Attach codec to group or device.
-  author  Autor commands.
-  create  Create new codec.
-  delete  Delete codec.
-  list    List of codec.
-  show    Show codec detail.
-  upload  Upload codec.
-```
-
-### Create a codec
-
-```
-hardwario cloud codec create --name chester-input-z
-```
-
-The cloud will reply to you with a **codec ID**. Please save it somewhere; we will need it in the next commands.
-
-### Attach a codec
-
-We attach the newly created **codec** to the **group**. Go to the **HARDWARIO Cloud** group and copy the **group ID** from the **URL** or from the **group detail page**.
-
-```
-hardwario cloud codec attach --id <codec-id> --group-id <group-id>
-```
-
-### Upload a codec
-
-The final step is uploading the codec.
-
-```
-hardwario cloud codec upload --id <codec-id> --decoder-type cbor --decoder codec/cbor-decoder.yaml
-```
-
-In case you update your **YAML** file and regenerate the `msg_key.h`, all you need to do is **repeat only this step again**.
+The HARDWARIO CLI has no commands for the LoRaWAN modem. To flash its firmware, follow [**LoRaWAN modem over J-Link**](../firmware-flashing/lorawan-modem-over-j-link.md).
 
 ## Command aliases
 

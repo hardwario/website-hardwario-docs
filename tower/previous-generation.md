@@ -105,98 +105,114 @@ Use HARDWARIO Playground **1.6.0**. Versions 1.7.0 and 2.0.0 have a critical sec
 
 ## All the old firmware {#all-firmware}
 
-The name leads to the source code, the number to the files of the last version. The alias is the name a node gets when you pair it, so it is how you recognize the firmware of a running node.
+The name leads to the source code, the number under it to the files of the last version.
+
+**Which firmware has my node?** Its alias tells you: it is the name of the firmware without `twr-radio-`, and a number, so `push-button:0` runs `twr-radio-push-button`. Where the alias is different, the table says so.
 
 **868 or 915 MHz:** a file with `us915` in its name is for America (915 MHz), one without it for Europe (868 MHz). Ready 915 MHz files exist for the gateway, the push button, the climate monitor, the motion detector and the power controller. [Build the others yourself](#release-build).
 
-<details>
-<summary>Gateway and ready-made kits</summary>
+### Gateway and ready-made kits {#firmware-kits}
 
-| Firmware | What it does | Alias | New firmware |
-|---|---|---|---|
-| [`twr-gateway-radio-dongle`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-gateway-radio-dongle) [1.15.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-gateway-radio-dongle/v1.15.0) | Gateway in the Radio Dongle | | **Gateway** |
-| [`twr-radio-push-button`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-push-button) [1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-push-button/v1.6.0) | Button, orientation and temperature | `push-button:0` | **Push button** |
-| [`twr-radio-climate-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-climate-monitor) [1.8.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-climate-monitor/v1.8.0) | Temperature, humidity, illuminance and air pressure from the Climate Module or tags | `climate-monitor:0` | **Climate monitor** |
-| [`twr-radio-co2-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-co2-monitor) [1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-co2-monitor/v1.6.0) | CO₂ Module with tags | `co2-monitor:0` | **Climate monitor** |
-| [`twr-radio-air-quality-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-air-quality-monitor) [1.4.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-air-quality-monitor/v1.4.0) | VOC, temperature, humidity and air pressure on the LCD Module | `air-quality-monitor:0` | **Climate monitor** |
-| [`twr-radio-motion-detector`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-motion-detector) [1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-motion-detector/v1.7.0) | PIR Module | `motion-detector:0` | **Motion and vibration detector** |
-| [`twr-radio-flood-detector`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-flood-detector) [1.5.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-flood-detector/v1.5.0) | Up to three LD-81 probes on the Sensor Module | `flood-detector:0` | **Meter and soil sensor** |
-| [`twr-radio-power-controller`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-power-controller) [1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-power-controller/v1.7.0) | Relay and LED strip on the Power Module; choose the file by your strip, such as `rgbw144` for RGBW with 144 LEDs | `power-controller:0` | **Relay and light control** |
-| [`twr-radio-lcd-thermostat`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-lcd-thermostat) [1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-lcd-thermostat/v1.7.0) | Thermostat on the LCD Module | `lcd-thermostat:0` | **Thermostat** |
-| [`twr-generic-node`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-generic-node) [1.11.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-generic-node/v1.11.0) | One firmware for many modules; the file `battery` for battery nodes, `power-module-…` for the Power Module | | By the modules you use |
+<div className="firmware-table">
 
-</details>
+| Firmware | What it does | New firmware |
+|---|---|---|
+| [twr-gateway-radio-dongle](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-gateway-radio-dongle)<br/>[1.15.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-gateway-radio-dongle/v1.15.0) | Gateway in the Radio Dongle | **Gateway** |
+| [twr-radio-push-button](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-push-button)<br/>[1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-push-button/v1.6.0) | Button, orientation and temperature | **Push button** |
+| [twr-radio-climate-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-climate-monitor)<br/>[1.8.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-climate-monitor/v1.8.0) | Temperature, humidity, illuminance and air pressure from the Climate Module or tags | **Climate monitor** |
+| [twr-radio-co2-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-co2-monitor)<br/>[1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-co2-monitor/v1.6.0) | CO₂ Module with tags | **Climate monitor** |
+| [twr-radio-air-quality-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-air-quality-monitor)<br/>[1.4.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-air-quality-monitor/v1.4.0) | VOC, temperature, humidity and air pressure on the LCD Module | **Climate monitor** |
+| [twr-radio-motion-detector](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-motion-detector)<br/>[1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-motion-detector/v1.7.0) | PIR Module | **Motion and vibration detector** |
+| [twr-radio-flood-detector](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-flood-detector)<br/>[1.5.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-flood-detector/v1.5.0) | Up to three LD-81 probes on the Sensor Module | **Meter and soil sensor** |
+| [twr-radio-power-controller](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-power-controller)<br/>[1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-power-controller/v1.7.0) | Relay and LED strip on the Power Module; choose the file by your strip, such as `rgbw144` for RGBW with 144 LEDs | **Relay and light control** |
+| [twr-radio-lcd-thermostat](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-lcd-thermostat)<br/>[1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-lcd-thermostat/v1.7.0) | Thermostat on the LCD Module | **Thermostat** |
+| [twr-generic-node](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-generic-node)<br/>[1.11.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-generic-node/v1.11.0) | One firmware for many modules; the file `battery` for battery nodes, `power-module-…` for the Power Module | By the modules you use |
 
-<details>
+</div>
+
+### Everything else {#firmware-others}
+
+<details className="plain-details">
 <summary>Other sensors and controllers over the radio</summary>
 
-| Firmware | What it does | Alias | New firmware |
-|---|---|---|---|
-| [`twr-radio-soil-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-soil-sensor) [1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-soil-sensor/v1.6.0) | Soil moisture and temperature | `soil-sensor:0` | **Meter and soil sensor** |
-| [`twr-radio-pulse-counter`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pulse-counter) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pulse-counter/v1.1.0) | Pulses of a water, gas or electricity meter | `radio-pulse-counter:0` | **Meter and soil sensor** |
-| [`twr-radio-door-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-door-sensor) [1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-door-sensor/v1.0.0) | Two door or window contacts | `door-sensor:0` | **Meter and soil sensor** |
-| [`twr-radio-1wire-thermometer`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-1wire-thermometer) [1.2.1](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-1wire-thermometer/v1.2.1) | DS18B20 thermometers | `1wire-thermometer:0` | **Meter and soil sensor** |
-| [`twr-radio-1wire-thermometer-ice`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-1wire-thermometer-ice) [1.0.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-1wire-thermometer-ice/v1.0.2) | DS18B20 thermometers for low temperatures | `1wire-thermometer-ice:0` | |
-| [`twr-radio-ds18b20-with-lcd`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-ds18b20-with-lcd) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-ds18b20-with-lcd/v1.2.0) | DS18B20 thermometers with the LCD Module | `printer-temperature-monitor:0` | |
-| [`twr-radio-pt1000-thermometer`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pt1000-thermometer) [1.3.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pt1000-thermometer/v1.3.2) | PT1000 thermometer | `pt1000-thermometer:0` | |
-| [`twr-radio-pool-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pool-sensor) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pool-sensor/v1.2.0) | Water temperature in a pool, air and light | `radio-pool-sensor:0` | |
-| [`twr-radio-shock-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-shock-sensor) [1.1.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-shock-sensor/v1.1.2) | Shocks of a door, a table or a machine | `shock-sensor:0` | **Motion and vibration detector** |
-| [`twr-radio-move-detector`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-move-detector) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-move-detector/v1.1.0) | Movement along one axis, one file for each | `x-axis-detector:0` | **Motion and vibration detector** |
-| [`twr-radio-wind-and-rain-station`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-wind-and-rain-station) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-wind-and-rain-station/v1.1.0) | Wind speed and direction, rainfall | `wind-station:0` | |
-| [`twr-radio-maxbotix-ultrasound-distance`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-maxbotix-ultrasound-distance) [1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-maxbotix-ultrasound-distance/v1.0.0) | Distance, MaxBotix ultrasonic sensor | `ultrasound-distance:0` | |
-| [`twr-radio-sensor-module-analog-inputs`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-sensor-module-analog-inputs) [1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-sensor-module-analog-inputs/v1.0.0) | Voltage on the three inputs of the Sensor Module | `sensor-module:0` | |
-| [`twr-radio-ir-co2-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-ir-co2-monitor) [1.0.5](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-ir-co2-monitor/v1.0.5) | Another infrared CO₂ sensor | `ir-co2-monitor:0` | |
-| [`twr-radio-lcd-as504x-absolute-encoder`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-lcd-as504x-absolute-encoder) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-lcd-as504x-absolute-encoder/v1.1.0) | Angle from an AS504x encoder, with the LCD Module | `magnetic-encoder:0` | |
-| [`twr-radio-key-code`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-key-code) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-key-code/v1.2.0) | Keypad for a code | `code-terminal:0` | |
-| [`twr-radio-modbus-relay`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-modbus-relay) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-modbus-relay/v1.1.0) | Eight relays on RS-485 | `twr-rs485-relay:0` | |
-| [`twr-radio-window-servo-control`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-window-servo-control) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-window-servo-control/v1.1.0) | Servo that opens a window | `window-servo:0` | |
-| [`twr-radio-stem-power-controller`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-stem-power-controller) [1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-stem-power-controller/v1.0.0) | Classroom power controller | `stem-power-controller:0` | |
-| [`twr-radio-presenter`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-presenter) [1.3.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-presenter/v1.3.0) | Button as a remote control for slides | `radio-presenter:0` | |
-| [`twr-radio-led-strip-sound-level-meter`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-led-strip-sound-level-meter) | Sound level on an LED strip | `noise:0` | |
+<div className="firmware-table">
+
+| Firmware | What it does | New firmware |
+|---|---|---|
+| [twr-radio-soil-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-soil-sensor)<br/>[1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-soil-sensor/v1.6.0) | Soil moisture and temperature | **Meter and soil sensor** |
+| [twr-radio-pulse-counter](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pulse-counter)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pulse-counter/v1.1.0) | Pulses of a water, gas or electricity meter; alias `radio-pulse-counter` | **Meter and soil sensor** |
+| [twr-radio-door-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-door-sensor)<br/>[1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-door-sensor/v1.0.0) | Two door or window contacts | **Meter and soil sensor** |
+| [twr-radio-1wire-thermometer](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-1wire-thermometer)<br/>[1.2.1](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-1wire-thermometer/v1.2.1) | DS18B20 thermometers | **Meter and soil sensor** |
+| [twr-radio-1wire-thermometer-ice](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-1wire-thermometer-ice)<br/>[1.0.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-1wire-thermometer-ice/v1.0.2) | DS18B20 thermometers for low temperatures |  |
+| [twr-radio-ds18b20-with-lcd](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-ds18b20-with-lcd)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-ds18b20-with-lcd/v1.2.0) | DS18B20 thermometers with the LCD Module; alias `printer-temperature-monitor` |  |
+| [twr-radio-pt1000-thermometer](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pt1000-thermometer)<br/>[1.3.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pt1000-thermometer/v1.3.2) | PT1000 thermometer |  |
+| [twr-radio-pool-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pool-sensor)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pool-sensor/v1.2.0) | Water temperature in a pool, air and light; alias `radio-pool-sensor` |  |
+| [twr-radio-shock-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-shock-sensor)<br/>[1.1.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-shock-sensor/v1.1.2) | Shocks of a door, a table or a machine | **Motion and vibration detector** |
+| [twr-radio-move-detector](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-move-detector)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-move-detector/v1.1.0) | Movement along one axis, one file for each; alias `x-axis-detector` | **Motion and vibration detector** |
+| [twr-radio-wind-and-rain-station](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-wind-and-rain-station)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-wind-and-rain-station/v1.1.0) | Wind speed and direction, rainfall; alias `wind-station` |  |
+| [twr-radio-maxbotix-ultrasound-distance](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-maxbotix-ultrasound-distance)<br/>[1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-maxbotix-ultrasound-distance/v1.0.0) | Distance, MaxBotix ultrasonic sensor; alias `ultrasound-distance` |  |
+| [twr-radio-sensor-module-analog-inputs](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-sensor-module-analog-inputs)<br/>[1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-sensor-module-analog-inputs/v1.0.0) | Voltage on the three inputs of the Sensor Module; alias `sensor-module` |  |
+| [twr-radio-ir-co2-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-ir-co2-monitor)<br/>[1.0.5](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-ir-co2-monitor/v1.0.5) | Another infrared CO₂ sensor |  |
+| [twr-radio-lcd-as504x-absolute-encoder](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-lcd-as504x-absolute-encoder)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-lcd-as504x-absolute-encoder/v1.1.0) | Angle from an AS504x encoder, with the LCD Module; alias `magnetic-encoder` |  |
+| [twr-radio-key-code](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-key-code)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-key-code/v1.2.0) | Keypad for a code; alias `code-terminal` |  |
+| [twr-radio-modbus-relay](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-modbus-relay)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-modbus-relay/v1.1.0) | Eight relays on RS-485; alias `twr-rs485-relay` |  |
+| [twr-radio-window-servo-control](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-window-servo-control)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-window-servo-control/v1.1.0) | Servo that opens a window; alias `window-servo` |  |
+| [twr-radio-stem-power-controller](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-stem-power-controller)<br/>[1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-stem-power-controller/v1.0.0) | Classroom power controller |  |
+| [twr-radio-presenter](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-presenter)<br/>[1.3.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-presenter/v1.3.0) | Button as a remote control for slides; alias `radio-presenter` |  |
+| [twr-radio-led-strip-sound-level-meter](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-led-strip-sound-level-meter)<br/>source code only | Sound level on an LED strip; alias `noise` |  |
+
+</div>
 
 </details>
 
-<details>
+<details className="plain-details">
 <summary>LoRaWAN</summary>
 
 None of these has new firmware yet. See [LoRa nodes](#lora) for their configuration.
 
+<div className="firmware-table">
+
 | Firmware | What it does |
 |---|---|
-| [`twr-lora-climate-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-climate-monitor) [1.5.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-climate-monitor/v1.5.0) | Temperature, humidity, illuminance and air pressure |
-| [`twr-lora-push-button`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-push-button) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-push-button/v1.2.0) | Button |
-| [`twr-lora-1wire-thermometer`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-1wire-thermometer) [1.3.1](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-1wire-thermometer/v1.3.1) | DS18B20 thermometers |
-| [`twr-lora-ds18b20-with-lcd`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-ds18b20-with-lcd) | DS18B20 thermometers with the LCD Module |
-| [`twr-lora-soil-moisture-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-soil-moisture-sensor) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-soil-moisture-sensor/v1.1.0) | Soil moisture |
-| [`twr-lora-pulse-counter`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-pulse-counter) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-pulse-counter/v1.2.0) | Pulses of a meter |
-| [`twr-lora-air-quality-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-air-quality-monitor) | Air quality |
-| [`twr-lora-iaq-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-iaq-monitor) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-iaq-monitor/v1.1.0) | Indoor air quality |
-| [`twr-lora-maxbotix-ultrasound-distance`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-maxbotix-ultrasound-distance) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-maxbotix-ultrasound-distance/v1.1.0) | Distance, MaxBotix ultrasonic sensor |
-| [`twr-lora-class-c-relay`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-class-c-relay) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-class-c-relay/v1.2.0) | Relay that listens all the time (class C) |
-| [`twr-lora-tester`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-tester) [1.13.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-tester/v1.13.0) | Tester of the LoRaWAN coverage |
-| [`twr-lora-tester-lcd-gps-ttnmapper`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-tester-lcd-gps-ttnmapper) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-tester-lcd-gps-ttnmapper/v1.1.0) | Tester with the LCD Module and GPS for TTN Mapper |
+| [twr-lora-climate-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-climate-monitor)<br/>[1.5.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-climate-monitor/v1.5.0) | Temperature, humidity, illuminance and air pressure |
+| [twr-lora-push-button](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-push-button)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-push-button/v1.2.0) | Button |
+| [twr-lora-1wire-thermometer](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-1wire-thermometer)<br/>[1.3.1](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-1wire-thermometer/v1.3.1) | DS18B20 thermometers |
+| [twr-lora-ds18b20-with-lcd](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-ds18b20-with-lcd)<br/>source code only | DS18B20 thermometers with the LCD Module |
+| [twr-lora-soil-moisture-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-soil-moisture-sensor)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-soil-moisture-sensor/v1.1.0) | Soil moisture |
+| [twr-lora-pulse-counter](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-pulse-counter)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-pulse-counter/v1.2.0) | Pulses of a meter |
+| [twr-lora-air-quality-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-air-quality-monitor)<br/>source code only | Air quality |
+| [twr-lora-iaq-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-iaq-monitor)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-iaq-monitor/v1.1.0) | Indoor air quality |
+| [twr-lora-maxbotix-ultrasound-distance](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-maxbotix-ultrasound-distance)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-maxbotix-ultrasound-distance/v1.1.0) | Distance, MaxBotix ultrasonic sensor |
+| [twr-lora-class-c-relay](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-class-c-relay)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-class-c-relay/v1.2.0) | Relay that listens all the time (class C) |
+| [twr-lora-tester](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-tester)<br/>[1.13.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-tester/v1.13.0) | Tester of the LoRaWAN coverage |
+| [twr-lora-tester-lcd-gps-ttnmapper](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-tester-lcd-gps-ttnmapper)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-tester-lcd-gps-ttnmapper/v1.1.0) | Tester with the LCD Module and GPS for TTN Mapper |
+
+</div>
 
 </details>
 
-<details>
+<details className="plain-details">
 <summary>Without a radio, demos and examples</summary>
 
+<div className="firmware-table">
+
 | Firmware | What it does |
 |---|---|
-| [`twr-skeleton`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-skeleton) | Empty project to start your own firmware from |
-| [`twr-lcd-clock-with-stopwatch`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lcd-clock-with-stopwatch) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lcd-clock-with-stopwatch/v1.1.0) | Clock and stopwatch on the LCD Module |
-| [`twr-lcd-maxbotix-ultrasound-distance`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lcd-maxbotix-ultrasound-distance) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lcd-maxbotix-ultrasound-distance/v1.1.0) | Distance on the LCD Module |
-| [`twr-infra-grid-lcd-mirror`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-infra-grid-lcd-mirror) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-infra-grid-lcd-mirror/v1.2.0) | Thermal picture of the Infra Grid Module on the LCD Module |
-| [`twr-game-snake`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-game-snake) [1.3.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-game-snake/v1.3.0) | Snake on the LCD Module |
-| [`twr-ping-pong-table`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-ping-pong-table) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-ping-pong-table/v1.1.0) | Score of a ping-pong table on an LED strip |
-| [`twr-gps-demo`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-gps-demo) | GPS Module |
-| [`twr-usb-rs485-module`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-usb-rs485-module) | USB to RS-485 |
-| [`twr-usb-hc-sr04-ultrasound-distance`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-usb-hc-sr04-ultrasound-distance) | Distance, HC-SR04 sensor, over USB |
-| [`twr-at-universal-tester`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-at-universal-tester), [`twr-tester-chester-x0`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-tester-chester-x0) | Testers from our production |
+| [twr-skeleton](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-skeleton)<br/>source code only | Empty project to start your own firmware from |
+| [twr-lcd-clock-with-stopwatch](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lcd-clock-with-stopwatch)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lcd-clock-with-stopwatch/v1.1.0) | Clock and stopwatch on the LCD Module |
+| [twr-lcd-maxbotix-ultrasound-distance](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lcd-maxbotix-ultrasound-distance)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lcd-maxbotix-ultrasound-distance/v1.1.0) | Distance on the LCD Module |
+| [twr-infra-grid-lcd-mirror](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-infra-grid-lcd-mirror)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-infra-grid-lcd-mirror/v1.2.0) | Thermal picture of the Infra Grid Module on the LCD Module |
+| [twr-game-snake](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-game-snake)<br/>[1.3.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-game-snake/v1.3.0) | Snake on the LCD Module |
+| [twr-ping-pong-table](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-ping-pong-table)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-ping-pong-table/v1.1.0) | Score of a ping-pong table on an LED strip |
+| [twr-gps-demo](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-gps-demo)<br/>source code only | GPS Module |
+| [twr-usb-rs485-module](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-usb-rs485-module)<br/>source code only | USB to RS-485 |
+| [twr-usb-hc-sr04-ultrasound-distance](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-usb-hc-sr04-ultrasound-distance)<br/>source code only | Distance, HC-SR04 sensor, over USB |
+| [twr-at-universal-tester](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-at-universal-tester)<br/>source code only | Tester from our production |
+| [twr-tester-chester-x0](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-tester-chester-x0)<br/>source code only | Tester from our production |
+
+</div>
 
 </details>
-
-An application without a number has no released file, only source code.
 
 ## Keeping an existing network running
 
@@ -232,7 +248,7 @@ The app runs its own MQTT broker on port **1883** and Node-RED on port **1880**.
 
 <img className="app-screenshot" src="/img/previous-generation/dashboard-tab.webp" alt="Dashboard of HARDWARIO Playground: gauges with temperature, CO2 and humidity, and a chart of CO2 over a day" width="695" height="648" loading="lazy" />
 
-<details>
+<details className="plain-details">
 <summary>Example: a button switches a relay</summary>
 
 Every click of `push-button:0` switches the relay of `power-controller:0` on or off. Copy the text, and in **Functions** choose **Import** in the menu, paste it, click **Import** and then **Deploy**.
@@ -464,7 +480,7 @@ In `0:4`, the first number is the I²C bus and the second one stands for the rev
 
 ### Topics of single applications {#application-topics}
 
-<details>
+<details className="plain-details">
 <summary>Show the topics</summary>
 
 | Alias | Topics after `node/{id}/` |

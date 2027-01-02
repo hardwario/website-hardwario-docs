@@ -105,98 +105,114 @@ Používejte HARDWARIO Playground **1.6.0**. Verze 1.7.0 a 2.0.0 mají kritickou
 
 ## Všechen starý firmware {#all-firmware}
 
-Název vede na zdrojový kód, číslo na soubory poslední verze. Alias je jméno, které uzel dostane při párování, takže podle něj poznáte i firmware uzlu, který už běží.
+Název vede na zdrojový kód, číslo pod ním na soubory poslední verze.
+
+**Který firmware má můj uzel?** Řekne vám to jeho alias: je to název firmwaru bez `twr-radio-` a číslo, takže v uzlu `push-button:0` běží `twr-radio-push-button`. Kde je alias jiný, tabulka ho uvádí.
 
 **868, nebo 915 MHz:** soubor s `us915` v názvu je pro Ameriku (915 MHz), soubor bez něj pro Evropu (868 MHz). Hotové soubory pro 915 MHz má brána, tlačítko, klimatický monitor, detektor pohybu a ovladač napájení. [Ostatní si sestavte](#release-build).
 
-<details>
-<summary>Brána a hotové sady</summary>
+### Brána a hotové sady {#firmware-kits}
 
-| Firmware | Co dělá | Alias | Nový firmware |
-|---|---|---|---|
-| [`twr-gateway-radio-dongle`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-gateway-radio-dongle) [1.15.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-gateway-radio-dongle/v1.15.0) | Brána v zařízení Radio Dongle | | **Brána** |
-| [`twr-radio-push-button`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-push-button) [1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-push-button/v1.6.0) | Tlačítko, orientace a teplota | `push-button:0` | **Tlačítko** |
-| [`twr-radio-climate-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-climate-monitor) [1.8.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-climate-monitor/v1.8.0) | Teplota, vlhkost, osvětlenost a tlak vzduchu z modulu Climate Module nebo z tagů | `climate-monitor:0` | **Klimatický monitor** |
-| [`twr-radio-co2-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-co2-monitor) [1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-co2-monitor/v1.6.0) | CO₂ Module s tagy | `co2-monitor:0` | **Klimatický monitor** |
-| [`twr-radio-air-quality-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-air-quality-monitor) [1.4.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-air-quality-monitor/v1.4.0) | VOC, teplota, vlhkost a tlak vzduchu na modulu LCD Module | `air-quality-monitor:0` | **Klimatický monitor** |
-| [`twr-radio-motion-detector`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-motion-detector) [1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-motion-detector/v1.7.0) | PIR Module | `motion-detector:0` | **Detektor pohybu a vibrací** |
-| [`twr-radio-flood-detector`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-flood-detector) [1.5.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-flood-detector/v1.5.0) | Až tři sondy LD-81 na modulu Sensor Module | `flood-detector:0` | **Počítadlo a půdní čidlo** |
-| [`twr-radio-power-controller`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-power-controller) [1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-power-controller/v1.7.0) | Relé a LED pásek na modulu Power Module; soubor vyberte podle pásku, například `rgbw144` pro RGBW se 144 LED | `power-controller:0` | **Ovládání relé a světel** |
-| [`twr-radio-lcd-thermostat`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-lcd-thermostat) [1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-lcd-thermostat/v1.7.0) | Termostat na modulu LCD Module | `lcd-thermostat:0` | **Termostat** |
-| [`twr-generic-node`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-generic-node) [1.11.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-generic-node/v1.11.0) | Jeden firmware pro mnoho modulů; soubor `battery` je pro uzly na baterie, `power-module-…` pro Power Module | | Podle použitých modulů |
+<div className="firmware-table">
 
-</details>
+| Firmware | Co dělá | Nový firmware |
+|---|---|---|
+| [twr-gateway-radio-dongle](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-gateway-radio-dongle)<br/>[1.15.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-gateway-radio-dongle/v1.15.0) | Brána v zařízení Radio Dongle | **Brána** |
+| [twr-radio-push-button](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-push-button)<br/>[1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-push-button/v1.6.0) | Tlačítko, orientace a teplota | **Tlačítko** |
+| [twr-radio-climate-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-climate-monitor)<br/>[1.8.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-climate-monitor/v1.8.0) | Teplota, vlhkost, osvětlenost a tlak vzduchu z modulu Climate Module nebo z tagů | **Klimatický monitor** |
+| [twr-radio-co2-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-co2-monitor)<br/>[1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-co2-monitor/v1.6.0) | CO₂ Module s tagy | **Klimatický monitor** |
+| [twr-radio-air-quality-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-air-quality-monitor)<br/>[1.4.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-air-quality-monitor/v1.4.0) | VOC, teplota, vlhkost a tlak vzduchu na modulu LCD Module | **Klimatický monitor** |
+| [twr-radio-motion-detector](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-motion-detector)<br/>[1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-motion-detector/v1.7.0) | PIR Module | **Detektor pohybu a vibrací** |
+| [twr-radio-flood-detector](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-flood-detector)<br/>[1.5.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-flood-detector/v1.5.0) | Až tři sondy LD-81 na modulu Sensor Module | **Počítadlo a půdní čidlo** |
+| [twr-radio-power-controller](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-power-controller)<br/>[1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-power-controller/v1.7.0) | Relé a LED pásek na modulu Power Module; soubor vyberte podle pásku, například `rgbw144` pro RGBW se 144 LED | **Ovládání relé a světel** |
+| [twr-radio-lcd-thermostat](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-lcd-thermostat)<br/>[1.7.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-lcd-thermostat/v1.7.0) | Termostat na modulu LCD Module | **Termostat** |
+| [twr-generic-node](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-generic-node)<br/>[1.11.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-generic-node/v1.11.0) | Jeden firmware pro mnoho modulů; soubor `battery` je pro uzly na baterie, `power-module-…` pro Power Module | Podle použitých modulů |
 
-<details>
+</div>
+
+### Všechno ostatní {#firmware-others}
+
+<details className="plain-details">
 <summary>Další senzory a ovladače s rádiem</summary>
 
-| Firmware | Co dělá | Alias | Nový firmware |
-|---|---|---|---|
-| [`twr-radio-soil-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-soil-sensor) [1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-soil-sensor/v1.6.0) | Vlhkost a teplota půdy | `soil-sensor:0` | **Počítadlo a půdní čidlo** |
-| [`twr-radio-pulse-counter`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pulse-counter) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pulse-counter/v1.1.0) | Impulzy vodoměru, plynoměru nebo elektroměru | `radio-pulse-counter:0` | **Počítadlo a půdní čidlo** |
-| [`twr-radio-door-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-door-sensor) [1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-door-sensor/v1.0.0) | Dva kontakty dveří nebo oken | `door-sensor:0` | **Počítadlo a půdní čidlo** |
-| [`twr-radio-1wire-thermometer`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-1wire-thermometer) [1.2.1](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-1wire-thermometer/v1.2.1) | Teploměry DS18B20 | `1wire-thermometer:0` | **Počítadlo a půdní čidlo** |
-| [`twr-radio-1wire-thermometer-ice`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-1wire-thermometer-ice) [1.0.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-1wire-thermometer-ice/v1.0.2) | Teploměry DS18B20 pro nízké teploty | `1wire-thermometer-ice:0` | |
-| [`twr-radio-ds18b20-with-lcd`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-ds18b20-with-lcd) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-ds18b20-with-lcd/v1.2.0) | Teploměry DS18B20 s modulem LCD Module | `printer-temperature-monitor:0` | |
-| [`twr-radio-pt1000-thermometer`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pt1000-thermometer) [1.3.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pt1000-thermometer/v1.3.2) | Teploměr PT1000 | `pt1000-thermometer:0` | |
-| [`twr-radio-pool-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pool-sensor) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pool-sensor/v1.2.0) | Teplota vody v bazénu, vzduch a světlo | `radio-pool-sensor:0` | |
-| [`twr-radio-shock-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-shock-sensor) [1.1.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-shock-sensor/v1.1.2) | Otřesy dveří, stolu nebo stroje | `shock-sensor:0` | **Detektor pohybu a vibrací** |
-| [`twr-radio-move-detector`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-move-detector) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-move-detector/v1.1.0) | Pohyb v jedné ose, pro každou jeden soubor | `x-axis-detector:0` | **Detektor pohybu a vibrací** |
-| [`twr-radio-wind-and-rain-station`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-wind-and-rain-station) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-wind-and-rain-station/v1.1.0) | Rychlost a směr větru, srážky | `wind-station:0` | |
-| [`twr-radio-maxbotix-ultrasound-distance`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-maxbotix-ultrasound-distance) [1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-maxbotix-ultrasound-distance/v1.0.0) | Vzdálenost, ultrazvukový senzor MaxBotix | `ultrasound-distance:0` | |
-| [`twr-radio-sensor-module-analog-inputs`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-sensor-module-analog-inputs) [1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-sensor-module-analog-inputs/v1.0.0) | Napětí na třech vstupech modulu Sensor Module | `sensor-module:0` | |
-| [`twr-radio-ir-co2-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-ir-co2-monitor) [1.0.5](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-ir-co2-monitor/v1.0.5) | Jiný infračervený senzor CO₂ | `ir-co2-monitor:0` | |
-| [`twr-radio-lcd-as504x-absolute-encoder`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-lcd-as504x-absolute-encoder) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-lcd-as504x-absolute-encoder/v1.1.0) | Úhel z enkodéru AS504x, s modulem LCD Module | `magnetic-encoder:0` | |
-| [`twr-radio-key-code`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-key-code) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-key-code/v1.2.0) | Klávesnice pro zadání kódu | `code-terminal:0` | |
-| [`twr-radio-modbus-relay`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-modbus-relay) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-modbus-relay/v1.1.0) | Osm relé na RS-485 | `twr-rs485-relay:0` | |
-| [`twr-radio-window-servo-control`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-window-servo-control) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-window-servo-control/v1.1.0) | Servo, které otevírá okno | `window-servo:0` | |
-| [`twr-radio-stem-power-controller`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-stem-power-controller) [1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-stem-power-controller/v1.0.0) | Ovladač napájení do školní třídy | `stem-power-controller:0` | |
-| [`twr-radio-presenter`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-presenter) [1.3.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-presenter/v1.3.0) | Tlačítko jako dálkové ovládání prezentace | `radio-presenter:0` | |
-| [`twr-radio-led-strip-sound-level-meter`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-led-strip-sound-level-meter) | Hladina zvuku na LED pásku | `noise:0` | |
+<div className="firmware-table">
+
+| Firmware | Co dělá | Nový firmware |
+|---|---|---|
+| [twr-radio-soil-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-soil-sensor)<br/>[1.6.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-soil-sensor/v1.6.0) | Vlhkost a teplota půdy | **Počítadlo a půdní čidlo** |
+| [twr-radio-pulse-counter](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pulse-counter)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pulse-counter/v1.1.0) | Impulzy vodoměru, plynoměru nebo elektroměru; alias `radio-pulse-counter` | **Počítadlo a půdní čidlo** |
+| [twr-radio-door-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-door-sensor)<br/>[1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-door-sensor/v1.0.0) | Dva kontakty dveří nebo oken | **Počítadlo a půdní čidlo** |
+| [twr-radio-1wire-thermometer](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-1wire-thermometer)<br/>[1.2.1](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-1wire-thermometer/v1.2.1) | Teploměry DS18B20 | **Počítadlo a půdní čidlo** |
+| [twr-radio-1wire-thermometer-ice](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-1wire-thermometer-ice)<br/>[1.0.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-1wire-thermometer-ice/v1.0.2) | Teploměry DS18B20 pro nízké teploty |  |
+| [twr-radio-ds18b20-with-lcd](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-ds18b20-with-lcd)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-ds18b20-with-lcd/v1.2.0) | Teploměry DS18B20 s modulem LCD Module; alias `printer-temperature-monitor` |  |
+| [twr-radio-pt1000-thermometer](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pt1000-thermometer)<br/>[1.3.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pt1000-thermometer/v1.3.2) | Teploměr PT1000 |  |
+| [twr-radio-pool-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-pool-sensor)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-pool-sensor/v1.2.0) | Teplota vody v bazénu, vzduch a světlo; alias `radio-pool-sensor` |  |
+| [twr-radio-shock-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-shock-sensor)<br/>[1.1.2](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-shock-sensor/v1.1.2) | Otřesy dveří, stolu nebo stroje | **Detektor pohybu a vibrací** |
+| [twr-radio-move-detector](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-move-detector)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-move-detector/v1.1.0) | Pohyb v jedné ose, pro každou jeden soubor; alias `x-axis-detector` | **Detektor pohybu a vibrací** |
+| [twr-radio-wind-and-rain-station](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-wind-and-rain-station)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-wind-and-rain-station/v1.1.0) | Rychlost a směr větru, srážky; alias `wind-station` |  |
+| [twr-radio-maxbotix-ultrasound-distance](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-maxbotix-ultrasound-distance)<br/>[1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-maxbotix-ultrasound-distance/v1.0.0) | Vzdálenost, ultrazvukový senzor MaxBotix; alias `ultrasound-distance` |  |
+| [twr-radio-sensor-module-analog-inputs](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-sensor-module-analog-inputs)<br/>[1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-sensor-module-analog-inputs/v1.0.0) | Napětí na třech vstupech modulu Sensor Module; alias `sensor-module` |  |
+| [twr-radio-ir-co2-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-ir-co2-monitor)<br/>[1.0.5](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-ir-co2-monitor/v1.0.5) | Jiný infračervený senzor CO₂ |  |
+| [twr-radio-lcd-as504x-absolute-encoder](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-lcd-as504x-absolute-encoder)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-lcd-as504x-absolute-encoder/v1.1.0) | Úhel z enkodéru AS504x, s modulem LCD Module; alias `magnetic-encoder` |  |
+| [twr-radio-key-code](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-key-code)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-key-code/v1.2.0) | Klávesnice pro zadání kódu; alias `code-terminal` |  |
+| [twr-radio-modbus-relay](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-modbus-relay)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-modbus-relay/v1.1.0) | Osm relé na RS-485; alias `twr-rs485-relay` |  |
+| [twr-radio-window-servo-control](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-window-servo-control)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-window-servo-control/v1.1.0) | Servo, které otevírá okno; alias `window-servo` |  |
+| [twr-radio-stem-power-controller](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-stem-power-controller)<br/>[1.0.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-stem-power-controller/v1.0.0) | Ovladač napájení do školní třídy |  |
+| [twr-radio-presenter](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-presenter)<br/>[1.3.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-radio-presenter/v1.3.0) | Tlačítko jako dálkové ovládání prezentace; alias `radio-presenter` |  |
+| [twr-radio-led-strip-sound-level-meter](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-radio-led-strip-sound-level-meter)<br/>jen zdrojový kód | Hladina zvuku na LED pásku; alias `noise` |  |
+
+</div>
 
 </details>
 
-<details>
+<details className="plain-details">
 <summary>LoRaWAN</summary>
 
 Nic z toho zatím nemá nový firmware. Jak uzly nastavit, je v části [Uzly s LoRa](#lora).
 
+<div className="firmware-table">
+
 | Firmware | Co dělá |
 |---|---|
-| [`twr-lora-climate-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-climate-monitor) [1.5.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-climate-monitor/v1.5.0) | Teplota, vlhkost, osvětlenost a tlak vzduchu |
-| [`twr-lora-push-button`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-push-button) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-push-button/v1.2.0) | Tlačítko |
-| [`twr-lora-1wire-thermometer`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-1wire-thermometer) [1.3.1](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-1wire-thermometer/v1.3.1) | Teploměry DS18B20 |
-| [`twr-lora-ds18b20-with-lcd`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-ds18b20-with-lcd) | Teploměry DS18B20 s modulem LCD Module |
-| [`twr-lora-soil-moisture-sensor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-soil-moisture-sensor) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-soil-moisture-sensor/v1.1.0) | Vlhkost půdy |
-| [`twr-lora-pulse-counter`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-pulse-counter) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-pulse-counter/v1.2.0) | Impulzy měřiče |
-| [`twr-lora-air-quality-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-air-quality-monitor) | Kvalita vzduchu |
-| [`twr-lora-iaq-monitor`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-iaq-monitor) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-iaq-monitor/v1.1.0) | Kvalita vzduchu v místnosti |
-| [`twr-lora-maxbotix-ultrasound-distance`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-maxbotix-ultrasound-distance) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-maxbotix-ultrasound-distance/v1.1.0) | Vzdálenost, ultrazvukový senzor MaxBotix |
-| [`twr-lora-class-c-relay`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-class-c-relay) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-class-c-relay/v1.2.0) | Relé, které stále naslouchá (třída C) |
-| [`twr-lora-tester`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-tester) [1.13.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-tester/v1.13.0) | Tester pokrytí sítě LoRaWAN |
-| [`twr-lora-tester-lcd-gps-ttnmapper`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-tester-lcd-gps-ttnmapper) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-tester-lcd-gps-ttnmapper/v1.1.0) | Tester s modulem LCD Module a GPS pro TTN Mapper |
+| [twr-lora-climate-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-climate-monitor)<br/>[1.5.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-climate-monitor/v1.5.0) | Teplota, vlhkost, osvětlenost a tlak vzduchu |
+| [twr-lora-push-button](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-push-button)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-push-button/v1.2.0) | Tlačítko |
+| [twr-lora-1wire-thermometer](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-1wire-thermometer)<br/>[1.3.1](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-1wire-thermometer/v1.3.1) | Teploměry DS18B20 |
+| [twr-lora-ds18b20-with-lcd](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-ds18b20-with-lcd)<br/>jen zdrojový kód | Teploměry DS18B20 s modulem LCD Module |
+| [twr-lora-soil-moisture-sensor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-soil-moisture-sensor)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-soil-moisture-sensor/v1.1.0) | Vlhkost půdy |
+| [twr-lora-pulse-counter](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-pulse-counter)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-pulse-counter/v1.2.0) | Impulzy měřiče |
+| [twr-lora-air-quality-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-air-quality-monitor)<br/>jen zdrojový kód | Kvalita vzduchu |
+| [twr-lora-iaq-monitor](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-iaq-monitor)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-iaq-monitor/v1.1.0) | Kvalita vzduchu v místnosti |
+| [twr-lora-maxbotix-ultrasound-distance](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-maxbotix-ultrasound-distance)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-maxbotix-ultrasound-distance/v1.1.0) | Vzdálenost, ultrazvukový senzor MaxBotix |
+| [twr-lora-class-c-relay](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-class-c-relay)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-class-c-relay/v1.2.0) | Relé, které stále naslouchá (třída C) |
+| [twr-lora-tester](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-tester)<br/>[1.13.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-tester/v1.13.0) | Tester pokrytí sítě LoRaWAN |
+| [twr-lora-tester-lcd-gps-ttnmapper](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lora-tester-lcd-gps-ttnmapper)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lora-tester-lcd-gps-ttnmapper/v1.1.0) | Tester s modulem LCD Module a GPS pro TTN Mapper |
+
+</div>
 
 </details>
 
-<details>
+<details className="plain-details">
 <summary>Bez rádia, ukázky a příklady</summary>
 
+<div className="firmware-table">
+
 | Firmware | Co dělá |
 |---|---|
-| [`twr-skeleton`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-skeleton) | Prázdný projekt, ze kterého vyjdete s vlastním firmwarem |
-| [`twr-lcd-clock-with-stopwatch`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lcd-clock-with-stopwatch) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lcd-clock-with-stopwatch/v1.1.0) | Hodiny a stopky na modulu LCD Module |
-| [`twr-lcd-maxbotix-ultrasound-distance`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lcd-maxbotix-ultrasound-distance) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lcd-maxbotix-ultrasound-distance/v1.1.0) | Vzdálenost na modulu LCD Module |
-| [`twr-infra-grid-lcd-mirror`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-infra-grid-lcd-mirror) [1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-infra-grid-lcd-mirror/v1.2.0) | Tepelný obraz z modulu Infra Grid Module na modulu LCD Module |
-| [`twr-game-snake`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-game-snake) [1.3.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-game-snake/v1.3.0) | Hra Snake na modulu LCD Module |
-| [`twr-ping-pong-table`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-ping-pong-table) [1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-ping-pong-table/v1.1.0) | Skóre stolního tenisu na LED pásku |
-| [`twr-gps-demo`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-gps-demo) | GPS Module |
-| [`twr-usb-rs485-module`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-usb-rs485-module) | Převod USB na RS-485 |
-| [`twr-usb-hc-sr04-ultrasound-distance`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-usb-hc-sr04-ultrasound-distance) | Vzdálenost ze senzoru HC-SR04 po USB |
-| [`twr-at-universal-tester`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-at-universal-tester), [`twr-tester-chester-x0`](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-tester-chester-x0) | Testery z naší výroby |
+| [twr-skeleton](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-skeleton)<br/>jen zdrojový kód | Prázdný projekt, ze kterého vyjdete s vlastním firmwarem |
+| [twr-lcd-clock-with-stopwatch](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lcd-clock-with-stopwatch)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lcd-clock-with-stopwatch/v1.1.0) | Hodiny a stopky na modulu LCD Module |
+| [twr-lcd-maxbotix-ultrasound-distance](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-lcd-maxbotix-ultrasound-distance)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-lcd-maxbotix-ultrasound-distance/v1.1.0) | Vzdálenost na modulu LCD Module |
+| [twr-infra-grid-lcd-mirror](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-infra-grid-lcd-mirror)<br/>[1.2.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-infra-grid-lcd-mirror/v1.2.0) | Tepelný obraz z modulu Infra Grid Module na modulu LCD Module |
+| [twr-game-snake](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-game-snake)<br/>[1.3.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-game-snake/v1.3.0) | Hra Snake na modulu LCD Module |
+| [twr-ping-pong-table](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-ping-pong-table)<br/>[1.1.0](https://github.com/hardwario/tower-legacy/tree/main/binaries/twr-ping-pong-table/v1.1.0) | Skóre stolního tenisu na LED pásku |
+| [twr-gps-demo](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-gps-demo)<br/>jen zdrojový kód | GPS Module |
+| [twr-usb-rs485-module](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-usb-rs485-module)<br/>jen zdrojový kód | Převod USB na RS-485 |
+| [twr-usb-hc-sr04-ultrasound-distance](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-usb-hc-sr04-ultrasound-distance)<br/>jen zdrojový kód | Vzdálenost ze senzoru HC-SR04 po USB |
+| [twr-at-universal-tester](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-at-universal-tester)<br/>jen zdrojový kód | Tester z naší výroby |
+| [twr-tester-chester-x0](https://github.com/hardwario/tower-legacy/tree/main/applications/twr-tester-chester-x0)<br/>jen zdrojový kód | Tester z naší výroby |
+
+</div>
 
 </details>
-
-Aplikace bez čísla nemá vydaný soubor, jen zdrojový kód.
 
 ## Jak udržet stávající síť v chodu {#keeping-an-existing-network-running}
 
@@ -232,7 +248,7 @@ Aplikace spouští vlastní MQTT broker na portu **1883** a Node-RED na portu **
 
 <img className="app-screenshot" src="/img/previous-generation/dashboard-tab.webp" alt="Dashboard v HARDWARIO Playground: ručičkové ukazatele teploty, CO2 a vlhkosti a graf CO2 za celý den" width="695" height="648" loading="lazy" />
 
-<details>
+<details className="plain-details">
 <summary>Příklad: tlačítko přepíná relé</summary>
 
 Každý krátký stisk tlačítka `push-button:0` zapne nebo vypne relé uzlu `power-controller:0`. Text zkopírujte, na záložce **Functions** zvolte v menu **Import**, vložte ho, klikněte na **Import** a potom na **Deploy**.
@@ -464,7 +480,7 @@ V zápisu `0:4` je první číslo sběrnice I²C a druhé označuje revizi senzo
 
 ### Topicy jednotlivých aplikací {#application-topics}
 
-<details>
+<details className="plain-details">
 <summary>Zobrazit topicy</summary>
 
 | Alias | Topicy za `node/{id}/` |

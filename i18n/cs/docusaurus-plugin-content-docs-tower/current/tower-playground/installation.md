@@ -13,6 +13,12 @@ Tato stránka ukazuje, kde aplikaci TOWER Playground stáhnout, jak ji na jednot
 
 ## Stažení {#download}
 
+:::info
+
+První vydání aplikace TOWER Playground připravujeme. Dokud nevyjde, je na stránce s vydáními jen program `tower` pro příkazovou řádku.
+
+:::
+
 Všechny soubory jsou na stránce [**nejnovějšího vydání**](https://github.com/hardwario/tower/releases/latest) na GitHubu. V názvech souborů zastupuje `<version>` číslo verze.
 
 | Systém | Soubor | Poznámky |

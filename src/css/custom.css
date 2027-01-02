@@ -523,6 +523,71 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   margin-bottom: var(--ifm-leading);
 }
 
+/* <details className="plain-details">: a folding section without the blue of the
+   theme's info box, for long tables and examples that read as a part of the page. */
+.markdown details.plain-details {
+  --docusaurus-details-decoration-color: var(--ifm-color-emphasis-600);
+  --ifm-code-background: var(--ifm-color-emphasis-100);
+  --ifm-link-color: #016ad4; /* Blue, as in :root: the info box sets its own */
+  --ifm-link-hover-color: #06367a; /* Navy */
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  margin: 0;
+  padding: 0.9rem 0;
+}
+.markdown details.plain-details > summary {
+  font-weight: 600;
+}
+.markdown details.plain-details > div > div {
+  border-top: 0;
+  margin-top: 0;
+}
+[data-theme='dark'] .markdown details.plain-details {
+  --ifm-link-color: #009cfa; /* Sky */
+  --ifm-link-hover-color: #4dbbff;
+}
+
+/* <div className="firmware-table">: a list of firmware. The name stays on one line, its
+   version is a quiet second one, and only the rows are ruled. */
+.markdown .firmware-table table {
+  display: table;
+  width: 100%;
+}
+.markdown .firmware-table :is(table, th, td) {
+  border-left: 0;
+  border-right: 0;
+}
+.markdown .firmware-table :is(thead, tr, th) {
+  background: none;
+}
+.markdown .firmware-table th {
+  text-align: left;
+}
+.markdown .firmware-table td {
+  vertical-align: top;
+}
+.markdown .firmware-table :is(th, td):first-child {
+  padding-left: 0;
+  white-space: nowrap;
+}
+.markdown .firmware-table td:first-child {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875em;
+}
+.markdown .firmware-table td:first-child a:first-child {
+  font-size: 1rem;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .markdown .firmware-table :is(th, td):first-child {
+    white-space: normal;
+  }
+}
+
 /* Markdown images with a white edge (screenshots of white pages) get the same
    thin frame, so they do not run into the page. The class is added at build
    time by src/remark/frame-white-images.js. */

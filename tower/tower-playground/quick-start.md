@@ -11,6 +11,12 @@ This page takes you from a Radio Dongle and a Core Module to the first values th
 
 ## 1. Install the app
 
+:::info
+
+The first release of TOWER Playground is being prepared. Until it is out, the page with releases has only the command line program `tower`.
+
+:::
+
 Download the file for your system from the [**latest release**](https://github.com/hardwario/tower/releases/latest), install it and start it.
 
 More: [**Installation**](installation.md).

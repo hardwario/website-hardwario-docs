@@ -345,6 +345,8 @@ const config = {
     require.resolve('./src/plugins/webp-image-size'),
     // Preloads the Inter files on every page after the build (font-display: block, owner rule R3).
     require.resolve('./src/plugins/font-preload'),
+    // Czech words in the search, with or without accents. See the file.
+    require.resolve('./src/plugins/search-accents'),
     require.resolve('docusaurus-plugin-image-zoom'),
   ],
 

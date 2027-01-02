@@ -833,6 +833,11 @@ html[data-theme='dark'] {
   color: #252532;
 }
 
+/* The field on the search page is an input too. */
+[class*='searchQueryInput'] {
+  font-family: inherit;
+}
+
 .navbar__search-input::placeholder,
 .navbar input[type='search']::placeholder {
   color: #6b6a6a;

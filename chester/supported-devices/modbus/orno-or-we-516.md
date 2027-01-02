@@ -178,24 +178,30 @@ Make sure to match the settings in CHESTER according to the values configured in
 
 ## Measured values
 
-| Measured value | Key / path                                   |
-|----------------|----------------------------------------------|
-| Power          | E_ENERGY_METER.METER_3.POWER.MEASUREMENTS    |
-| Frequency      | E_ENERGY_METER.METER_3.FREQUENCY.MEASUREMENTS|
-| Energy In      | E_ENERGY_METER.METER_3.ENERGY_IN.MEASUREMENTS|
-| Energy Out     | E_ENERGY_METER.METER_3.ENERGY_OUT.MEASUREMENTS|
-| Voltage L1     | E_ENERGY_METER.METER_3.VOLTAGE_L1.MEASUREMENTS|
-| Voltage L2     | E_ENERGY_METER.METER_3.VOLTAGE_L2.MEASUREMENTS|
-| Voltage L3     | E_ENERGY_METER.METER_3.VOLTAGE_L3.MEASUREMENTS|
-| Current L1     | E_ENERGY_METER.METER_3.CURRENT_L1.MEASUREMENTS|
-| Current L2     | E_ENERGY_METER.METER_3.CURRENT_L2.MEASUREMENTS|
-| Current L3     | E_ENERGY_METER.METER_3.CURRENT_L3.MEASUREMENTS|
-| Power L1       | E_ENERGY_METER.METER_3.POWER_L1.MEASUREMENTS |
-| Power L2       | E_ENERGY_METER.METER_3.POWER_L2.MEASUREMENTS |
-| Power L3       | E_ENERGY_METER.METER_3.POWER_L3.MEASUREMENTS |
-| Energy L1      | E_ENERGY_METER.METER_3.ENERGY_L1.MEASUREMENTS|
-| Energy L2      | E_ENERGY_METER.METER_3.ENERGY_L2.MEASUREMENTS|
-| Energy L3      | E_ENERGY_METER.METER_3.ENERGY_L3.MEASUREMENTS|
+In each report of the CHESTER Serial firmware, the meter is one entry of the `devices` list, with `or_we_516` as its `type_name`. Every sample taken since the last report is one entry of its `data` list, with these keys:
+
+| Measured value | Key |
+| :--- | :--- |
+| Voltage L1 | `voltage_l1` |
+| Voltage L2 | `voltage_l2` |
+| Voltage L3 | `voltage_l3` |
+| Current L1 | `current_l1` |
+| Current L2 | `current_l2` |
+| Current L3 | `current_l3` |
+| Active power | `power` |
+| Active power L1 | `power_l1` |
+| Active power L2 | `power_l2` |
+| Active power L3 | `power_l3` |
+| Apparent power | `power_apparent` |
+| Reactive power | `power_reactive` |
+| Power factor | `power_factor` |
+| Power factor L1 | `power_factor_l1` |
+| Power factor L2 | `power_factor_l2` |
+| Power factor L3 | `power_factor_l3` |
+| Frequency | `frequency` |
+| Energy, total | `energy` |
+| Energy in | `energy_in` |
+| Energy out | `energy_out` |
 
 
 ---

@@ -44,7 +44,7 @@ app config serial-stop-bits 1
 app config device-0 promag_mf7s
 app config mode lte
 app config interval-report 0
-app config save
+config save
 ```
 
 ### Přehled parametrů {#parameter-reference}
@@ -108,7 +108,7 @@ Sampling finished (total reads: 2)
 ```
 device sample 0        # Show device status at index 0
 device list            # List configured devices
-app send               # Force immediate data send
+send                   # Force immediate data send
 ```
 
 ---
@@ -286,7 +286,7 @@ function decode(payload) {
 app config device-0 promag_mf7s
 app config mode lte
 app config interval-report 0
-app config save
+config save
 ```
 
 Každá karta se odešle **okamžitě** po přiložení.
@@ -297,7 +297,7 @@ Každá karta se odešle **okamžitě** po přiložení.
 app config device-0 promag_mf7s
 app config mode lte
 app config interval-report 900
-app config save
+config save
 ```
 
 Karty se hromadí v bufferu (max. 32) a odesílají se **každých 15 minut**.
@@ -307,7 +307,7 @@ Karty se hromadí v bufferu (max. 32) a odesílají se **každých 15 minut**.
 ```
 app config device-0 promag_mf7s
 app config mode lrw
-app config save
+config save
 ```
 
 Každá karta se odešle **okamžitě** jako binární zpráva (22 bajtů). Zpráva vždy obsahuje **poslední přiloženou kartu** a celkový počet načtení.

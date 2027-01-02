@@ -44,7 +44,7 @@ app config serial-stop-bits 1
 app config device-0 promag_mf7s
 app config mode lte
 app config interval-report 0
-app config save
+config save
 ```
 
 ### Parameter reference
@@ -108,7 +108,7 @@ Sampling finished (total reads: 2)
 ```
 device sample 0        # Show device status at index 0
 device list            # List configured devices
-app send               # Force immediate data send
+send                   # Force immediate data send
 ```
 
 ---
@@ -286,7 +286,7 @@ function decode(payload) {
 app config device-0 promag_mf7s
 app config mode lte
 app config interval-report 0
-app config save
+config save
 ```
 
 Each card is sent **immediately** after being presented.
@@ -297,7 +297,7 @@ Each card is sent **immediately** after being presented.
 app config device-0 promag_mf7s
 app config mode lte
 app config interval-report 900
-app config save
+config save
 ```
 
 Cards accumulate in the buffer (max 32) and are sent **every 15 minutes**.
@@ -307,7 +307,7 @@ Cards accumulate in the buffer (max 32) and are sent **every 15 minutes**.
 ```
 app config device-0 promag_mf7s
 app config mode lrw
-app config save
+config save
 ```
 
 Each card is sent **immediately** as a binary message (22 bytes). Always sends the **last presented card** plus a total read counter.

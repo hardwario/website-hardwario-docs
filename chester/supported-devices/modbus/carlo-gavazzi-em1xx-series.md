@@ -104,6 +104,22 @@ Use the following commands to configure communication parameters via CHESTER Ter
 
 
 ```
+app config serial-mode modbus
+app config serial-baudrate 9600
+app config serial-parity none
+app config serial-stop-bits 1
+app config device-0 "em1xx,1"
+config save
+```
+
+The commands are for the RS-485 variant of the [**CHESTER Serial**](../../catalog-applications/chester-serial.md) firmware. `device-0` is the first device slot; `em1xx,1` is the device type and the Modbus address of the meter. The serial settings must match the meter. `config save` stores the configuration and restarts the device.
+
+<details>
+<summary><b>Firmware with the parameter em-type</b></summary>
+
+Firmware that knows the parameter `em-type` is set in this way, and its values have keys such as `E_ENERGY_METER.METER_1.POWER.MEASUREMENTS`:
+
+```
 app config modbus-baud "9600"
 app config modbus-addr "1"
 app config modbus-parity "none"
@@ -112,17 +128,24 @@ app config em-type "g1"
 config save
 ```
 
+</details>
+
 ---
 
 ## Measured values
 
-| Measured value | Key / path                                   |
-|----------------|----------------------------------------------|
-| Current        | E_ENERGY_METER.METER_1.CURRENT.MEASUREMENTS  |
-| Voltage        | E_ENERGY_METER.METER_1.VOLTAGE.MEASUREMENTS  |
-| Power          | E_ENERGY_METER.METER_1.POWER.MEASUREMENTS    |
-| Frequency      | E_ENERGY_METER.METER_1.FREQUENCY.MEASUREMENTS|
-| Energy In      | E_ENERGY_METER.METER_1.ENERGY_IN.MEASUREMENTS|
-| Energy Out     | E_ENERGY_METER.METER_1.ENERGY_OUT.MEASUREMENTS|
+In each report of the CHESTER Serial firmware, the meter is one entry of the `devices` list, with `em1xx` as its `type_name`. Every sample taken since the last report is one entry of its `data` list, with these keys:
+
+| Measured value | Key |
+| :--- | :--- |
+| Voltage | `voltage` |
+| Current | `current` |
+| Active power | `power` |
+| Apparent power | `power_apparent` |
+| Reactive power | `power_reactive` |
+| Power factor | `power_factor` |
+| Frequency | `frequency` |
+| Energy in | `energy_in` |
+| Energy out | `energy_out` |
 
 ---

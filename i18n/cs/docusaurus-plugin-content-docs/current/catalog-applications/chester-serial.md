@@ -79,7 +79,7 @@ Firmware přímo podporuje tato zařízení:
 | Zařízení | Řetězec typu | Rozhraní | Měření |
 | :--- | :--- | :--- | :--- |
 | **MicroSENS 180-HS** | `microsens_180hs` | RS-232 (ASCII) | CO2 (obj. %), teplota, tlak |
-| **SenseCAP S1000 / S500** | `sensecap_s1000` | RS-485 Modbus | Teplota, vlhkost, tlak, osvětlenost, vítr |
+| **SenseCAP S1000 / S700 / S500** | `sensecap_s1000`, `sensecap_s700`, `sensecap_s500` | RS-485 Modbus | Teplota, vlhkost, tlak, osvětlenost, vítr |
 | **CUBIC 6303** | `cubic_6303` | RS-485 Modbus | PM1.0, PM2.5, PM10 |
 | **Lambrecht** | `lambrecht` | RS-485 Modbus | Data meteostanice |
 | **Piketronic RPP-R** | `piketronic` | RS-485 Modbus | Koncentrace radonu (Bq/m³), teplota, vlhkost |
@@ -89,10 +89,14 @@ Firmware přímo podporuje tato zařízení:
 | **ORNO OR-WE-504** | `or_we_504` | RS-485 Modbus | Napětí, proud, výkon, energie (jednofázově) |
 | **ORNO OR-WE-516** | `or_we_516` | RS-485 Modbus | Napětí, proud, výkon po fázích, energie (třífázově) |
 | **Schneider iEM3000** | `iem3000` | RS-485 Modbus | Napětí, proud, výkon, energie po fázích (třífázově) |
+| **FlowT FT201** | `flowt_ft201` | RS-485 Modbus | Průtok, rychlost proudění, celkový objem, energie na teplo a chlad, teplota na vstupu a výstupu |
+| **SolaX X3-Hybrid G3** | `solax_g3` | RS-485 Modbus | Výkon fotovoltaiky, baterie, sítě a zálohy, stav nabití, energie |
+| **Piketronic RPP-U** | `piketronic_u` | UART | Koncentrace radonu (Bq/m³), teplota, vlhkost, napětí akumulátoru |
+| **Promag MF7S** | `promag_mf7s` | RS-232 | UID karty |
 
 :::tip
 
-Pro některé typy zařízení můžete použít i krátké aliasy: `microsens`, `sensecap`, `cubic`, `em111`, `em540`.
+Pro některé typy zařízení můžete použít i krátké aliasy: `microsens`, `sensecap`, `cubic`, `em111`, `em540`, `flowt`, `solax`, `promag`.
 
 :::
 
@@ -212,8 +216,10 @@ app config interval-aggreg <1-86400>
 Tímto příkazem nastavíte **interval hlášení** v sekundách:
 
 ```
-app config interval-report <30-86400>
+app config interval-report <0-86400>
 ```
+
+Při hodnotě `0` neposílá CHESTER žádná pravidelná hlášení. Hodí se to pro zařízení, která hlásí události, například pro čtečku karet [**Promag MF7S**](../supported-devices/serial-devices/promag-mf7s.md).
 
 Tímto příkazem nastavíte **interval dotazování přes LTE** v sekundách (0 = vypnuto):
 
@@ -226,8 +232,10 @@ app config interval-poll <0-86400>
 Tímto příkazem nastavíte **provozní režim sériové linky**:
 
 ```
-app config serial-mode <transparent/modbus>
+app config serial-mode <transparent/modbus/uart>
 ```
+
+Režim `uart` (od firmwaru v4.1.0) je pro jedno zařízení s vlastním protokolem ve slotu `device-0`, například Piketronic RPP-U.
 
 Tímto příkazem nastavíte **přenosovou rychlost**:
 

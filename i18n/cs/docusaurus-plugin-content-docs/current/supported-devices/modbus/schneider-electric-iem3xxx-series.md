@@ -118,6 +118,22 @@ Parametry komunikace nastavíte v terminálu CHESTER těmito příkazy:
 
 
 ```
+app config serial-mode modbus
+app config serial-baudrate 9600
+app config serial-parity none
+app config serial-stop-bits 1
+app config device-0 "iem3000,1"
+config save
+```
+
+Příkazy platí pro variantu RS-485 firmwaru [**CHESTER Serial**](../../catalog-applications/chester-serial.md). `device-0` je první slot pro zařízení; `iem3000,1` je typ zařízení a adresa Modbus elektroměru. Nastavení sériové linky musí odpovídat elektroměru. Příkaz `config save` konfiguraci uloží a zařízení restartuje.
+
+<details>
+<summary><b>Firmware s parametrem em-type</b></summary>
+
+Firmware, který zná parametr `em-type`, se nastavuje takto a jeho hodnoty mají klíče jako `E_ENERGY_METER.METER_4.POWER.MEASUREMENTS`:
+
+```
 app config modbus-baud "9600"
 app config modbus-addr "1"
 app config modbus-parity "none"
@@ -125,6 +141,8 @@ app config modbus-stop-bits "1"
 app config em-type "g4"
 config save
 ```
+
+</details>
 
 ---
 
@@ -144,21 +162,25 @@ config save
 
 ## Měřené hodnoty {#measured-values}
 
-| Měřená hodnota | Klíč / cesta                                 |
-|----------------|----------------------------------------------|
-| Proud          | E_ENERGY_METER.METER_4.CURRENT.MEASUREMENTS  |
-| Výkon          | E_ENERGY_METER.METER_4.POWER.MEASUREMENTS    |
-| Frekvence      | E_ENERGY_METER.METER_4.FREQUENCY.MEASUREMENTS|
-| Odebraná energie | E_ENERGY_METER.METER_4.ENERGY_IN.MEASUREMENTS|
-| Dodaná energie | E_ENERGY_METER.METER_4.ENERGY_OUT.MEASUREMENTS|
-| Napětí L1      | E_ENERGY_METER.METER_4.VOLTAGE_L1.MEASUREMENTS|
-| Napětí L2      | E_ENERGY_METER.METER_4.VOLTAGE_L2.MEASUREMENTS|
-| Napětí L3      | E_ENERGY_METER.METER_4.VOLTAGE_L3.MEASUREMENTS|
-| Proud L1       | E_ENERGY_METER.METER_4.CURRENT_L1.MEASUREMENTS|
-| Proud L2       | E_ENERGY_METER.METER_4.CURRENT_L2.MEASUREMENTS|
-| Proud L3       | E_ENERGY_METER.METER_4.CURRENT_L3.MEASUREMENTS|
-| Výkon L1       | E_ENERGY_METER.METER_4.POWER_L1.MEASUREMENTS |
-| Výkon L2       | E_ENERGY_METER.METER_4.POWER_L2.MEASUREMENTS |
-| Výkon L3       | E_ENERGY_METER.METER_4.POWER_L3.MEASUREMENTS |
+V každém hlášení firmwaru CHESTER Serial je elektroměr jednou položkou seznamu `devices` s hodnotou `type_name` `iem3000`. Každý vzorek odebraný od posledního hlášení je jednou položkou jeho seznamu `data` s těmito klíči:
+
+| Měřená hodnota | Klíč |
+| :--- | :--- |
+| Napětí L1 | `voltage_l1` |
+| Napětí L2 | `voltage_l2` |
+| Napětí L3 | `voltage_l3` |
+| Proud L1 | `current_l1` |
+| Proud L2 | `current_l2` |
+| Proud L3 | `current_l3` |
+| Činný výkon | `power` |
+| Činný výkon L1 | `power_l1` |
+| Činný výkon L2 | `power_l2` |
+| Činný výkon L3 | `power_l3` |
+| Zdánlivý výkon | `power_apparent` |
+| Jalový výkon | `power_reactive` |
+| Účiník | `power_factor` |
+| Frekvence | `frequency` |
+| Odebraná energie | `energy_in` |
+| Dodaná energie | `energy_out` |
 
 ---

@@ -17,6 +17,7 @@ It is used in industrial applications, STEM education, and hobby projects (home 
 
 ## Quick links
 
+* [**TOWER Playground**](tower-playground/index.md): Build a wireless network of TOWER modules, with no programming.
 * [**TOWER Bridge**](tower-bridge/index.md): Read TOWER modules and tags over USB through the Bridge Module, with no programming.
 * [**Getting Started**](category/getting-started): Start with the TOWER platform from scratch.
 * [**Desktop Programming**](category/desktop-programming): Quick start with TOWER and your first project.

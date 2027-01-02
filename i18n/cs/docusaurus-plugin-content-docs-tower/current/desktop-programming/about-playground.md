@@ -4,6 +4,12 @@ title: O aplikaci Playground
 ---
 import Image from '@theme/IdealImage';
 
+:::info[Předchozí generace]
+
+Tato stránka popisuje HARDWARIO Playground, aplikaci pro předchozí generaci firmwaru TOWER. Pro nový firmware slouží [**TOWER Playground**](../tower-playground/index.md). Sadu, kterou už máte, převedete podle [**průvodce přechodem**](../tower-playground/migration.md).
+
+:::
+
 HARDWARIO Playground je naše bezplatná aplikace pro **Windows**, **macOS** a **Linux**. Slouží k práci s platformou TOWER na počítači.
 
 Používá se hlavně při **prototypování** a **vývoji** projektů. Až budete chtít projekt nasadit do provozu, [**nainstalujte a spusťte vlastní server**](../server-raspberry-pi/index.md), který bude sbírat data ze zařízení a ovládat je.

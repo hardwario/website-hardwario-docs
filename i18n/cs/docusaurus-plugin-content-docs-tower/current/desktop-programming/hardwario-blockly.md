@@ -7,6 +7,12 @@ import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+:::info[Předchozí generace]
+
+Tato stránka popisuje HARDWARIO Playground, aplikaci pro předchozí generaci firmwaru TOWER. Pro nový firmware slouží [**TOWER Playground**](../tower-playground/index.md). Sadu, kterou už máte, převedete podle [**průvodce přechodem**](../tower-playground/migration.md).
+
+:::
+
 :::caution
 
 K práci s tímto nástrojem potřebujete [**experimentální verzi aplikace HARDWARIO Playground**](https://github.com/SmejkalJakub/hardwario-playground/releases).

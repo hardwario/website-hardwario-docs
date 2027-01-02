@@ -6,6 +6,12 @@ title_meta: "Nahrání firmwaru (HARDWARIO TOWER)"
 import Image from '@theme/IdealImage';
 import ReactPlayer from 'react-player'
 
+:::info[Předchozí generace]
+
+Tato stránka popisuje HARDWARIO Playground, aplikaci pro předchozí generaci firmwaru TOWER. Pro nový firmware slouží [**TOWER Playground**](../tower-playground/index.md). Sadu, kterou už máte, převedete podle [**průvodce přechodem**](../tower-playground/migration.md).
+
+:::
+
 Tato kapitola popisuje **záložku Firmware** aplikace Playground.
 
 ## Záložka Firmware {#firmware-tab}

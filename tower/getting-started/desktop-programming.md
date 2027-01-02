@@ -5,6 +5,12 @@ title_meta: "Desktop Programming (TOWER, getting started)"
 ---
 import Image from '@theme/IdealImage';
 
+:::info[Earlier generation]
+
+This page is about HARDWARIO Playground, the app for the earlier generation of TOWER firmware. For the new firmware, use [**TOWER Playground**](../tower-playground/index.md). To move a kit you already have, follow the [**migration guide**](../tower-playground/migration.md).
+
+:::
+
 We developed our tools to make it easier to start with TOWER.
 
 If you just want to start using TOWER, connect devices to [**Radio Dongle**](../hardware-modules/about-radio-dongle.md), flash firmware to devices, analyze messages or do some basic visual programming with Node-RED, you can use HARDWARIO Playground.

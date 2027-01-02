@@ -3,6 +3,14 @@
     "message": "Next",
     "description": "The label for version current"
   },
+  "sidebar.docs.category.tower-playground-using-the-app": {
+    "message": "Práce s aplikací",
+    "description": "The label for category 'Using the app' in sidebar 'docs'"
+  },
+  "sidebar.docs.doc.tower-playground-overview": {
+    "message": "Přehled",
+    "description": "The label for the doc item 'Overview' in sidebar 'docs', linking to the doc tower-playground/index"
+  },
   "sidebar.docs.category.User guide": {
     "message": "Uživatelská příručka",
     "description": "The label for category 'User Guide' in sidebar 'docs'"

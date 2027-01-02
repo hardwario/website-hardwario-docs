@@ -4,6 +4,12 @@ title: Data visualization
 ---
 import Image from '@theme/IdealImage';
 
+:::info[Earlier generation]
+
+This page is about HARDWARIO Playground, the app for the earlier generation of TOWER firmware. For the new firmware, use [**TOWER Playground**](../tower-playground/index.md). To move a kit you already have, follow the [**migration guide**](../tower-playground/migration.md).
+
+:::
+
 In this chapter, we will go over the **Dashboard Tab** of Playground.
 
 :::info

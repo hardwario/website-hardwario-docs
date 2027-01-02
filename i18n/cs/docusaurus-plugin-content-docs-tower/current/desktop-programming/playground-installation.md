@@ -4,6 +4,12 @@ title: Instalace aplikace HARDWARIO Playground
 ---
 import Image from '@theme/IdealImage';
 
+:::info[Předchozí generace]
+
+Tato stránka popisuje HARDWARIO Playground, aplikaci pro předchozí generaci firmwaru TOWER. Pro nový firmware slouží [**TOWER Playground**](../tower-playground/index.md). Sadu, kterou už máte, převedete podle [**průvodce přechodem**](../tower-playground/migration.md).
+
+:::
+
 Snažili jsme se, aby instalace aplikace Playground byla co nejjednodušší, a proto jsme vytvořili **instalační balíčky** pro všechny hlavní operační systémy.
 
 ## Stažení {#download}

@@ -5,6 +5,12 @@ title_meta: "Programování na počítači (TOWER, první kroky)"
 ---
 import Image from '@theme/IdealImage';
 
+:::info[Předchozí generace]
+
+Tato stránka popisuje HARDWARIO Playground, aplikaci pro předchozí generaci firmwaru TOWER. Pro nový firmware slouží [**TOWER Playground**](../tower-playground/index.md). Sadu, kterou už máte, převedete podle [**průvodce přechodem**](../tower-playground/migration.md).
+
+:::
+
 Naše nástroje vám usnadní začátek s platformou TOWER.
 
 Pokud chcete platformu TOWER jen začít používat, připojit zařízení k donglu [**Radio Dongle**](../hardware-modules/about-radio-dongle.md), nahrát do nich firmware, analyzovat zprávy nebo si vyzkoušet základní vizuální programování v Node-RED, použijte aplikaci HARDWARIO Playground.

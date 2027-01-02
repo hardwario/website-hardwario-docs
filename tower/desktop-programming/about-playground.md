@@ -4,6 +4,12 @@ title: About playground
 ---
 import Image from '@theme/IdealImage';
 
+:::info[Earlier generation]
+
+This page is about HARDWARIO Playground, the app for the earlier generation of TOWER firmware. For the new firmware, use [**TOWER Playground**](../tower-playground/index.md). To move a kit you already have, follow the [**migration guide**](../tower-playground/migration.md).
+
+:::
+
 HARDWARIO Playground is our free **Windows**, **macOS** and **Linux** application. It is made for working with TOWER in your desktop environment.
 
 This tool is mostly used while **prototyping** and **developing** your projects. Once you want to run your projects you should [**install and run your server**](../server-raspberry-pi/index.md) that will take care of collecting the data from devices and controlling your devices.

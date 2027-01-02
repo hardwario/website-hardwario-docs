@@ -4,6 +4,11 @@ title: Správa zpráv MQTT
 ---
 import Image from '@theme/IdealImage';
 
+:::info[Předchozí generace]
+
+Tato stránka popisuje HARDWARIO Playground, aplikaci pro předchozí generaci firmwaru TOWER. Pro nový firmware slouží [**TOWER Playground**](../tower-playground/index.md). Sadu, kterou už máte, převedete podle [**průvodce přechodem**](../tower-playground/migration.md).
+
+:::
 
 V této kapitole si projdeme **záložku Messages** aplikace HARDWARIO Playground.
 

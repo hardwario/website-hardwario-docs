@@ -6,6 +6,12 @@ title_meta: "Firmware Flashing (HARDWARIO TOWER)"
 import Image from '@theme/IdealImage';
 import ReactPlayer from 'react-player'
 
+:::info[Earlier generation]
+
+This page is about HARDWARIO Playground, the app for the earlier generation of TOWER firmware. For the new firmware, use [**TOWER Playground**](../tower-playground/index.md). To move a kit you already have, follow the [**migration guide**](../tower-playground/migration.md).
+
+:::
+
 This chapter focuses on the **Firmware Tab** of Playground.
 
 ## Firmware tab

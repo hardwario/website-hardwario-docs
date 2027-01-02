@@ -4,6 +4,12 @@ title: Playground installation
 ---
 import Image from '@theme/IdealImage';
 
+:::info[Earlier generation]
+
+This page is about HARDWARIO Playground, the app for the earlier generation of TOWER firmware. For the new firmware, use [**TOWER Playground**](../tower-playground/index.md). To move a kit you already have, follow the [**migration guide**](../tower-playground/migration.md).
+
+:::
+
 We tried to make sure that the installation of Playground is as easy as possible so we created **Installation packages** for all the major operating systems.
 
 ## Download

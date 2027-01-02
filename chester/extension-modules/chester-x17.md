@@ -201,7 +201,9 @@ On the CHESTER-C5 carrier board, put the CHESTER-X17 only in slot B, never in sl
 
 ## CHESTER SDK usage
 
-CHESTER-X17 can be used as part of the [CHESTER SDK](https://github.com/hardwario/chester-sdk) using the `ctr_x17_a` and `ctr_x17_b` shields, one for each slot: a module ordered as `CHESTER-X17:A` (see [Ordering codes](../ordering-codes.md#chester-x17)) is used with `ctr_x17_a`.
+The CHESTER SDK driver for the CHESTER-X17 is in preparation: it is in review in [chester-sdk pull request #15](https://github.com/hardwario/chester-sdk/pull/15) and not yet part of a CHESTER SDK release. This section describes the driver as it stands there; details can still change before the release.
+
+The module has the `ctr_x17_a` and `ctr_x17_b` shields, one for each slot: a module ordered as `CHESTER-X17:A` (see [Ordering codes](../ordering-codes.md#chester-x17)) is used with `ctr_x17_a`.
 
 ### Enabling the module
 

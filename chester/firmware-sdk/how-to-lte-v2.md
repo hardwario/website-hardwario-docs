@@ -94,7 +94,7 @@ In the file `app_init.c` add `#include <chester/ctr_cloud.h>` and use `ctr_cloud
 Optionally you can:
 
 - Call `ctr_cloud_set_callback()` to set callback for the downlink messages
-- Set polling interval by `ctr_cloud_set_pull_interval()` which defines how often CHESTER automatically asks Cloud for queued downlink messages.
+- Set polling interval by `ctr_cloud_set_poll_interval()` which defines how often CHESTER automatically asks Cloud for queued downlink messages.
 - Use `ctr_cloud_wait_initialized(K_FOREVER)` that will stop the main task until the cloud connection is established and all codecs and configuration is sent.
 
 ### Send data
@@ -107,6 +107,8 @@ Function `ctr_cloud_send()` now is blocking, so the return code tells you whethe
 
 ### IP and port
 
-For Vodafone SIM cards, use APN `hardwario`, IP `192.168.192.4` and port `5002`. Don't use the previous ~~`hardwario.com`~~ APN name.
+For Vodafone SIM cards, use APN `hardwario` and IP `192.168.192.4`. Don't use the previous ~~`hardwario.com`~~ APN name.
 
-For the other carriers, the data goes through the public internet, you have to set the server's public IP `157.245.24.13` and port is the same `5002`.
+For the other carriers, the data goes through the public internet, you have to set the server's public IP `157.245.24.13`.
+
+In both cases, CHESTER sends the data to the UDP port `5003`. The port is set when the firmware is built (`CONFIG_CTR_LTE_V2_PORT`), there is no `lte config` option for it.

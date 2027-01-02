@@ -94,7 +94,7 @@ Do souboru `app_init.c` přidejte `#include <chester/ctr_cloud.h>` a použijte `
 Volitelně můžete:
 
 - Funkcí `ctr_cloud_set_callback()` nastavit callback pro zprávy přes downlink.
-- Funkcí `ctr_cloud_set_pull_interval()` nastavit interval dotazování, tedy jak často se zařízení CHESTER samo ptá cloudu na čekající zprávy přes downlink.
+- Funkcí `ctr_cloud_set_poll_interval()` nastavit interval dotazování, tedy jak často se zařízení CHESTER samo ptá cloudu na čekající zprávy přes downlink.
 - Použít `ctr_cloud_wait_initialized(K_FOREVER)`, které pozastaví hlavní úlohu, dokud se nenaváže spojení s cloudem a neodešlou se všechny kodeky a konfigurace.
 
 ### Odesílání dat {#send-data}
@@ -107,6 +107,8 @@ Funkce `ctr_cloud_send()` je teď blokující, takže z návratového kódu pozn
 
 ### IP a port {#ip-and-port}
 
-Pro SIM karty Vodafone použijte APN `hardwario`, IP `192.168.192.4` a port `5002`. Nepoužívejte předchozí název APN ~~`hardwario.com`~~.
+Pro SIM karty Vodafone použijte APN `hardwario` a IP `192.168.192.4`. Nepoužívejte předchozí název APN ~~`hardwario.com`~~.
 
-U ostatních operátorů jdou data přes veřejný internet, proto nastavte veřejnou IP adresu serveru `157.245.24.13`; port zůstává stejný (`5002`).
+U ostatních operátorů jdou data přes veřejný internet, proto nastavte veřejnou IP adresu serveru `157.245.24.13`.
+
+V obou případech posílá CHESTER data na UDP port `5003`. Port se nastavuje při sestavení firmwaru (`CONFIG_CTR_LTE_V2_PORT`), příkaz `lte config` pro něj volbu nemá.

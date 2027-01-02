@@ -68,7 +68,7 @@ Tato stránka řadí změny na úrovni platformy podle **data**. Poznámky k vyd
 
 ### 2026-03-31 {#2026-03-31}
 
-- **[FW/SDK]** Prioritu inicializace GNSS M8 lze nyní nastavit v Kconfigu (`CONFIG_CTR_GNSS_M8_INIT_PRIORITY`)
+- **[FW/SDK]** Prioritu inicializace GNSS M8 lze nyní nastavit v Kconfigu (`CONFIG_GNSS_M8_INIT_PRIORITY`)
 
 ### 2026-03-11 {#2026-03-11}
 

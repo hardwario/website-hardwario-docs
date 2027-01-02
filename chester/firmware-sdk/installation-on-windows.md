@@ -1,13 +1,13 @@
 ---
 slug: installation-on-windows
 title: Installation on Windows
-description: "Install the CHESTER SDK on Windows 10 or 11: Python, Chocolatey packages, a West workspace in a path without spaces, then build and flash blinky."
+description: "Install the CHESTER SDK on Windows 11: Python, Chocolatey packages, a West workspace in a path without spaces, then build and flash blinky."
 ---
 import Image from '@theme/IdealImage';
 
 # Installation on Windows
 
-The following article will guide you through the **CHESTER SDK** installation on **Windows**. This guide was tested on **Windows versions 10 and 11**.
+The following article will guide you through the **CHESTER SDK** installation on **Windows**. Use **Windows 11**.
 
 :::caution
 
@@ -23,7 +23,7 @@ The installation steps are split into multiple sections. In the end, you will be
 
 :::tip
 
-You can skip this step if you already have **Python** installed on your system.
+You can skip this step if you already have **Python 3.12** or newer installed on your system.
 
 :::
 

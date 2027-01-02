@@ -16,16 +16,16 @@ You will need the following hardware and software tools:
 
 * One of these operating systems:
 
-  * Ubuntu 20.04 / 22.04
-  * macOS 11 / 12 (with Homebrew installed)
+  * Ubuntu 22.04 or newer
+  * macOS (with Homebrew installed)
   * Windows 10 / Windows 11
 
-* **Python 3** distribution installed on your system:
+* **Python 3.10** or newer installed on your system:
 
   * On Ubuntu, run this command in the **Terminal** app:
 
     ```
-    sudo apt install python3
+    sudo apt install python3 python3-venv
     ```
 
   * On macOS, run this command in the **Terminal** app:
@@ -81,15 +81,19 @@ You can install **HARDWARIO Command Line Tools** with these steps:
    python3 -m venv hardwario-venv
    ```
 
+   On **Windows**, type `python` instead of `python3`.
+
 1. Activate the Python virtual environment:
 
    ```
    source hardwario-venv/bin/activate
    ```
 
+   On **Windows**, use `hardwario-venv\Scripts\activate.bat`.
+
    :::caution
 
-   When you close the **Terminal** or **Command Prompt**, you must reactivate the Python virtual environment. Simply call the command from the above procedure: `source hardwario-venv/bin/activate`.
+   When you close the **Terminal** or **Command Prompt**, you must reactivate the Python virtual environment. Simply call the command from the above procedure.
 
    :::
 

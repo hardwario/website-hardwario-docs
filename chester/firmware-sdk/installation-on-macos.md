@@ -1,13 +1,13 @@
 ---
 slug: installation-on-macos
 title: Installation on macOS
-description: "Install the CHESTER SDK on macOS 12 or 13 with Homebrew, a Python virtual environment and West, then build and flash the blinky sample."
+description: "Install the CHESTER SDK on a Mac with Apple silicon: Homebrew, a Python virtual environment and West, then build and flash the blinky sample."
 ---
 import Image from '@theme/IdealImage';
 
 # Installation on macOS
 
-The following article will guide you through the **CHESTER SDK** installation on **macOS**. This guide was tested on versions **macOS 12 (Monterey)** and **macOS 13 (Ventura)**.
+The following article will guide you through the **CHESTER SDK** installation on **macOS**. You need a Mac with **Apple silicon**; Zephyr, on which the SDK is built, no longer supports Macs with an Intel processor.
 
 :::caution
 

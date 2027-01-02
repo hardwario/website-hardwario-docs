@@ -17,8 +17,8 @@ Budete potřebovat tento hardware a software:
 
 * Jeden z těchto operačních systémů:
 
-  * **Ubuntu 20.04** a **Ubuntu 22.04**
-  * **macOS 11** a **macOS 12**
+  * **Ubuntu 22.04** nebo novější
+  * **macOS**
   * **Windows 10** a **Windows 11**
 
 * Cílové zařízení **CHESTER-Z1** (namontované v horním krytu)

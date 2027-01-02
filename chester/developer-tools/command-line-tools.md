@@ -23,9 +23,9 @@ HARDWARIO command line tool allows you to:
 
 ## Install Python
 
-**HARDWARIO CLI** is a **Python 3** tool. Please install Python by following the steps below based on your operating system.
+**HARDWARIO CLI** is a **Python** tool and needs version 3.10 or newer. Please install Python by following the steps below based on your operating system.
 
-- **Ubuntu**: Python 3 should already be installed on your OS.
+- **Ubuntu**: Python 3 should already be installed on your OS (Ubuntu 22.04 or newer). Add the package for virtual environments: `sudo apt install python3-venv`.
 
 - **macOS**: Follow the [Install Package Manager](firmware-sdk/../../firmware-sdk/installation-on-macos.md#install-package-manager) chapter to install Homebrew. Then run `brew install python3`.
 
@@ -35,13 +35,13 @@ HARDWARIO command line tool allows you to:
 
 :::caution
 
-We strongly suggest using Python virtual environment as explained in Installation articles for [Ubuntu](../firmware-sdk/installation-on-ubuntu.md), [macOS](../firmware-sdk/installation-on-macos.md) and [Windows](../firmware-sdk/installation-on-windows.md). This helps to prevent conflicts with the dependencies of another package.
+Install HARDWARIO CLI in a Python virtual environment, as explained in [**SEGGER J-Link**](segger-j-link.md). This helps to prevent conflicts with the dependencies of another package.
 
-However, if you use/install Python only for HARDWARIO CLI, there should not be any Python package conflicts.
+Ubuntu 24.04 and Homebrew on macOS do not allow `pip install` outside of a virtual environment; it ends with the error `externally-managed-environment`.
 
 :::
 
-Install HARDWARIO CLI by typing the following command in your terminal:
+Activate the virtual environment and install HARDWARIO CLI by typing the following command in your terminal:
 
 ```
 pip install hardwario

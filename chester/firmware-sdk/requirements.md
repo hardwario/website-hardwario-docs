@@ -35,6 +35,14 @@ This **article** defines the requirements if you want to start development with 
 
   :::
 
-  * Ubuntu 20.04 / 22.04
-  * macOS 11 / 12
-  * Windows 10 / Windows 11
+  * Ubuntu 24.04 LTS or newer (64-bit Intel or AMD processor)
+  * macOS on a Mac with Apple silicon
+  * Windows 11 (64-bit Intel or AMD processor)
+
+* Python 3.12 or newer
+
+  :::info
+
+  The **CHESTER SDK** v4 builds on **nRF Connect SDK** 3.4 and **Zephyr** 4.4, and these limits come from them. Ubuntu 22.04 has Python 3.10, so the build stops there, and Macs with an Intel processor are no longer supported.
+
+  :::

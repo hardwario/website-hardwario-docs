@@ -30,7 +30,7 @@ Budete potřebovat tento hardware a software:
   Spusťte tento příkaz v aplikaci **Terminál**:
 
   ```
-  sudo apt install python3
+  sudo apt install python3 python3-venv
   ```
 
   </TabItem>
@@ -96,6 +96,8 @@ Budete potřebovat tento hardware a software:
    ```
    python3 -m venv hardwario-venv
    ```
+
+   Ve **Windows** napište `python` místo `python3`.
 
 1. Aktivujte virtuální prostředí pro **Python**:
 

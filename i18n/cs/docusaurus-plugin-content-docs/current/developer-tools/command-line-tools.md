@@ -23,9 +23,9 @@ S nástrojem HARDWARIO pro příkazovou řádku můžete:
 
 ## Instalace Pythonu {#install-python}
 
-**HARDWARIO CLI** je nástroj napsaný v **Pythonu 3**. Python nainstalujte podle postupu pro svůj operační systém.
+**HARDWARIO CLI** je nástroj napsaný v **Pythonu** a potřebuje verzi 3.10 nebo novější. Python nainstalujte podle postupu pro svůj operační systém.
 
-- **Ubuntu**: Python 3 už by měl být v systému nainstalovaný.
+- **Ubuntu**: Python 3 už by měl být v systému nainstalovaný (Ubuntu 22.04 nebo novější). Doinstalujte balíček pro virtuální prostředí: `sudo apt install python3-venv`.
 
 - **macOS**: Postupujte podle kapitoly [Instalace správce balíčků](firmware-sdk/../../firmware-sdk/installation-on-macos.md#install-package-manager) a nainstalujte Homebrew. Poté spusťte `brew install python3`.
 
@@ -35,13 +35,13 @@ S nástrojem HARDWARIO pro příkazovou řádku můžete:
 
 :::caution
 
-Důrazně doporučujeme virtuální prostředí Pythonu, jak ho popisují návody k instalaci pro [Ubuntu](../firmware-sdk/installation-on-ubuntu.md), [macOS](../firmware-sdk/installation-on-macos.md) a [Windows](../firmware-sdk/installation-on-windows.md). Předejdete tak konfliktům se závislostmi jiných balíčků.
+HARDWARIO CLI instalujte do virtuálního prostředí Pythonu, postup popisuje článek [**SEGGER J-Link**](segger-j-link.md). Předejdete tak konfliktům se závislostmi jiných balíčků.
 
-Pokud ale Python používáte jen kvůli HARDWARIO CLI, ke konfliktům balíčků by dojít nemělo.
+Ubuntu 24.04 a Homebrew v macOS nedovolí `pip install` mimo virtuální prostředí, příkaz skončí chybou `externally-managed-environment`.
 
 :::
 
-HARDWARIO CLI nainstalujete tímto příkazem v terminálu:
+Aktivujte virtuální prostředí a nainstalujte HARDWARIO CLI tímto příkazem v terminálu:
 
 ```
 pip install hardwario

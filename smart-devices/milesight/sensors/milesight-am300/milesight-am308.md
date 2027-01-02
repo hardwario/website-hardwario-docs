@@ -115,7 +115,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | **Software** | NFC / USB configuration, thresholds, calibration, data storage (18k entries) |
 | **Physical characteristics** | |
 | Power supply | 4 × ER14505 batteries or 5 V/1A (USB-C) |
-| Operating temp | -20 °C ~ +60 °C (E-Ink: 0 °C–40 °C for AM308) |
+| Operating temp | -20 °C to +60 °C (E-Ink: 0 °C–40 °C for AM308) |
 | Relative humidity | 10–90 % (non-condensing) |
 | Ingress protection | IP30 |
 | Housing | ABS, White |

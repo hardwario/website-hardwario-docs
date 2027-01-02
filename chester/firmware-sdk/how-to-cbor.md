@@ -49,13 +49,13 @@ Naming `cbor-decoder.yaml` and `cbor-encoder.yaml` is taken from the Cloud persp
 
 In the **YAML** you define the name of the keys that will later be used in decoded **JSON**. However, the **YAML** file can define other things:
 
-- **Modificators**
+- **Modifiers**
 - **Enumerators**
 - **Time series data**, **periodical** (TSP) or with time **offset** (TSO)
 
-### Modificators
+### Modifiers {#modificators}
 
-Modificators are:
+Modifiers are:
 
 - `$add`
 - `$sub`
@@ -164,7 +164,7 @@ Notice that in the JSON the timestamp for each sample is absolute. It is compute
 
 **Time Series Offset (TSO)** is similar to the previous **Time Series Period (TSP)**. However, the time between samples is not periodic, and every sample has its own offset relative to the previous one.
 
-This code also shows how you can combine modificators inside the TSO.
+This code also shows how you can combine modifiers inside the TSO.
 
 ```yaml
 - trigger_events:

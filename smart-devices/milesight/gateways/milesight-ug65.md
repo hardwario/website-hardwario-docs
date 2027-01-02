@@ -169,7 +169,7 @@ If the gateway is powered via the RJ45 Ethernet cable with PoE, **do not connect
 | Housing | PC+ABS, White/Black |
 | Ingress protection | IP65 |
 | Installation | Desktop, Wall, Pole |
-| Operating temp | -40 °C ~ +70 °C |
+| Operating temp | -40 °C to +70 °C |
 | Humidity | 0–95 % RH (non-cond.) |
 | **Approvals** | CE, FCC, Telec, JATE, RCM, RoHS |
 

@@ -95,7 +95,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | Přesnost | ±10 |
 | Detekuje | Elektronické cigarety, klasické cigarety, marihuana |
 | **Senzory prostředí** | |
-| Teplota | -20 °C ~ +60 °C, přesnost ±0,2 °C |
+| Teplota | -20 °C až +60 °C, přesnost ±0,2 °C |
 | Vlhkost | 0–100 % RH, přesnost ±2 % |
 | Prachové částice | PM1.0, PM2.5, PM10 (0-1000 μg/m³) |
 | TVOC | 0-2000 μg/m³ |
@@ -110,7 +110,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | Odolnost vůči vodě a plynům | Brání planým poplachům |
 | **Fyzické vlastnosti** | |
 | Napájení | 5 V/1A USB Type-C nebo PoE splitter |
-| Provozní teplota | -5°C ~ +45 °C |
+| Provozní teplota | -5 °C až +45 °C |
 | Vlhkost | 0 %–95 % RH (nekondenzující) |
 | Krytí | IP30 |
 | Rozměry | Ø128 × 40 mm |

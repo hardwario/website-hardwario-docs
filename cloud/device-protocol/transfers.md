@@ -35,7 +35,7 @@ The header is one 16-bit big-endian value:
 | **F** | First | The packet carries the first fragment of a message |
 | **L** | Last | The packet carries the last fragment of a message. A single-fragment message has both F and L set |
 | **A** | Ack | Acknowledges the previous packet of the counterpart. A packet with the A flag never carries data |
-| **P** | Poll | From the device: "send me a downlink". From the Cloud: "a downlink is waiting for you" |
+| **P** | Poll | From the device: “send me a downlink”. From the Cloud: “a downlink is waiting for you” |
 
 The 12-bit **sequence number** is described in [**Sequence Number**](#sequence-number).
 

@@ -104,7 +104,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | **Physical characteristics** | |
 | Power supply | 1 × ER14335 (1650 mAh) |
 | Battery life | Over 5 years (10 presses per day) |
-| Operating temp | -20 °C ~ +60 °C |
+| Operating temp | -20 °C to +60 °C |
 | Humidity | ≤90 % RH (non-condensing) |
 | Ingress protection | IP30 |
 | Dimensions | 50 × 50 × 18 mm |

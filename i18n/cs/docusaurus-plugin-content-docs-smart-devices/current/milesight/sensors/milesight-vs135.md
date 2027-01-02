@@ -104,7 +104,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | **Fyzické vlastnosti** | |
 | Napájení | 802.3at PoE+ nebo 12 V/2A DC |
 | Spotřeba | průměrně 7–10 W, max 15–24 W |
-| Provozní teplota | -20 °C ~ +50 °C |
+| Provozní teplota | -20 °C až +50 °C |
 | Vlhkost | 0 %–95 % RH (bez kondenzace) |
 | Krytí | IP65 |
 | Rozměry | 200 × 35 × 85 mm |

@@ -76,7 +76,7 @@ In the `codec` folder update `cbor-decoder.yaml`, and optionally create `cbor-en
 Encoder and decoder `.yaml` files now have these changes:
 - Added a header.
 - It is fully hierarchical now. You have to define the complete tree that will then become JSON.
-- [Modificators](how-to-cbor.md#modificators) like `div`, `fpp`, `key`, `tso`,... now have `$` prefix.
+- [Modifiers](how-to-cbor.md#modificators) like `div`, `fpp`, `key`, `tso`… now have `$` prefix.
 
 YAML files are generated to the C `.h` file by using command `west gen-codec` run from your application folder (where you run `west build`).
 

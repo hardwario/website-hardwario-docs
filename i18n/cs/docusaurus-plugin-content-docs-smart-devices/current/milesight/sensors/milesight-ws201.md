@@ -102,7 +102,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | **Fyzické vlastnosti** | |
 | Napájení | 1 × CR2450 (590 mAh) |
 | Výdrž baterie | přibližně 2–3 roky (v závislosti na SF a regionu) |
-| Provozní teplota | -10 °C ~ +60 °C |
+| Provozní teplota | -10 °C až +60 °C |
 | Vlhkost | 0–95 % RH (bez kondenzace) |
 | Krytí | IP30 |
 | Rozměry | 66 × 38 × 12 mm |

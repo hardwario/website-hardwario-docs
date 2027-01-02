@@ -93,7 +93,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | Advanced features | Auto temperature control, Heat plans, Freeze protection, Open-window detection, Tamper alarm |
 | **Temperature sensor** | |
 | Type | NTC |
-| Range | -20 °C ~ +60 °C |
+| Range | -20 °C to +60 °C |
 | Accuracy | ±0.5 °C (0–50 °C) |
 | Resolution | 0.1 °C |
 | **Others** | |
@@ -104,8 +104,8 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | **Physical characteristics** | |
 | Power supply | 2 × AA Li-FeS2 (3000 mAh total) |
 | Battery life | approx. 5–8 years (depending on SF) |
-| Operating temp | -20 °C ~ +60 °C |
-| Storage temp | -40 °C ~ +70 °C (without battery) |
+| Operating temp | -20 °C to +60 °C |
+| Storage temp | -40 °C to +70 °C (without battery) |
 | Humidity | 0–95 % RH (non-condensing) |
 | Ingress protection | IP30 |
 | Dimensions | Φ52 × 90 mm |

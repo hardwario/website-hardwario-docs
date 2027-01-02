@@ -335,7 +335,7 @@ Tlak je v **pascalech**.
           "mdn": 98073
         }
       ]
-    },
+    }
   },
   "hygrometer": {
     "temperature": {

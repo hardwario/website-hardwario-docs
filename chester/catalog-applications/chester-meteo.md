@@ -335,7 +335,7 @@ Pressure is in **pascals**.
           "mdn": 98073
         }
       ]
-    },
+    }
   },
   "hygrometer": {
     "temperature": {

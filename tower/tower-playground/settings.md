@@ -11,7 +11,7 @@ Most changes apply at once. Those of the gateway and the broker wait for **Save*
 
 | Setting | What it does |
 |---|---|
-| **Appearance**, **Language** | Light or dark, English or Czech. At first both follow the system. |
+| **Appearance**, **Language** | Light or dark; English, Czech, Slovak, German or Polish. At first both follow the system. |
 | **Open at login** | Starts the app together with the computer. The gateway, the rules, the flows and the history work only while the app is open. |
 | **Where it runs** | The gateway is the Radio Dongle in this computer, or it runs elsewhere (`tower gateway`) and the app connects to it. |
 | **Who can connect to the broker** | Programs on this computer only, or the whole network with a login. See [**Connect other programs**](connect.md#from-another-computer). |

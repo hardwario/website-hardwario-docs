@@ -30,6 +30,10 @@ C SDK a HARDWARIO Playground najdete na stránce [**Předchozí generace TOWER**
 <Tabs groupId="changelog-category">
 <TabItem value="all" label="Firmware a aplikace" default>
 
+### 2027-01-02 {#2027-01-02}
+
+- **[App]** **[Firmware]** **[CLI]** TOWER [v1.3.0](https://github.com/hardwario/tower/releases/tag/v1.3.0): První vydání aplikace [**TOWER Playground**](tower-playground/index.md) pro nový TOWER na Windows, macOS a Linuxu. Nahrává firmware, páruje uzly bezdrátově, ukazuje je v přehledu s grafy, spouští pravidla, má v sobě Node-RED a všechno předává přes MQTT. Mluví česky, slovensky, anglicky, německy a polsky. Ve stejném vydání je firmware všech zařízení a nástroj příkazové řádky `tower`; tyto tři části patří k sobě, takže firmware svých zařízení aktualizujte aplikací. Soubory pro Windows a macOS jsou podepsané
+
 ### 2026-10-23 {#2026-10-23}
 
 - **[App]** `tower-bridge` [v1.1.0](https://github.com/hardwario/tower-bridge/releases/tag/v1.1.0): TOWER Bridge nově upozorní na novější verzi. Jednou denně se zeptá GitHubu na nejnovější vydání (nic dalšího neodesílá) a zobrazí **Update Available** v nabídce v oznamovací oblasti, banner na Dashboardu a jedno upozornění pro každou verzi. Sama nic neinstaluje; kontrolu lze vypnout v *Settings → About*. Při přechodu z 1.0.x aplikaci ukončete a nový soubor dejte místo starého; nastavení i historie zůstanou zachovány

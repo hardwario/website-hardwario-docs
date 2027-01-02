@@ -13,12 +13,6 @@ This page shows where to download TOWER Playground, how to install it on each sy
 
 ## Download
 
-:::info
-
-The first release of TOWER Playground is being prepared. Until it is out, the page with releases has only the command line program `tower`.
-
-:::
-
 All files are on the [**latest release**](https://github.com/hardwario/tower/releases/latest) page on GitHub. In the file names, `<version>` stands for the version number.
 
 | System | File | Notes |

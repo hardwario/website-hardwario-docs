@@ -36,12 +36,6 @@ A network has one gateway, and it speaks to one generation only. If you need a n
 
 ## 1. Install the new app
 
-:::info
-
-The first release of TOWER Playground is being prepared. Until it is out, the page with releases has only the command line program `tower`.
-
-:::
-
 1. In HARDWARIO Playground, export your flows: in **Functions**, open the menu of the editor and choose **Export**.
 2. Close HARDWARIO Playground. Both apps use the same Radio Dongle and the same MQTT port.
 3. [**Install TOWER Playground**](installation.md) and start it.

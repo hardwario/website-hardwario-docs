@@ -11,12 +11,6 @@ Tato stránka vás provede od modulů Radio Dongle a Core Module k prvním hodno
 
 ## 1. Nainstalujte aplikaci {#1-install-the-app}
 
-:::info
-
-První vydání aplikace TOWER Playground připravujeme. Dokud nevyjde, je na stránce s vydáními jen program `tower` pro příkazovou řádku.
-
-:::
-
 Stáhněte soubor pro svůj systém z [**nejnovějšího vydání**](https://github.com/hardwario/tower/releases/latest), nainstalujte ho a aplikaci spusťte.
 
 Podrobnosti: [**Instalace**](installation.md).

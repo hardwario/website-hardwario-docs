@@ -30,6 +30,10 @@ The C SDK and HARDWARIO Playground are on the page [**Previous generation of TOW
 <Tabs groupId="changelog-category">
 <TabItem value="all" label="Firmware & Applications" default>
 
+### 2027-01-02
+
+- **[App]** **[Firmware]** **[CLI]** TOWER [v1.3.0](https://github.com/hardwario/tower/releases/tag/v1.3.0): First release of [**TOWER Playground**](tower-playground/index.md), the desktop app of the new TOWER for Windows, macOS and Linux. It installs firmware, pairs nodes over the air, shows them on a dashboard with charts, runs rules, has Node-RED built in and passes everything on over MQTT. In English, Czech, Slovak, German and Polish. The same release holds the firmware of all devices and the command-line tool `tower`; the three belong together, so update the firmware of your devices with the app. The Windows and macOS files are signed
+
 ### 2026-10-23
 
 - **[App]** `tower-bridge` [v1.1.0](https://github.com/hardwario/tower-bridge/releases/tag/v1.1.0): TOWER Bridge now tells you when a newer version is out. Once a day it asks GitHub for the newest release (nothing else is sent) and shows **Update Available** in the tray menu, a banner on the Dashboard and one notification per version. It does not install anything itself; the check can be switched off in *Settings → About*. To update from 1.0.x, quit the app and put the new file in place of the old one; settings and history are kept

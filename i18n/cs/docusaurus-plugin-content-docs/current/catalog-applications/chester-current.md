@@ -48,7 +48,7 @@ Hardware katalogové aplikace **CHESTER Current Z** tvoří tyto položky (objed
 
 Podrobnosti najdete na stránce [**Objednací kódy**](/chester/ordering-codes).
 
-Varianta sestavení firmwaru: `west chester-update current --variant "CHESTER Current Z"`
+Varianta sestavení firmwaru: `west chester-update current --variant "CHESTER Current"` (podpora záložního modulu CHESTER-Z je součástí základního firmwaru **CHESTER Current**)
 
 ### CHESTER Current 1W {#chester-current-1w}
 

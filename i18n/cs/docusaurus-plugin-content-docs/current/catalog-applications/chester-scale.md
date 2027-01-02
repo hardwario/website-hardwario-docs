@@ -64,7 +64,7 @@ Hardware této aplikace tvoří tyto položky (objednací kódy):
 
 Podrobnosti najdete na stránce [**Objednací kódy**](../ordering-codes.md).
 
-Varianta sestavení firmwaru: `west chester-update scale --variant "CHESTER Scale Z"`
+Varianta sestavení firmwaru: `west chester-update scale --variant "CHESTER Scale"` (podpora záložního modulu CHESTER-Z je součástí základního firmwaru **CHESTER Scale**)
 
 ## Měření a chování {#measurement-and-behavior}
 

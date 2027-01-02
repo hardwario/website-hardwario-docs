@@ -9,7 +9,7 @@ import Image from '@theme/IdealImage';
 
 **CHESTER SDK Project Generator** spravuje **varianty** katalogových aplikací a generuje jejich konfiguraci ze souboru **YAML**. Jednotlivé varianty najdete v souborech `project.yaml`.
 
-Soubory projektu pak aktualizujete příkazem `west chester-update --variant "CHESTER Clime 1W"` a projekt znovu zkompilujete příkazem `west build`.
+Soubory projektu pak aktualizujete příkazem `west chester-update --variant "CHESTER Clime RTD"` a projekt znovu zkompilujete příkazem `west build`.
 
 ## Příkaz WEST {#west-command}
 
@@ -19,11 +19,11 @@ Soubory projektu pak aktualizujete příkazem `west chester-update --variant "CH
 
 `west chester-update <name> --variant <variant-name>` Vygeneruje soubory podle funkcí varianty v project.yaml.
 
-`west chester-update <name> --version <v.X.Y.Z>` Vygeneruje soubory podle project.yaml s použitím zadané hodnoty `fw_version`.
+`west chester-update <name> --version <v.X.Y.Z>` Vygeneruje soubory podle project.yaml s použitím zadané hodnoty `fw_version`. Sestavení tuto verzi použije jen tehdy, když není dostupný Git, jinak bere verzi z posledního tagu v Gitu, viz [**Sestavení a nasazení**](build-and-deploy.md#name-and-version-catalog-application).
 
 Příklady:
 
-`west chester-update clime --variant chester-clime-z`
+`west chester-update clime --variant chester-clime-iaq`
 
 `west chester-update clime --variant chester-clime-rtd --version v3.2.1`
 
@@ -116,6 +116,8 @@ features:
   |     Machine Probe     |     subsystem-machine-probe     |              `CONFIG_CTR_MACHINE_PROBE=y`               |
   |       MB7066-A        |       subsystem-mb7066-a        | `CONFIG_MB7066_TIMER4=y` `CONFIG_MB7066_SAMPLE_COUNT=1` |
   |       MB7066-B        |       subsystem-mb7066-b        | `CONFIG_MB7066_TIMER4=y` `CONFIG_MB7066_SAMPLE_COUNT=1` |
+  |         Power         |         subsystem-power         |                  `CONFIG_CTR_POWER=y`                   |
+  |         Radon         |         subsystem-radon         |                  `CONFIG_CTR_RADON=y`                   |
   |          RTC          |          subsystem-rtc          |                   `CONFIG_CTR_RTC=y`                    |
   |          RTD          |          subsystem-rtd          |                   `CONFIG_CTR_RTD=y`                    |
   |       Settings        |       subsystem-settings        |                   `CONFIG_SETTINGS=y`                   |
@@ -147,7 +149,7 @@ features:
 - custom-y
 ```
 
-Tyto funkce zapnou potřebná nastavení v souborech `app.overlay`, `Kconfig` a `prj.conf`. Navíc se objeví v `features.h` s předponou `FEATURE_*`, například:
+Tyto funkce zapnou potřebná nastavení v souborech `app.overlay`, `Kconfig` a `prj.conf`. Navíc se objeví v `feature.h` s předponou `FEATURE_*`, například:
 ```c
 #define FEATURE_SUBSYSTEM_BLE 1
 #define FEATURE_HARDWARE_CHESTER_Z 1
@@ -155,7 +157,7 @@ Tyto funkce zapnou potřebná nastavení v souborech `app.overlay`, `Kconfig` a 
 #define FEATURE_CUSTOM_Y 1
 ```
 
-Soubor `features.h` se při kompilaci vkládá automaticky, takže ho nikde nemusíte vkládat direktivou `#include`.
+Soubor `feature.h` se při kompilaci vkládá automaticky, takže ho nikde nemusíte vkládat direktivou `#include`.
 
 #### Konfigurační volby {#config-options}
 Konfiguračními volbami nastavujete konkrétní parametry a můžete tak přesně řídit a přizpůsobit chování aplikace. Volby se pak vygenerují do `app_config.c` a `app_config.h`.
@@ -333,13 +335,13 @@ struct app_config {
 ```
 
 ### `depends_on` u funkcí {#features-dependson}
-Po spuštění nástroje **Project Generator** se podle vybrané **varianty** a **funkcí** vygenerují soubory `features.h` a `variants.h`. Díky nim můžete k libovolnému parametru přidat závislosti řádky jako:
+Po spuštění nástroje **Project Generator** se podle vybrané **varianty** a **funkcí** vygenerují soubory `feature.h` a `Kconfig.variant`. Díky nim můžete k libovolnému parametru přidat závislosti řádky jako:
 ```yaml
-depends_on: defined(FEATURE_<feature_name>)`
+depends_on: defined(FEATURE_<FEATURE_NAME>)
 ```
 nebo
 ```yaml
-depends_on: defined(VARIANT_<variant_name>)`
+depends_on: defined(CONFIG_VARIANT_<VARIANT_NAME>)
 ```
 
 :::tip

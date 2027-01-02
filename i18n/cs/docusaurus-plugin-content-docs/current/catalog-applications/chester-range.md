@@ -52,7 +52,7 @@ Hardware katalogové aplikace **CHESTER Range Z** tvoří tyto položky (objedna
 
 Podrobnosti najdete na stránce [**Objednací kódy**](../ordering-codes.md).
 
-Varianta sestavení firmwaru: `west chester-update range --variant "CHESTER Range Z"`
+Varianta sestavení firmwaru: `west chester-update range --variant "CHESTER Range"` (podpora záložního modulu CHESTER-Z je součástí základního firmwaru **CHESTER Range**)
 
 ## Měření a chování {#measurement-and-behavior}
 

@@ -53,7 +53,7 @@ Při předzpracování všech voleb Kconfig vznikne jedno z těchto maker:
 
 :::tip
 
-Vygenerované volby Kconfig můžete zkontrolovat v souboru `build/zephyr/include/autoconf.h`. Tento soubor se automaticky vkládá do všech zdrojových a hlavičkových souborů.
+Vygenerované volby Kconfig můžete zkontrolovat v souboru `build/application/zephyr/include/generated/zephyr/autoconf.h`, kde `application` je název složky vaší aplikace. Tento soubor se automaticky vkládá do všech zdrojových a hlavičkových souborů.
 
 :::
 

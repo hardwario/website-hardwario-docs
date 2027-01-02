@@ -63,7 +63,7 @@ The hardware of this application consists of the following ordering codes:
 
 See [**Ordering Codes**](../ordering-codes.md) for more details.
 
-Firmware build variant: `west chester-update meteo --variant "CHESTER Meteo Z"`
+Firmware build variant: `west chester-update meteo --variant "CHESTER Meteo"` (CHESTER-Z backup support is built into the base **CHESTER Meteo** firmware)
 
 ## Measurement and behavior
 

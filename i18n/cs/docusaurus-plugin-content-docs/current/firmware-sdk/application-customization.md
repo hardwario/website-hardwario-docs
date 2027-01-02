@@ -83,7 +83,7 @@ Níže je zkrácená sada příkazů z instalačního postupu **CHESTER SDK** na
    git switch -c awesome-company/current
    ```
 
-1. Implementujte požadované změny (např. v adresáři `chester/application/current`).
+1. Implementujte požadované změny (např. v adresáři `chester/applications/current`).
 
    :::tip
 

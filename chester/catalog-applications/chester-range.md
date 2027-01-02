@@ -52,7 +52,7 @@ The catalog **CHESTER Range Z** hardware consists of the following ordering code
 
 See [**Ordering Codes**](../ordering-codes.md) for more details.
 
-Firmware build variant: `west chester-update range --variant "CHESTER Range Z"`
+Firmware build variant: `west chester-update range --variant "CHESTER Range"` (CHESTER-Z backup support is built into the base **CHESTER Range** firmware)
 
 ## Measurement and behavior
 

@@ -63,7 +63,7 @@ Hardware této aplikace tvoří tyto položky (objednací kódy):
 
 Podrobnosti najdete na stránce [**Objednací kódy**](../ordering-codes.md).
 
-Varianta sestavení firmwaru: `west chester-update meteo --variant "CHESTER Meteo Z"`
+Varianta sestavení firmwaru: `west chester-update meteo --variant "CHESTER Meteo"` (podpora záložního modulu CHESTER-Z je součástí základního firmwaru **CHESTER Meteo**)
 
 ## Měření a chování {#measurement-and-behavior}
 

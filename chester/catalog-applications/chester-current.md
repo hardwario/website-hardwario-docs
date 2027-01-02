@@ -48,7 +48,7 @@ The catalog **CHESTER Current Z** hardware consists of the following ordering co
 
 See [**Ordering Codes**](/chester/ordering-codes) for more details.
 
-Firmware build variant: `west chester-update current --variant "CHESTER Current Z"`
+Firmware build variant: `west chester-update current --variant "CHESTER Current"` (CHESTER-Z backup support is built into the base **CHESTER Current** firmware)
 
 ### CHESTER Current 1W
 

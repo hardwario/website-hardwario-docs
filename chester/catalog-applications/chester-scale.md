@@ -64,7 +64,7 @@ The hardware of this application consists of the following ordering codes:
 
 See [**Ordering Codes**](../ordering-codes.md) for more details.
 
-Firmware build variant: `west chester-update scale --variant "CHESTER Scale Z"`
+Firmware build variant: `west chester-update scale --variant "CHESTER Scale"` (CHESTER-Z backup support is built into the base **CHESTER Scale** firmware)
 
 ## Measurement and behavior
 

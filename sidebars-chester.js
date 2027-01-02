@@ -229,7 +229,7 @@ const sidebars = {
           label: 'Hardware description',
           link: {
             type: 'generated-index',
-            title: 'CHESTER Hardware Description',
+            title: 'CHESTER hardware description',
             description: 'CHESTER hardware, enclosure, connector, bus, and extension-module documentation.',
           },
           collapsed: true,

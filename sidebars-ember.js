@@ -57,7 +57,7 @@ const sidebars = {
           label: 'Video tutorials',
           link: {
             type: 'generated-index',
-            title: 'EMBER Video Tutorials',
+            title: 'EMBER video tutorials',
             description: 'Video guides for EMBER: setting up the LoRa interface in MikroTik RouterOS, updating RouterOS and connecting the gateway to ChirpStack.',
           },
           collapsed: true,

@@ -27,6 +27,14 @@ const PATHS = {
     ['path', {d: 'M15 3h6v6'}], ['path', {d: 'M10 14 21 3'}],
     ['path', {d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'}],
   ],
+  'file-text': [
+    ['path', {d: 'M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'}],
+    ['path', {d: 'M14 2v5a1 1 0 0 0 1 1h5'}], ['path', {d: 'M10 9H8'}],
+    ['path', {d: 'M16 13H8'}], ['path', {d: 'M16 17H8'}],
+  ],
+  folder: [
+    ['path', {d: 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'}],
+  ],
 };
 
 export default function Lucide({name, width = 24, height = 24, className, ...rest}) {

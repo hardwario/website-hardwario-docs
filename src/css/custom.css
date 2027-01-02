@@ -954,3 +954,16 @@ html[data-theme='dark'] {
   display: block;
   margin-bottom: var(--ifm-leading);
 }
+
+/* Doc cards (the overview page of a sidebar category): title and description in full, each page's description is
+   written for it. Docusaurus cuts both after one line. */
+.theme-doc-card-title,
+.theme-doc-card-description {
+  overflow: visible;
+  text-wrap: pretty;
+  white-space: normal;
+}
+.theme-doc-card-icon {
+  display: flex;
+  flex-shrink: 0;
+}

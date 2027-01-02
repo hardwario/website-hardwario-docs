@@ -17,19 +17,19 @@
   },
   "sidebar.docs.category.Detailed description": {
     "message": "Podrobný popis",
-    "description": "The label for category 'Detailed Description' in sidebar 'docs'"
+    "description": "The label for category 'Detailed description' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Detailed Description.link.generated-index.description": {
+  "sidebar.docs.category.Detailed description.link.generated-index.description": {
     "message": "Podrobná dokumentace ke konektorům, provozním stavům, komunikaci a napájení zařízení GAUGER.",
-    "description": "The generated-index page description for category 'Detailed Description' in sidebar 'docs'"
+    "description": "The generated-index page description for category 'Detailed description' in sidebar 'docs'"
   },
   "sidebar.docs.category.Operation instructions": {
     "message": "Návod k obsluze",
-    "description": "The label for category 'Operation Instructions' in sidebar 'docs'"
+    "description": "The label for category 'Operation instructions' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Operation Instructions.link.generated-index.description": {
+  "sidebar.docs.category.Operation instructions.link.generated-index.description": {
     "message": "Návody ke konfiguraci, resetu, aktualizaci a provozu zařízení GAUGER.",
-    "description": "The generated-index page description for category 'Operation Instructions' in sidebar 'docs'"
+    "description": "The generated-index page description for category 'Operation instructions' in sidebar 'docs'"
   },
   "sidebar.docs.doc.Changelog": {
     "message": "Seznam změn",

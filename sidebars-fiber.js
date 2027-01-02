@@ -34,7 +34,7 @@ const sidebars = {
           label: 'Hardware description',
           link: {
             type: 'generated-index',
-            title: 'FIBER Hardware Description',
+            title: 'FIBER hardware description',
             description: 'FIBER processing platform, sensor interfaces, connectivity, and technical specifications.',
           },
           collapsed: true,

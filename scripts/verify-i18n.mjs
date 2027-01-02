@@ -12,6 +12,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -297,6 +298,42 @@ function jsonProblems(locale) {
   return out;
 }
 
+/**
+ * A translation of the sidebar hangs on the English label (or the item's `key`), to the letter. When "Detailed
+ * Description" became "Detailed description", the Czech text stayed in the file under the old name and the page showed
+ * the English one: eight overview pages, found by eye on 2027-01-02. So every label, title and description the sidebars
+ * name must have its entry; a product or brand name that stays English has one too, with the same words.
+ */
+function sidebarProblems(locale) {
+  const out = [];
+  const require = createRequire(import.meta.url);
+  for (const [dir, instance] of Object.entries(INSTANCES)) {
+    const file = path.join(ROOT, 'i18n', locale, instance, 'current.json');
+    const source = path.join(ROOT, `sidebars-${dir}.js`);
+    if (!fs.existsSync(source)) continue;
+    const data = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+    const found = [];
+    const need = (key, text) => {
+      if (text && !data[key]) found.push(`no entry for ${key}: ${JSON.stringify(text)}`);
+    };
+    const visit = (name, item) => {
+      if (Array.isArray(item)) item.forEach((child) => visit(name, child));
+      else if (item && typeof item === 'object') {
+        const key = `sidebar.${name}.${item.type}.${item.key ?? item.label}`;
+        if (['category', 'link', 'doc', 'ref'].includes(item.type)) need(key, item.label);
+        if (item.link?.type === 'generated-index') {
+          need(`${key}.link.generated-index.title`, item.link.title);
+          need(`${key}.link.generated-index.description`, item.link.description);
+        }
+        visit(name, item.items);
+      }
+    };
+    for (const [name, items] of Object.entries(require(source))) visit(name, items);
+    if (found.length) out.push({ source: path.relative(ROOT, file), found });
+  }
+  return out;
+}
+
 /** Fenced code content must come through byte for byte. */
 function codeBlocks(text) {
   const out = [];
@@ -393,7 +430,7 @@ function main() {
     }
   }
 
-  const jsonIssues = jsonProblems(locale);
+  const jsonIssues = [...jsonProblems(locale), ...sidebarProblems(locale)];
   problems.push(...jsonIssues);
 
   for (const { source, found } of problems) {
@@ -403,7 +440,7 @@ function main() {
 
   console.log(
     `\n${checked} translated page(s) checked, ${problems.length - jsonIssues.length} with drift, `
-      + `${missing} not translated yet, ${jsonIssues.length} translation JSON file(s) with English left in them.`,
+      + `${missing} not translated yet, ${jsonIssues.length} translation JSON file(s) with English left in them or an entry missing.`,
   );
 
   // Informational only. Half-translated sections build fine, but they are worth

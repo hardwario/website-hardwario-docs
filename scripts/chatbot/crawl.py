@@ -269,13 +269,15 @@ print("\nextracted {} pages, {} failed".format(len(pages), len(failures)))
 # build ("Mirror of GitLab release vX"), and the upstream ones are generated
 # commit lists or "Auto-built aarch64 binary" — noise that would outrank real
 # documentation.
+#
+# Only public repositories belong here: with GITHUB_TOKEN set, the README of a
+# private one would be indexed too. That is why sticker-configuration is missing.
 
 import os
 
 GITHUB_REPOS = [
     "chester-sdk",
     "sticker-firmware",
-    "sticker-configuration",
     "tapper",
     "tower",
     "tower-bridge",

@@ -833,6 +833,17 @@ html[data-theme='dark'] {
   color: #252532;
 }
 
+/* The quick list under the search field: the path under each hit reaches 4.5:1 (it was 2.7:1), and in dark the
+   words found and the chosen row are Sky like every link there (white on the light Red was 3.7:1). */
+html {
+  --search-local-muted-color: var(--ifm-color-emphasis-700);
+}
+
+html[data-theme='dark'] {
+  --search-local-highlight-color: #009cfa;
+  --search-local-hit-active-color: #16161d;
+}
+
 /* The field on the search page is an input too. */
 [class*='searchQueryInput'] {
   font-family: inherit;

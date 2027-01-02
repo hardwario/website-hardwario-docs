@@ -117,6 +117,9 @@ const ruleChannel = (r) => {
 const byId = (arr, id) => arr.find((x) => x.id === id);
 const num = (v, f = 0) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : f);
 const int = (v, f = 0) => (Number.isFinite(parseInt(v, 10)) ? parseInt(v, 10) : f);
+const isNumber = (v) => String(v).trim() !== '' && Number.isFinite(Number(v));
+// The first value that stands in the list twice, or undefined.
+const twice = (values) => values.find((v, i) => values.indexOf(v) !== i);
 
 // Pack a rule into the 18-byte little-endian format and return 36 hex chars:
 // [0] flags (bit0 present, bit1 enabled), [1] slot, [2] channel,
@@ -164,6 +167,26 @@ function ruleError(r) {
       : translate({id: 'sticker.downlinkGenerator.error.dwell', message: 'dwell must be 0 to {max} s'}, {max: DWELL_MAX});
   }
   return null;
+}
+
+// What the encoding would pass over in silence: a limit left empty became 0, rule 16 became rule 15, and of two
+// rules with one number only the second was sent. Returns an error string, or null.
+function rulesGap(rules) {
+  if (rules.some((r) => !/^\d+$/.test(String(r.rule).trim()) || int(r.rule) > 15)) {
+    return translate({id: 'sticker.downlinkGenerator.error.ruleNumber', message: 'Rule must be 0 to 15.'});
+  }
+  const rule = twice(rules.map((r) => int(r.rule)));
+  if (rule !== undefined) {
+    return translate({id: 'sticker.downlinkGenerator.error.ruleTwice', message: 'Rule {rule} is there twice. Give each rule its own number.'}, {rule});
+  }
+  const empty = rules.find((r) => {
+    if (r.action !== 'set') return false;
+    const {kind} = ruleChannel(r) || {};
+    return (kind === 'threshold' && !(isNumber(r.lo) && isNumber(r.hi))) || (kind === 'rate' && !isNumber(r.count));
+  });
+  return empty
+    ? translate({id: 'sticker.downlinkGenerator.error.ruleEmpty', message: 'Rule {rule}: a value is missing.'}, {rule: int(empty.rule)})
+    : null;
 }
 
 // What dwell does for the rule's kind (eval_threshold/eval_state/eval_count in app_alarm.c).
@@ -359,6 +382,23 @@ const DEFAULT_RULE = {
 };
 const defaultCfgRow = () => ({key: CONFIG_FIELDS[0].key, value: CONFIG_FIELDS[0].def});
 
+// Longest application payload of a LoRaWAN downlink in EU868: 51 bytes at DR0 to DR2, 115 at DR3, 222 from DR4
+// (Regional Parameters, repeater compatible). Three alarm rules are already longer than 51.
+function sizeHint(length) {
+  if (length > 222) {
+    return translate({
+      id: 'sticker.downlinkGenerator.size.tooLong',
+      message: 'Over 222 bytes: too long for one LoRaWAN downlink. Split it into several commands and tick Save and reboot only in the last one.',
+    });
+  }
+  return length > 51
+    ? translate({
+      id: 'sticker.downlinkGenerator.size.fastOnly',
+      message: 'Over 51 bytes: in EU868 the network can send it only at DR3 (up to 115 bytes) or at DR4 and faster (up to 222 bytes). For a device with a weak signal, split it into several commands.',
+    })
+    : null;
+}
+
 const toHex = (bytes) => (bytes || []).map((b) => (b & 0xff).toString(16).padStart(2, '0')).join('');
 
 function encodeObject(obj) {
@@ -507,6 +547,10 @@ export default function StickerDownlinkGenerator() {
       return encodeObject(obj);
     }
     if (cmd === 'set_param_config') {
+      const key = twice(cfgRows.map((row) => row.key));
+      if (key) {
+        return {error: translate({id: 'sticker.downlinkGenerator.error.parameterTwice', message: '{key} is there twice. Keep one row.'}, {key})};
+      }
       // The device answers OUT_OF_RANGE outside these limits (app_config_ingest.c).
       for (const row of cfgRows) {
         const f = CONFIG_FIELDS.find((x) => x.key === row.key);
@@ -524,6 +568,8 @@ export default function StickerDownlinkGenerator() {
       }
     }
     if (cmd === 'set_param_alarm') {
+      const gap = rulesGap(aRules);
+      if (gap) return {error: gap};
       for (const r of aRules) {
         if (r.action !== 'set') continue;
         const err = ruleError(r);
@@ -537,12 +583,15 @@ export default function StickerDownlinkGenerator() {
         }
       }
     }
+    if (cmd === 'req_history' && !(isNumber(hFrom) && isNumber(hTo) && num(hFrom) >= 0 && num(hTo) >= num(hFrom))) {
+      return {error: translate({id: 'sticker.downlinkGenerator.error.history', message: 'Enter both times; To must not be earlier than From.'})};
+    }
     if (cmd === 'buzzer_play') {
       const rep = int(bRepeat, 0);
       if (rep < 0 || rep > 999) return {error: translate({id: 'sticker.downlinkGenerator.error.repeat', message: 'Repeat must be 0 to 999 s.'})};
     }
     return built ? encodeObject(built) : {error: translate({id: 'sticker.downlinkGenerator.error.nothing', message: 'Nothing to encode'})};
-  }, [cmd, custom, built, aRules, cfgRows, bRepeat]);
+  }, [cmd, custom, built, aRules, cfgRows, bRepeat, hFrom, hTo]);
 
   const removeLabel = translate({id: 'sticker.downlinkGenerator.button.remove', message: 'Remove'});
 
@@ -576,12 +625,12 @@ export default function StickerDownlinkGenerator() {
 
       {cmd === 'set_param_config' && (
         <div className={styles.field}>
-          <label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.parameters', message: 'Parameters'})}</label>
+          <span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.parameters', message: 'Parameters'})}</span>
           {cfgRows.map((row, i) => {
             const f = CONFIG_FIELDS.find((x) => x.key === row.key);
             return (
               <div key={i} className={styles.inline}>
-                <select className={styles.select} value={row.key}
+                <select className={styles.select} aria-label={translate({id: 'sticker.downlinkGenerator.label.parameters', message: 'Parameters'})} value={row.key}
                   onChange={(e) => {
                     const nf = CONFIG_FIELDS.find((x) => x.key === e.target.value);
                     updCfg(i, {key: nf.key, value: nf.def});
@@ -589,16 +638,16 @@ export default function StickerDownlinkGenerator() {
                   {CONFIG_FIELDS.map((cf) => <option key={cf.key} value={cf.key}>{cf.label()}</option>)}
                 </select>
                 {f.type === 'bool' ? (
-                  <select className={styles.select} value={String(row.value)} onChange={(e) => updCfg(i, {value: e.target.value === 'true'})}>
+                  <select className={styles.select} aria-label={f.label()} value={String(row.value)} onChange={(e) => updCfg(i, {value: e.target.value === 'true'})}>
                     <option value="true">true</option>
                     <option value="false">false</option>
                   </select>
                 ) : f.type === 'enum' ? (
-                  <select className={styles.select} value={row.value} onChange={(e) => updCfg(i, {value: int(e.target.value)})}>
+                  <select className={styles.select} aria-label={f.label()} value={row.value} onChange={(e) => updCfg(i, {value: int(e.target.value)})}>
                     {f.options.map(([l, v]) => <option key={v} value={v}>{l()}</option>)}
                   </select>
                 ) : (
-                  <input className={styles.input} type="number" value={row.value} onChange={(e) => updCfg(i, {value: e.target.value})} />
+                  <input className={styles.input} type="number" aria-label={f.label()} value={row.value} onChange={(e) => updCfg(i, {value: e.target.value})} />
                 )}
                 {cfgRows.length > 1 && <button type="button" className={styles.remove} onClick={() => rmCfg(i)}>{removeLabel}</button>}
               </div>
@@ -610,7 +659,7 @@ export default function StickerDownlinkGenerator() {
 
       {cmd === 'set_param_alarm' && (
         <div className={styles.field}>
-          <label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.alarmRules', message: 'Alarm rules'})}</label>
+          <span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.alarmRules', message: 'Alarm rules'})}</span>
           {aRules.map((r, i) => {
             const sType = ruleSensorType(r);
             const chs = channelsFor(sType);
@@ -620,65 +669,67 @@ export default function StickerDownlinkGenerator() {
             return (
               <div key={i} className={styles.rule}>
                 <div className={styles.inline}>
-                  <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.rule', message: 'Rule (0-15)'})}</label><input className={styles.inputSm} type="number" min="0" max="15" value={r.rule} onChange={(e) => updRule(i, {rule: e.target.value})} /></div>
-                  <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.action', message: 'Action'})}</label>
+                  <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.rule', message: 'Rule (0-15)'})}</span><input className={styles.inputSm} type="number" min="0" max="15" value={r.rule} onChange={(e) => updRule(i, {rule: e.target.value})} /></label>
+                  <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.action', message: 'Action'})}</span>
                     <select className={styles.select} value={r.action} onChange={(e) => updRule(i, {action: e.target.value})}>
                       <option value="set">{translate({id: 'sticker.downlinkGenerator.option.setRule', message: 'Set rule'})}</option>
                       <option value="clear">{translate({id: 'sticker.downlinkGenerator.option.clearRule', message: 'Clear rule'})}</option>
                     </select>
-                  </div>
+                  </label>
                   {aRules.length > 1 && <button type="button" className={styles.remove} onClick={() => rmRule(i)}>{removeLabel}</button>}
                 </div>
                 {r.action === 'set' && ch && (
                   <>
                     <div className={styles.inline}>
-                      <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.slot', message: 'Slot'})}</label>
+                      <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.slot', message: 'Slot'})}</span>
                         <select className={styles.select} value={r.slot} onChange={(e) => updRule(i, {slot: e.target.value})}>
                           {SLOTS.map((s) => <option key={s.id} value={s.id}>{slotLabel(s)}</option>)}
                         </select>
-                      </div>
+                      </label>
                       {r.slot !== 'onboard' && (
-                        <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.sensorType', message: 'Sensor type'})}</label>
+                        <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.sensorType', message: 'Sensor type'})}</span>
                           <select className={styles.select} value={r.w1type} onChange={(e) => updRule(i, {w1type: e.target.value})}>
                             {w1Types().map((t) => <option key={t.value} value={String(t.value)}>{t.label}</option>)}
                           </select>
-                        </div>
+                        </label>
                       )}
-                      <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.channel', message: 'Channel'})}</label>
+                      <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.channel', message: 'Channel'})}</span>
                         <select className={styles.select} value={String(ch.id)} onChange={(e) => updRule(i, {channel: e.target.value})}>
                           {chs.map((c) => <option key={c.id} value={String(c.id)}>{c.label}</option>)}
                         </select>
-                      </div>
+                      </label>
                       <label className={styles.check}><input type="checkbox" checked={r.enabled} onChange={(e) => updRule(i, {enabled: e.target.checked})} /> {translate({id: 'sticker.downlinkGenerator.label.enabled', message: 'Enabled'})}</label>
                     </div>
                     {ch.kind === 'threshold' && (
                       <div className={styles.inline}>
-                        <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.low', message: 'Low ({unit})'}, {unit})}</label><input className={styles.inputSm} type="number" value={r.lo} onChange={(e) => updRule(i, {lo: e.target.value})} /></div>
-                        <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.high', message: 'High ({unit})'}, {unit})}</label><input className={styles.inputSm} type="number" value={r.hi} onChange={(e) => updRule(i, {hi: e.target.value})} /></div>
+                        <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.low', message: 'Low ({unit})'}, {unit})}</span><input className={styles.inputSm} type="number" value={r.lo} onChange={(e) => updRule(i, {lo: e.target.value})} /></label>
+                        <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.high', message: 'High ({unit})'}, {unit})}</span><input className={styles.inputSm} type="number" value={r.hi} onChange={(e) => updRule(i, {hi: e.target.value})} /></label>
                       </div>
                     )}
                     {ch.kind === 'state' && (
                       <div className={styles.inline}>
-                        <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.from', message: 'From'})}</label><select className={styles.inputSm} value={r.from} onChange={(e) => updRule(i, {from: e.target.value})}><option value="0">0</option><option value="1">1</option></select></div>
-                        <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.to', message: 'To'})}</label><select className={styles.inputSm} value={r.to} onChange={(e) => updRule(i, {to: e.target.value})}><option value="0">0</option><option value="1">1</option></select></div>
+                        <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.from', message: 'From'})}</span><select className={styles.inputSm} value={r.from} onChange={(e) => updRule(i, {from: e.target.value})}><option value="0">0</option><option value="1">1</option></select></label>
+                        <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.to', message: 'To'})}</span><select className={styles.inputSm} value={r.to} onChange={(e) => updRule(i, {to: e.target.value})}><option value="0">0</option><option value="1">1</option></select></label>
                         <span className={styles.hint}>{stateHint(r, ch)}</span>
                       </div>
                     )}
                     {ch.kind === 'rate' && (
                       <div className={styles.inline}>
-                        <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.eventsPerWindow', message: 'Events per window'})}</label><input className={styles.inputSm} type="number" min="0" value={r.count} onChange={(e) => updRule(i, {count: e.target.value})} /></div>
+                        <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.eventsPerWindow', message: 'Events per window'})}</span><input className={styles.inputSm} type="number" min="0" value={r.count} onChange={(e) => updRule(i, {count: e.target.value})} /></label>
                       </div>
                     )}
                     <div className={styles.inline}>
                       <div>
-                        <label className={styles.label}>
-                          {ch.kind === 'threshold'
-                            ? translate({id: 'sticker.downlinkGenerator.label.hysteresis', message: 'Hysteresis ({unit})'}, {unit})
-                            : ch.kind === 'rate'
-                              ? translate({id: 'sticker.downlinkGenerator.label.window', message: 'Window (s)'})
-                              : translate({id: 'sticker.downlinkGenerator.label.dwell', message: 'Dwell (s)'})}
+                        <label>
+                          <span className={styles.label}>
+                            {ch.kind === 'threshold'
+                              ? translate({id: 'sticker.downlinkGenerator.label.hysteresis', message: 'Hysteresis ({unit})'}, {unit})
+                              : ch.kind === 'rate'
+                                ? translate({id: 'sticker.downlinkGenerator.label.window', message: 'Window (s)'})
+                                : translate({id: 'sticker.downlinkGenerator.label.dwell', message: 'Dwell (s)'})}
+                          </span>
+                          <input className={styles.inputSm} type="number" min="0" value={r.dwell} onChange={(e) => updRule(i, {dwell: e.target.value})} />
                         </label>
-                        <input className={styles.inputSm} type="number" min="0" value={r.dwell} onChange={(e) => updRule(i, {dwell: e.target.value})} />
                         {err && <span className={styles.fieldErr}>{err}</span>}
                       </div>
                       <span className={`${styles.hint} ${styles.dwellHint}`}>{dwellHint(r, ch)}</span>
@@ -688,7 +739,7 @@ export default function StickerDownlinkGenerator() {
               </div>
             );
           })}
-          <button type="button" className={styles.button} onClick={addRule}>{translate({id: 'sticker.downlinkGenerator.button.addRule', message: '+ Add alarm rule'})}</button>
+          <button type="button" className={styles.button} onClick={addRule} disabled={aRules.length > 15}>{translate({id: 'sticker.downlinkGenerator.button.addRule', message: '+ Add alarm rule'})}</button>
           <label className={styles.check}>
             <input type="checkbox" checked={replaceAll} onChange={(e) => setReplaceAll(e.target.checked)} />{' '}
             <span>
@@ -706,7 +757,7 @@ export default function StickerDownlinkGenerator() {
 
       {cmd === 'reset_counters' && (
         <div className={styles.field}>
-          <label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.counters', message: 'Counters to clear'})}</label>
+          <span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.counters', message: 'Counters to clear'})}</span>
           <div className={styles.inline}>
             <label className={styles.check}><input type="checkbox" checked={cHallL} onChange={(e) => setCHallL(e.target.checked)} /> {translate({id: 'sticker.downlinkGenerator.label.hallLeft', message: 'Hall left'})}</label>
             <label className={styles.check}><input type="checkbox" checked={cHallR} onChange={(e) => setCHallR(e.target.checked)} /> {translate({id: 'sticker.downlinkGenerator.label.hallRight', message: 'Hall right'})}</label>
@@ -719,8 +770,8 @@ export default function StickerDownlinkGenerator() {
       {cmd === 'req_history' && (
         <div className={styles.field}>
           <div className={styles.inline}>
-            <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.fromUnix', message: 'From (Unix s)'})}</label><input className={styles.input} type="number" value={hFrom} onChange={(e) => setHFrom(e.target.value)} /></div>
-            <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.toUnix', message: 'To (Unix s)'})}</label><input className={styles.input} type="number" value={hTo} onChange={(e) => setHTo(e.target.value)} /></div>
+            <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.fromUnix', message: 'From (Unix s)'})}</span><input className={styles.input} type="number" value={hFrom} onChange={(e) => setHFrom(e.target.value)} /></label>
+            <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.toUnix', message: 'To (Unix s)'})}</span><input className={styles.input} type="number" value={hTo} onChange={(e) => setHTo(e.target.value)} /></label>
           </div>
         </div>
       )}
@@ -728,12 +779,12 @@ export default function StickerDownlinkGenerator() {
       {cmd === 'buzzer_play' && (
         <div className={styles.field}>
           <div className={styles.inline}>
-            <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.melody', message: 'Melody'})}</label>
+            <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.melody', message: 'Melody'})}</span>
               <select className={styles.select} value={bKind} onChange={(e) => setBKind(e.target.value)}>
                 {buzzerKinds().map(([l, v]) => <option key={v} value={String(v)}>{l}</option>)}
               </select>
-            </div>
-            <div><label className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.repeat', message: 'Repeat every (s, 0 = once)'})}</label><input className={styles.inputSm} type="number" min="0" max="999" value={bRepeat} onChange={(e) => setBRepeat(e.target.value)} /></div>
+            </label>
+            <label><span className={styles.label}>{translate({id: 'sticker.downlinkGenerator.label.repeat', message: 'Repeat every (s, 0 = once)'})}</span><input className={styles.inputSm} type="number" min="0" max="999" value={bRepeat} onChange={(e) => setBRepeat(e.target.value)} /></label>
           </div>
           <span className={styles.hint}>
             {translate(
@@ -771,7 +822,7 @@ export default function StickerDownlinkGenerator() {
       {cmd !== 'custom' && (
         <div className={styles.field}>
           <div className={styles.outputHead}>
-            <label className={styles.label}>JSON</label>
+            <span className={styles.label}>JSON</span>
             <button type="button" className={styles.button} onClick={() => copy(jsonText)}>{translate({id: 'sticker.downlinkGenerator.button.copyJson', message: 'Copy JSON'})}</button>
           </div>
           <code className={styles.code}>{jsonText}</code>
@@ -784,10 +835,11 @@ export default function StickerDownlinkGenerator() {
         ) : (
           <>
             <div className={styles.outputHead}>
-              <span className={styles.port}>Hex &middot; fPort {result.fPort}</span>
+              <span className={styles.port}>Hex &middot; fPort {result.fPort} &middot; {result.hex.length / 2} B</span>
               <button type="button" className={styles.button} onClick={() => copy(result.hex)}>{translate({id: 'sticker.downlinkGenerator.button.copyHex', message: 'Copy hex'})}</button>
             </div>
             <code className={styles.hex}>{result.hex || translate({id: 'sticker.downlinkGenerator.emptyPayload', message: '(empty payload)'})}</code>
+            {sizeHint(result.hex.length / 2) && <div className={styles.warning}>{sizeHint(result.hex.length / 2)}</div>}
             {result.warnings && result.warnings.length > 0 && (
               <div className={styles.warning}>{translate({id: 'sticker.downlinkGenerator.warnings', message: 'Warnings: {warnings}'}, {warnings: result.warnings.join('; ')})}</div>
             )}

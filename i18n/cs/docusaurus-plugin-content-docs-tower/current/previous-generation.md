@@ -626,7 +626,7 @@ git -c protocol.file.allow=always submodule update --init
 | Relé nereaguje | Obsah zprávy musí být `true` nebo `false`, ne `on` nebo `1`. Uzel potřebuje stálé napájení a firmware, který naslouchá, například `twr-radio-power-controller`. |
 | Teplota chodí jen občas | To je v pořádku: viz [jak často se uzly hlásí](#node-topics). |
 | CO₂ je příliš vysoké nebo nízké | Zkalibrujte ho (firmware `twr-radio-co2-monitor`): vezměte uzel ven a podržte jeho tlačítko. LED bliká asi 36 minut; nechte tam uzel, dokud nepřestane. Dalším podržením kalibraci ukončíte dřív. |
-| Seznam na záložce **Firmware** je prázdný | Na webu už není. [Nahrajte firmware ze souboru](#installing-firmware). |
+| Firmware ze seznamu na záložce **Firmware** se nenahraje | Jeho soubory už tam nejsou. [Nahrajte firmware ze souboru](#installing-firmware). |
 | Flow se nespustí nebo aplikace hlásí port 1883 | Na počítači běží jiný broker, třeba i TOWER Playground. Jeden z nich zavřete. |
 | LED desky opakuje krátká a dlouhá bliknutí jako SOS | Firmware se zastavil na chybě. Důvod ukáže `bcf log`. |
 | `bcg` se nenainstaluje | Potřebuje Python 3.11 nebo starší: `uv tool install --python 3.11 bcg`. |

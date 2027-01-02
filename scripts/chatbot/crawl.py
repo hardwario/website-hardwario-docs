@@ -58,7 +58,7 @@ SOURCES = {
 
 # What step 3 should report. Order-of-magnitude drift means a sitemap changed
 # shape and the filters above need revisiting before the run is trustworthy.
-EXPECTED = {"docs": 504, "www": 128, "store": 299}
+EXPECTED = {"docs": 495, "www": 142, "store": 321}
 
 # 3 — Collect the URL list from the sitemaps.
 #
@@ -280,7 +280,7 @@ GITHUB_REPOS = [
     "tower",
     "tower-bridge",
     "py-hardwario",
-    "twr-sdk",
+    "tower-legacy",
 ]
 
 GITHUB_API = "https://api.github.com/repos/hardwario/{}"

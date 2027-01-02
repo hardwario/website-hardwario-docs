@@ -15,7 +15,7 @@ import Image from '@theme/IdealImage';
 
 Rotační enkodér má <b>12 pozic na otáčku</b>. Na rozdíl od potenciometru nemá omezený rozsah, takže jím můžete otáčet oběma směry o libovolný počet otáček.
 
-Modul vznikl hlavně jako doplněk k modulu <a href="../about-lcd-module"><b>LCD Module</b></a>. Typicky slouží k nastavení teploty na bezdrátovém termostatu nebo jako pohodlné ovládání grafického menu.
+Modul vznikl hlavně jako doplněk k modulu <a href="../lcd-module/"><b>LCD Module</b></a>. Typicky slouží k nastavení teploty na bezdrátovém termostatu nebo jako pohodlné ovládání grafického menu.
 
 
 :::info

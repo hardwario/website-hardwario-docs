@@ -64,17 +64,17 @@ performs the crawl only — embedding deliberately has one implementation.
 
 ## Sources
 
-Measured against the live sitemaps (the store's row on December 21, 2026; the others earlier):
+Measured against the live sitemaps (January 2, 2027):
 
 | source | in sitemap | indexed | dropped |
 |---|---|---|---|
-| docs.hardwario.com | 504 | 504 | — |
-| www.hardwario.com | 640 | 128 | 512 `cs/sk/pl/de` translations |
-| www.hardwario.store | 299 | 299 | none: its English sitemap (`/sitemaps/en.xml`) holds no other language |
+| docs.hardwario.com | 495 | 495 | — |
+| www.hardwario.com | 701 | 142 | 559 `cs/sk/pl/de` translations |
+| www.hardwario.store | 321 | 321 | none: its English sitemap (`/sitemaps/en.xml`) holds no other language |
 
 Until December 20, 2026 the store was an Upgates shop whose sitemaps also held
 5 640 faceted category URLs (filter permutations), which were never fetched. The
-store that replaced it (HARDWARIO Store) lists no filter pages; ten of its 299
+store that replaced it (HARDWARIO Store) lists no filter pages; some of its 321
 addresses are the further pages of a long listing (`/tower?page=2`).
 
 The locale filter is one rule: drop any URL whose first path segment is two

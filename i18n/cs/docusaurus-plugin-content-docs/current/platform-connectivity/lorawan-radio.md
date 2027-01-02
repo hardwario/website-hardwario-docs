@@ -25,6 +25,7 @@ Nastavení `app mode` aktuálně vyžadují tyto katalogové aplikace:
 - [CHESTER Current](/chester/catalog-applications/chester-current)
 - [CHESTER Scale](/chester/catalog-applications/chester-scale)
 - [CHESTER Meteo](/chester/catalog-applications/chester-meteo)
+- [CHESTER Serial](/chester/catalog-applications/chester-serial)
 
 Ve výchozím stavu zařízení **nepoužívá žádné rádio** (režim `none`) a je potřeba nastavit konfigurační parametr **mode**.
 
@@ -63,9 +64,9 @@ Celou aktuální konfiguraci vypíšete příkazem `lrw config show`.
 ```
 lrw config test false
 lrw config antenna int
-lrw config band eu868
+lrw config band EU868
 lrw config chmask
-lrw config class a
+lrw config class A
 lrw config mode otaa
 lrw config nwk public
 lrw config adr true
@@ -78,6 +79,8 @@ lrw config appkey 00000000000000000000000000000000
 lrw config nwkskey 00000000000000000000000000000000
 lrw config appskey 00000000000000000000000000000000
 ```
+
+Pásmo a třída se píšou velkými písmeny: `AS923`, `AU915`, `EU868`, `IN865`, `KR920`, `US915` a `A` nebo `C`. Malá písmena CHESTER odmítne.
 
 Rozdíl mezi OTAA a ABP doporučujeme nastudovat v článku [The Things Industries ABP vs OTAA](https://www.thethingsindustries.com/docs/devices/abp-vs-otaa/).
 
@@ -117,7 +120,7 @@ V profilu zařízení v CHIRPSTACK na záložce JOIN (OTAA/ABP) **vypněte** Dev
 - RX1 data-rate offset: `0`
 - RX2 data-rate: `3`
 - RX2 channel frequency (Hz): `869525000`
-- Factory-preset frequencies (Hz): `868100000, 868300000, 868500000, 867100000, 867300000, 867100000, 867700000, 867900000`
+- Factory-preset frequencies (Hz): `868100000, 868300000, 868500000, 867100000, 867300000, 867500000, 867700000, 867900000`
 
 Klíče si pro testování a vývoj můžete vygenerovat tímto [online generátorem](https://loratools.nl/#/keys), pro produkci použijte pro jistotu offline generátor.
 
@@ -144,7 +147,7 @@ lrw config datarate 3
 config save
 ```
 
-Pozor, při nižší datové rychlosti je maximální payload menší, může klesnout [až na 51 bajtů](https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/#eu863-870-maximum-payload-size). Těchto 51 bajtů platí pro celý paket LoRaWAN, nejen pro užitečná data.
+Pozor, při nižší datové rychlosti je maximální payload menší, může klesnout [až na 51 bajtů](https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/#eu863-870-maximum-payload-size). Těchto 51 bajtů je pro vaše data, hlavička paketu LoRaWAN se do nich nepočítá.
 
 ### Konfigurace CHIRPSTACK {#chirpstack-configuration}
 

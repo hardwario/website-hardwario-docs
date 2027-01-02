@@ -52,7 +52,7 @@ This release adds the `ctr_power` subsystem, LTE network diagnostics and secure 
 
 ### LTE and Cloud {#v410-lte-cloud}
 
-- Added `lte scan` and `lte ncellmeas` network diagnostics, and `lte history` with registration rejects and their causes.
+- Added `lte scan` and `lte ncellmeas` network diagnostics (in your own build, with `CONFIG_CTR_LTE_V2_SCAN=y`), and `lte history` with registration rejects and their causes.
 - Improved connection reliability: failed transfers and cloud init steps are retried, and the modem recovers from network loss without a reset.
 - RSRP and RSRQ are now calculated like Nordic's `modem_info` (RSRP is 1 dB lower).
 

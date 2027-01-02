@@ -1,7 +1,7 @@
 ---
 slug: configuration-parameters
 title: Konfigurační parametry
-description: "Přehled všech parametrů lte config zařízení CHESTER: anténa, režim sítě, uzamčení pásem, PLMN, APN, ověřování, přihlašovací údaje a statická IP adresa."
+description: "Přehled všech parametrů lte config zařízení CHESTER: anténa, režim sítě, uzamčení pásem, PLMN, APN, ověřování, přihlašovací údaje a IP adresa serveru."
 ---
 import Image from '@theme/IdealImage';
 
@@ -84,9 +84,11 @@ Ponechte prázdné (`""`), pokud ověřování není vyžadováno.
 
 ---
 
-## `addr`: Statická IP adresa {#addr--static-ip-address}
-Určuje statickou IP adresu přiřazenou síťovému rozhraní LTE.
-Pro globální připojení použijte `"157.245.24.13"`.
+## `addr`: IP adresa serveru {#addr--static-ip-address}
+IP adresa serveru, na který CHESTER posílá data:
+
+- `192.168.192.4`: HARDWARIO Cloud pro SIM karty Vodafone, které dodává HARDWARIO. Výchozí hodnota.
+- `157.245.24.13`: HARDWARIO Cloud přes veřejný internet, pro SIM karty jiných poskytovatelů.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 slug: configuration-parameters
 title: Configuration parameters
-description: "Reference of every CHESTER lte config parameter: antenna, network mode, band lock, PLMN, APN, authentication, credentials and static IP address."
+description: "Reference of every CHESTER lte config parameter: antenna, network mode, band lock, PLMN, APN, authentication, credentials and server IP address."
 ---
 import Image from '@theme/IdealImage';
 
@@ -84,9 +84,11 @@ Leave empty (`""`) if authentication is not required.
 
 ---
 
-## `addr` – static IP address
-Specifies the static IP address assigned to the LTE network interface.
-For global connection use `"157.245.24.13"`
+## `addr` – server IP address {#addr--static-ip-address}
+The IP address of the server that CHESTER sends its data to:
+
+- `192.168.192.4`: HARDWARIO Cloud for the Vodafone SIM cards supplied by HARDWARIO. This is the default.
+- `157.245.24.13`: HARDWARIO Cloud over the public internet, for SIM cards of other providers.
 
 ---
 

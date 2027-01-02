@@ -44,7 +44,7 @@ lrw config show
 
 You will see values such as:
 
-- `lrw config band` (e.g. `eu868`)
+- `lrw config band` (e.g. `EU868`, in capitals)
 - `lrw config mode` (`otaa` / `abp`)
 - `lrw config deveui`
 - `lrw config joineui`

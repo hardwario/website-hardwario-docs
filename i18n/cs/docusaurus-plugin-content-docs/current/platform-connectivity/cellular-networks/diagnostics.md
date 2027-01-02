@@ -10,7 +10,7 @@ import Image from '@theme/IdealImage';
 Pokud se zařízení nezaregistruje do sítě, postupujte v tomto pořadí:
 
 1. Zkontrolujte, že je režim rádia nastavený na `lte`, viz [**Nastavení SIM karty**](sim-card-setup.md).
-2. Ověřte aktuální nastavení a stav registrace příkazy `lte config show` a `lte state`.
+2. Ověřte aktuální nastavení a stav registrace příkazy `lte config show` a `lte state`. Od firmwaru v4.1.0 ukáže příkaz `lte history` poslední změny registrace a důvod, proč síť zařízení odmítla.
 3. Postupem popsaným níže zjistěte, které sítě jsou v místě skutečně viditelné.
 4. Porovnejte výsledek s kontrolním seznamem [**Požadavky na síť**](network-requirements.md) a u SIM karet Vodafone s tabulkou [**Vodafone SIM EU28+2**](vodafone-coverage.md).
 
@@ -19,6 +19,12 @@ Jen skenování sítí ukáže, co je na daném místě skutečně dostupné. Pr
 ---
 
 ## Výpis dostupných sítí {#list-available-networks}
+
+:::tip
+
+Pokud si sestavujete vlastní firmware s SDK v4.1.0 nebo novějším, přidejte do něj `CONFIG_CTR_LTE_V2_SCAN=y`. Příkaz `lte scan now` pak sítě vyhledá sám, bez testovacího režimu. Katalogové aplikace jsou sestavené bez něj.
+
+:::
 
 Zařízení CHESTER umí vyhledat sítě, které vidí; slouží to hlavně k řešení problémů.
 Potřebujete k tomu spojení J-Link RTT s [HARDWARIO CLI](../../developer-tools/command-line-tools.md), přes BLE to nefunguje.

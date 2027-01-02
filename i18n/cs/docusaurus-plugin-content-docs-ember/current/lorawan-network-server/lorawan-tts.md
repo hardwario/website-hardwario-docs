@@ -12,7 +12,7 @@ Tento návod ukazuje, jak připojit bránu LoRaWAN **HARDWARIO EMBER** (MikroTik
 
 ## Užitečná dokumentace {#useful-docs}
 - Registrace brány v TTS: https://docs.hardwario.com/apps/the-things-stack/tts-configuration/tts-gateways/
-- MikroTik RouterOS + TTS (UDP / LNS / CUPS): https://help.mikrotik.com/docs/spaces/ROS/pages/67633276/The%2BThings%2BStack
+- MikroTik RouterOS + TTS (UDP / LNS / CUPS): https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/the-things-stack/
 - Konfigurace hotspotu EMBER (základy RouterOS): https://docs.hardwario.com/ember/hotspot-configuration/
 
 ## Předpoklady {#prerequisites}

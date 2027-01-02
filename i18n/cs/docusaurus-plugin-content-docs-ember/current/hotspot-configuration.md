@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 
 # Konfigurace hotspotu {#hotspot-configuration}
 
-Tento článek podrobně popisuje konfiguraci zařízení EMBER Hotspot, kterou definuje [**konfigurační skript RouterOS**](https://help.mikrotik.com/docs/display/ROS/Getting+started).
+Tento článek podrobně popisuje konfiguraci zařízení EMBER Hotspot, kterou definuje [**konfigurační skript RouterOS**](https://manual.mikrotik.com/docs/getting-started/).
 
 ## Koncept systému {#system-concept}
 

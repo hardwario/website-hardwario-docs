@@ -12,7 +12,7 @@ This guide shows how to connect the **HARDWARIO EMBER** LoRaWAN gateway (MikroTi
 
 ## Useful docs
 - TTS gateway registration: https://docs.hardwario.com/apps/the-things-stack/tts-configuration/tts-gateways/
-- MikroTik RouterOS + TTS (UDP / LNS / CUPS): https://help.mikrotik.com/docs/spaces/ROS/pages/67633276/The%2BThings%2BStack
+- MikroTik RouterOS + TTS (UDP / LNS / CUPS): https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/the-things-stack/
 - EMBER hotspot configuration (RouterOS basics): https://docs.hardwario.com/ember/hotspot-configuration/
 
 ## Prerequisites

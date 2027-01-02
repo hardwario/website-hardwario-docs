@@ -91,7 +91,7 @@ Zadejte **skutečný zisk připojené antény v dBi mínus ztráty na kabelu**.
 
 :::info
 Úplný seznam parametrů LoRa a jejich přesné definice najdete v dokumentaci
-společnosti MikroTik: [LoRa General Properties](https://help.mikrotik.com/docs/spaces/ROS/pages/16351619/General+Properties).
+společnosti MikroTik: [LoRa General Properties](https://manual.mikrotik.com/docs/internet-of-things/lora/general-properties/).
 :::
 
 ### WebFig / WinBox {#webfig--winbox}
@@ -179,5 +179,5 @@ a v místních předpisech.
 
 ## Další informace {#further-reading}
 
-- [MikroTik – LoRa General Properties](https://help.mikrotik.com/docs/spaces/ROS/pages/16351619/General+Properties)
+- [MikroTik – LoRa General Properties](https://manual.mikrotik.com/docs/internet-of-things/lora/general-properties/)
   je úplná reference všech konfiguračních parametrů LoRa včetně `antenna-gain`.

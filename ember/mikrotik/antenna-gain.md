@@ -91,7 +91,7 @@ Enter the **real gain of the attached antenna in dBi, minus cable loss**.
 
 :::info
 For the full list of LoRa parameters and their exact definitions, see the MikroTik
-documentation: [LoRa General Properties](https://help.mikrotik.com/docs/spaces/ROS/pages/16351619/General+Properties).
+documentation: [LoRa General Properties](https://manual.mikrotik.com/docs/internet-of-things/lora/general-properties/).
 :::
 
 ### WebFig / WinBox
@@ -179,5 +179,5 @@ that apply to your deployment.
 
 ## Further reading
 
-- [MikroTik – LoRa General Properties](https://help.mikrotik.com/docs/spaces/ROS/pages/16351619/General+Properties)
+- [MikroTik – LoRa General Properties](https://manual.mikrotik.com/docs/internet-of-things/lora/general-properties/)
   is the full reference for all LoRa configuration parameters, including `antenna-gain`.

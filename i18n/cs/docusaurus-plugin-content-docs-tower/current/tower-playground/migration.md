@@ -26,7 +26,7 @@ Ověřte, že pro to, co vaše uzly dělají, existuje nový firmware:
 | `twr-radio-climate-monitor` | **Klimatický monitor** |
 | `twr-radio-co2-monitor` | **Klimatický monitor** |
 | `twr-radio-air-quality-monitor` | **Klimatický monitor** |
-| `twr-radio-motion-detector` | **Detektor pohybu a vibrací** |
+| `twr-radio-motion-detector`, `twr-radio-move-detector`, `twr-radio-shock-sensor` | **Detektor pohybu a vibrací** |
 | `twr-radio-soil-sensor`, `twr-radio-pulse-counter`, `twr-radio-flood-detector`, `twr-radio-door-sensor`, `twr-radio-1wire-thermometer` | **Počítadlo a půdní čidlo** |
 | `twr-radio-power-controller` | **Ovládání relé a světel** |
 | `twr-radio-lcd-thermostat` | **Termostat** |

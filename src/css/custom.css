@@ -519,6 +519,8 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 12px;
   height: auto;
+  display: block;
+  margin-bottom: var(--ifm-leading);
 }
 
 /* Markdown images with a white edge (screenshots of white pages) get the same

@@ -26,7 +26,7 @@ Check that there is new firmware for what your nodes do:
 | `twr-radio-climate-monitor` | **Climate monitor** |
 | `twr-radio-co2-monitor` | **Climate monitor** |
 | `twr-radio-air-quality-monitor` | **Climate monitor** |
-| `twr-radio-motion-detector` | **Motion and vibration detector** |
+| `twr-radio-motion-detector`, `twr-radio-move-detector`, `twr-radio-shock-sensor` | **Motion and vibration detector** |
 | `twr-radio-soil-sensor`, `twr-radio-pulse-counter`, `twr-radio-flood-detector`, `twr-radio-door-sensor`, `twr-radio-1wire-thermometer` | **Meter and soil sensor** |
 | `twr-radio-power-controller` | **Relay and light control** |
 | `twr-radio-lcd-thermostat` | **Thermostat** |

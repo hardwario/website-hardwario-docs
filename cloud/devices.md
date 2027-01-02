@@ -73,7 +73,7 @@ Shows the full device profile, populated automatically from session messages:
 
 ### Tags
 
-Assign or remove tags on the device. Tags determine which connectors receive this device's messages. A device and a connector must share at least one tag for messages to be forwarded.
+Assign or remove tags on the device. Tags determine which connectors receive this device's messages. A connector takes the messages of the devices that share at least one tag with it, or of all devices when you set it so.
 
 ### Labels
 

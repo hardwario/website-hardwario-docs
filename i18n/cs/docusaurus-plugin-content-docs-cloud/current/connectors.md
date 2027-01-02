@@ -1,19 +1,19 @@
 ---
 slug: connectors
 title: Konektory
-description: "Konektor je webhook, který cloud zavolá pokaždé, když zařízení odešle zprávu uplink."
+description: "Konektor Webhook posílá vybrané zprávy z HARDWARIO Cloud na váš endpoint HTTP v podobě, kterou si sami napíšete."
 ---
 
 # Konektory {#connectors}
 
-**Konektor** je webhook, který cloud zavolá pokaždé, když zařízení odešle zprávu uplink. Konektory jsou hlavní cestou, jak z HARDWARIO Cloud posílat data do vlastního systému, databáze nebo služby třetí strany.
+**Konektor** předává zprávy vašich zařízení dál, hned jak dorazí. Konektory jsou hlavní cestou, jak z HARDWARIO Cloud posílat data do vlastního systému, databáze nebo služby třetí strany.
 
-Chcete-li zprávy publikovat do brokeru MQTT nebo na server NATS, viz [**Konektory pro brokery zpráv**](connectors/brokers.md).
+Tato stránka popisuje konektor **Webhook**, který volá váš endpoint HTTP. Chcete-li zprávy publikovat do brokeru MQTT nebo na server NATS, viz [**Konektory pro brokery zpráv**](connectors/brokers.md).
 
 ## Jak konektory fungují {#how-connectors-work}
 
-1. Zařízení odešle do cloudu zprávu uplink
-2. Cloud najde všechny konektory, které mají se zařízením společný **tag**
+1. Zařízení odešle do cloudu zprávu
+2. Cloud najde všechny konektory, jejichž **toky** (**FLOWS**) zprávu obsahují a které mají se zařízením společný **tag**
 3. Pro každý odpovídající konektor cloud spustí **transformační funkci**
 4. Transformovaný payload se odešle jako požadavek HTTP na váš endpoint
 
@@ -34,57 +34,53 @@ flowchart LR
 
    ![Stránka Connectors se zvýrazněným tlačítkem „+ NEW CONNECTOR“](../../../../cloud/images/connector-list.png)
 
-2. Vyplňte dialog:
+2. V části **CHOOSE THE CONNECTOR TYPE** klikněte na **WEBHOOK**.
+
+   ![Čtyři typy konektorů: Webhook, MQTT, NATS JetStream a NATS](../../../../cloud/images/connector-types.png)
+
+3. Vyplňte záložku **SETTINGS**:
 
    | Pole | Popis |
    |---|---|
-   | **Name** | Identifikátor tohoto konektoru |
-   | **Direction** | `up`. Konektor reaguje na zprávy uplink (zařízení → cloud) |
-   | **Type** | `webhook`. Doručí zprávu jako požadavek HTTP |
-   | **Triggers** | Které typy zpráv ho spouštějí (viz [Spouštěče](#triggers)) |
-   | **Tags** | Na které tagy zařízení tento konektor reaguje |
+   | **NAME** | Identifikátor tohoto konektoru, například `my-backend`. Řídí se [konvencemi pojmenování](/cloud/#naming-conventions) |
+   | **FLOWS** | Které zprávy konektor doručuje (viz [Toky](#flows)) |
+   | **TAGS** | Konektor přebírá zprávy zařízení, která mají alespoň jeden z těchto [tagů](tags.md) |
+   | **All devices in the space** | Konektor přebírá zprávy všech zařízení v prostoru. Jeho tagy zůstanou uložené, ale nepoužívají se |
+   | **RETRY DELAYS** | Kdy se neúspěšné doručení zopakuje (viz [Opakování doručení](#retry-policy)) |
 
-   <div className="screenshot-narrow">
+4. Otevřete záložku **TRANSFORMATION** a do [transformační funkce](#the-transformation-function) zapište adresu svého endpointu.
 
-   ![Dialog Create new connector s poli Name, Direction, Type, Triggers a Tags](../../../../cloud/images/connector-create.webp)
+5. Klikněte na **CREATE**.
 
-   </div>
+Konektor pak má čtyři záložky: **OVERVIEW** (fronta, podíl neúspěšných doručení a heatmapa), **ACTIVITY** (všechna doručení), **SETTINGS** a **TRANSFORMATION**.
 
-3. Klikněte na **CREATE**. Otevře se stránka s detailem konektoru, kde zkontrolujete jeho nastavení a heatmapu aktivity; tlačítkem **EDIT** pak přidáte [transformační funkci](#the-transformation-function).
+## Toky {#flows}
 
-   <div className="screenshot-narrow">
+Každý tok je jeden druh zprávy. Nový konektor má zaškrtnuté všechny. Chcete-li dostávat jen naměřená data, nechte zaškrtnutý pouze tok **Uplink data**.
 
-   ![Detailní stránka konektoru s jeho vlastnostmi, transformací, heatmapou aktivity a tlačítkem EDIT](../../../../cloud/images/connector-detail.webp)
+| Tok | Odesílá se, když | `direction` | `type` |
+|---|---|---|---|
+| **Uplink data** | Zařízení odešle data | `up` | `data` |
+| **Command response** | Zařízení odpoví na příkaz | `up` | `shell` |
+| **Session** | Zařízení otevře relaci | `up` | `session` |
+| **Configuration report** | Zařízení nahlásí svou konfiguraci: po změně konfigurace nebo když startuje s konfigurací, kterou cloud nezná | `up` | `config` |
+| **Downlink data: Outcome** | Downlink skončí: zařízení ho potvrdí, nebo je zrušen | `down` | `data` |
+| **Command: Outcome** | Příkaz skončí: zařízení ho potvrdí, nebo je zrušen | `down` | `shell` |
+| **Configuration: Outcome** | Konfigurace skončí: zařízení ji potvrdí, nebo je zrušena | `down` | `config` |
 
-   </div>
-
-## Spouštěče {#triggers}
-
-Vyberte, které typy zpráv konektor spouštějí:
-
-| Spouštěč | Popis |
-|---|---|
-| `data` | Pravidelný uplink s naměřenými hodnotami ze senzorů. Nejčastější volba |
-| `session` | Zpráva po startu s informacemi o firmwaru a síti |
-| `config` | Potvrzení změny konfigurace |
-| `stats` | Interní statistiky cloudu |
-| `codec` | Aktualizace klíčů enkodéru/dekodéru |
+Poslední dva sloupce jsou hodnoty `job.message.direction` a `job.message.type`, podle kterých transformační funkce zprávy rozliší.
 
 ## Transformační funkce {#the-transformation-function}
 
 Každý konektor spouští funkci v JavaScriptu, která dostane objekt `job` a vrátí požadavek HTTP, který se má odeslat. Funkcí můžete payload přeskládat, přidat autentizační hlavičky nebo zprávy filtrovat.
 
-Na stránce s detailem konektoru klikněte na **EDIT**. Editor má tři záložky: **DETAILS** (název, směr, typ, spouštěče, tagy), **PLAYGROUND** (funkce a její živý náhled) a **ADVANCED** (nastavení opakování).
+Funkci napište na záložce **TRANSFORMATION** konektoru:
 
-<div className="screenshot-narrow">
+- **Select device** a **Select message type** vyberou uloženou zprávu. Panel **Input** ji ukáže, panel **Output** zobrazuje požadavek, který by se odeslal, a během psaní se průběžně mění. Tento náhled běží v prohlížeči.
+- **Allow devices without connector tags** nabídne všechna zařízení prostoru, i ta, která konektor nepřebírá.
+- **RUN ON THE SERVER** spustí funkci v cloudu nad vybranou zprávou tak, jak by to udělal konektor, a ukáže požadavek. Rozhodující je tento výsledek.
 
-![Zobrazení EDIT konektoru na záložce DETAILS se záložkami DETAILS / PLAYGROUND / ADVANCED](../../../../cloud/images/connector-edit-details.webp)
-
-</div>
-
-Otevřete záložku **PLAYGROUND**. Funkci napište v prostředním panelu; levý panel zobrazuje skutečnou **zprávu ze zařízení (Input)** a pravý panel **požadavek, který by se odeslal (Output)**, průběžně aktualizovaný během psaní. V polích **Select device** a **Select message type** vyberete pro náhled skutečná data. Během úprav se žádný požadavek HTTP neodesílá.
-
-![Záložka PLAYGROUND: vstupní zpráva vlevo, transformační funkce v prostředku a výsledný výstupní požadavek vpravo](../../../../cloud/images/connector-test-playground.webp)
+Ani jedno z toho na váš endpoint nic neodešle.
 
 ```js
 function main(job) {
@@ -126,6 +122,7 @@ Transformační funkce dostane objekt `job` s touto strukturou:
 
 ```json
 {
+  "attempt": 1,
   "message": {
     "id": "018eebbe-678d-7c60-b4ef-d141f48378e8",
     "type": "data",
@@ -145,7 +142,7 @@ Transformační funkce dostane objekt `job` s touto strukturou:
     "serial_number": "2159020389",
     "name": "my-device",
     "label": { "location": "prague-floor-3" },
-    "tags": ["temperature-sensors"]
+    "tags": [{ "id": "018a1a2b-5c1d-7f3e-9a44-6b0d2c7e81f5", "name": "temperature-sensors" }]
   },
   "connector": {
     "id": "018aef7c-c122-7893-a07c-70dbc6ebbddc"
@@ -157,13 +154,13 @@ Transformační funkce dostane objekt `job` s touto strukturou:
 
 ## Testování konektoru {#testing-your-connector}
 
-Nejrychleji ověříte, že se konektor opravdu spouští, a uvidíte přesně, co posílá, když ho nasměrujete na bezplatného dočasného příjemce, například [**webhook.site**](https://webhook.site). Vlastní backend nepotřebujete. (PLAYGROUND výše testuje *výstup* funkce, tento postup skutečné *doručení* přes HTTP.)
+Nejrychleji ověříte, že se konektor opravdu spouští, a uvidíte přesně, co posílá, když ho nasměrujete na bezplatného dočasného příjemce, například [**webhook.site**](https://webhook.site). Vlastní backend nepotřebujete. (Náhled výše testuje *výstup* funkce, tento postup skutečné *doručení* přes HTTP.)
 
 1. **Získejte URL příjemce.** Otevřete [webhook.site](https://webhook.site) a zkopírujte **„Your unique URL“** zobrazenou nahoře (vypadá jako `https://webhook.site/<id>`).
 
    ![webhook.site zobrazující „Your unique URL“ připravenou ke zkopírování](../../../../cloud/images/connector-webhook-url.webp)
 
-2. **Nasměrujte na ni konektor.** V **PLAYGROUND** konektoru nastavte `url` v transformační funkci na tuto adresu a klikněte na **SAVE**:
+2. **Nasměrujte na ni konektor.** Na záložce **TRANSFORMATION** konektoru nastavte ve funkci `url` na tuto adresu a klikněte na **SAVE**:
 
    ```js
    function main(job) {
@@ -177,13 +174,11 @@ Nejrychleji ověříte, že se konektor opravdu spouští, a uvidíte přesně, 
    }
    ```
 
-   ![PLAYGROUND konektoru s transformační funkcí nasměrovanou na URL webhook.site a výsledným výstupním požadavkem](../../../../cloud/images/connector-playground.webp)
-
-   Zkontrolujte, že **Tags** a **Triggers** konektoru odpovídají zařízení (např. spouštěč `data`).
+   Zkontrolujte, že **TAGS** a **FLOWS** konektoru odpovídají zařízení (např. tok **Uplink data**).
 
 3. **Vyvolejte uplink.** Počkejte na zprávu ze zařízení v prostoru, nebo ji vynuťte. Konektor reaguje na skutečné uplinky ze zařízení.
 
-4. **Zkontrolujte výsledek.** Vraťte se na webhook.site: požadavek se objeví ve schránce vlevo. Kliknutím na něj zobrazíte **metodu**, **hlavičky** a **tělo JSON**, které cloud odeslal. Když požadavek dorazí, máte potvrzeno, že konektor funguje od začátku do konce.
+4. **Zkontrolujte výsledek.** Vraťte se na webhook.site: požadavek se objeví ve schránce vlevo. Kliknutím na něj zobrazíte **metodu**, **hlavičky** a **tělo JSON**, které cloud odeslal. Když požadavek dorazí, máte potvrzeno, že konektor funguje od začátku do konce. Nic nepřišlo? Záložka **ACTIVITY** konektoru vypisuje všechna doručení i se stavem HTTP, který váš endpoint vrátil.
 
    ![webhook.site s přijatým požadavkem POST, jeho hlavičkami a tělem JSON](../../../../cloud/images/connector-webhook-received.webp)
 
@@ -199,8 +194,8 @@ URL na webhook.site jsou **veřejné**, proto během testování používejte po
 
 ## Opakování doručení {#retry-policy}
 
-Pokud požadavek HTTP selže (odpověď jiná než 2xx nebo vypršení časového limitu), cloud ho automaticky zopakuje. Výchozí plán opakování (v sekundách):
+Pokud požadavek HTTP selže (odpověď jiná než 2xx nebo vypršení časového limitu), cloud ho automaticky zopakuje. Výchozí prodlevy mezi pokusy:
 
-`10 → 30 → 60 → 600 → 1800 → 3600 → 10800 → 21600 → 43200`
+`10s → 30s → 1m → 10m → 30m → 1h → 3h → 6h → 12h`
 
-Intervaly opakování můžete upravit na záložce **ADVANCED** konektoru.
+Změníte je v části **RETRY DELAYS** na záložce **SETTINGS** konektoru. Zadejte sekundy nebo hodnotu s jednotkou: `30s`, `5m`, `2h`, `1d`. Konektor má nejvýše devět prodlev a dohromady nesmí přesáhnout sedm dní. Bez prodlev se neúspěšné doručení neopakuje.

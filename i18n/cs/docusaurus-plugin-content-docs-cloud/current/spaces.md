@@ -41,10 +41,11 @@ Po otevření prostoru zobrazuje levý postranní panel všechny dostupné sekce
 - **Devices**: všechna zařízení zaregistrovaná v tomto prostoru
 - **Messages**: zprávy uplink a downlink ze všech zařízení
 - **Tags**: správa tagů
-- **Connectors**: webhookové konektory
-- **Variables**: dešifrovací klíče a další proměnné na úrovni prostoru
+- **Connectors**: přeposílání zpráv do vašich vlastních systémů
 - **Users**: členové prostoru a jejich role
-- **FOTA**: správa aktualizací firmwaru
+- **API Keys**: klíče pro [REST API](/cloud/api)
+- **Variables**: dešifrovací klíče a další proměnné na úrovni prostoru
+- **Batch ops**: průběh aktualizací firmwaru a konfigurací odeslaných do mnoha zařízení najednou
 
 ## Členové {#members}
 

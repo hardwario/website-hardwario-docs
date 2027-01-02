@@ -1,19 +1,19 @@
 ---
 slug: connectors
 title: Connectors
-description: "A Connector is a webhook that the Cloud calls every time a device sends an uplink message."
+description: "A webhook connector sends every message you choose from HARDWARIO Cloud to your own HTTP endpoint, in the form you write."
 ---
 
 # Connectors
 
-A **Connector** is a webhook that the Cloud calls every time a device sends an uplink message. Connectors are the primary way to push data from HARDWARIO Cloud to your own system, database, or third-party service.
+A **Connector** sends the messages of your devices on as soon as they arrive. Connectors are the primary way to push data from HARDWARIO Cloud to your own system, database, or third-party service.
 
-To publish the messages to an MQTT broker or a NATS server instead, see [**Message broker connectors**](connectors/brokers.md).
+This page describes the **Webhook** connector, which calls your HTTP endpoint. To publish the messages to an MQTT broker or a NATS server instead, see [**Message broker connectors**](connectors/brokers.md).
 
 ## How connectors work
 
-1. A device sends an uplink message to the Cloud
-2. The Cloud finds all connectors that share a **tag** with the device
+1. A device sends a message to the Cloud
+2. The Cloud finds all connectors whose **flows** include the message and that share a **tag** with the device
 3. For each matching connector, the Cloud runs the **transformation function**
 4. The transformed payload is sent as an HTTP request to your endpoint
 
@@ -34,57 +34,53 @@ flowchart LR
 
    ![The Connectors page with the "+ NEW CONNECTOR" button highlighted](images/connector-list.png)
 
-2. Fill in the dialog:
+2. Under **CHOOSE THE CONNECTOR TYPE**, click **WEBHOOK**.
+
+   ![The four connector types: Webhook, MQTT, NATS JetStream and NATS](images/connector-types.png)
+
+3. Fill in the **SETTINGS** tab:
 
    | Field | Description |
    |---|---|
-   | **Name** | Identifier for this connector |
-   | **Direction** | `up`. The connector reacts to uplink messages (device → Cloud) |
-   | **Type** | `webhook`. Delivers the message as an HTTP request |
-   | **Triggers** | Which message types fire it (see [Triggers](#triggers)) |
-   | **Tags** | Which device tags this connector listens to |
+   | **NAME** | Identifier of this connector, for example `my-backend`. It follows the [naming conventions](/cloud/#naming-conventions) |
+   | **FLOWS** | Which messages the connector delivers (see [Flows](#flows)) |
+   | **TAGS** | The connector takes the messages of the devices that carry at least one of these [tags](tags.md) |
+   | **All devices in the space** | The connector takes the messages of every device in the space. Its tags are kept but not used |
+   | **RETRY DELAYS** | When a failed delivery is tried again (see [Retry policy](#retry-policy)) |
 
-   <div className="screenshot-narrow">
+4. Open the **TRANSFORMATION** tab and put the address of your endpoint into the [transformation function](#the-transformation-function).
 
-   ![The Create new connector dialog with Name, Direction, Type, Triggers, and Tags fields](images/connector-create.webp)
+5. Click **CREATE**.
 
-   </div>
+The connector then has four tabs: **OVERVIEW** (its queue, the share of failed deliveries and a heatmap), **ACTIVITY** (every delivery), **SETTINGS** and **TRANSFORMATION**.
 
-3. Click **CREATE**. The connector opens on its detail page, where you can review its settings and activity heatmap, and click **EDIT** to add the [transformation function](#the-transformation-function).
+## Flows
 
-   <div className="screenshot-narrow">
+Each flow is one kind of message. A new connector has all of them checked. To receive only the measured data, leave just **Uplink data** checked.
 
-   ![The connector detail page showing its properties, transformation, activity heatmap, and the EDIT button](images/connector-detail.webp)
+| Flow | Sent when | `direction` | `type` |
+|---|---|---|---|
+| **Uplink data** | A device sends data | `up` | `data` |
+| **Command response** | A device answers a command | `up` | `shell` |
+| **Session** | A device opens a session | `up` | `session` |
+| **Configuration report** | A device reports its configuration: after a configuration change, or when it starts with one the Cloud does not know | `up` | `config` |
+| **Downlink data: Outcome** | A downlink ends: acknowledged by the device or cancelled | `down` | `data` |
+| **Command: Outcome** | A command ends: acknowledged by the device or cancelled | `down` | `shell` |
+| **Configuration: Outcome** | A configuration ends: acknowledged by the device or cancelled | `down` | `config` |
 
-   </div>
-
-## Triggers
-
-Select which message types trigger the connector:
-
-| Trigger | Description |
-|---|---|
-| `data` | Periodic uplink with sensor readings. Most common |
-| `session` | Boot message with firmware and network info |
-| `config` | Configuration change acknowledgment |
-| `stats` | Internal Cloud statistics |
-| `codec` | Encoder/decoder key updates |
+The last two columns are the values of `job.message.direction` and `job.message.type`, by which the transformation function tells the messages apart.
 
 ## The transformation function
 
 Every connector runs a JavaScript function that receives a `job` object and returns the HTTP request to make. This lets you reshape the payload, add authentication headers, or filter messages.
 
-On the connector's detail page, click **EDIT**. The editor has three tabs: **DETAILS** (name, direction, type, triggers, tags), **PLAYGROUND** (the function and its live preview), and **ADVANCED** (retry settings).
+Write the function on the **TRANSFORMATION** tab of the connector:
 
-<div className="screenshot-narrow">
+- **Select device** and **Select message type** pick a stored message. The **Input** pane shows it, the **Output** pane shows the request that would be sent, updated as you type. This preview runs in the browser.
+- **Allow devices without connector tags** lists every device of the space, also those the connector does not take.
+- **RUN ON THE SERVER** runs the function on the Cloud over the selected message, as the connector would, and shows the request. This result is the one that counts.
 
-![The connector EDIT view on the DETAILS tab, showing the DETAILS / PLAYGROUND / ADVANCED tabs](images/connector-edit-details.webp)
-
-</div>
-
-Open the **PLAYGROUND** tab. Write the function in the middle pane; the left pane shows a real device **message (Input)** and the right pane shows the **request that would be sent (Output)**, updated live as you type. Use **Select device** and **Select message type** to preview against real data. No HTTP request is sent while you edit.
-
-![The PLAYGROUND tab: the Input message on the left, the transformation function in the middle, and the resulting Output request on the right](images/connector-test-playground.webp)
+Neither of the two sends anything to your endpoint.
 
 ```js
 function main(job) {
@@ -126,6 +122,7 @@ The transformation function receives a `job` object with the following structure
 
 ```json
 {
+  "attempt": 1,
   "message": {
     "id": "018eebbe-678d-7c60-b4ef-d141f48378e8",
     "type": "data",
@@ -145,7 +142,7 @@ The transformation function receives a `job` object with the following structure
     "serial_number": "2159020389",
     "name": "my-device",
     "label": { "location": "prague-floor-3" },
-    "tags": ["temperature-sensors"]
+    "tags": [{ "id": "018a1a2b-5c1d-7f3e-9a44-6b0d2c7e81f5", "name": "temperature-sensors" }]
   },
   "connector": {
     "id": "018aef7c-c122-7893-a07c-70dbc6ebbddc"
@@ -157,13 +154,13 @@ The transformation function receives a `job` object with the following structure
 
 ## Testing your connector
 
-The quickest way to confirm a connector actually fires, and to see exactly what it sends, is to point it at a free, temporary receiver such as [**webhook.site**](https://webhook.site). No backend of your own required. (The PLAYGROUND above tests your function's *output*; this tests the real HTTP *delivery*.)
+The quickest way to confirm a connector actually fires, and to see exactly what it sends, is to point it at a free, temporary receiver such as [**webhook.site**](https://webhook.site). No backend of your own required. (The preview above tests your function's *output*; this tests the real HTTP *delivery*.)
 
 1. **Get a receiver URL.** Open [webhook.site](https://webhook.site) and copy the **"Your unique URL"** shown at the top (it looks like `https://webhook.site/<id>`).
 
    ![webhook.site showing "Your unique URL" ready to copy](images/connector-webhook-url.webp)
 
-2. **Point the connector at it.** In the connector's **PLAYGROUND**, set the `url` in the transformation function to that address, then **SAVE**:
+2. **Point the connector at it.** On the connector's **TRANSFORMATION** tab, set the `url` in the function to that address, then click **SAVE**:
 
    ```js
    function main(job) {
@@ -177,13 +174,11 @@ The quickest way to confirm a connector actually fires, and to see exactly what 
    }
    ```
 
-   ![The connector PLAYGROUND with the transformation function pointed at the webhook.site URL and the resulting Output request](images/connector-playground.webp)
-
-   Make sure the connector's **Tags** and **Triggers** match your device (e.g. the `data` trigger).
+   Make sure the connector's **TAGS** and **FLOWS** match your device (e.g. the flow **Uplink data**).
 
 3. **Trigger an uplink.** Wait for, or force, a message from a device in the space. A connector runs on real device uplinks.
 
-4. **Check the result.** Go back to webhook.site: the request appears in the inbox on the left. Click it to inspect the **method**, **headers**, and **JSON body** the Cloud sent. Seeing it arrive confirms your connector works end to end.
+4. **Check the result.** Go back to webhook.site: the request appears in the inbox on the left. Click it to inspect the **method**, **headers**, and **JSON body** the Cloud sent. Seeing it arrive confirms your connector works end to end. Nothing there? The connector's **ACTIVITY** tab lists every delivery with the HTTP status your endpoint returned.
 
    ![webhook.site showing a received POST request with its headers and JSON body](images/connector-webhook-received.webp)
 
@@ -199,8 +194,8 @@ webhook.site URLs are **public**, so use only test data while testing, and switc
 
 ## Retry policy
 
-If the HTTP request fails (non-2xx response or timeout), the Cloud retries automatically. The default retry schedule (in seconds):
+If the HTTP request fails (non-2xx response or timeout), the Cloud retries automatically. The default delays between the attempts:
 
-`10 → 30 → 60 → 600 → 1800 → 3600 → 10800 → 21600 → 43200`
+`10s → 30s → 1m → 10m → 30m → 1h → 3h → 6h → 12h`
 
-You can customize the retry intervals in the connector's **ADVANCED** tab.
+You can change them under **RETRY DELAYS** on the connector's **SETTINGS** tab. Enter seconds or a value with a unit: `30s`, `5m`, `2h`, `1d`. A connector takes at most nine delays, and together they must not exceed seven days. Without any delay, a failed delivery is not repeated.

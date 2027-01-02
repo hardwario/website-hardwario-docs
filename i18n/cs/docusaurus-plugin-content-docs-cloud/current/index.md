@@ -16,7 +16,7 @@ description: "HARDWARIO Cloud je platforma pro správu zařízení CHESTER a dal
 | **Devices** | Přidávání a správa zařízení IoT, aktuální stav a informace o firmwaru |
 | **Messages** | Procházení zpráv uplink a downlink s prohlížečem JSON a základním dashboardem |
 | **Tags** | Označení skupin zařízení a jejich propojení s konektory |
-| **Connectors** | Přeposílání dat pomocí webhooků s transformací v JavaScriptu |
+| **Connectors** | Přeposílání zpráv na váš endpoint HTTP, do brokeru MQTT nebo na server NATS, s transformací v JavaScriptu |
 | **Downlink** | Vzdálené odesílání konfigurace, dat nebo příkazů shellu do zařízení |
 | **Firmware** | Bezdrátové aktualizace firmwaru (FOTA) |
 | **API** | Plný přístup k REST API pomocí klíčů API |

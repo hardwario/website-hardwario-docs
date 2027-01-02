@@ -41,10 +41,11 @@ When you open a space, the left sidebar shows all available sections:
 - **Devices**: all devices registered in this space
 - **Messages**: uplink and downlink messages across all devices
 - **Tags**: tag management
-- **Connectors**: webhook connectors
-- **Variables**: decryption keys and other space-level variables
+- **Connectors**: forwarding of messages to your own systems
 - **Users**: space members and their roles
-- **FOTA**: firmware update management
+- **API Keys**: keys for the [REST API](/cloud/api)
+- **Variables**: decryption keys and other space-level variables
+- **Batch ops**: progress of firmware updates and configurations sent to many devices at once
 
 ## Members
 

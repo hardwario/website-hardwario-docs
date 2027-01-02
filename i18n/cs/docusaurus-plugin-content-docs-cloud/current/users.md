@@ -21,10 +21,10 @@ Každý člen má v prostoru jednu ze dvou rolí:
 
 ## Pozvání člena {#inviting-a-member}
 
-1. Otevřete **Users** v levém postranním panelu a klikněte na **+ INVITE USER**.
-2. Zadejte **e-mailovou adresu** dané osoby.
-3. Zvolte její **roli**: **Admin** nebo **User**.
-4. Klikněte na **Send Invite**.
+1. Otevřete **Users** v levém postranním panelu a klikněte na **+ NEW USER**.
+2. Do pole **E-MAIL** zadejte e-mailovou adresu dané osoby.
+3. Zvolte její roli (**SPACE ROLE**): **Admin** nebo **User**.
+4. Klikněte na **INVITE**.
 
 Pozvaný dostane e-mail s odkazem na pozvánku. Pozvánku přijme tak, že se přihlásí nebo zaregistruje
 **e-mailem a heslem**, účtem **Google** nebo účtem **Microsoft**. Potom se objeví v seznamu Users
@@ -37,11 +37,6 @@ V nabídce vedle člena v seznamu Users můžete:
 - **Změnit jeho roli** mezi **Admin** a **User**.
 - **Odebrat** ho: okamžitě ztratí přístup do tohoto prostoru. Jeho účet se nesmaže
   a přístup do ostatních prostorů zůstane beze změny.
-
-## Převod vlastnictví {#transferring-ownership}
-
-Vlastník prostoru může vlastnictví předat jinému členovi s rolí **Admin**
-v **Space Settings → Transfer Ownership**.
 
 :::tip Správa členů přes API
 Vše zde popsané je dostupné také přes [**REST API**](/cloud/api): pomocí endpointů

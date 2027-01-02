@@ -21,8 +21,8 @@ V sekci **Variables** můžete nahrát **dešifrovací klíče** k šifrovaným 
 
 3. Vyplňte tyto údaje:  
    - **Device** → vyberte své zařízení  
-   - **Name of Variable** → zadejte adresu wM-Bus měřiče, všech 8 číslic včetně úvodních nul  
-   - **Value of Variable** → zadejte dešifrovací klíč měřiče  
+   - **Name** → zadejte adresu wM-Bus měřiče, všech 8 číslic včetně úvodních nul  
+   - **Value** → zadejte dešifrovací klíč měřiče  
    - **Environment** → vyberte `wmbus`  
    - **Comment** → nepovinný komentář  
 

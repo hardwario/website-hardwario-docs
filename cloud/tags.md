@@ -7,7 +7,7 @@ title_meta: "Tags (HARDWARIO Cloud)"
 
 # Tags
 
-Tags are **named labels with a color** that you assign to both devices and connectors. They are the glue that connects devices to connectors: a message from a device is forwarded only to connectors that share at least one tag with that device.
+Tags are **named labels with a color** that you assign to both devices and connectors. They are the glue that connects devices to connectors: a connector takes the messages of the devices that share at least one tag with it.
 
 ## Why tags?
 
@@ -38,7 +38,7 @@ Tags can be assigned in two places:
 - **Device detail → Tags tab**: assign tags to a device
 - **Connector settings**: select which tags the connector listens to
 
-A device with no tags assigned will not trigger any connector.
+The messages of a device without tags reach only the connectors with **All devices in the space** checked (see [Connectors](connectors.md)).
 
 ## Access type
 

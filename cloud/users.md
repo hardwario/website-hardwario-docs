@@ -21,10 +21,10 @@ Every member has one of two roles in a Space:
 
 ## Inviting a member
 
-1. Open **Users** in the left sidebar and click **+ INVITE USER**.
-2. Enter the person's **email address**.
-3. Choose their **role**: **Admin** or **User**.
-4. Click **Send Invite**.
+1. Open **Users** in the left sidebar and click **+ NEW USER**.
+2. Enter the person's email address in **E-MAIL**.
+3. Choose their **SPACE ROLE**: **Admin** or **User**.
+4. Click **INVITE**.
 
 They receive an email with an invitation link. To accept, they sign in, or register,
 with an **email & password**, a **Google** account, or a **Microsoft** account. Once
@@ -37,11 +37,6 @@ Use the menu next to a member in the Users list to:
 - **Change their role** between **Admin** and **User**.
 - **Remove** them: they lose access to this Space immediately. Their account is not
   deleted, and their access to any other Spaces is unaffected.
-
-## Transferring ownership
-
-The Space owner can hand ownership to another **Admin** member from
-**Space Settings → Transfer Ownership**.
 
 :::tip Manage members via the API
 Everything here is also available through the [**REST API**](/cloud/api): the users

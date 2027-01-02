@@ -6,7 +6,7 @@ description: "Video tutorial on connecting the HARDWARIO EMBER LoRaWAN gateway t
 
 import Image from '@theme/IdealImage';
 
-# ChirpStack v4 - how to add EMBER to a LoRaWAN network
+# ChirpStack v4: how to add EMBER to a LoRaWAN network
 
 ## Tutorial overview
 

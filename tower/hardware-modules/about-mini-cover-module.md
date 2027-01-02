@@ -1,6 +1,7 @@
 ---
 slug: mini-cover-module
 title: Mini Cover Module
+description: "TOWER Mini Cover Module, a snap-in face plate for HARDWARIO TOWER electronics in the smaller 33 x 55 mm format, made to go with our 3D-printed enclosures."
 ---
 import Image from '@theme/IdealImage';
 
@@ -25,7 +26,7 @@ If you are using bigger modules you can use our [**Standard Cover Module**](./ab
 - Aesthetic cover for the electronics
 - Bottom pins for the **standardized HARDWARIO TOWER header**
 - Operating temperature range: -20 to 70 °C
-- Mechanical dimensions: 88 x 55 mm
+- Mechanical dimensions: 33 x 55 mm
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/mini-cover-module)

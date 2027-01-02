@@ -1,6 +1,7 @@
 ---
 slug: maxi-base-module
 title: Maxi Base Module
+description: "Maxi Base Module pro TOWER unese až dva sloupce velkých nebo čtyři sloupce malých modulů a má svorkovnici pro modul CHESTER-X, tlačítko nebo napájení."
 ---
 import Image from '@theme/IdealImage';
 

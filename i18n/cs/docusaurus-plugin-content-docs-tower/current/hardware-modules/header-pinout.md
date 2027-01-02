@@ -1,6 +1,7 @@
 ---
 slug: header-pinout
 title: Pinout konektorů
+description: "Zapojení konektorů TOWER: vývody modulu Core Module, výkresy standardního a velkého modulu, formát tagů, signály modulů a tagů a knihovna pro Eagle."
 ---
 import Image from '@theme/IdealImage';
 

@@ -1,6 +1,7 @@
 ---
 slug: header-pinout
 title: Header pinout
+description: "Pinout of the TOWER headers: Core Module pins, standard and large module drawings, tag format, module and tag signals, and the Eagle footprint library."
 ---
 import Image from '@theme/IdealImage';
 

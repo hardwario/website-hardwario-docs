@@ -1,6 +1,7 @@
 ---
 slug: bridge-module
 title: Bridge Module
+description: "Bridge Module pro TOWER připojí moduly a tagy k počítači nebo Raspberry Pi přes Micro-USB: převodník FT260, dvě sběrnice I2C, UART a napájení modulů."
 ---
 import Image from '@theme/IdealImage';
 

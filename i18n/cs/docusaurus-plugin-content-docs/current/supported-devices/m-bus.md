@@ -1,6 +1,7 @@
 ---
 slug: m-bus_sensors
 title: Senzory M-Bus
+description: "Drátový M-Bus se zařízením CHESTER: jak funguje dvouvodičová sběrnice měřičů podle EN 13757, topologie, napětí a odběr na slave, struktura zpráv a omezení."
 sidebar_label: Zařízení M-Bus
 ---
 

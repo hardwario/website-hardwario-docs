@@ -7,7 +7,7 @@ title_meta: "Adding End Devices (ChirpStack video tutorial)"
 
 import Image from '@theme/IdealImage';
 
-# ChirpStack v4 - how to add end devices to a LoRaWAN network
+# ChirpStack v4: how to add end devices to a LoRaWAN network
 
 ## Tutorial overview
 

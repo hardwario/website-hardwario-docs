@@ -126,6 +126,8 @@ function metaProblems(en, cs, locale) {
   for (const key of META_KEYS) {
     const a = frontMatterKey(en, key);
     const b = frontMatterKey(cs, key);
+    // Without one Docusaurus takes the first words of the page: on three video pages that was the heading's anchor.
+    if (key === PROSE_META && !a && !b) out.push(`${key}: missing on both pages`);
     if (a && !b) {
       out.push(`${key}: the source has one, ${locale} does not`);
       continue;

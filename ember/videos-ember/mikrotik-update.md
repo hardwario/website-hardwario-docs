@@ -6,7 +6,7 @@ description: "Video tutorial on updating the RouterOS packages and RouterBOARD f
 
 import Image from '@theme/IdealImage';
 
-# MikroTik - how to update a gateway
+# MikroTik: how to update a gateway
 
 ## Tutorial overview
 

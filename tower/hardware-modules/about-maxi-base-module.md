@@ -1,6 +1,7 @@
 ---
 slug: maxi-base-module
 title: Maxi Base Module
+description: "TOWER Maxi Base Module holds up to two columns of large or four columns of small modules, with a terminal block for one CHESTER-X module, a button or power."
 ---
 import Image from '@theme/IdealImage';
 

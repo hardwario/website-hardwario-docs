@@ -1,6 +1,7 @@
 ---
 slug: i2c-bus
 title: "I²C bus"
+description: "The two I2C buses of the TOWER Core Module, their pins, and the 7-bit addresses used by TOWER modules and tags, for connecting a sensor or chip of your own."
 ---
 import Image from '@theme/IdealImage';
 

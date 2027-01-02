@@ -1,6 +1,7 @@
 ---
 slug: tag-module
 title: Tag Module
+description: "Tag Module pro TOWER připojí až šest tagů HARDWARIO na dvě nezávislé sběrnice I2C, takže jeden uzel unese i dva tagy se stejnou adresou."
 ---
 import Image from '@theme/IdealImage';
 

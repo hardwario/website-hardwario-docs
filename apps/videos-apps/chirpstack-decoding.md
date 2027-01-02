@@ -7,7 +7,7 @@ title_meta: "Decoding data (ChirpStack video tutorial)"
 
 import Image from '@theme/IdealImage';
 
-# ChirpStack v4 - how to decode incoming LoRaWAN data
+# ChirpStack v4: how to decode incoming LoRaWAN data
 
 ## Tutorial overview
 

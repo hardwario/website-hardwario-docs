@@ -7,7 +7,7 @@ title_meta: "Configuration (ChirpStack video tutorial)"
 
 import Image from '@theme/IdealImage';
 
-# ChirpStack v4 - configuration
+# ChirpStack v4: configuration
 
 ## Tutorial overview
 

@@ -6,7 +6,7 @@ description: "Video tutorial on configuring the LoRa interface of the EMBER Mikr
 
 import Image from '@theme/IdealImage';
 
-# MikroTik - how to configure a gateway
+# MikroTik: how to configure a gateway
 
 ## Tutorial overview
 

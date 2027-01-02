@@ -1,6 +1,7 @@
 ---
 slug: tts-end-devices
 title: Přidání koncových zařízení
+description: "Videonávod: jak v The Things Stack vytvořit aplikaci a zaregistrovat koncová zařízení LoRaWAN, od způsobu registrace po identifikátory."
 title_meta: "The Things Stack: koncová zařízení (video)"
 ---
 

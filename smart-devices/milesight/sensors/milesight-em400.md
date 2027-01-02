@@ -101,7 +101,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | Resolution | 1 mm |
 | Beam angle | 60° |
 | **Additional sensors** | |
-| Temperature | -40 °C ~ +125 °C, Resolution 0.1 °C (NTC thermistor) |
+| Temperature | -40 °C to +125 °C, Resolution 0.1 °C (NTC thermistor) |
 | Accelerometer | 3-axis (tilt detection) |
 | **Features** | |
 | Modes | Standard Mode, Bin Mode, Parking Lot Mode (LoRaWAN only) |
@@ -110,7 +110,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | **Physical characteristics** | |
 | Power supply | 2 × ER26500 (9000 mAh each) |
 | Battery life | >10 years (Standard/Bin mode); 5 years (Parking mode, 12 daily triggers) |
-| Operating temp | -30 °C ~ +70 °C |
+| Operating temp | -30 °C to +70 °C |
 | Humidity | 0 %–95 % RH (non-condensing) |
 | Ingress protection | IP67 |
 | Dimensions | 118 × 65 × 32.5 mm |

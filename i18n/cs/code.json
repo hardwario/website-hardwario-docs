@@ -990,11 +990,32 @@
   "sticker.downlinkGenerator.error.rule": {
     "message": "Pravidlo {rule}: {error}, jinak zařízení pravidlo odmítne."
   },
+  "sticker.downlinkGenerator.error.ruleNumber": {
+    "message": "Číslo pravidla musí být 0 až 15."
+  },
+  "sticker.downlinkGenerator.error.ruleTwice": {
+    "message": "Pravidlo {rule} je uvedené dvakrát. Dejte každému pravidlu vlastní číslo."
+  },
+  "sticker.downlinkGenerator.error.ruleEmpty": {
+    "message": "Pravidlo {rule}: chybí hodnota."
+  },
+  "sticker.downlinkGenerator.error.parameterTwice": {
+    "message": "Parametr {key} je uvedený dvakrát. Nechte jen jeden řádek."
+  },
+  "sticker.downlinkGenerator.error.history": {
+    "message": "Vyplňte oba časy; konec nesmí být dřív než začátek."
+  },
   "sticker.downlinkGenerator.error.repeat": {
     "message": "Interval opakování musí být 0 až 999 s."
   },
   "sticker.downlinkGenerator.error.nothing": {
     "message": "Není co kódovat"
+  },
+  "sticker.downlinkGenerator.size.tooLong": {
+    "message": "Přes 222 bajtů: na jeden downlink v síti LoRaWAN je to moc. Rozdělte to do několika příkazů a uložení s restartem zaškrtněte až v posledním."
+  },
+  "sticker.downlinkGenerator.size.fastOnly": {
+    "message": "Přes 51 bajtů: v pásmu EU868 to síť odešle jen při DR3 (do 115 bajtů) nebo při DR4 a rychlejších (do 222 bajtů). Pro zařízení se slabým signálem to rozdělte do několika příkazů."
   },
   "sticker.downlinkGenerator.button.remove": {
     "message": "Odebrat"
@@ -1346,6 +1367,9 @@
   },
   "sticker.templateGenerator.field.history_enable.help": {
     "message": "Store-and-forward: ukládá naměřené hodnoty do flash paměti, aby je bylo možné odeslat později. Ve výchozím stavu vypnuto."
+  },
+  "sticker.templateGenerator.field.history_sensors": {
+    "message": "Zaznamenávané kanály"
   },
   "sticker.templateGenerator.field.history_sensors.help": {
     "message": "Které kanály se při zapnuté historii zaznamenávají (výchozí teplota a vlhkost). Kanál, jehož senzor je vypnutý, se nezaznamenává."

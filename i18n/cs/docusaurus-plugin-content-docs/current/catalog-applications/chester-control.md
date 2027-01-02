@@ -304,9 +304,10 @@ app config hygro-interval-aggreg <value>
 
 ## Řízení výstupů {#output-control}
 
-Podrobnosti najdete v dokumentaci HARDWARIO Cloud, konkrétně v kapitolách o [datech v downlinku](/cloud/downlink) a [příkladech API](/cloud/downlink).
+Výstupy ovládáte tak, že zařízení pošlete tento JSON:
 
-Výstupy ovládáte tak, že tento JSON odešlete na endpoint API cloudu (`https://api.prod.hardwario.cloud/v2/messages`), nebo v HARDWARIO Cloud otevřete zprávy zařízení a kliknete na „Create new downlink message“.
+- V HARDWARIO Cloud: otevřete **Messages** daného zařízení a klikněte na **+ SCHEDULE DOWNLINK**, viz [**Datový downlink**](/cloud/downlink/data).
+- Přes API: `POST https://api.hardwario.cloud/v2/spaces/<space-id>/devices/<device-id>/downlinks`, viz [**Odesílání downlinků**](/cloud/api/downlinks).
 
 ```
 {
@@ -323,6 +324,12 @@ Zařízení se v intervalu daném parametrem `interval-poll` dotazuje cloudu. Po
 
 
 ## Ukázková zpráva JSON {#example-json-message}
+
+:::info Firmware v4.1.0 a novější
+
+Příklad níže pochází ze staršího firmwaru. Od verze **v4.1.0** jsou hodnoty `voltage_rest`, `voltage_load` a `current_load` ve skupině `power.system` místo `system` a údaje o externím napájení ve skupině `power.external`, která nahrazuje `backup`. Viz [**poznámky ke kompatibilitě**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

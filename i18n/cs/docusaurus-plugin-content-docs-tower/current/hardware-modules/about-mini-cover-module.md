@@ -1,6 +1,7 @@
 ---
 slug: mini-cover-module
 title: Mini Cover Module
+description: "Mini Cover Module pro TOWER zakryje čelní stranu elektroniky menšího formátu 33 x 55 mm; zacvakne se do patice a hodí se k našim 3D tištěným krabičkám."
 ---
 import Image from '@theme/IdealImage';
 
@@ -25,7 +26,7 @@ Pokud používáte větší moduly, použijte místo něj náš standardní [**C
 - Estetický kryt elektroniky
 - Spodní piny pro **standardizovanou lištu HARDWARIO TOWER**
 - Rozsah provozních teplot: -20 až 70 °C
-- Mechanické rozměry: 88 x 55 mm
+- Mechanické rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/mini-cover-module)

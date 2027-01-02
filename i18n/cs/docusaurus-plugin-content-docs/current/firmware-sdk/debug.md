@@ -32,7 +32,7 @@ Ve VSCode stiskněte `Ctrl` + `P`, napište `ext install nordic-semiconductor.nr
 
 3. V levém panelu v sekci **Applications** klikněte na **+ Add build configuration**
 
-4. V možnosti **Board** vyberte `chester_nrf52840`. Nastavte **Optimization level** na **Optimize for debugging (-Og)**. Poté klikněte dole na tlačítko **Build Configuration**. Projekt se sestaví.
+4. V možnosti **Board** vyberte `chester/nrf52840`. Nastavte **Optimization level** na **Optimize for debugging (-Og)**. Poté klikněte dole na tlačítko **Build Configuration**. Projekt se sestaví.
 
 5. V levém panelu v sekci **Actions** klikněte na **Debug** a začněte kód ladit.
 

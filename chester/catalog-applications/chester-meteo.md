@@ -63,7 +63,7 @@ The hardware of this application consists of the following ordering codes:
 
 See [**Ordering Codes**](../ordering-codes.md) for more details.
 
-Firmware build variant: `west chester-update meteo --variant "CHESTER Meteo Z"`
+Firmware build variant: `west chester-update meteo --variant "CHESTER Meteo"` (CHESTER-Z backup support is built into the base **CHESTER Meteo** firmware)
 
 ## Measurement and behavior
 
@@ -130,6 +130,12 @@ meteo read ctr_meteo_a
 The latest firmware is available in Catalog Applications [Firmware chapter](index.md#application-firmware).
 
 ## Example JSON message
+
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `system`, and the external power source is in `power.external`, which replaces `backup`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -335,7 +341,7 @@ Pressure is in **pascals**.
           "mdn": 98073
         }
       ]
-    },
+    }
   },
   "hygrometer": {
     "temperature": {

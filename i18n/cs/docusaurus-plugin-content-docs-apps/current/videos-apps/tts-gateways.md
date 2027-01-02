@@ -1,6 +1,7 @@
 ---
 slug: tts-gateways
 title: Přidání bran
+description: "Videonávod: jak v The Things Stack zaregistrovat bránu podle Gateway EUI, nastavit její parametry a vygenerovat a stáhnout API klíče."
 title_meta: "Přidání bran (videonávod The Things Stack)"
 ---
 

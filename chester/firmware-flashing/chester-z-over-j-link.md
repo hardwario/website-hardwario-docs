@@ -17,8 +17,8 @@ You will need the following hardware and software tools:
 
 * One of these operating systems:
 
-  * **Ubuntu 20.04** and **Ubuntu 22.04**
-  * **macOS 11** and **macOS 12**
+  * **Ubuntu 22.04** or newer
+  * **macOS**
   * **Windows 10** and **Windows 11**
 
 * Target device **CHESTER-Z1** (mounted in the top cover)

@@ -95,7 +95,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | Accuracy | ±10 |
 | Detection capability | E-cigarettes, traditional cigarettes, marijuana |
 | **Environmental sensors** | |
-| Temperature | -20 °C ~ +60 °C, Accuracy ±0.2 °C |
+| Temperature | -20 °C to +60 °C, Accuracy ±0.2 °C |
 | Humidity | 0–100 % RH, Accuracy ±2 % |
 | Particulate matter | PM1.0, PM2.5, PM10 (0-1000 μg/m³) |
 | TVOC | 0-2000 μg/m³ |
@@ -110,7 +110,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | Water/gas resistance | Resilient against false alarms |
 | **Physical characteristics** | |
 | Power supply | 5 V/1A USB Type-C or PoE Splitter |
-| Operating temp | -5°C ~ +45 °C |
+| Operating temp | -5 °C to +45 °C |
 | Humidity | 0 %–95 % RH (non-condensing) |
 | Ingress protection | IP30 |
 | Dimensions | Ø128 × 40 mm |

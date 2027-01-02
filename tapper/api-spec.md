@@ -30,11 +30,36 @@ TAPPER has multiple events defined in the API.
 | `tapper/$id/event/tamper` | `{"timestamp": float, "state": "active" \| "inactive"}` |
 |  `tapper/$id/event/tag`   |            `{"timestamp": float, "id": str}`            |
 
+While the enclosure is open, TAPPER sends `event/tamper` twice a second. The value is the state of the tamper switch: an open enclosure releases it, so the `state` is `inactive`.
+
 :::info[Tags]
 
 TAPPER sends the NFC tag UID as a big-endian hex string.
 
 :::
+
+## Status
+
+Every 60 seconds, TAPPER sends its status to the topic `tapper/$id/stats`:
+
+```json
+{
+    "timestamp": 1747951200.5,
+    "system": {
+        "uptime": "86400.5",
+        "cpu": 3.1,
+        "memory": 41.2,
+        "disk": 18.7,
+        "temperature": 44.0
+    },
+    "tamper": {
+        "state": "active"
+    }
+}
+```
+
+- `uptime` is in seconds and comes as text, `cpu`, `memory` and `disk` are in percent, `temperature` is the temperature of the processor in °C.
+- `tamper.state` is `active` while the enclosure is closed.
 
 ## Interfaces
 
@@ -120,7 +145,7 @@ It can either have a `"state"` or a `"pattern"` element.
   |  `p1`   |  one long blink   |
   |  `p2`   |  two long blinks  |
   |  `p3`   | three long blinks |
-  |  `p4`   | four long blinks  |
+  | `p4`    | four short blinks |
 
   ```json
   "visual": {
@@ -142,7 +167,7 @@ The only element is `pattern`, which can have the value `p1`, `p2`, `p3`, or `p4
 |  `p1`   |  one long beep   |
 |  `p2`   |  two long beeps  |
 |  `p3`   | three long beeps |
-|  `p4`   | four long beeps  |
+| `p4`    | four short beeps |
 
 ```json
 "acoustic": {

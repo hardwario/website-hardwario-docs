@@ -48,7 +48,7 @@ The catalog **CHESTER Current Z** hardware consists of the following ordering co
 
 See [**Ordering Codes**](/chester/ordering-codes) for more details.
 
-Firmware build variant: `west chester-update current --variant "CHESTER Current Z"`
+Firmware build variant: `west chester-update current --variant "CHESTER Current"` (CHESTER-Z backup support is built into the base **CHESTER Current** firmware)
 
 ### CHESTER Current 1W
 
@@ -92,7 +92,7 @@ For the wiring diagram to **CHESTER Current**, please follow the [**terminal blo
 
 - The current **battery voltage** and **external DC voltage** are sent in every report.
 - When the DC power input changes, the timestamp of the change event is stored altogether with the **connected**/**disconnected** state, this information is buffered, and the buffer of the events is sent (at the latest) with the regular report (parameter `interval-report`).
-- Optionally, DC power input changes to the **connected** (parameter `backup-report-connected`) or **disconnected** (parameter `backup-report-disconnected`) states can be reported **immediately** or with a configurable **delay** (parameter `event-report-delay`) to allow capturing multiple subsequent input changes.
+- Optionally, DC power input changes to the **connected** (parameter `power config report-connected`) or **disconnected** (parameter `power config report-disconnected`) states can be reported **immediately** or with a configurable **delay** (parameter `event-report-delay`) to allow capturing multiple subsequent input changes.
 - The maximum number of reports per hour is configurable (parameter `event-report-rate`). The event throttling limits communication bandwidth and preserves the battery lifespan.
 
 > **Caution:** The next report interval is calculated at the beginning of the transmission cycle as the `interval-report` parameter (specified in seconds) ±20 % spread. This spread is intentionally random to avoid transmission aliasing for multiple devices operating in the same place (e.g., powered from a local DC line). If such a spread was not implemented, the device transmission could synchronously overlap.
@@ -109,8 +109,6 @@ app config interval-poll 0
 app config downlink-wdg-interval 129600
 app config event-report-delay 1
 app config event-report-rate 30
-app config backup-report-connected true
-app config backup-report-disconnected true
 app config channel-active-1 false
 app config channel-active-2 false
 app config channel-active-3 false
@@ -141,7 +139,7 @@ app config channel-calib-mode-3 "rms"
 app config channel-calib-mode-4 "rms"
 app config w1-therm-interval-sample 60
 app config w1-therm-interval-aggreg 300
-app config mode "lte"
+app config mode "none"
 ```
 
 ## Specific commands
@@ -191,9 +189,11 @@ app config event-report-rate <value>
 Use these commands to enable/disable reporting of the backup module power input connect/disconnect events:
 
 ```
-app config backup-report-connected <true/false>
-app config backup-report-disconnected <true/false>
+power config report-connected <true/false>
+power config report-disconnected <true/false>
 ```
+
+In firmware older than v4.1.0, these two commands are `app config backup-report-connected` and `app config backup-report-disconnected`.
 
 ### Analog channels
 
@@ -236,12 +236,12 @@ app config channel-calib-y1-<n> <value>
 Command to set **calibration mode** on the channel `n` (index 1-4):
 
 ```
-app config channel-calib-mode-<n> <avg/rms>
+app config channel-calib-mode-<n> <mean/rms>
 ```
 
 | Mode | Description | Use case |
 |------|-------------|----------|
-| `avg` | Mean (average) value | DC signals, slow-changing values |
+| `mean` | Mean (average) value | DC signals, slow-changing values |
 | `rms` | Root Mean Square | AC signals, current transformers |
 
 ### Channel commands
@@ -282,6 +282,12 @@ The latest firmware is available in Catalog Applications [Firmware chapter](/che
 | **CHESTER Current** | v4.1.0 | [Download](https://firmware.hardwario.com/chester/4fa7b8226df249b987ca175a06da6ec4) |
 
 ## Example JSON message
+
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `system`, and the external power source is in `power.external`, which replaces `backup`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 ### LTE
 
@@ -412,11 +418,11 @@ The calibration system uses **two-point linear interpolation** to convert raw mV
 |-----------|------|-------|---------|-------------|
 | `channel-active-<1..4>` | bool | true/false | false | Enable channel |
 | `channel-differential-<1..4>` | bool | true/false | false | Differential mode |
-| `channel-calib-x0-<1..4>` | float | -10000..10000 | 0.00 | Raw mV at point 0 |
-| `channel-calib-x1-<1..4>` | float | -10000..10000 | 0.00 | Raw mV at point 1 |
-| `channel-calib-y0-<1..4>` | float | -10000..10000 | 0.00 | Real value at point 0 |
-| `channel-calib-y1-<1..4>` | float | -10000..10000 | 0.00 | Real value at point 1 |
-| `channel-calib-mode-<1..4>` | enum | avg/rms | rms | Calibration mode |
+| `channel-calib-x0-<1..4>` | float | -1000000..1000000 | 0.00 | Raw mV at point 0 |
+| `channel-calib-x1-<1..4>` | float | -1000000..1000000 | 0.00 | Raw mV at point 1 |
+| `channel-calib-y0-<1..4>` | float | -1000000..1000000 | 0.00 | Real value at point 0 |
+| `channel-calib-y1-<1..4>` | float | -1000000..1000000 | 0.00 | Real value at point 1 |
+| `channel-calib-mode-<1..4>` | enum | mean/rms | rms | Calibration mode |
 
 ### Calibration procedure
 
@@ -560,16 +566,16 @@ Replace `<n>` with the target channel number (1–4):
 
 ```shell
 # Define linear approximation points
-app config channel-calib-x0 <n> 0
-app config channel-calib-y0 <n> 0
-app config channel-calib-x1 <n> 625
-app config channel-calib-y1 <n> 300
+app config channel-calib-x0-<n> 0
+app config channel-calib-y0-<n> 0
+app config channel-calib-x1-<n> 625
+app config channel-calib-y1-<n> 300
 
 # Set measurement mode to RMS (Root Mean Square)
-app config channel-calib-mode <n> rms
+app config channel-calib-mode-<n> rms
 
 # Enable differential input mode
-app config channel-differential <n> true
+app config channel-differential-<n> true
 ```
 
 :::caution

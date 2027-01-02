@@ -171,7 +171,7 @@ This built-in network server allows you to manage sensors directly through the g
 | Housing | PC+ABS, White |
 | Ingress protection | IP30 |
 | Installation | Desktop / Wall / Ceiling |
-| Operating temp | -20 °C ~ +50 °C |
+| Operating temp | -20 °C to +50 °C |
 | Humidity | 0–95 % RH (non-cond.) |
 | **Approvals** | CE, FCC |
 

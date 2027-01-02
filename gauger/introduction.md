@@ -17,7 +17,7 @@ To get your GAUGER running, read the [**Initial Configuration**](operation-instr
 
 <div className="device-photo" style={{"--dp-w": "300px"}}>
 
-<img src="/img/gauger-intro.webp" data-zoom-src="/img/gauger-intro.webp" alt="GAUGER" />
+<img src="/img/gauger-intro.webp" data-zoom-src="/img/gauger-intro.webp" alt="GAUGER" width="750" height="750" />
 
 </div>
 

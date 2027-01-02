@@ -1,6 +1,7 @@
 ---
 slug: tag-module
 title: Tag Module
+description: "TOWER Tag Module connects up to six HARDWARIO tags on two independent I2C buses, so one node can carry two tags with the same address."
 ---
 import Image from '@theme/IdealImage';
 

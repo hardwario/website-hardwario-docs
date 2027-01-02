@@ -1,12 +1,13 @@
 ---
 slug: chirpstack-ember
 title: Adding gateways
+description: "Video tutorial: connect a LoRaWAN gateway such as EMBER to ChirpStack v4, step by step."
 title_meta: "Adding Gateways (ChirpStack video tutorial)"
 ---
 
 import Image from '@theme/IdealImage';
 
-# ChirpStack v4 - how to add a gateway to a LoRaWAN network {#chirpstack-v4---how-to-add-gateway-to-a-lorawan-network}
+# ChirpStack v4: how to add a gateway to a LoRaWAN network {#chirpstack-v4---how-to-add-gateway-to-a-lorawan-network}
 
 ## Tutorial overview
 

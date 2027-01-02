@@ -1,6 +1,7 @@
 ---
 slug: i2c-bus
 title: "Sběrnice I²C"
+description: "Dvě sběrnice I2C modulu Core Module, jejich vývody a 7bitové adresy modulů a tagů TOWER: přehled pro připojení vlastního senzoru nebo čipu."
 ---
 import Image from '@theme/IdealImage';
 

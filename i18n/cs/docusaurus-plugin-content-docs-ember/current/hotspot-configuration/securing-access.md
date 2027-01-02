@@ -6,7 +6,7 @@ description: "Konfigurace zařízení EMBER Hotspot: seznamy rozhraní, pravidla
 
 # Zabezpečení přístupu {#securing-access}
 
-Zařízení **EMBER Hotspot** chrání firewall a další nastavení podle [**tohoto článku společnosti MikroTik**](https://help.mikrotik.com/docs/display/ROS/Securing+your+router).
+Zařízení **EMBER Hotspot** chrání firewall a další nastavení podle [**tohoto článku společnosti MikroTik**](https://manual.mikrotik.com/docs/getting-started/securing-your-router/).
 
 ## Seznamy rozhraní {#interface-lists}
 

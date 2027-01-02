@@ -46,7 +46,7 @@ Model V2 běží na systému **WisGateOS 2**, který má oproti starším model�
 | **Síť** | Ethernet, Wi-Fi (802.11b/g/n) |
 | **Mobilní síť** | Volitelně (LTE Cat 4), *ověřte u konkrétního SKU* |
 | **Provozní teplota** | -10 °C až +55 °C |
-| **Rozměry** | 166 x 129 x 43 mm |
+| **Rozměry** | 166 × 129 × 43 mm |
 | **Krytí** | IP30 (pouze pro vnitřní použití) |
 
 ---

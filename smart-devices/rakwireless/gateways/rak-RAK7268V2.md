@@ -46,7 +46,7 @@ This V2 model runs on the **WisGateOS 2**, which offers a more modern interface,
 | **Network** | Ethernet, Wi-Fi (802.11b/g/n) |
 | **Cellular** | Optional (LTE Cat 4), *check specific SKU* |
 | **Operating temp.** | -10 °C to +55 °C |
-| **Dimensions** | 166 x 129 x 43 mm |
+| **Dimensions** | 166 × 129 × 43 mm |
 | **IP Rating** | IP30 (Indoor use only) |
 
 ---

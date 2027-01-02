@@ -21,12 +21,12 @@ Tento článek popisuje hardwarovou konfiguraci zařízení TAPPER.
 | Maximální spotřeba                   |                     2,5 W |
 | **Vstupy**                           |                           |
 | Jmenovitý průřez vodiče svorkovnice  |        1,5 mm<sup>2</sup> |
-| Napájecí konektor DC jack            |               1.35x3.5 mm |
+| Napájecí konektor DC jack            |             1.35 × 3.5 mm |
 | **Výstupy**                          |                           |
 | RGB LED                              | 355 mcd, 710 mcd, 140 mcd |
 | Bzučák                               |          80 dBA / 2,7 kHz |
 | **Fyzické vlastnosti**               |                           |
-| Rozměry krabičky                     |            155x84x21.3 mm |
+| Rozměry krabičky                     |        155 × 84 × 21.3 mm |
 | Materiál krabičky                    |        ASA+PC (UL 94 V-0) |
 | Krytí krabičky                       |                      IP40 |
 | Barva krabičky                       |    dopravní bílá RAL 9016 |

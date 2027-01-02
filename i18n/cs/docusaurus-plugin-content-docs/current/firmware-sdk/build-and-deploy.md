@@ -1,7 +1,7 @@
 ---
 slug: build-and-deploy
 title: Sestavení a nasazení
-description: "Sestavení firmwaru zařízení CHESTER příkazem west build, název a verze ve FW_NAME a FW_VERSION a nahrání do HARDWARIO Cloud nástrojem HARDWARIO CLI."
+description: "Sestavení firmwaru zařízení CHESTER příkazem west build, nastavení názvu a verze a nahrání do HARDWARIO Cloud nástrojem HARDWARIO CLI."
 ---
 import Image from '@theme/IdealImage';
 
@@ -26,13 +26,13 @@ Tento článek vysvětluje, jak sestavit, nasadit a nahrát firmware aplikace do
 
 ## Nasazení {#deploy}
 
-Ve finálním sestavení by firmware měl obsahovat svůj název a verzi. Obojí pak uvidíte v aplikaci **HARDWARIO Manager** i v shellu zařízení po zadání příkazu `info show`. Verze firmwaru se odesílá i v paketech NB-IoT.
+Ve finálním sestavení by firmware měl obsahovat svůj název a verzi. Obojí pak uvidíte v aplikaci **HARDWARIO Manager** i v shellu zařízení po zadání příkazu `info show`. Zařízení je posílá také do **HARDWARIO Cloud**.
 
 1. Smažte předchozí sestavení příkazem `rm -rf build/`.
 
-2. Přidejte do příkazu pro sestavení proměnné prostředí `FW_NAME` a `FW_VERSION`:
-     - Linux a macOS: `FW_NAME="CHESTER Input Z" FW_VERSION="v1.5.0" west build`.
-     - Windows: `cmd /C "set FW_NAME=CHESTER Input Z && set FW_VERSION=v1.5.0 && west build"`.
+2. Nastavte název a verzi. Postup závisí na tom, odkud aplikace pochází, viz další dvě části.
+
+3. Sestavte aplikaci příkazem `west build`.
 
 :::tip
 
@@ -40,20 +40,37 @@ HARDWARIO používá [sémantické verzování](https://semver.org/). Verze firm
 
 :::
 
-Binární soubor nebo soubor ZIP teď můžete distribuovat pro **aktualizaci DFU**, nebo ho nahrát do **HARDWARIO Cloud**, jak popisuje následující kapitola.
+Binární soubor nebo soubor ZIP teď můžete distribuovat pro **aktualizaci DFU**, nebo ho nahrát do **HARDWARIO Cloud**, viz [**Nahrání firmwaru**](#firmware-upload).
 
-:::tip
+### Vlastní projekt {#name-and-version-own-project}
 
-Název a verzi firmwaru můžete zapsat i napevno do projektu. Stačí do souboru projektu `CMakeLists.txt` před příkaz `project` přidat tyto řádky:
+Přidejte do příkazu pro sestavení proměnné prostředí `FW_NAME` a `FW_VERSION`:
+
+- Linux a macOS: `FW_NAME="CHESTER Input Z" FW_VERSION="v1.5.0" west build`.
+- Windows: `cmd /C "set FW_NAME=CHESTER Input Z && set FW_VERSION=v1.5.0 && west build"`.
+
+Název a verzi firmwaru můžete zapsat i napevno do projektu. Do souboru `CMakeLists.txt` aplikace přidejte před příkaz `find_package` dva řádky `set`:
 
 ```
 set(ENV{FW_NAME} "CHESTER Input Z")
 set(ENV{FW_VERSION} "v1.5.0")
 
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(input)
 ```
 
+:::note
+
+Sestavení vypíše varování `Deprecated FW_VERSION is used`. Verze se i tak nastaví správně. Novější způsob je převzít verzi z tagu v Gitu, jak to dělají katalogové aplikace: před příkazem `find_package` vkládají soubor `scripts/version.cmake` z SDK.
+
 :::
+
+### Katalogová aplikace {#name-and-version-catalog-application}
+
+Katalogové aplikace ve složce `chester/applications/` si název a verzi nastavují samy, proměnná `FW_NAME` na příkazové řádce u nich proto nic nezmění.
+
+- **Název:** je to `name` varianty v souboru `project.yaml`. Změňte ho tam a spusťte `west chester-update` s novým názvem, například `west chester-update --variant "CHESTER Input Z"`. Příkaz ho zapíše do `CMakeLists.txt`.
+- **Verze:** bere se z posledního anotovaného tagu v Gitu. Před sestavením uložte změny do commitu a vytvořte tag, například `git tag -a v1.5.0 -m "v1.5.0"`. Pokud za tagem následují další commity, verze obsahuje i jejich počet a hash commitu.
 
 ## Nahrání firmwaru {#firmware-upload}
 

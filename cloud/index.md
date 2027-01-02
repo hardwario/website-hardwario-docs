@@ -16,7 +16,7 @@ description: "HARDWARIO Cloud is a device management platform for CHESTER and ot
 | **Devices** | Add and manage IoT devices, view real-time status and firmware info |
 | **Messages** | Browse uplink/downlink messages with JSON viewer and basic dashboard |
 | **Tags** | Label groups of devices and connect them to connectors |
-| **Connectors** | Webhook-based data forwarding with JavaScript transformation |
+| **Connectors** | Forward messages to your HTTP endpoint, MQTT broker or NATS server, with a JavaScript transformation |
 | **Downlink** | Send config, data or shell commands to devices remotely |
 | **Firmware** | Push firmware updates over the air (FOTA) |
 | **API** | Full REST API access with API keys |

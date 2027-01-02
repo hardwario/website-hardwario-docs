@@ -33,7 +33,7 @@ Zobrazené bajty jsou **nezašifrovaný** `AppConfigMessage`. Na běžném zař�
 :::info Poznámky k polím
 - **Přepínače** se zapisují vždy: schopnost nastavená na *vypnuto* se zapíše jako false, nezůstane beze změny. Zaškrtněte jen řádky nastavení, která má šablona obsahovat.
 - U **čísel** nápověda uvádí povolený rozsah a hodnoty se kontrolují. Interval vzorkování přijímá i `0` (vzorek těsně před každým odesláním) a limit alarmů přijímá `0` (vypnuto).
-- **Pravidla alarmů** se kódují do stejných 17bajtových binárních slotů, jaké používá [**Generátor příkazů přes downlink**](/sticker/connectivity/downlink-commands-generator) a příkaz shellu `alarm`; tady je ale místo vkládání hexadecimálních řetězců sestavíte v editoru pravidel.
+- **Pravidla alarmů** se kódují do 17bajtových slotů firmwaru v1.4.x. Firmware v2.0.0 používá 18bajtová pravidla, která sestaví [**Generátor příkazů přes downlink**](/sticker/connectivity/downlink-commands-generator). Oba formáty nejsou zaměnitelné.
 :::
 
 Úplný seznam konfigurovatelných parametrů a jejich význam najdete v [**přehledu konfiguračních parametrů**](/sticker/developer-access/configuration). Jak hotovou šablonu načíst do aplikace a zapsat do zařízení, popisují stránky [**Šablony**](./templates.md) a [**Instalace aplikace**](../install.md); počítejte přitom s převodem popsaným výše.

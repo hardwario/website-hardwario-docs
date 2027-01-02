@@ -17,7 +17,7 @@ Jak zařízení GAUGER zprovoznit, popisuje návod [**Počáteční konfigurace*
 
 <div className="device-photo" style={{"--dp-w": "300px"}}>
 
-<img src="/img/gauger-intro.webp" data-zoom-src="/img/gauger-intro.webp" alt="GAUGER" />
+<img src="/img/gauger-intro.webp" data-zoom-src="/img/gauger-intro.webp" alt="GAUGER" width="750" height="750" />
 
 </div>
 

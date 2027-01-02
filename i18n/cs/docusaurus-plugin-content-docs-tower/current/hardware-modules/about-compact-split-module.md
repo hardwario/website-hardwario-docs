@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-S modulem <b>Compact Split Module</b> můžete použít <b>dva vrchní moduly</b> nebo postavit kompaktnější sestavu. Vznikne tak mnohem víc zařízení, která kombinují například <a href="../about-lcd-module"><b>LCD Module</b></a>, <a href="../about-climate-module"><b>Climate Module</b></a>, <a href="../about-pir-module"><b>PIR Module</b></a> a mnoho dalších. Modul také rozdělí sestavu do dvou sloupců, takže postavíte <b>kompaktnější zařízení</b>.
+S modulem <b>Compact Split Module</b> můžete použít <b>dva vrchní moduly</b> nebo postavit kompaktnější sestavu. Vznikne tak mnohem víc zařízení, která kombinují například <a href="../lcd-module/"><b>LCD Module</b></a>, <a href="../climate-module/"><b>Climate Module</b></a>, <a href="../pir-module/"><b>PIR Module</b></a> a mnoho dalších. Modul také rozdělí sestavu do dvou sloupců, takže postavíte <b>kompaktnější zařízení</b>.
 
 Piny má vyvedené zespodu, a proto je <b>modul tenčí</b>.
 

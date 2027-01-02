@@ -83,7 +83,7 @@ Below is the minimized set of commands that is extracted from the **CHESTER SDK*
    git switch -c awesome-company/current
    ```
 
-1. Implement your desired changes (e.g., in the directory `chester/application/current`).
+1. Implement your desired changes (e.g., in the directory `chester/applications/current`).
 
    :::tip
 

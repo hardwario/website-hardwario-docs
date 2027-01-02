@@ -1,13 +1,13 @@
 ---
 slug: installation-on-macos
 title: Instalace na macOS
-description: "Instalace CHESTER SDK v systému macOS 12 a 13: Homebrew, virtuální prostředí Pythonu a nástroj West, na závěr sestavení a nahrání ukázky blinky."
+description: "Instalace CHESTER SDK na Mac s čipem Apple: Homebrew, virtuální prostředí Pythonu a West, nakonec sestavení a nahrání ukázky blinky."
 ---
 import Image from '@theme/IdealImage';
 
 # Instalace na macOS {#installation-on-macos}
 
-Tento článek vás provede instalací **CHESTER SDK** v systému **macOS**. Postup je otestovaný na verzích **macOS 12 (Monterey)** a **macOS 13 (Ventura)**.
+Tento článek vás provede instalací **CHESTER SDK** v systému **macOS**. Potřebujete počítač Mac s **čipem Apple**; Zephyr, na kterém SDK stojí, už počítače Mac s procesorem Intel nepodporuje.
 
 :::caution
 

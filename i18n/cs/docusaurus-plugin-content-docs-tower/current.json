@@ -21,11 +21,11 @@
   },
   "sidebar.docs.category.Hardware interfaces": {
     "message": "Hardwarová rozhraní",
-    "description": "The label for category 'Hardware Interfaces' in sidebar 'docs'"
+    "description": "The label for category 'Hardware interfaces' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Hardware Interfaces.link.generated-index.description": {
+  "sidebar.docs.category.Hardware interfaces.link.generated-index.description": {
     "message": "Elektrická a softwarová rozhraní dostupná na modulech HARDWARIO TOWER.",
-    "description": "The generated-index page description for category 'Hardware Interfaces' in sidebar 'docs'"
+    "description": "The generated-index page description for category 'Hardware interfaces' in sidebar 'docs'"
   },
   "sidebar.docs.link.Step-by-step projects": {
     "message": "Projekty krok za krokem",
@@ -54,5 +54,13 @@
   "sidebar.docs.category.Hardware": {
     "message": "Hardware",
     "description": "The label for category 'Hardware' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.TOWER Playground": {
+    "message": "TOWER Playground",
+    "description": "The label for category 'TOWER Playground' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.TOWER Bridge": {
+    "message": "TOWER Bridge",
+    "description": "The label for category 'TOWER Bridge' in sidebar 'docs'"
   }
 }

@@ -107,7 +107,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | Configuration | NFC / Downlink |
 | **Physical characteristics** | |
 | Power supply | 100-250 VAC mains power |
-| Operating temp | -20 °C ~ +60 °C |
+| Operating temp | -20 °C to +60 °C |
 | Ingress protection | IP20 |
 | Dimensions | 110 × 62.3 × 34.6 mm |
 | Weight | 117.5 g |

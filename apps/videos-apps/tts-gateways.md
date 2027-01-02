@@ -1,12 +1,13 @@
 ---
 slug: tts-gateways
 title: Adding gateways
+description: "Video tutorial: register a gateway in The Things Stack by its Gateway EUI, set its parameters, generate and download the API keys."
 title_meta: "The Things Stack: Adding Gateways (video)"
 ---
 
 import Image from '@theme/IdealImage';
 
-# The Things Stack - how to add a gateway to a LoRaWAN network {#the-things-stack---how-to-add-gateway-to-a-lorawan-network}
+# The Things Stack: how to add a gateway to a LoRaWAN network {#the-things-stack---how-to-add-gateway-to-a-lorawan-network}
 
 ## Tutorial overview
 

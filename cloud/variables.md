@@ -21,8 +21,8 @@ In the Variables section, you can upload **decryption keys** used to decode data
 
 3. Fill in the following information:  
    - **Device** → select your device  
-   - **Name of Variable** → enter the wM-Bus address of the meter, all 8 digits including the leading zeros  
-   - **Value of Variable** → enter the decryption key of the meter  
+   - **Name** → enter the wM-Bus address of the meter, all 8 digits including the leading zeros  
+   - **Value** → enter the decryption key of the meter  
    - **Environment** → select `wmbus`  
    - **Comment** → optional, you may add a comment if needed  
 

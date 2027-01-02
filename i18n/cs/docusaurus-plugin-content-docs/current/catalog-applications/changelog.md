@@ -52,7 +52,7 @@ Toto vydání přidává subsystém `ctr_power`, diagnostiku sítě LTE a sestav
 
 ### LTE a cloud {#v410-lte-cloud}
 
-- Přidána diagnostika sítě `lte scan` a `lte ncellmeas` a příkaz `lte history` s odmítnutími registrace a jejich příčinami.
+- Přidána diagnostika sítě `lte scan` a `lte ncellmeas` (ve vlastním sestavení s `CONFIG_CTR_LTE_V2_SCAN=y`) a příkaz `lte history` s odmítnutími registrace a jejich příčinami.
 - Vyšší spolehlivost připojení: neúspěšné přenosy i kroky inicializace cloudu se opakují a modem se po ztrátě sítě zotaví bez resetu.
 - RSRP a RSRQ se nyní počítají stejně jako v knihovně `modem_info` od Nordicu (RSRP vychází o 1 dB nižší).
 

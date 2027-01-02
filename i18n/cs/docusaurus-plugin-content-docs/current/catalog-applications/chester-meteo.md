@@ -63,7 +63,7 @@ Hardware této aplikace tvoří tyto položky (objednací kódy):
 
 Podrobnosti najdete na stránce [**Objednací kódy**](../ordering-codes.md).
 
-Varianta sestavení firmwaru: `west chester-update meteo --variant "CHESTER Meteo Z"`
+Varianta sestavení firmwaru: `west chester-update meteo --variant "CHESTER Meteo"` (podpora záložního modulu CHESTER-Z je součástí základního firmwaru **CHESTER Meteo**)
 
 ## Měření a chování {#measurement-and-behavior}
 
@@ -130,6 +130,12 @@ meteo read ctr_meteo_a
 Nejnovější firmware najdete na stránce Katalogové aplikace v kapitole [Firmware aplikací](index.md#application-firmware).
 
 ## Ukázková zpráva JSON {#example-json-message}
+
+:::info Firmware v4.1.0 a novější
+
+Příklad níže pochází ze staršího firmwaru. Od verze **v4.1.0** jsou hodnoty `voltage_rest`, `voltage_load` a `current_load` ve skupině `power.system` místo `system` a údaje o externím napájení ve skupině `power.external`, která nahrazuje `backup`. Viz [**poznámky ke kompatibilitě**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -335,7 +341,7 @@ Tlak je v **pascalech**.
           "mdn": 98073
         }
       ]
-    },
+    }
   },
   "hygrometer": {
     "temperature": {

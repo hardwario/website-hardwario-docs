@@ -2,6 +2,8 @@
  * Swizzled DocCard to fix Docusaurus bug where ASCII digits (0-9) are
  * incorrectly detected as emojis via Unicode \p{Emoji} property.
  * This causes labels like "1-Wire Bus" to split into icon="1", title="-Wire Bus".
+ * The fallback icon is a Lucide line icon (the brand's icon set), not the emoji of the original. Title and
+ * description are shown in full: custom.css, "Doc cards".
  */
 import React from 'react';
 import {
@@ -14,12 +16,13 @@ import {
 } from '@docusaurus/theme-common/internal';
 import isInternalUrl from '@docusaurus/isInternalUrl';
 import Layout from '@theme/DocCard/Layout';
+import Lucide from '@site/src/components/Lucide';
 
-function getFallbackEmojiIcon(item) {
+function getFallbackIcon(item) {
   if (item.type === 'category') {
-    return '🗃';
+    return <Lucide name="folder" />;
   }
-  return isInternalUrl(item.href) ? '📄️' : '🔗';
+  return <Lucide name={isInternalUrl(item.href) ? 'file-text' : 'external-link'} />;
 }
 
 function getIconTitleProps(item) {
@@ -29,9 +32,9 @@ function getIconTitleProps(item) {
   const isRealEmoji =
     extracted.emoji != null &&
     extracted.emoji.codePointAt(0) > 127;
-  const emoji = isRealEmoji ? extracted.emoji : getFallbackEmojiIcon(item);
+  const icon = isRealEmoji ? extracted.emoji : getFallbackIcon(item);
   const title = isRealEmoji ? extracted.rest.trim() : item.label;
-  return {icon: emoji, title};
+  return {icon, title};
 }
 
 function CardCategory({item}) {

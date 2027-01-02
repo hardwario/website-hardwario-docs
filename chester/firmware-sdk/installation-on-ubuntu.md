@@ -1,13 +1,13 @@
 ---
 slug: installation-on-ubuntu
 title: Installation on Ubuntu
-description: "Install the CHESTER SDK on Ubuntu 22.04 LTS: udev rules, APT packages, a Python virtual environment and West workspace, then build and flash blinky."
+description: "Install the CHESTER SDK on Ubuntu 24.04 LTS: udev rules, APT packages, a Python virtual environment and West workspace, then build and flash blinky."
 ---
 import Image from '@theme/IdealImage';
 
 # Installation on Ubuntu
 
-The following article will guide you through the **CHESTER SDK** installation on **Ubuntu**. It has been tested on **Ubuntu 22.04 LTS**.
+The following article will guide you through the **CHESTER SDK** installation on **Ubuntu**. Use **Ubuntu 24.04 LTS** or newer: the SDK needs Python 3.12, and Ubuntu 22.04 has Python 3.10.
 
 :::caution
 

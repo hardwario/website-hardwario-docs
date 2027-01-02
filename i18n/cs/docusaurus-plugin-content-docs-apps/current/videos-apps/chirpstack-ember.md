@@ -1,6 +1,7 @@
 ---
 slug: chirpstack-ember
 title: Přidání bran
+description: "Videonávod: jak krok za krokem připojit bránu LoRaWAN, například EMBER, k serveru ChirpStack v4."
 title_meta: "Přidání bran (videonávod ChirpStack)"
 ---
 

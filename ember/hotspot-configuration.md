@@ -7,7 +7,7 @@ import Image from '@theme/IdealImage';
 
 # Hotspot configuration
 
-In this article, you will find details on the EMBER Hotspot configuration. It is defined by the [**RouterOS configuration script**](https://help.mikrotik.com/docs/display/ROS/Getting+started).
+In this article, you will find details on the EMBER Hotspot configuration. It is defined by the [**RouterOS configuration script**](https://manual.mikrotik.com/docs/getting-started/).
 
 ## System concept
 

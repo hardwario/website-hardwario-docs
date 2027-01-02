@@ -104,6 +104,22 @@ Parametry komunikace nastavíte v terminálu CHESTER těmito příkazy:
 
 
 ```
+app config serial-mode modbus
+app config serial-baudrate 9600
+app config serial-parity none
+app config serial-stop-bits 1
+app config device-0 "em1xx,1"
+config save
+```
+
+Příkazy platí pro variantu RS-485 firmwaru [**CHESTER Serial**](../../catalog-applications/chester-serial.md). `device-0` je první slot pro zařízení; `em1xx,1` je typ zařízení a adresa Modbus elektroměru. Nastavení sériové linky musí odpovídat elektroměru. Příkaz `config save` konfiguraci uloží a zařízení restartuje.
+
+<details>
+<summary><b>Firmware s parametrem em-type</b></summary>
+
+Firmware, který zná parametr `em-type`, se nastavuje takto a jeho hodnoty mají klíče jako `E_ENERGY_METER.METER_1.POWER.MEASUREMENTS`:
+
+```
 app config modbus-baud "9600"
 app config modbus-addr "1"
 app config modbus-parity "none"
@@ -112,17 +128,24 @@ app config em-type "g1"
 config save
 ```
 
+</details>
+
 ---
 
 ## Měřené hodnoty {#measured-values}
 
-| Měřená hodnota | Klíč / cesta                                   |
-|----------------|----------------------------------------------|
-| Proud        | E_ENERGY_METER.METER_1.CURRENT.MEASUREMENTS  |
-| Napětí        | E_ENERGY_METER.METER_1.VOLTAGE.MEASUREMENTS  |
-| Výkon          | E_ENERGY_METER.METER_1.POWER.MEASUREMENTS    |
-| Frekvence      | E_ENERGY_METER.METER_1.FREQUENCY.MEASUREMENTS|
-| Odebraná energie       | E_ENERGY_METER.METER_1.ENERGY_IN.MEASUREMENTS|
-| Dodaná energie         | E_ENERGY_METER.METER_1.ENERGY_OUT.MEASUREMENTS|
+V každém hlášení firmwaru CHESTER Serial je elektroměr jednou položkou seznamu `devices` s hodnotou `type_name` `em1xx`. Každý vzorek odebraný od posledního hlášení je jednou položkou jeho seznamu `data` s těmito klíči:
+
+| Měřená hodnota | Klíč |
+| :--- | :--- |
+| Napětí | `voltage` |
+| Proud | `current` |
+| Činný výkon | `power` |
+| Zdánlivý výkon | `power_apparent` |
+| Jalový výkon | `power_reactive` |
+| Účiník | `power_factor` |
+| Frekvence | `frequency` |
+| Odebraná energie | `energy_in` |
+| Dodaná energie | `energy_out` |
 
 ---

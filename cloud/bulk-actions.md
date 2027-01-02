@@ -21,8 +21,11 @@ it to open the Bulk Actions dialog.
 ## Running an action
 
 The dialog shows the number of **selected devices** and offers five tabs, one per kind of action.
-Tick **Save as batch (track progress)** to record the operation as a batch so you can follow its
-progress afterwards, then click **RUN** to apply the action to every selected device.
+Click **RUN** to apply the action to every selected device.
+
+For **Config** and **Firmware**, tick **Save as batch (track progress)** to record the operation as a
+batch and follow its progress under **Batch ops** in the left sidebar. With more than 50 devices, a batch is
+required.
 
 ### Config
 

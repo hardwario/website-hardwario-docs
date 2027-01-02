@@ -104,7 +104,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | **Physical characteristics** | |
 | Power supply | 802.3at PoE+ or 12 V/2A DC |
 | Power consumption | Avg. 7–10 W, max 15–24 W |
-| Operating temp | -20 °C ~ +50 °C |
+| Operating temp | -20 °C to +50 °C |
 | Humidity | 0 %–95 % RH (non-condensing) |
 | Ingress protection | IP65 |
 | Dimensions | 200 × 35 × 85 mm |

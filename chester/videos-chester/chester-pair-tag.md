@@ -69,7 +69,7 @@ In this guide, you’ll learn how to pair and manage up to eight tags with your 
 
 18. If pairing still does not work, you must manually save the MAC address.
 
-19. Do this using the command tag config device add MAC_address, which you can find on the tag or in the QR code.
+19. Do this using the command tag config devices add MAC_address, which you can find on the tag or in the QR code.
 
 20. After entering it, the tag will automatically be added to the first free slot.
 

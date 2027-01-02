@@ -13,7 +13,7 @@ import Image from '@theme/IdealImage';
 
 <div className="device-photo" style={{"--dp-w": "211px"}}>
 
-<img src="/img/tapper-product.webp" data-zoom-src="/img/tapper-product.webp" alt="TAPPER" />
+<img src="/img/tapper-product.webp" data-zoom-src="/img/tapper-product.webp" alt="TAPPER" width="680" height="1160" />
 
 </div>
 

@@ -1,13 +1,13 @@
 ---
 slug: installation-on-ubuntu
 title: Instalace na Ubuntu
-description: "Instalace CHESTER SDK v Ubuntu 22.04 LTS: pravidla udev, balíčky APT, virtuální prostředí Pythonu, pracovní prostor West a sestavení ukázky blinky."
+description: "Instalace CHESTER SDK v Ubuntu 24.04 LTS: pravidla udev, balíčky APT, virtuální prostředí Pythonu, pracovní prostor West a sestavení ukázky blinky."
 ---
 import Image from '@theme/IdealImage';
 
 # Instalace na Ubuntu {#installation-on-ubuntu}
 
-Tento článek vás provede instalací **CHESTER SDK** v systému **Ubuntu**. Postup je otestovaný na verzi **Ubuntu 22.04 LTS**.
+Tento článek vás provede instalací **CHESTER SDK** v systému **Ubuntu**. Použijte **Ubuntu 24.04 LTS** nebo novější: SDK potřebuje Python 3.12 a Ubuntu 22.04 má Python 3.10.
 
 :::caution
 

@@ -63,6 +63,11 @@
   font-size: 0.9rem;
 }
 
+.button + .check {
+  display: flex;
+  margin-top: 0.75rem;
+}
+
 .hint {
   font-size: 0.8rem;
   color: var(--ifm-color-emphasis-700); /* 4.5:1 at small sizes (emphasis-600 was 3.1:1) */
@@ -78,7 +83,7 @@
   display: block;
   margin-top: 0.2rem;
   font-size: 0.75rem;
-  color: var(--ifm-color-danger);
+  color: var(--ifm-color-danger-contrast-foreground); /* 4.5:1 in both themes */
 }
 
 .rule {
@@ -174,14 +179,14 @@
   padding: 0.6rem 0.75rem;
   border-radius: var(--ifm-global-radius);
   background: var(--ifm-color-danger-contrast-background);
-  color: var(--ifm-color-danger-dark);
+  color: var(--ifm-color-danger-contrast-foreground); /* 4.5:1 in both themes */
   font-size: 0.9rem;
 }
 
 .warning {
   margin-top: 0.5rem;
   font-size: 0.85rem;
-  color: var(--ifm-color-warning-dark);
+  color: var(--ifm-color-warning-contrast-foreground); /* 4.5:1 in both themes (warning-dark was 1.9:1 on white) */
 }
 
 .note {

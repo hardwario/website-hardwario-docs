@@ -1,7 +1,7 @@
 ---
 slug: chester-push
 title: CHESTER Push
-description: "Katalogová aplikace CHESTER Push: tlačítka s potvrzením LED a bzučákem, krátký a dlouhý stisk, modul CHESTER-Z1-F s baterií Li-Ion a varianta Flip Mode."
+description: "Katalogová aplikace CHESTER Push: tlačítka s potvrzením LED a bzučákem, krátký a dlouhý stisk, modul CHESTER-Z1-F s baterií Li-Ion a nastavení LED."
 ---
 import Image from '@theme/IdealImage';
 
@@ -34,27 +34,31 @@ Zařízení **CHESTER Push** hlásí také teplotu a svou orientaci (z vestavěn
 
 ### Chování LED {#led-behaviour}
 
-Aplikace umí signalizovat stisky tlačítek na LED dvěma způsoby a zákazník si vybere variantu firmwaru, která mu lépe vyhovuje.
+Po každém stisku se rozsvítí LED stisknutého tlačítka: zeleně při krátkém stisku, červeně při dlouhém. Po 5 sekundách zhasne (parametr `led-timeout`). Parametr `led-mode` určuje, co se stane, když stisknete několik tlačítek po sobě:
 
-- Standardní varianta **CHESTER Push**:
+- `multiple` (výchozí): každé tlačítko má svou LED, nezávisle na ostatních.
+- `single`: svítí jen LED naposledy stisknutého tlačítka, LED předchozího tlačítka zhasne.
 
-  LED na stisknutém tlačítku svítí 2 sekundy (zeleně při krátkém stisku, červeně při dlouhém).
+Těmito příkazy nastavíte režim a dobu svícení v sekundách (při hodnotě `0` svítí LED, dokud ji nezhasne zpráva downlink):
 
-  :::tip
+```
+app config led-mode <multiple/single>
+app config led-timeout <0-86400>
+```
 
-  Tato varianta je vhodná pro provoz s nízkou spotřebou (na vestavěnou baterii **Li-Ion** vydrží měsíce).
+Tímto příkazem nastavíte barvy krátkého a dlouhého stisku jednoho tlačítka (`x` nebo `1` až `4`), každou jako 24bitové číslo RGB, například `00FF00,FF0000`:
 
-  :::
+```
+app config button-<n> <click_color>,<hold_color>
+```
 
-- Alternativní varianta **CHESTER Push FM** (zkratka **Flip Mode**):
+:::caution
 
-  Červeně se rozsvítí LED naposledy stisknutého tlačítka a LED předchozího tlačítka zhasne.
+Trvale svítící LED rychle vybíjí baterii. Když parametr `led-timeout` nastavíte na `0`, zařízení není vhodné pro provoz s nízkou spotřebou.
 
-  :::caution
+:::
 
-  Tato varianta není vhodná pro provoz s nízkou spotřebou, protože trvale svítící LED rychle vybíjí baterii.
-
-  :::
+Před firmwarem v4.1.0 svítila LED 2 sekundy a chování režimu `single` mělo samostatný firmware **CHESTER Push FM** (Flip Mode).
 
 ## Popis hardwaru {#chester-push}
 
@@ -75,9 +79,7 @@ Výchozí konfigurace, jak ji vypíše příkaz `app config show`:
 ```
 app config interval-report 1800
 app config event-report-delay 1
-app config event-report-rate 60
-app config backup-report-connected false
-app config backup-report-disconnected false
+app config event-report-rate 30
 ```
 
 ## Příkazy aplikace {#specific-commands}
@@ -115,15 +117,23 @@ Limit šetří baterii zařízení a snižuje objem přenášených dat. Pravide
 Těmito příkazy zapnete nebo vypnete hlášení připojení a odpojení napájení na vstupu záložního modulu:
 
 ```
-app config backup-report-connected false
-app config backup-report-disconnected false
+power config report-connected <true/false>
+power config report-disconnected <true/false>
 ```
+
+Ve firmwaru starším než v4.1.0 jsou to příkazy `app config backup-report-connected` a `app config backup-report-disconnected`.
 
 ## Firmware {#firmware}
 
 Nejnovější firmware najdete na stránce Katalogové aplikace v kapitole [Firmware aplikací](index.md#application-firmware).
 
 ## Ukázková zpráva JSON {#example-json-message}
+
+:::info Firmware v4.1.0 a novější
+
+Příklad níže pochází ze staršího firmwaru. Od verze **v4.1.0** jsou hodnoty `voltage_rest`, `voltage_load` a `current_load` ve skupině `power.system` místo `system` a údaje o externím napájení ve skupině `power.external`, která nahrazuje `backup`. Viz [**poznámky ke kompatibilitě**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,13 +1,13 @@
 ---
 slug: installation-on-windows
 title: Instalace na Windows
-description: "Instalace CHESTER SDK ve Windows 10 a 11: Python, balíčky Chocolatey, pracovní prostor West v cestě bez mezer, sestavení a nahrání ukázky blinky."
+description: "Instalace CHESTER SDK ve Windows 11: Python, balíčky Chocolatey, pracovní prostor West v cestě bez mezer, sestavení a nahrání ukázky blinky."
 ---
 import Image from '@theme/IdealImage';
 
 # Instalace na Windows {#installation-on-windows}
 
-Tento článek vás provede instalací **CHESTER SDK** v systému **Windows**. Postup je otestovaný na **Windows 10 a 11**.
+Tento článek vás provede instalací **CHESTER SDK** v systému **Windows**. Použijte **Windows 11**.
 
 :::caution
 
@@ -23,7 +23,7 @@ Instalace je rozdělená do několika částí. Na konci sestavíte ukázku `bli
 
 :::tip
 
-Pokud už máte v systému nainstalovaný **Python**, tento krok přeskočte.
+Pokud už máte v systému nainstalovaný **Python 3.12** nebo novější, tento krok přeskočte.
 
 :::
 

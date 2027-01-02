@@ -17,11 +17,11 @@ Budete potřebovat tento hardware a software:
 
 * Jeden z těchto operačních systémů:
 
-  * Ubuntu 20.04 / 22.04
-  * macOS 11 / 12 (s nainstalovaným Homebrew)
+  * Ubuntu 22.04 nebo novější
+  * macOS (s nainstalovaným Homebrew)
   * Windows 10 / Windows 11
 
-* Nainstalovanou distribuci **Python 3**:
+* Nainstalovaný **Python 3.10** nebo novější:
 
   <Tabs groupId="operating-system">
   <TabItem value="windows" label="Windows" default>
@@ -40,7 +40,7 @@ Budete potřebovat tento hardware a software:
   Spusťte tento příkaz v aplikaci **Terminál**:
 
   ```
-  sudo apt install python3
+  sudo apt install python3 python3-venv
   ```
 
   </TabItem>
@@ -107,15 +107,19 @@ Budete potřebovat tento hardware a software:
    python3 -m venv hardwario-venv
    ```
 
+   Ve **Windows** napište `python` místo `python3`.
+
 1. Aktivujte virtuální prostředí pro Python:
 
    ```
    source hardwario-venv/bin/activate
    ```
 
+   Ve **Windows** použijte `hardwario-venv\Scripts\activate.bat`.
+
    :::caution
 
-   Po zavření aplikace **Terminál** nebo **Příkazový řádek** musíte virtuální prostředí Pythonu znovu aktivovat. Stačí zadat příkaz z postupu výše: `source hardwario-venv/bin/activate`.
+   Po zavření aplikace **Terminál** nebo **Příkazový řádek** musíte virtuální prostředí Pythonu znovu aktivovat. Stačí zadat příkaz z postupu výše.
 
    :::
 

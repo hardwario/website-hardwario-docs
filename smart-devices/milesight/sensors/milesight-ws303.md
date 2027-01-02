@@ -99,7 +99,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | **Physical characteristics** | |
 | Power supply | 1 × CR2450 (590 mAh) |
 | Battery life | approx. 5.7 years (typical use, 25 °C) |
-| Operating temp | -10 °C ~ +60 °C |
+| Operating temp | -10 °C to +60 °C |
 | Humidity | 0 %–100 % RH (non-condensing) |
 | Ingress protection | IP67 |
 | Dimensions | 63 × 63 × 14 mm |

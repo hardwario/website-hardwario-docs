@@ -32,7 +32,7 @@ In VSCode hit `Ctrl` + `P` and type `ext install nordic-semiconductor.nrf-connec
 
 3. In the left panel in **Applications** section, click **+ Add build configuration**
 
-4. In the **Board** option select `chester_nrf52840`. Set **Optimization level** to **Optimize for debugging (-Og)**. Then click **Build Configuration** button on the bottom. The project is built.
+4. In the **Board** option select `chester/nrf52840`. Set **Optimization level** to **Optimize for debugging (-Og)**. Then click **Build Configuration** button on the bottom. The project is built.
 
 5. In the left panel in **Actions** click on the **Debug** and start debugging your code.
 

@@ -1,12 +1,13 @@
 ---
 slug: tts-end-devices
 title: Adding end devices
+description: "Video tutorial: create an application in The Things Stack and register LoRaWAN end devices, from the registration method to the identifiers."
 title_meta: "The Things Stack: Adding End Devices (video)"
 ---
 
 import Image from '@theme/IdealImage';
 
-# The Things Stack - how to add end devices to a LoRaWAN network {#the-things-stack--how-to-add-end-devices-to-a-lorawan-network}
+# The Things Stack: how to add end devices to a LoRaWAN network {#the-things-stack--how-to-add-end-devices-to-a-lorawan-network}
 
 ## Tutorial overview
 

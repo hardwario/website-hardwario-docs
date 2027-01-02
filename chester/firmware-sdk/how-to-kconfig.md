@@ -53,7 +53,7 @@ When pre-processing all Kconfig options, this will result in one of these macros
 
 :::tip
 
-You can debug the generated Kconfig options by looking into the file `build/zephyr/include/autoconf.h`. This file is automatically injected into all source/header files.
+You can debug the generated Kconfig options by looking into the file `build/application/zephyr/include/generated/zephyr/autoconf.h`, where `application` is the name of your application folder. This file is automatically injected into all source/header files.
 
 :::
 

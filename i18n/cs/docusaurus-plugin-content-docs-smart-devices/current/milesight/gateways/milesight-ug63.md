@@ -171,6 +171,6 @@ Ve vestavěném síťovém serveru spravujete senzory přímo z webového rozhra
 | Materiál krytu | PC+ABS, bílá |
 | Krytí | IP30 |
 | Instalace | Na stůl / na stěnu / na strop |
-| Provozní teplota | -20 °C ~ +50 °C |
+| Provozní teplota | -20 °C až +50 °C |
 | Vlhkost | 0–95 % RH (nekondenzující) |
 | **Certifikace** | CE, FCC |

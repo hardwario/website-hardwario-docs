@@ -833,6 +833,22 @@ html[data-theme='dark'] {
   color: #252532;
 }
 
+/* The quick list under the search field: the path under each hit reaches 4.5:1 (it was 2.7:1), and in dark the
+   words found and the chosen row are Sky like every link there (white on the light Red was 3.7:1). */
+html {
+  --search-local-muted-color: var(--ifm-color-emphasis-700);
+}
+
+html[data-theme='dark'] {
+  --search-local-highlight-color: #009cfa;
+  --search-local-hit-active-color: #16161d;
+}
+
+/* The field on the search page is an input too. */
+[class*='searchQueryInput'] {
+  font-family: inherit;
+}
+
 .navbar__search-input::placeholder,
 .navbar input[type='search']::placeholder {
   color: #6b6a6a;
@@ -933,4 +949,37 @@ html[data-theme='dark'] {
 /* The language icon sits on the text's baseline, 2 px above the middle of the bar. */
 .navbar [class*='iconLanguage'] {
   translate: 0 0.125rem;
+}
+
+/* The logo's own proportions: its place in the bar is kept before the file is there, so the menu beside it
+   does not jump to the right. */
+.navbar__logo img {
+  aspect-ratio: auto 381.74 / 60;
+}
+
+/* A picture written as <img width height> keeps its proportions in a column narrower than that width: without
+   this only the width shrank, and the CHESTER boards in HARDWARIO Monitor stood stretched, most on a phone. */
+.theme-doc-markdown img[width][height] {
+  height: auto;
+}
+
+/* Such a picture stands alone between two paragraphs (not in a <p> like a Markdown picture): the space under it is
+   that of every other picture. */
+.theme-doc-markdown :not(p) > .framed-image:not([style]),
+.theme-doc-markdown > .framed-image:not([style]) {
+  display: block;
+  margin-bottom: var(--ifm-leading);
+}
+
+/* Doc cards (the overview page of a sidebar category): title and description in full, each page's description is
+   written for it. Docusaurus cuts both after one line. */
+.theme-doc-card-title,
+.theme-doc-card-description {
+  overflow: visible;
+  text-wrap: pretty;
+  white-space: normal;
+}
+.theme-doc-card-icon {
+  display: flex;
+  flex-shrink: 0;
 }

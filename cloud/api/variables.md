@@ -25,5 +25,5 @@ curl -X POST \
 ```
 
 List and filter with `GET …/variables?device_id=<device-id>` (also `name`,
-`environment`, `secure`). Manage a single variable with `GET/PUT/DELETE
+`comment`, `environment`, `locked`). Manage a single variable with `GET/PUT/DELETE
 …/variables/{id}`, and pin values with `…/variables/{id}/lock` and `/unlock`.

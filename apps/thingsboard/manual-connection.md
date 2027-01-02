@@ -127,11 +127,18 @@ The code covers the common CHESTER measurements and BLE tags. You can edit it ri
         Object.assign(dataMap[ts], values);
     }
 
+    // Voltages: in body.power since firmware v4.1.0, in body.system and body.backup before
+    const battery = body.power?.system || body.system;
+    const external = body.power?.external;
+    const backup = external
+        ? { line_voltage: external.line_voltage, batt_voltage: external.backup_voltage, state: external.line }
+        : body.backup;
+
     // Common CHESTER parameters
     pushToData(sharedtimestamp, {
-        'current_load': body.system?.current_load,
-        'voltage_load': body.system?.voltage_load,
-        'voltage_rest': body.system?.voltage_rest,
+        'current_load': battery?.current_load,
+        'voltage_load': battery?.voltage_load,
+        'voltage_rest': battery?.voltage_rest,
         'uptime': body.system?.uptime,
         'message.version': body.message?.version,
         'message.sequence': body.message?.sequence,
@@ -143,9 +150,9 @@ The code covers the common CHESTER measurements and BLE tags. You can edit it ri
         'attribute.fw_name': body.attribute?.fw_name,
         'attribute.fw_version': body.attribute?.fw_version,
         'attribute.serial_number': body.attribute?.serial_number,
-        'backup.line_voltage': body.backup?.line_voltage,
-        'backup.batt_voltage': body.backup?.batt_voltage,
-        'backup.state': body.backup?.state,
+        'backup.line_voltage': backup?.line_voltage,
+        'backup.batt_voltage': backup?.batt_voltage,
+        'backup.state': backup?.state,
         'thermometer.temperature': body.thermometer?.temperature,
         'accelerometer.accel_x': body.accelerometer?.accel_x,
         'accelerometer.accel_y': body.accelerometer?.accel_y,

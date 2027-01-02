@@ -101,7 +101,7 @@ Monitor the **Network Status** in the top bar of the home screen.
 |----------|-------------|-----------|
 | **Real-time Testing** | Displays instant RSSI and SNR values for your current position | Immediate verification of network status at your exact location |
 | **Signal Evaluation** | Tests various combinations of Data Rate (DR) and Spreading Factor (SF7–SF12) | Identifying the most stable SF/DR settings for reliable operation |
-| **Noise Scan** | Scans the spectrum (863–870 MHz) to measure background radio interference | Identifying "radio smog" that could block sensor communication |
+| **Noise Scan** | Scans the spectrum (863–870 MHz) to measure background radio interference | Identifying “radio smog” that could block sensor communication |
 | **Coverage Mapping** | GPS-tracked signal quality mapping | Identifying optimal deployment locations |
 | **Ping-pong Simulation** | Simulates bidirectional communication | Testing downlink capabilities |
 
@@ -186,8 +186,8 @@ A lower RSSI value (more negative) indicates a cleaner environment.
 | **Physical characteristics** | |
 | Power supply | 4.3 V/4300 mAh Li-ion rechargeable |
 | Battery life | approx. 8 hours active / >300 hours standby |
-| Operating temp | -10 °C ~ +50 °C |
-| Storage temp | -20 °C ~ +60 °C |
+| Operating temp | -10 °C to +50 °C |
+| Storage temp | -20 °C to +60 °C |
 | Humidity | 95 % RH (non-condensing) |
 | Ingress protection | IP65 |
 | Dimensions | 178 × 83 × 17 mm |

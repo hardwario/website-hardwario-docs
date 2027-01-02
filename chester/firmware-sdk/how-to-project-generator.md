@@ -9,7 +9,7 @@ import Image from '@theme/IdealImage';
 
 The **CHESTER SDK Project Generator** manages **variants** of catalog applications and generates their configuration from a **YAML** file. You can look at `project.yaml` files to see different variants.
 
-Then you call `west chester-update --variant "CHESTER Clime 1W"` to update project files, then you call `west build` to recompile project.
+Then you call `west chester-update --variant "CHESTER Clime RTD"` to update project files, then you call `west build` to recompile project.
 
 ## WEST command
 
@@ -19,11 +19,11 @@ Then you call `west chester-update --variant "CHESTER Clime 1W"` to update proje
 
 `west chester-update <name> --variant <variant-name>` Generate files based on project.yaml variant features.
 
-`west chester-update <name> --version <v.X.Y.Z>` Generate files based on project.yaml using the specified `fw_version`.
+`west chester-update <name> --version <v.X.Y.Z>` Generate files based on project.yaml using the specified `fw_version`. The build uses this version only when Git is not available, otherwise it takes the version from the last Git tag, see [**Build and deploy**](build-and-deploy.md#name-and-version-catalog-application).
 
 Examples:
 
-`west chester-update clime --variant chester-clime-z`
+`west chester-update clime --variant chester-clime-iaq`
 
 `west chester-update clime --variant chester-clime-rtd --version v3.2.1`
 
@@ -116,6 +116,8 @@ features:
   |     Machine Probe     |     subsystem-machine-probe     |              `CONFIG_CTR_MACHINE_PROBE=y`               |
   |       MB7066-A        |       subsystem-mb7066-a        | `CONFIG_MB7066_TIMER4=y` `CONFIG_MB7066_SAMPLE_COUNT=1` |
   |       MB7066-B        |       subsystem-mb7066-b        | `CONFIG_MB7066_TIMER4=y` `CONFIG_MB7066_SAMPLE_COUNT=1` |
+  |         Power         |         subsystem-power         |                  `CONFIG_CTR_POWER=y`                   |
+  |         Radon         |         subsystem-radon         |                  `CONFIG_CTR_RADON=y`                   |
   |          RTC          |          subsystem-rtc          |                   `CONFIG_CTR_RTC=y`                    |
   |          RTD          |          subsystem-rtd          |                   `CONFIG_CTR_RTD=y`                    |
   |       Settings        |       subsystem-settings        |                   `CONFIG_SETTINGS=y`                   |
@@ -147,7 +149,7 @@ features:
 - custom-y
 ```
 
-These features will enable the necessary configurations on: `app.overlay`, `Kconfig`, `prj.conf`. Furthermore, they are also included in `features.h` by pre-pending `FEATURE_*` such as:
+These features will enable the necessary configurations on: `app.overlay`, `Kconfig`, `prj.conf`. Furthermore, they are also included in `feature.h` by pre-pending `FEATURE_*` such as:
 ```c
 #define FEATURE_SUBSYSTEM_BLE 1
 #define FEATURE_HARDWARE_CHESTER_Z 1
@@ -155,7 +157,7 @@ These features will enable the necessary configurations on: `app.overlay`, `Kcon
 #define FEATURE_CUSTOM_Y 1
 ```
 
-File `features.h` is included during compilation automatically and it is not needed to include it by `#include` anywhere.
+File `feature.h` is included during compilation automatically and it is not needed to include it by `#include` anywhere.
 
 #### Config options
 Each config option allows for specific parameter settings, enabling precise control and customization of the application's behavior. These are then generated to `app_config.c` and `app_config.h`.
@@ -333,13 +335,13 @@ struct app_config {
 ```
 
 ### Features `depends_on`
-Once the **Project Generator** is executed `features.h` and `variants.h` are generated based on the selected **variant** and **features**. This enables the addition of dependencies to any parameter by including lines such as:
+Once the **Project Generator** is executed `feature.h` and `Kconfig.variant` are generated based on the selected **variant** and **features**. This enables the addition of dependencies to any parameter by including lines such as:
 ```yaml
-depends_on: defined(FEATURE_<feature_name>)`
+depends_on: defined(FEATURE_<FEATURE_NAME>)
 ```
 or
 ```yaml
-depends_on: defined(VARIANT_<variant_name>)`
+depends_on: defined(CONFIG_VARIANT_<VARIANT_NAME>)
 ```
 
 :::tip

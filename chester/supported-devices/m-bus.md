@@ -1,6 +1,7 @@
 ---
 slug: m-bus_sensors
 title: M-Bus sensors
+description: "Wired M-Bus with CHESTER: how the EN 13757 two-wire meter bus works, its topology, voltage and current per slave, message structure and limits."
 sidebar_label: M-Bus devices
 ---
 

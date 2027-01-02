@@ -1,6 +1,7 @@
 ---
 slug: bridge-module
 title: Bridge Module
+description: "TOWER Bridge Module connects modules and tags to a computer or Raspberry Pi over Micro-USB: FT260 converter, two I2C buses, UART and power for the modules."
 ---
 import Image from '@theme/IdealImage';
 

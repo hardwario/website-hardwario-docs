@@ -58,7 +58,7 @@ SOURCES = {
 
 # What step 3 should report. Order-of-magnitude drift means a sitemap changed
 # shape and the filters above need revisiting before the run is trustworthy.
-EXPECTED = {"docs": 504, "www": 128, "store": 299}
+EXPECTED = {"docs": 495, "www": 142, "store": 321}
 
 # 3 — Collect the URL list from the sitemaps.
 #
@@ -269,18 +269,20 @@ print("\nextracted {} pages, {} failed".format(len(pages), len(failures)))
 # build ("Mirror of GitLab release vX"), and the upstream ones are generated
 # commit lists or "Auto-built aarch64 binary" — noise that would outrank real
 # documentation.
+#
+# Only public repositories belong here: with GITHUB_TOKEN set, the README of a
+# private one would be indexed too. That is why sticker-configuration is missing.
 
 import os
 
 GITHUB_REPOS = [
     "chester-sdk",
     "sticker-firmware",
-    "sticker-configuration",
     "tapper",
     "tower",
     "tower-bridge",
     "py-hardwario",
-    "twr-sdk",
+    "tower-legacy",
 ]
 
 GITHUB_API = "https://api.github.com/repos/hardwario/{}"

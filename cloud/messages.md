@@ -15,12 +15,12 @@ The **Messages** page shows all messages exchanged between devices and the Cloud
 
 | Type | Direction | Description |
 |---|---|---|
-| **data** | up | Periodic uplink payload with sensor readings |
+| **data** | up/down | Up: sensor readings the device sends periodically. Down: JSON data for your firmware |
 | **session** | up/down | Exchanged during device boot. Contains firmware info, config hash, network parameters |
-| **config** | down | Configuration sent to the device (only when config hash changed) |
+| **config** | up/down | Up: the configuration the device reports. Down: the configuration sent to the device |
 | **encoder** | up | JSON key mapping used to compress data messages |
 | **decoder** | up | JSON key mapping used to decompress data messages |
-| **shell** | down | Shell commands scheduled for the device |
+| **shell** | up/down | Down: shell commands scheduled for the device. Up: its answer to them |
 | **firmware** | down | FOTA firmware update packets |
 
 ## Downlink states
@@ -30,8 +30,9 @@ Downlink messages (direction: `down`) have a delivery state:
 | State | Meaning |
 |---|---|
 | **pending** | Waiting for the device to wake up and poll the Cloud |
-| **sent** | Delivered to the device |
-| **cancelled** | Cancelled manually. The device will not receive this message |
+| **sent** | Sent to the device, which has not confirmed it yet |
+| **acked** | Confirmed by the device |
+| **cancelled** | Cancelled by a user or with its batch, or replaced. The device will not receive this message |
 
 ## Filtering
 

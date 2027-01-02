@@ -116,6 +116,22 @@ Parametry komunikace nastavíte v terminálu CHESTER těmito příkazy:
 ### Konfigurace zařízení CHESTER {#configuration-of-chester}
 
 ```
+app config serial-mode modbus
+app config serial-baudrate 9600
+app config serial-parity none
+app config serial-stop-bits 1
+app config device-0 "or_we_504,1"
+config save
+```
+
+Příkazy platí pro variantu RS-485 firmwaru [**CHESTER Serial**](../../catalog-applications/chester-serial.md). `device-0` je první slot pro zařízení; `or_we_504,1` je typ zařízení a adresa Modbus elektroměru. Nastavení sériové linky musí odpovídat elektroměru. Příkaz `config save` konfiguraci uloží a zařízení restartuje.
+
+<details>
+<summary><b>Firmware s parametrem em-type</b></summary>
+
+Firmware, který zná parametr `em-type`, se nastavuje takto a jeho hodnoty mají klíče jako `E_ENERGY_METER.METER_1.POWER.MEASUREMENTS`:
+
+```
 app config modbus-baud "9600"
 app config modbus-addr "1"
 app config modbus-parity "none"
@@ -123,6 +139,8 @@ app config modbus-stop-bits "1"
 app config em-type "orno"
 config save
 ```
+
+</details>
 
 ---
 
@@ -148,13 +166,17 @@ Konfigurace zařízení CHESTER musí **odpovídat konfiguraci elektroměru**.
 
 ## Měřené hodnoty {#measured-values}
 
-| Měřená hodnota | Klíč / cesta |
-|---------------|------------|
-| Napětí        | E_ENERGY_METER.METER_1.VOLTAGE.MEASUREMENTS |
-| Proud         | E_ENERGY_METER.METER_1.CURRENT.MEASUREMENTS |
-| Frekvence     | E_ENERGY_METER.METER_1.FREQUENCY.MEASUREMENTS |
-| Výkon         | E_ENERGY_METER.METER_1.POWER.MEASUREMENTS |
-| Účiník        | E_ENERGY_METER.METER_1.POWER_FACTOR.MEASUREMENTS |
-| Odebraná energie | E_ENERGY_METER.METER_1.ENERGY_IN.MEASUREMENTS |
+V každém hlášení firmwaru CHESTER Serial je elektroměr jednou položkou seznamu `devices` s hodnotou `type_name` `or_we_504`. Každý vzorek odebraný od posledního hlášení je jednou položkou jeho seznamu `data` s těmito klíči:
+
+| Měřená hodnota | Klíč |
+| :--- | :--- |
+| Napětí | `voltage` |
+| Proud | `current` |
+| Činný výkon | `power` |
+| Zdánlivý výkon | `power_apparent` |
+| Jalový výkon | `power_reactive` |
+| Účiník | `power_factor` |
+| Frekvence | `frequency` |
+| Odebraná energie | `energy_in` |
 
 ---

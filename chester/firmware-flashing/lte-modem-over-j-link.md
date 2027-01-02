@@ -30,7 +30,7 @@ You will need the following hardware and software tools:
   Run this command in the **Terminal** app:
 
   ```
-  sudo apt install python3
+  sudo apt install python3 python3-venv
   ```
 
   </TabItem>
@@ -96,6 +96,8 @@ You can install **HARDWARIO Command Line Tools** with these steps:
    ```
    python3 -m venv hardwario-venv
    ```
+
+   On **Windows**, type `python` instead of `python3`.
 
 1. Activate the **Python** virtual environment:
 

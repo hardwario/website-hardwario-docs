@@ -200,7 +200,9 @@ Na nosnou desku CHESTER-C5 osazujte CHESTER-X17 jen do slotu B, nikdy do slotu A
 
 ## Použití s CHESTER SDK {#chester-sdk-usage}
 
-V [CHESTER SDK](https://github.com/hardwario/chester-sdk) se modul CHESTER-X17 používá přes shieldy `ctr_x17_a` a `ctr_x17_b`, jeden pro každý slot: modul objednaný jako `CHESTER-X17:A` (viz [Objednací kódy](../ordering-codes.md#chester-x17)) se používá se shieldem `ctr_x17_a`.
+Ovladač modulu CHESTER-X17 pro CHESTER SDK se připravuje: prochází kontrolou v [pull requestu #15 v repozitáři chester-sdk](https://github.com/hardwario/chester-sdk/pull/15) a zatím není součástí žádného vydání CHESTER SDK. Tato část popisuje ovladač ve stavu z tohoto pull requestu; do vydání se podrobnosti ještě můžou změnit.
+
+Modul CHESTER-X17 se používá přes shieldy `ctr_x17_a` a `ctr_x17_b`, jeden pro každý slot: modul objednaný jako `CHESTER-X17:A` (viz [Objednací kódy](../ordering-codes.md#chester-x17)) se používá se shieldem `ctr_x17_a`.
 
 ### Zapnutí modulu {#enabling-the-module}
 

@@ -178,24 +178,30 @@ Nastavení zařízení CHESTER musí odpovídat hodnotám nastaveným v elektrom
 
 ## Měřené hodnoty {#measured-values}
 
-| Měřená hodnota | Klíč / cesta                                 |
-|----------------|----------------------------------------------|
-| Výkon          | E_ENERGY_METER.METER_3.POWER.MEASUREMENTS    |
-| Frekvence      | E_ENERGY_METER.METER_3.FREQUENCY.MEASUREMENTS|
-| Odebraná energie | E_ENERGY_METER.METER_3.ENERGY_IN.MEASUREMENTS|
-| Dodaná energie | E_ENERGY_METER.METER_3.ENERGY_OUT.MEASUREMENTS|
-| Napětí L1      | E_ENERGY_METER.METER_3.VOLTAGE_L1.MEASUREMENTS|
-| Napětí L2      | E_ENERGY_METER.METER_3.VOLTAGE_L2.MEASUREMENTS|
-| Napětí L3      | E_ENERGY_METER.METER_3.VOLTAGE_L3.MEASUREMENTS|
-| Proud L1       | E_ENERGY_METER.METER_3.CURRENT_L1.MEASUREMENTS|
-| Proud L2       | E_ENERGY_METER.METER_3.CURRENT_L2.MEASUREMENTS|
-| Proud L3       | E_ENERGY_METER.METER_3.CURRENT_L3.MEASUREMENTS|
-| Výkon L1       | E_ENERGY_METER.METER_3.POWER_L1.MEASUREMENTS |
-| Výkon L2       | E_ENERGY_METER.METER_3.POWER_L2.MEASUREMENTS |
-| Výkon L3       | E_ENERGY_METER.METER_3.POWER_L3.MEASUREMENTS |
-| Energie L1     | E_ENERGY_METER.METER_3.ENERGY_L1.MEASUREMENTS|
-| Energie L2     | E_ENERGY_METER.METER_3.ENERGY_L2.MEASUREMENTS|
-| Energie L3     | E_ENERGY_METER.METER_3.ENERGY_L3.MEASUREMENTS|
+V každém hlášení firmwaru CHESTER Serial je elektroměr jednou položkou seznamu `devices` s hodnotou `type_name` `or_we_516`. Každý vzorek odebraný od posledního hlášení je jednou položkou jeho seznamu `data` s těmito klíči:
+
+| Měřená hodnota | Klíč |
+| :--- | :--- |
+| Napětí L1 | `voltage_l1` |
+| Napětí L2 | `voltage_l2` |
+| Napětí L3 | `voltage_l3` |
+| Proud L1 | `current_l1` |
+| Proud L2 | `current_l2` |
+| Proud L3 | `current_l3` |
+| Činný výkon | `power` |
+| Činný výkon L1 | `power_l1` |
+| Činný výkon L2 | `power_l2` |
+| Činný výkon L3 | `power_l3` |
+| Zdánlivý výkon | `power_apparent` |
+| Jalový výkon | `power_reactive` |
+| Účiník | `power_factor` |
+| Účiník L1 | `power_factor_l1` |
+| Účiník L2 | `power_factor_l2` |
+| Účiník L3 | `power_factor_l3` |
+| Frekvence | `frequency` |
+| Energie celkem | `energy` |
+| Odebraná energie | `energy_in` |
+| Dodaná energie | `energy_out` |
 
 
 ---

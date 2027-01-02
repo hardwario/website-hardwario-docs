@@ -107,7 +107,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | Konfigurace | NFC / downlink |
 | **Fyzické vlastnosti** | |
 | Napájení | Síťové napájení 100-250 VAC |
-| Provozní teplota | -20 °C ~ +60 °C |
+| Provozní teplota | -20 °C až +60 °C |
 | Krytí | IP20 |
 | Rozměry | 110 × 62,3 × 34,6 mm |
 | Hmotnost | 117,5 g |

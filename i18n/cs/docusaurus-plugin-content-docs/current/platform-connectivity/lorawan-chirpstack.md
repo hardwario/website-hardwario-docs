@@ -44,7 +44,7 @@ lrw config show
 
 Uvidíte například tyto hodnoty:
 
-- `lrw config band` (např. `eu868`)
+- `lrw config band` (např. `EU868`, velkými písmeny)
 - `lrw config mode` (`otaa` / `abp`)
 - `lrw config deveui`
 - `lrw config joineui`

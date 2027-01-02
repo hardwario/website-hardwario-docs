@@ -136,11 +136,11 @@
 }
 
 .fieldWarn {
-  color: var(--ifm-color-warning-dark);
+  color: var(--ifm-color-warning-contrast-foreground); /* 4.5:1 in both themes (warning-dark was 1.9:1 on white) */
 }
 
 .fieldErr {
-  color: var(--ifm-color-danger);
+  color: var(--ifm-color-danger-contrast-foreground); /* 4.5:1 in both themes */
 }
 
 .select,
@@ -314,7 +314,7 @@
   padding: 0.6rem 0.75rem;
   border-radius: var(--ifm-global-radius);
   background: var(--ifm-color-danger-contrast-background);
-  color: var(--ifm-color-danger-dark);
+  color: var(--ifm-color-danger-contrast-foreground); /* 4.5:1 in both themes */
   font-size: 0.9rem;
 }
 

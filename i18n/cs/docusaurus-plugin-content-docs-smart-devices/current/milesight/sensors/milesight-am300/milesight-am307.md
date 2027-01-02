@@ -114,7 +114,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | **Software** | Konfigurace přes NFC / USB, prahové hodnoty, kalibrace, ukládání dat (18 000 záznamů) |
 | **Fyzické vlastnosti** | |
 | Napájení | 4 × baterie ER14505 nebo 5 V/1A (USB-C) |
-| Provozní teplota | -20 °C ~ +60 °C (E-Ink: 0 °C–40 °C) |
+| Provozní teplota | -20 °C až +60 °C (E-Ink: 0 °C–40 °C) |
 | Relativní vlhkost | 10–90 % (bez kondenzace) |
 | Krytí | IP30 |
 | Kryt | ABS, bílý |

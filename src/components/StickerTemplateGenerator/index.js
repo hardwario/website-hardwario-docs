@@ -51,7 +51,7 @@ const INTERVAL = [
     help: 'How often the device sends an uplink. 60 to 86400 s (default 900).'},
   {n: 4, key: 'history_enable', type: 'bool', label: 'Sensor history recording', def: false,
     help: 'Store-and-forward: record readings to flash for later replay. Default off.'},
-  {n: 5, key: 'history_sensors', type: 'bitmask', channels: HISTORY_CHANNELS, def: 3, divider: true,
+  {n: 5, key: 'history_sensors', type: 'bitmask', label: 'Recorded channels', channels: HISTORY_CHANNELS, def: 3, divider: true,
     help: 'Which channels to record when history is enabled (default Temperature + Humidity). A channel whose capability is off is not recorded.'},
   {n: 6, key: 'battery_level', type: 'uint32', label: 'Low-battery threshold', unit: 'mV', def: 2400,
     help: 'Voltage below which a low-battery alarm fires, in millivolts (default 2400 = 2.4 V).'},
@@ -395,9 +395,11 @@ function fieldIssue(f, value) {
 // Value control for one field. Module-level so its identity is stable across
 // renders (an inner component would remount on each keystroke and drop focus).
 function renderValue(f, cell, onChange) {
+  // The row's label belongs to its "include" checkbox, so the value carries the name itself.
+  const name = f.label && t('field.' + f.key, f.label);
   if (f.type === 'bool') {
     return (
-      <select className={styles.select} value={String(cell.value)}
+      <select className={styles.select} aria-label={name} value={String(cell.value)}
         onChange={(e) => onChange({value: e.target.value === 'true'})}>
         <option value="true">{t('on', 'on')}</option>
         <option value="false">{t('off', 'off')}</option>
@@ -406,7 +408,7 @@ function renderValue(f, cell, onChange) {
   }
   if (f.type === 'enum') {
     return (
-      <select className={styles.select} value={cell.value}
+      <select className={styles.select} aria-label={name} value={cell.value}
         onChange={(e) => onChange({value: parseInt(e.target.value, 10)})}>
         {f.options.map(([l, v]) => <option key={v} value={v}>{l}</option>)}
       </select>
@@ -429,7 +431,7 @@ function renderValue(f, cell, onChange) {
   // uint32
   return (
     <>
-      <input className={styles.inputSm} type="number" min={f.zeroOk ? 0 : f.min} max={f.max}
+      <input className={styles.inputSm} type="number" aria-label={name} min={f.zeroOk ? 0 : f.min} max={f.max}
         value={cell.value} onChange={(e) => onChange({value: e.target.value})} />
       {f.unit && <span className={styles.unit}>{f.unit}</span>}
     </>
@@ -633,7 +635,7 @@ export default function StickerTemplateGenerator() {
           ))}
 
           <div className={styles.field}>
-            <label className={styles.label}>{t('rules', 'Alarm rules')}</label>
+            <span className={styles.label}>{t('rules', 'Alarm rules')}</span>
             {aRules.length === 0 && (
               <div className={styles.hint}>{t('rules.none', 'No alarm rule yet. Add one to include it in the template.')}</div>
             )}
@@ -643,62 +645,64 @@ export default function StickerTemplateGenerator() {
               return (
                 <div key={i} className={styles.rule}>
                   <div className={styles.inline}>
-                    <div>
-                      <label className={styles.label}>{t('rule.slot', 'Slot (0-15)')}</label>
+                    <label>
+                      <span className={styles.label}>{t('rule.slot', 'Slot (0-15)')}</span>
                       <input className={styles.inputSm} type="number" min="0" max="15" value={r.slot}
                         onChange={(e) => updRule(i, {slot: e.target.value})} />
-                    </div>
-                    <div>
-                      <label className={styles.label}>{t('rule.action', 'Action')}</label>
+                    </label>
+                    <label>
+                      <span className={styles.label}>{t('rule.action', 'Action')}</span>
                       <select className={styles.select} value={r.action} onChange={(e) => updRule(i, {action: e.target.value})}>
                         <option value="set">{t('rule.action.set', 'Set rule')}</option>
                         <option value="clear">{t('rule.action.clear', 'Clear slot')}</option>
                       </select>
-                    </div>
+                    </label>
                     <button type="button" className={styles.remove} onClick={() => rmRule(i)}>{t('rule.remove', 'Remove')}</button>
                   </div>
                   {r.action === 'set' && (
                     <>
                       <div className={styles.inline}>
-                        <div>
-                          <label className={styles.label}>{t('rule.source', 'Source')}</label>
+                        <label>
+                          <span className={styles.label}>{t('rule.source', 'Source')}</span>
                           <select className={styles.select} value={r.source} onChange={(e) => setRuleSource(i, e.target.value)}>
                             {SOURCES.map((s) => <option key={s.id} value={s.id}>{t('source.' + s.id, s.label)}</option>)}
                           </select>
-                        </div>
-                        <div>
-                          <label className={styles.label}>{t('rule.quantity', 'Quantity')}</label>
+                        </label>
+                        <label>
+                          <span className={styles.label}>{t('rule.quantity', 'Quantity')}</span>
                           <select className={styles.select} value={r.quantity} onChange={(e) => updRule(i, {quantity: e.target.value})}>
                             {QUANTITIES.filter((x) => valid.includes(x.id)).map((x) => <option key={x.id} value={x.id}>{t('quantity.' + x.id, x.label)}</option>)}
                           </select>
-                        </div>
+                        </label>
                         <label className={styles.check}>
                           <input type="checkbox" checked={r.enabled} onChange={(e) => updRule(i, {enabled: e.target.checked})} /> {t('rule.enabled', 'Enabled')}
                         </label>
                       </div>
                       {q.kind === 'threshold' && (
                         <div className={styles.inline}>
-                          <div><label className={styles.label}>{t('rule.low', 'Low')}</label><input className={styles.inputSm} type="number" value={r.lo} onChange={(e) => updRule(i, {lo: e.target.value})} /></div>
-                          <div><label className={styles.label}>{t('rule.high', 'High')}</label><input className={styles.inputSm} type="number" value={r.hi} onChange={(e) => updRule(i, {hi: e.target.value})} /></div>
+                          <label><span className={styles.label}>{t('rule.low', 'Low')}</span><input className={styles.inputSm} type="number" value={r.lo} onChange={(e) => updRule(i, {lo: e.target.value})} /></label>
+                          <label><span className={styles.label}>{t('rule.high', 'High')}</span><input className={styles.inputSm} type="number" value={r.hi} onChange={(e) => updRule(i, {hi: e.target.value})} /></label>
                         </div>
                       )}
                       {q.kind === 'state' && (
                         <div className={styles.inline}>
-                          <div><label className={styles.label}>{t('rule.from', 'From')}</label><select className={styles.inputSm} value={r.from} onChange={(e) => updRule(i, {from: e.target.value})}><option value="0">0</option><option value="1">1</option></select></div>
-                          <div><label className={styles.label}>{t('rule.to', 'To')}</label><select className={styles.inputSm} value={r.to} onChange={(e) => updRule(i, {to: e.target.value})}><option value="0">0</option><option value="1">1</option></select></div>
+                          <label><span className={styles.label}>{t('rule.from', 'From')}</span><select className={styles.inputSm} value={r.from} onChange={(e) => updRule(i, {from: e.target.value})}><option value="0">0</option><option value="1">1</option></select></label>
+                          <label><span className={styles.label}>{t('rule.to', 'To')}</span><select className={styles.inputSm} value={r.to} onChange={(e) => updRule(i, {to: e.target.value})}><option value="0">0</option><option value="1">1</option></select></label>
                           <span className={styles.hint}>{r.from === r.to ? t('rule.level', 'level (active while line = To)') : t('rule.edge', 'edge (fires on this transition)')}</span>
                         </div>
                       )}
                       {q.kind === 'count' && (
                         <div className={styles.inline}>
-                          <div><label className={styles.label}>{t('rule.count', 'Events per report interval')}</label><input className={styles.inputSm} type="number" value={r.count} onChange={(e) => updRule(i, {count: e.target.value})} /></div>
+                          <label><span className={styles.label}>{t('rule.count', 'Events per report interval')}</span><input className={styles.inputSm} type="number" value={r.count} onChange={(e) => updRule(i, {count: e.target.value})} /></label>
                         </div>
                       )}
                       <div className={styles.inline}>
                         <div>
-                          <label className={styles.label}>{t('rule.dwell', 'Dwell (s)')}</label>
-                          <input className={styles.inputSm} type="number" min="0" max={DWELL_MAX} value={r.dwell}
-                            onChange={(e) => updRule(i, {dwell: e.target.value})} />
+                          <label>
+                            <span className={styles.label}>{t('rule.dwell', 'Dwell (s)')}</span>
+                            <input className={styles.inputSm} type="number" min="0" max={DWELL_MAX} value={r.dwell}
+                              onChange={(e) => updRule(i, {dwell: e.target.value})} />
+                          </label>
                           {!dwellOk(r.dwell) && <span className={styles.fieldErr}>{t('rule.dwellRange', 'must be 0 to {max} s', {max: DWELL_MAX})}</span>}
                         </div>
                         <span className={`${styles.hint} ${styles.dwellHint}`}>{dwellHint(r, q)}</span>
@@ -735,7 +739,7 @@ export default function StickerTemplateGenerator() {
       </details>
 
       <div className={styles.field}>
-        <label className={styles.label}>{t('qr.label', 'QR code (carries the hex string)')}</label>
+        <span className={styles.label}>{t('qr.label', 'QR code (carries the hex string)')}</span>
         {qrErr ? (
           <div className={styles.error}>{t('qr.error', 'QR error: {reason}', {reason: qrErr})}</div>
         ) : qr ? (

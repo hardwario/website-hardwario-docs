@@ -106,7 +106,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | **Fyzické vlastnosti** | |
 | Napájení | DC 5 V/3A (USB Type-C) |
 | Spotřeba | Max 9,5 W |
-| Provozní teplota | 0 °C ~ +50 °C |
+| Provozní teplota | 0 °C až +50 °C |
 | Vlhkost | 0 %–95 % RH (nekondenzující) |
 | Krytí | IP65 |
 | Rozměry | 114 × 84 × 15 mm |

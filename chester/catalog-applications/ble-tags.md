@@ -21,14 +21,10 @@ To activate the **Teltonika EYE Sensor subsystem**, run the following command:
 tag config enabled true
 ```
 
-After enabling the subsystem, save the configuration and restart **CHESTER** to apply the change:
+After enabling the subsystem, save the configuration. **CHESTER** restarts and applies the change:
 
 ```
 config save
-```
-
-```
-device restart
 ```
 
 ---
@@ -61,7 +57,7 @@ Before the sensors can be used, they must first be **enrolled** by the device.
 
 To enroll a tag:
 1. Place the tag close to **CHESTER**.
-2. Run the command below and wait up to 10 seconds for discovery.
+2. Run the command below and wait 12 seconds for discovery.
 
 ```
 tag enroll
@@ -89,8 +85,10 @@ config save
 To list all currently enrolled tags, run:
 
 ```
-tag list
+tag config devices list
 ```
+
+Since firmware **v4.1.0**, `tag list show` also prints the last readings of every tag.
 
 ---
 
@@ -125,6 +123,8 @@ Example:
 ```
 tag config devices remove 7cd9f413e360
 ```
+
+Since firmware **v4.1.0**, `tag list add <MAC_ADDRESS>` and `tag list remove <MAC_ADDRESS>` do the same. The older commands above still work.
 
 After adding or removing tags, save the configuration:
 

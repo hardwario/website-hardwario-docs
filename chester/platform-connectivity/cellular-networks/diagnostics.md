@@ -10,7 +10,7 @@ import Image from '@theme/IdealImage';
 If a device does not reach a registered state, work through this order:
 
 1. Confirm the radio mode is set to `lte`, see [**SIM Card Setup**](sim-card-setup.md).
-2. Check the current settings and registration state with `lte config show` and `lte state`.
+2. Check the current settings and registration state with `lte config show` and `lte state`. Since firmware v4.1.0, `lte history` shows the last changes of the registration and the reason why the network refused the device.
 3. Scan for the networks actually visible at the site, as described below.
 4. Compare the result against the [**Network Requirements**](network-requirements.md) checklist and, for Vodafone SIM cards, against the [**Vodafone SIM EU28+2**](vodafone-coverage.md) table.
 
@@ -19,6 +19,12 @@ The network scan is the only method that tells you what is genuinely available a
 ---
 
 ## List available networks
+
+:::tip
+
+If you build your own firmware with SDK v4.1.0 or newer, add `CONFIG_CTR_LTE_V2_SCAN=y` to it. The command `lte scan now` then does the scan for you, without the test mode. The catalog applications are built without it.
+
+:::
 
 You can use CHESTER to scan for networks it can see. This is mainly for troubleshooting purposes.
 You have to use a J-Link RTT connection with [HARDWARIO CLI](../../developer-tools/command-line-tools.md); this doesn't work with a BLE connection.

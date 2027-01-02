@@ -101,7 +101,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | Accuracy | ± (30 ppm + 3 % of reading) (0–50 °C, 0–85 % RH) |
 | Resolution | 1 ppm |
 | **Temperature sensor** | |
-| Range | -30 °C ~ +70 °C |
+| Range | -30 °C to +70 °C |
 | Accuracy | ±0.3 °C (0–70 °C); ±0.6 °C (-30–0 °C) |
 | Resolution | 0.1 °C |
 | **Humidity sensor** | |
@@ -119,7 +119,7 @@ For information about supported LoRaWAN network server platforms, see 👉[**LoR
 | **Physical characteristics** | |
 | Power supply | 1 × ER34615 (19000 mAh) |
 | Battery life | approx. 10 years (10-min interval, 25 °C) |
-| Operating temp | -30 °C ~ +70 °C |
+| Operating temp | -30 °C to +70 °C |
 | Humidity | 0 %–95 % RH (non-condensing) |
 | Ingress protection | IP65 |
 | Dimensions | 147.9 × 71 × 69.5 mm |

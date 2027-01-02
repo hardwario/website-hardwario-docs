@@ -79,7 +79,7 @@ The firmware includes native support for the following devices:
 | Device | Type string | Interface | Measurements |
 | :--- | :--- | :--- | :--- |
 | **MicroSENS 180-HS** | `microsens_180hs` | RS-232 (ASCII) | CO2 (Vol.-%), Temperature, Pressure |
-| **SenseCAP S1000 / S500** | `sensecap_s1000` | RS-485 Modbus | Temperature, Humidity, Pressure, Light, Wind |
+| **SenseCAP S1000 / S700 / S500** | `sensecap_s1000`, `sensecap_s700`, `sensecap_s500` | RS-485 Modbus | Temperature, Humidity, Pressure, Light, Wind |
 | **CUBIC 6303** | `cubic_6303` | RS-485 Modbus | PM1.0, PM2.5, PM10 |
 | **Lambrecht** | `lambrecht` | RS-485 Modbus | Weather station data |
 | **Piketronic RPP-R** | `piketronic` | RS-485 Modbus | Radon concentration (Bq/m³), Temperature, Humidity |
@@ -89,10 +89,14 @@ The firmware includes native support for the following devices:
 | **ORNO OR-WE-504** | `or_we_504` | RS-485 Modbus | Voltage, Current, Power, Energy (single-phase) |
 | **ORNO OR-WE-516** | `or_we_516` | RS-485 Modbus | Voltage, Current, Power per phase, Energy (three-phase) |
 | **Schneider iEM3000** | `iem3000` | RS-485 Modbus | Voltage, Current, Power, Energy per phase (three-phase) |
+| **FlowT FT201** | `flowt_ft201` | RS-485 Modbus | Flow, Velocity, Total volume, Heat and cold energy, Inlet and outlet temperature |
+| **SolaX X3-Hybrid G3** | `solax_g3` | RS-485 Modbus | Photovoltaic, battery, grid and backup power, State of charge, Energy |
+| **Piketronic RPP-U** | `piketronic_u` | UART | Radon concentration (Bq/m³), Temperature, Humidity, Accumulator voltage |
+| **Promag MF7S** | `promag_mf7s` | RS-232 | Card UID |
 
 :::tip
 
-You can also use short aliases for some device types: `microsens`, `sensecap`, `cubic`, `em111`, `em540`.
+You can also use short aliases for some device types: `microsens`, `sensecap`, `cubic`, `em111`, `em540`, `flowt`, `solax`, `promag`.
 
 :::
 
@@ -212,8 +216,10 @@ app config interval-aggreg <1-86400>
 Command to set **report interval** in seconds:
 
 ```
-app config interval-report <30-86400>
+app config interval-report <0-86400>
 ```
+
+With `0`, CHESTER sends no regular reports. This is meant for devices that report an event, such as the card reader [**Promag MF7S**](../supported-devices/serial-devices/promag-mf7s.md).
 
 Command to set **LTE polling interval** in seconds (0 = disabled):
 
@@ -226,8 +232,10 @@ app config interval-poll <0-86400>
 Command to set **serial operating mode**:
 
 ```
-app config serial-mode <transparent/modbus>
+app config serial-mode <transparent/modbus/uart>
 ```
+
+The mode `uart` (since firmware v4.1.0) is for one device with its own protocol on `device-0`, such as Piketronic RPP-U.
 
 Command to set **baud rate**:
 
@@ -362,6 +370,12 @@ device iem3000 <subcommand>
 The latest firmware is available in the Catalog Applications [Firmware chapter](index.md#application-firmware).
 
 ## Example JSON message
+
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `system`, and the external power source is in `power.external`, which replaces `backup`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -304,9 +304,10 @@ app config hygro-interval-aggreg <value>
 
 ## Output control
 
-Please see the Cloud documentation, specifically [Downlink data](/cloud/downlink) and [API examples](/cloud/downlink).
+You control the outputs by sending this JSON to the device:
 
-You control outputs by sending this JSON to the cloud API endpoint (`https://api.prod.hardwario.cloud/v2/messages`) or in the HARDWARIO Cloud by going to the device's messages and clicking on "Create new downlink message"
+- In HARDWARIO Cloud: open the **Messages** of the device and click **+ SCHEDULE DOWNLINK**, see [**Data downlink**](/cloud/downlink/data).
+- Over the API: `POST https://api.hardwario.cloud/v2/spaces/<space-id>/devices/<device-id>/downlinks`, see [**Sending downlinks**](/cloud/api/downlinks).
 
 ```
 {
@@ -323,6 +324,12 @@ The device is polling the Cloud in an interval set by `interval-poll` parameter 
 
 
 ## Example JSON message
+
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `system`, and the external power source is in `power.external`, which replaces `backup`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

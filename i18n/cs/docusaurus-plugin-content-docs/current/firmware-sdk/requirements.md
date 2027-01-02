@@ -35,6 +35,14 @@ Tento **článek** shrnuje, co potřebujete, pokud chcete začít vyvíjet s CHE
 
   :::
 
-  * Ubuntu 20.04 / 22.04
-  * macOS 11 / 12
-  * Windows 10 / Windows 11
+  * Ubuntu 24.04 LTS nebo novější (64bitový procesor Intel nebo AMD)
+  * macOS na počítači Mac s čipem Apple
+  * Windows 11 (64bitový procesor Intel nebo AMD)
+
+* Python 3.12 nebo novější
+
+  :::info
+
+  Základem **CHESTER SDK** v4 jsou **nRF Connect SDK** 3.4 a **Zephyr** 4.4 a tato omezení vycházejí z nich. Ubuntu 22.04 má Python 3.10, sestavení se v něm proto zastaví, a počítače Mac s procesorem Intel už podporované nejsou.
+
+  :::

@@ -21,8 +21,11 @@ na něj otevřete dialog hromadných akcí.
 ## Spuštění akce {#running-an-action}
 
 Dialog zobrazuje počet **vybraných zařízení** a nabízí pět záložek, jednu pro každý druh akce.
-Když zaškrtnete **Save as batch (track progress)**, operace se zaznamená jako dávka a její průběh
-můžete později sledovat. Tlačítkem **RUN** akci provedete na všech vybraných zařízeních.
+Tlačítkem **RUN** akci provedete na všech vybraných zařízeních.
+
+U akcí **Config** a **Firmware** můžete zaškrtnout **Save as batch (track progress)**: operace se zaznamená
+jako dávka a její průběh sledujete v levém panelu v položce **Batch ops**. Pro více než 50 zařízení je dávka
+povinná.
 
 ### Config {#config}
 

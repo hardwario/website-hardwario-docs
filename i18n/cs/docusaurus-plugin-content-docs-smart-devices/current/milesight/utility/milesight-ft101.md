@@ -186,8 +186,8 @@ Do testeru můžete nainstalovat aplikaci **Milesight ToolBox** a vestavěnou **
 | **Fyzické vlastnosti** | |
 | Napájení | 4,3 V/4300 mAh Li-ion dobíjecí |
 | Výdrž baterie | přibližně 8 hodin aktivně / >300 hodin v pohotovosti |
-| Provozní teplota | -10 °C ~ +50 °C |
-| Skladovací teplota | -20 °C ~ +60 °C |
+| Provozní teplota | -10 °C až +50 °C |
+| Skladovací teplota | -20 °C až +60 °C |
 | Vlhkost | 95 % RH (nekondenzující) |
 | Krytí | IP65 |
 | Rozměry | 178 × 83 × 17 mm |

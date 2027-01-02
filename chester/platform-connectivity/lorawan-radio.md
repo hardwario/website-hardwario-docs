@@ -25,6 +25,7 @@ This `app mode` configuration is needed currently for these catalog applications
 - [CHESTER Current](/chester/catalog-applications/chester-current)
 - [CHESTER Scale](/chester/catalog-applications/chester-scale)
 - [CHESTER Meteo](/chester/catalog-applications/chester-meteo)
+- [CHESTER Serial](/chester/catalog-applications/chester-serial)
 
 The default functionality is that a device **does not use any radio** (mode `none`) and you need to set configuration parameter **mode**.
 
@@ -63,9 +64,9 @@ To show the current configuration, type `lrw config show` to print a complete co
 ```
 lrw config test false
 lrw config antenna int
-lrw config band eu868
+lrw config band EU868
 lrw config chmask
-lrw config class a
+lrw config class A
 lrw config mode otaa
 lrw config nwk public
 lrw config adr true
@@ -78,6 +79,8 @@ lrw config appkey 00000000000000000000000000000000
 lrw config nwkskey 00000000000000000000000000000000
 lrw config appskey 00000000000000000000000000000000
 ```
+
+The band and the class are written in capitals: `AS923`, `AU915`, `EU868`, `IN865`, `KR920`, `US915`, and `A` or `C`. CHESTER refuses small letters.
 
 To see the difference between OTAA and ABP we suggest reading [The Things Industries ABP vs OTAA article](https://www.thethingsindustries.com/docs/devices/abp-vs-otaa/).
 
@@ -117,7 +120,7 @@ In the CHIRPSTACK device profile in the JOIN (OTAA/ABP) tab **disable** Device s
 - RX1 data-rate offset: `0`
 - RX2 data-rate: `3`
 - RX2 channel frequency (Hz): `869525000`
-- Factory-preset frequencies (Hz): `868100000, 868300000, 868500000, 867100000, 867300000, 867100000, 867700000, 867900000`
+- Factory-preset frequencies (Hz): `868100000, 868300000, 868500000, 867100000, 867300000, 867500000, 867700000, 867900000`
 
 For generating keys you can use this [online generator tool](https://loratools.nl/#/keys) for testing and development, for production use an offline generator just to be safe.
 
@@ -144,7 +147,7 @@ lrw config datarate 3
 config save
 ```
 
-Note, that lower data rate means a lower payload that can reach [as low as 51 bytes](https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/#eu863-870-maximum-payload-size). This is 51 bytes for a complete LoRaWAN packet, not only your useful payload.
+Note, that lower data rate means a lower payload that can reach [as low as 51 bytes](https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/#eu863-870-maximum-payload-size). These 51 bytes are for your data; the header of the LoRaWAN packet is not part of them.
 
 ### CHIRPSTACK configuration 
 

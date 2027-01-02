@@ -6,7 +6,7 @@ description: "EMBER Hotspot configuration: interface lists, firewall rules and s
 
 # Securing access
 
-The **EMBER Hotspot** is secured by a firewall and additional configuration options based on [**this MikroTik article**](https://help.mikrotik.com/docs/display/ROS/Securing+your+router).
+The **EMBER Hotspot** is secured by a firewall and additional configuration options based on [**this MikroTik article**](https://manual.mikrotik.com/docs/getting-started/securing-your-router/).
 
 ## Interface lists
 

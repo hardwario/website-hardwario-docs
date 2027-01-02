@@ -1,7 +1,7 @@
 ---
 slug: chester-push
 title: CHESTER Push
-description: "CHESTER Push catalog application: push buttons with LED and buzzer feedback, short and long presses, CHESTER-Z1-F with Li-Ion battery, and Flip Mode."
+description: "CHESTER Push catalog application: push buttons with LED and buzzer feedback, short and long presses, CHESTER-Z1-F with Li-Ion battery, and LED settings."
 ---
 import Image from '@theme/IdealImage';
 
@@ -34,27 +34,31 @@ The **CHESTER Push** application integrates a **CHESTER-Z1-F** extension module 
 
 ### LED behaviour
 
-The application signals push-button events on LEDs in two different ways and customers can specify which firmware variant better suits their needs.
+Every press lights the LED of the pressed push button, green for a short press and red for a long press. The LED goes off after 5 seconds (parameter `led-timeout`). The parameter `led-mode` decides what happens when several push buttons are pressed one after another:
 
-- Standard **CHESTER Push** implementation:
+- `multiple` (default): each push button keeps its own LED, independently of the others.
+- `single`: only the LED of the last pressed push button is lit, the LED of the previous one goes off.
 
-  The LED on the pressed push button is active for 2 seconds (green for short press, red for long press).
+Use these commands to set the mode and the time in seconds (`0` keeps the LED lit until a downlink message turns it off):
 
-  :::tip
+```
+app config led-mode <multiple/single>
+app config led-timeout <0-86400>
+```
 
-  This variant is suitable for low-power operation (months from the integrated **Li-Ion** battery).
+Use this command to set the colors for a short and a long press of one push button (`x` or `1` to `4`), each as a 24-bit RGB number, for example `00FF00,FF0000`:
 
-  :::
+```
+app config button-<n> <click_color>,<hold_color>
+```
 
-- Alternate **CHESTER Push FM** (stands for **Flip Mode**) implementation:
+:::caution
 
-  The LED on the pressed push button flips (with red color) to the push button that has been pressed (the previous push button is switched off).
+An LED that is lit all the time quickly discharges the battery. With `led-timeout` set to `0`, the device is not suitable for low-power operation.
 
-  :::caution
+:::
 
-  This variant is not suitable for low-power operation as the constantly activated LED quickly discharges the battery.
-
-  :::
+Before firmware v4.1.0, the LED was lit for 2 seconds, and the behavior of the `single` mode was a separate firmware called **CHESTER Push FM** (Flip Mode).
 
 ## Hardware description {#chester-push}
 
@@ -75,9 +79,7 @@ This is the default configuration (printed using the `app config show` command):
 ```
 app config interval-report 1800
 app config event-report-delay 1
-app config event-report-rate 60
-app config backup-report-connected false
-app config backup-report-disconnected false
+app config event-report-rate 30
 ```
 
 ## Specific commands
@@ -115,15 +117,23 @@ This feature helps to conserve power in the battery-operated device and optimize
 Use these commands to enable/disable reporting of the backup module power input connect/disconnect events:
 
 ```
-app config backup-report-connected false
-app config backup-report-disconnected false
+power config report-connected <true/false>
+power config report-disconnected <true/false>
 ```
+
+In firmware older than v4.1.0, these two commands are `app config backup-report-connected` and `app config backup-report-disconnected`.
 
 ## Firmware
 
 The latest firmware is available in Catalog Applications [Firmware chapter](index.md#application-firmware).
 
 ## Example JSON message
+
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `system`, and the external power source is in `power.external`, which replaces `backup`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

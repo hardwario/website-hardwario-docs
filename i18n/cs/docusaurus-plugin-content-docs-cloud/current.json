@@ -66,5 +66,9 @@
   "sidebar.docs.doc.Overview": {
     "message": "Přehled",
     "description": "The label for the doc item 'Overview' in sidebar 'docs', linking to the doc messages"
+  },
+  "sidebar.docs.link.ThingsBoard": {
+    "message": "ThingsBoard",
+    "description": "The label for link 'ThingsBoard' in sidebar 'docs', linking to '/apps/thingsboard/cloud-connection#automatic-connection'"
   }
 }

@@ -17,11 +17,11 @@
   },
   "sidebar.docs.category.Console access": {
     "message": "Přístup ke konzoli",
-    "description": "The label for category 'Console Access' in sidebar 'docs'"
+    "description": "The label for category 'Console access' in sidebar 'docs'"
   },
-  "sidebar.docs.category.Console Access.link.generated-index.description": {
+  "sidebar.docs.category.Console access.link.generated-index.description": {
     "message": "Přístup ke konzoli zařízení GLIDER přes USB nebo přes RTT se sondou J-Link.",
-    "description": "The generated-index page description for category 'Console Access' in sidebar 'docs'"
+    "description": "The generated-index page description for category 'Console access' in sidebar 'docs'"
   },
   "sidebar.docs.category.External sensors": {
     "message": "Externí senzory",

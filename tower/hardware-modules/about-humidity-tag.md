@@ -29,7 +29,7 @@ Values below this range (**dry air**) can lead to various **health issues**. On 
 - Measurement accuracy: ±2 %
 - Optional interrupt output
 - Operating current: 10 µA
-- Operating voltage range: 1.8 V to 3.3 V
+- Operating voltage range: 2.15 V to 3.3 V
 - Operating temperature range: -40 to 125 °C
 - Mechanical dimensions: 16 x 16 mm
 

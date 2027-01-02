@@ -1,7 +1,7 @@
 ---
 slug: build-and-deploy
 title: Build and deploy
-description: "Build CHESTER firmware with west build, stamp it with FW_NAME and FW_VERSION, and upload it to HARDWARIO Cloud with the HARDWARIO CLI to share by QR code."
+description: "Build CHESTER firmware with west build, give it a name and a version, and upload it to HARDWARIO Cloud with the HARDWARIO CLI to share by QR code."
 ---
 import Image from '@theme/IdealImage';
 
@@ -26,13 +26,13 @@ This article will explain how to build, deploy and upload an application firmwar
 
 ## Deploy
 
-For the final firmware build, you would like to build a firmware with the name and version in it. The firmware version and name will be visible in the **HARDWARIO Manager** application and the device's shell when you type `info show` command. The firmware version is also sent in the NB-IoT packet.
+For the final firmware build, you would like to build a firmware with the name and version in it. Both are visible in the **HARDWARIO Manager** application and in the device's shell when you type the `info show` command. The device also sends them to **HARDWARIO Cloud**.
 
 1. Clean previous build with `rm -rf build/`.
 
-2. Add environment variables `FW_NAME` and `FW_VERSION` to the build command:
-     - Linux and macOS: `FW_NAME="CHESTER Input Z" FW_VERSION="v1.5.0" west build`.
-     - Windows: `cmd /C "set FW_NAME=CHESTER Input Z && set FW_VERSION=v1.5.0 && west build"`.
+2. Set the name and the version. The way depends on where the application comes from, see the next two sections.
+
+3. Build the application with `west build`.
 
 :::tip
 
@@ -40,20 +40,37 @@ HARDWARIO uses [Semantic Versioning](https://semver.org/). Please note that also
 
 :::
 
-Now you can distribute the binary or ZIP file for **DFU update**. Or you can upload it to the **HARDWARIO Cloud**. Please see the next chapter.
+Now you can distribute the binary or ZIP file for **DFU update**. Or you can upload it to the **HARDWARIO Cloud**, see [**Firmware upload**](#firmware-upload).
 
-:::tip
+### Your own project {#name-and-version-own-project}
 
-You can also hardcode the firmware name and version in your project. You can add these lines before the `project` command to your `CMakeLists.txt` project file:
+Add environment variables `FW_NAME` and `FW_VERSION` to the build command:
+
+- Linux and macOS: `FW_NAME="CHESTER Input Z" FW_VERSION="v1.5.0" west build`.
+- Windows: `cmd /C "set FW_NAME=CHESTER Input Z && set FW_VERSION=v1.5.0 && west build"`.
+
+You can also hardcode the firmware name and version in your project. Add the two `set` lines to the `CMakeLists.txt` file of the application, before the `find_package` command:
 
 ```
 set(ENV{FW_NAME} "CHESTER Input Z")
 set(ENV{FW_VERSION} "v1.5.0")
 
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(input)
 ```
 
+:::note
+
+The build prints the warning `Deprecated FW_VERSION is used`. The version is still set correctly. The newer way is to take the version from a Git tag as the catalog applications do: they include `scripts/version.cmake` from the SDK before the `find_package` command.
+
 :::
+
+### Catalog application {#name-and-version-catalog-application}
+
+The catalog applications in `chester/applications/` set the name and the version themselves, so the variable `FW_NAME` on the command line has no effect there.
+
+- **Name:** it is the `name` of the variant in `project.yaml`. Change it there and run `west chester-update` with the new name, for example, `west chester-update --variant "CHESTER Input Z"`. The command writes it to `CMakeLists.txt`.
+- **Version:** it comes from the last annotated Git tag. Commit your changes and create the tag before the build, for example, `git tag -a v1.5.0 -m "v1.5.0"`. When there are newer commits after the tag, the version also carries their number and the commit hash.
 
 ## Firmware upload
 

@@ -16,7 +16,7 @@ Než zařízení GLIDER zprovozníte, přečtěte si [**Rychlého průvodce**](f
 
 <div className="device-photo" style={{"--dp-w": "331px"}}>
 
-<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" alt="GLIDER" />
+<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" alt="GLIDER" width="1080" height="888" />
 
 </div>
 

@@ -101,7 +101,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | Přesnost | ± (30 ppm + 3 % z měřené hodnoty) (0–50 °C, 0–85 % RH) |
 | Rozlišení | 1 ppm |
 | **Senzor teploty** | |
-| Rozsah | -30 °C ~ +70 °C |
+| Rozsah | -30 °C až +70 °C |
 | Přesnost | ±0,3 °C (0–70 °C); ±0,6 °C (-30–0 °C) |
 | Rozlišení | 0,1 °C |
 | **Senzor vlhkosti** | |
@@ -119,7 +119,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | **Fyzické vlastnosti** | |
 | Napájení | 1 × ER34615 (19000 mAh) |
 | Výdrž baterie | přibližně 10 let (interval 10 min, 25 °C) |
-| Provozní teplota | -30 °C ~ +70 °C |
+| Provozní teplota | -30 °C až +70 °C |
 | Vlhkost | 0 %–95 % RH (nekondenzující) |
 | Krytí | IP65 |
 | Rozměry | 147,9 × 71 × 69,5 mm |

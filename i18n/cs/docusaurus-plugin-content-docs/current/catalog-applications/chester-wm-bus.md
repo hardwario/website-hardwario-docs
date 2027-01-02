@@ -372,6 +372,12 @@ Nejnovější firmware najdete na stránce Katalogové aplikace v kapitole [Firm
 
 ## Ukázková zpráva JSON {#example-json-message}
 
+:::info Firmware v4.1.0 a novější
+
+Příklad níže pochází ze staršího firmwaru. Od verze **v4.1.0** jsou hodnoty `voltage_rest`, `voltage_load` a `current_load` ve skupině `power.system` místo `battery` a údaje o externím napájení ve skupině `power.external`. Viz [**poznámky ke kompatibilitě**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
+
 Tato ukázka **JSON** obsahuje surová data ze dvou senzorů wM-Bus (`cloud-decode` má hodnotu `false`)
 
 Každá zpráva JSON pro cloud obsahuje až 20 paketů wM-Bus. Pokud se v jednom skenování přijme víc než 20 měřičů, surové pakety se rozdělí do více zpráv JSON se stejným `cycle` a rostoucím `part`. Pole `devices` je počet adres v seznamu, v režimu pass-thru počet různých měřičů zachycených v tomto skenování; `received` je počet paketů přijatých v tomto skenování.

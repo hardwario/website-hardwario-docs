@@ -25,7 +25,7 @@ Simple example where you need just a CHESTER-M mainboard and you can uplink data
 
 After you [flash LTE modem](#flash-lte-modem-firmware) to `v1.7.0` or higher, you can flash APP/BLE MCU with CHESTER Demo with [HARDWARIO CLI](../developer-tools/command-line-tools.md) by typing:
 
-`hardwario chester app flash f702b81a61a54cd984b4ee0e594e65df`
+`hardwario chester app flash 24a007023e674cc593fbfc12a32a142d`
 
 https://github.com/hardwario/chester-sdk/tree/main/applications/demo
 
@@ -35,16 +35,18 @@ This is an improved [CHESTER Input](../catalog-applications/legacy/chester-input
 
 After you [flash LTE modem](#flash-lte-modem-firmware) to `v1.7.0` or higher, you can flash APP/BLE MCU with CHESTER Control with [HARDWARIO CLI](../developer-tools/command-line-tools.md) by typing:
 
-`hardwario chester app flash a1201384db424cb394b5e9130293f708`
+`hardwario chester app flash 28f44091be2d4f6e9e1ccf76304d920d`
+
+Then turn the LTE radio on in the console with `app config mode lte` and `config save`.
 
 https://github.com/hardwario/chester-sdk/tree/main/applications/control
 
 - Added reconfigurable inputs: you can reconfigure any of the 4 inputs to measure voltage, current, count pulses or react to logic level change.
 - Adds a control option with [CHESTER-X4](../extension-modules/chester-x4.md) in slot B for switching 4 outputs that are powered from the external DC power supply.
 
-The project also contains [example scripts](https://github.com/hardwario/chester-sdk/tree/main/applications/control/codec) on how to send downlink configuration and messages with `curl`.
+How to send configuration and messages to the device with `curl` is described in [**Sending downlinks**](/cloud/api/downlinks).
 
-CHESTER Control also contains configuration definitions through macros. So you define config parameters only in `app_config.h` file and settings, shell, and help commands are generated with macros.
+CHESTER Control defines its configuration options in `project.yaml`. The [Project Generator](how-to-project-generator.md) writes the settings, the shell commands, and their help from it.
 
 ### Other catalogue apps
 
@@ -76,7 +78,7 @@ In the `codec` folder update `cbor-decoder.yaml`, and optionally create `cbor-en
 Encoder and decoder `.yaml` files now have these changes:
 - Added a header.
 - It is fully hierarchical now. You have to define the complete tree that will then become JSON.
-- [Modificators](how-to-cbor.md#modificators) like `div`, `fpp`, `key`, `tso`,... now have `$` prefix.
+- [Modifiers](how-to-cbor.md#modificators) like `div`, `fpp`, `key`, `tso`… now have `$` prefix.
 
 YAML files are generated to the C `.h` file by using command `west gen-codec` run from your application folder (where you run `west build`).
 
@@ -94,7 +96,7 @@ In the file `app_init.c` add `#include <chester/ctr_cloud.h>` and use `ctr_cloud
 Optionally you can:
 
 - Call `ctr_cloud_set_callback()` to set callback for the downlink messages
-- Set polling interval by `ctr_cloud_set_pull_interval()` which defines how often CHESTER automatically asks Cloud for queued downlink messages.
+- Set polling interval by `ctr_cloud_set_poll_interval()` which defines how often CHESTER automatically asks Cloud for queued downlink messages.
 - Use `ctr_cloud_wait_initialized(K_FOREVER)` that will stop the main task until the cloud connection is established and all codecs and configuration is sent.
 
 ### Send data
@@ -107,6 +109,8 @@ Function `ctr_cloud_send()` now is blocking, so the return code tells you whethe
 
 ### IP and port
 
-For Vodafone SIM cards, use APN `hardwario`, IP `192.168.192.4` and port `5002`. Don't use the previous ~~`hardwario.com`~~ APN name.
+For Vodafone SIM cards, use APN `hardwario` and IP `192.168.192.4`. Don't use the previous ~~`hardwario.com`~~ APN name.
 
-For the other carriers, the data goes through the public internet, you have to set the server's public IP `157.245.24.13` and port is the same `5002`.
+For the other carriers, the data goes through the public internet, you have to set the server's public IP `157.245.24.13`.
+
+In both cases, CHESTER sends the data to the UDP port `5003`. The port is set when the firmware is built (`CONFIG_CTR_LTE_V2_PORT`), there is no `lte config` option for it.

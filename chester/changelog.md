@@ -68,7 +68,7 @@ This page tracks platform-level changes by **date**. For versioned SDK release n
 
 ### 2026-03-31
 
-- **[FW/SDK]** GNSS M8 initialization priority is now configurable via Kconfig (`CONFIG_CTR_GNSS_M8_INIT_PRIORITY`)
+- **[FW/SDK]** GNSS M8 initialization priority is now configurable via Kconfig (`CONFIG_GNSS_M8_INIT_PRIORITY`)
 
 ### 2026-03-11
 

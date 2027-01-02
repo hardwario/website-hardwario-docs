@@ -63,7 +63,7 @@ export default function LocaleSwitch() {
         className={styles.localeButton}
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label={menuLabel}
+        aria-label={`${menuLabel}: ${currentLocale.toUpperCase()}`}
         title={menuLabel}
         onClick={() => setOpen((value) => !value)}>
         <IconLanguage width={18} height={18} />

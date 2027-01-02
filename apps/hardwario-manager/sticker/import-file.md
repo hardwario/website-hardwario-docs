@@ -83,7 +83,7 @@ A wrapped object works too, if that is what your system produces:
 | Field | Required | What it is |
 |---|---|---|
 | `serial` | **yes** | The device serial number, as a plain decimal number such as `2162165139`. It is the identity of the entry. Rows are matched to devices by it. |
-| `name` | no | Your own label for the device ("Front door"). Leave it empty and the app shows `STICKER <serial>` instead. |
+| `name` | no | Your own label for the device (“Front door”). Leave it empty and the app shows `STICKER <serial>` instead. |
 | `secret_key` | no | The device's AES-128 key. **32 hex digits** (16 bytes). Without it the device is still saved, but the app can only read it, not configure it. |
 | `vendor_key` | no | The vendor-token, for vendor and service use only. Same 32-hex-digit shape. Leave it empty unless your supplier gave you one. |
 | `tags` | no | Your own labels for grouping and filtering, **separated by semicolons**: `warehouse-a;installed`. **CSV only**, see below. |

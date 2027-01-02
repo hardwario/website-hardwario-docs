@@ -7,7 +7,7 @@ title_meta: "Tagy (HARDWARIO Cloud)"
 
 # Tagy {#tags}
 
-Tagy jsou **pojmenované barevné značky**, které přiřazujete zařízením i konektorům. Propojují zařízení s konektory: zpráva ze zařízení se předá jen těm konektorům, které mají s daným zařízením alespoň jeden společný tag.
+Tagy jsou **pojmenované barevné značky**, které přiřazujete zařízením i konektorům. Propojují zařízení s konektory: konektor přebírá zprávy zařízení, se kterými má alespoň jeden společný tag.
 
 ## Proč tagy? {#why-tags}
 
@@ -38,7 +38,7 @@ Tagy lze přiřadit na dvou místech:
 - **Detail zařízení → záložka Tags**: přiřazení tagů zařízení
 - **Nastavení konektoru**: výběr tagů, kterým konektor naslouchá
 
-Zařízení bez přiřazených tagů nespustí žádný konektor.
+Zprávy zařízení bez tagů dostanou jen konektory se zaškrtnutou volbou **All devices in the space** (viz [Konektory](connectors.md)).
 
 ## Typ přístupu {#access-type}
 

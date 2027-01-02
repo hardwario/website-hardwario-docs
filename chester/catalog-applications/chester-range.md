@@ -52,7 +52,7 @@ The catalog **CHESTER Range Z** hardware consists of the following ordering code
 
 See [**Ordering Codes**](../ordering-codes.md) for more details.
 
-Firmware build variant: `west chester-update range --variant "CHESTER Range Z"`
+Firmware build variant: `west chester-update range --variant "CHESTER Range"` (CHESTER-Z backup support is built into the base **CHESTER Range** firmware)
 
 ## Measurement and behavior
 
@@ -124,6 +124,12 @@ aggreg
 The latest firmware is available in Catalog Applications [Firmware chapter](index.md#application-firmware).
 
 ## Example JSON message
+
+:::info Firmware v4.1.0 and newer
+
+The example below comes from older firmware. Since **v4.1.0**, `voltage_rest`, `voltage_load` and `current_load` are in `power.system` instead of `system`, and the external power source is in `power.external`, which replaces `backup`. See the [**compatibility notes**](/chester/sdk-v4-1-compatibility-notes#ctr_power).
+
+:::
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

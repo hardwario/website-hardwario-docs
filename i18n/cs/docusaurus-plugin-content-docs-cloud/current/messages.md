@@ -15,12 +15,12 @@ Stránka **Messages** zobrazuje všechny zprávy mezi zařízeními a cloudem. D
 
 | Typ | Směr | Popis |
 |---|---|---|
-| **data** | up | Pravidelný payload uplinku s naměřenými hodnotami ze senzorů |
+| **data** | up/down | Up: naměřené hodnoty, které zařízení pravidelně posílá. Down: data JSON pro váš firmware |
 | **session** | up/down | Vyměňuje se při startu zařízení. Obsahuje informace o firmwaru, hash konfigurace a parametry sítě |
-| **config** | down | Konfigurace odeslaná do zařízení (pouze při změně hashe konfigurace) |
+| **config** | up/down | Up: konfigurace, kterou zařízení hlásí. Down: konfigurace odeslaná do zařízení |
 | **encoder** | up | Mapování klíčů JSON pro kompresi datových zpráv |
 | **decoder** | up | Mapování klíčů JSON pro dekompresi datových zpráv |
-| **shell** | down | Příkazy shellu naplánované pro zařízení |
+| **shell** | up/down | Down: příkazy shellu naplánované pro zařízení. Up: odpověď zařízení na ně |
 | **firmware** | down | Pakety aktualizace firmwaru FOTA |
 
 ## Stavy downlinku {#downlink-states}
@@ -30,8 +30,9 @@ Zprávy downlink (směr `down`) mají stav doručení:
 | Stav | Význam |
 |---|---|
 | **pending** | Čeká, až se zařízení probudí a zeptá se cloudu |
-| **sent** | Doručeno do zařízení |
-| **cancelled** | Ručně zrušeno. Zařízení tuto zprávu neobdrží |
+| **sent** | Odesláno do zařízení, které ji zatím nepotvrdilo |
+| **acked** | Potvrzeno zařízením |
+| **cancelled** | Zrušeno uživatelem nebo s celou dávkou, případně nahrazeno. Zařízení tuto zprávu neobdrží |
 
 ## Filtrování {#filtering}
 

@@ -25,5 +25,5 @@ curl -X POST \
 ```
 
 Proměnné vypíšete a filtrujete pomocí `GET …/variables?device_id=<device-id>` (dále podle `name`,
-`environment`, `secure`). Jednotlivou proměnnou spravujete přes `GET/PUT/DELETE
+`comment`, `environment`, `locked`). Jednotlivou proměnnou spravujete přes `GET/PUT/DELETE
 …/variables/{id}` a hodnoty uzamknete přes `…/variables/{id}/lock` a `/unlock`.

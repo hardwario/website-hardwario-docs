@@ -120,6 +120,22 @@ Use the following commands to configure communication parameters via CHESTER Ter
 
 
 ```
+app config serial-mode modbus
+app config serial-baudrate 9600
+app config serial-parity none
+app config serial-stop-bits 1
+app config device-0 "em5xx,1"
+config save
+```
+
+The commands are for the RS-485 variant of the [**CHESTER Serial**](../../catalog-applications/chester-serial.md) firmware. `device-0` is the first device slot; `em5xx,1` is the device type and the Modbus address of the meter. The serial settings must match the meter. `config save` stores the configuration and restarts the device.
+
+<details>
+<summary><b>Firmware with the parameter em-type</b></summary>
+
+Firmware that knows the parameter `em-type` is set in this way, and its values have keys such as `E_ENERGY_METER.METER_2.POWER.MEASUREMENTS`:
+
+```
 app config modbus-baud "9600"
 app config modbus-addr "1"
 app config modbus-parity "none"
@@ -127,6 +143,8 @@ app config modbus-stop-bits "1"
 app config em-type "g2"
 config save
 ```
+
+</details>
 
 ---
 
@@ -161,22 +179,29 @@ After exceeding 1 kWh, the CT ratio becomes **permanently locked** and **cannot 
 
 ## Measured values
 
-| Measured value | Key / path                                   |
-|----------------|----------------------------------------------|
-| Current        | E_ENERGY_METER.METER_2.CURRENT.MEASUREMENTS  |
-| Voltage        | E_ENERGY_METER.METER_2.VOLTAGE.MEASUREMENTS  |
-| Power          | E_ENERGY_METER.METER_2.POWER.MEASUREMENTS    |
-| Frequency      | E_ENERGY_METER.METER_2.FREQUENCY.MEASUREMENTS|
-| Energy In      | E_ENERGY_METER.METER_2.ENERGY_IN.MEASUREMENTS|
-| Energy Out     | E_ENERGY_METER.METER_2.ENERGY_OUT.MEASUREMENTS|
-| Voltage L1     | E_ENERGY_METER.METER_2.VOLTAGE_L1.MEASUREMENTS|
-| Voltage L2     | E_ENERGY_METER.METER_2.VOLTAGE_L2.MEASUREMENTS|
-| Voltage L3     | E_ENERGY_METER.METER_2.VOLTAGE_L3.MEASUREMENTS|
-| Current L1     | E_ENERGY_METER.METER_2.CURRENT_L1.MEASUREMENTS|
-| Current L2     | E_ENERGY_METER.METER_2.CURRENT_L2.MEASUREMENTS|
-| Current L3     | E_ENERGY_METER.METER_2.CURRENT_L3.MEASUREMENTS|
-| Power L1       | E_ENERGY_METER.METER_2.POWER_L1.MEASUREMENTS |
-| Power L2       | E_ENERGY_METER.METER_2.POWER_L2.MEASUREMENTS |
-| Power L3       | E_ENERGY_METER.METER_2.POWER_L3.MEASUREMENTS |
+In each report of the CHESTER Serial firmware, the meter is one entry of the `devices` list, with `em5xx` as its `type_name`. Every sample taken since the last report is one entry of its `data` list, with these keys:
+
+| Measured value | Key |
+| :--- | :--- |
+| Voltage L1 | `voltage_l1` |
+| Voltage L2 | `voltage_l2` |
+| Voltage L3 | `voltage_l3` |
+| Current | `current` |
+| Current L1 | `current_l1` |
+| Current L2 | `current_l2` |
+| Current L3 | `current_l3` |
+| Active power | `power` |
+| Active power L1 | `power_l1` |
+| Active power L2 | `power_l2` |
+| Active power L3 | `power_l3` |
+| Apparent power | `power_apparent` |
+| Reactive power | `power_reactive` |
+| Power factor | `power_factor` |
+| Power factor L1 | `power_factor_l1` |
+| Power factor L2 | `power_factor_l2` |
+| Power factor L3 | `power_factor_l3` |
+| Frequency | `frequency` |
+| Energy in | `energy_in` |
+| Energy out | `energy_out` |
 ---
 

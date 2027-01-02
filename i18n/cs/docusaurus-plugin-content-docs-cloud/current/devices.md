@@ -73,7 +73,7 @@ Zobrazuje kompletní profil zařízení, který se automaticky vyplní ze zpráv
 
 ### Tags {#tags}
 
-Zde zařízení přiřadíte nebo odeberete tagy. Tagy určují, které konektory dostávají zprávy tohoto zařízení. Aby se zprávy přeposílaly, musí mít zařízení a konektor alespoň jeden společný tag.
+Zde zařízení přiřadíte nebo odeberete tagy. Tagy určují, které konektory dostávají zprávy tohoto zařízení. Konektor přebírá zprávy zařízení, se kterými má alespoň jeden společný tag, nebo všech zařízení, pokud ho tak nastavíte.
 
 ### Labels {#labels}
 

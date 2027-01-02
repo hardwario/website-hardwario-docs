@@ -101,7 +101,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | Rozlišení | 1 mm |
 | Úhel svazku | 60° |
 | **Další senzory** | |
-| Teplota | -40 °C ~ +125 °C, rozlišení 0,1 °C (NTC termistor) |
+| Teplota | -40 °C až +125 °C, rozlišení 0,1 °C (NTC termistor) |
 | Akcelerometr | Tříosý (detekce náklonu) |
 | **Funkce** | |
 | Režimy | Standard Mode, Bin Mode, Parking Lot Mode (pouze LoRaWAN) |
@@ -110,7 +110,7 @@ Přehled podporovaných platforem síťových serverů LoRaWAN najdete v části
 | **Fyzické vlastnosti** | |
 | Napájení | 2 × ER26500 (9000 mAh každá) |
 | Výdrž baterie | >10 let (režim Standard/Bin); 5 let (režim Parking, 12 sepnutí denně) |
-| Provozní teplota | -30 °C ~ +70 °C |
+| Provozní teplota | -30 °C až +70 °C |
 | Vlhkost | 0 %–95 % RH (nekondenzující) |
 | Krytí | IP67 |
 | Rozměry | 118 × 65 × 32,5 mm |

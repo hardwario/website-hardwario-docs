@@ -30,11 +30,36 @@ API definuje pro TAPPER několik událostí.
 | `tapper/$id/event/tamper` | `{"timestamp": float, "state": "active" \| "inactive"}` |
 |  `tapper/$id/event/tag`   |            `{"timestamp": float, "id": str}`            |
 
+Po dobu, kdy je krabička otevřená, posílá TAPPER událost `event/tamper` dvakrát za sekundu. Hodnota udává stav ochranného spínače: otevřená krabička ho uvolní, `state` je proto `inactive`.
+
 :::info[Tagy]
 
 TAPPER odesílá UID NFC tagu jako hexadecimální řetězec v pořadí big-endian.
 
 :::
+
+## Stav zařízení {#status}
+
+Každých 60 sekund posílá TAPPER svůj stav do topicu `tapper/$id/stats`:
+
+```json
+{
+    "timestamp": 1747951200.5,
+    "system": {
+        "uptime": "86400.5",
+        "cpu": 3.1,
+        "memory": 41.2,
+        "disk": 18.7,
+        "temperature": 44.0
+    },
+    "tamper": {
+        "state": "active"
+    }
+}
+```
+
+- `uptime` je doba běhu v sekundách a přichází jako text, `cpu`, `memory` a `disk` jsou v procentech, `temperature` je teplota procesoru ve °C.
+- `tamper.state` má hodnotu `active`, dokud je krabička zavřená.
 
 ## Rozhraní {#interfaces}
 
@@ -120,7 +145,7 @@ Může obsahovat buď prvek `"state"`, nebo `"pattern"`.
   |  `p1`   |  jedno dlouhé bliknutí   |
   |  `p2`   |  dvě dlouhá bliknutí  |
   |  `p3`   | tři dlouhá bliknutí |
-  |  `p4`   | čtyři dlouhá bliknutí  |
+  |  `p4`   | čtyři krátká bliknutí  |
 
   ```json
   "visual": {
@@ -142,7 +167,7 @@ Jediným prvkem je `pattern`, který může mít hodnotu `p1`, `p2`, `p3` nebo `
 |  `p1`   |  jedno dlouhé pípnutí   |
 |  `p2`   |  dvě dlouhá pípnutí  |
 |  `p3`   | tři dlouhá pípnutí |
-|  `p4`   | čtyři dlouhá pípnutí  |
+|  `p4`   | čtyři krátká pípnutí  |
 
 ```json
 "acoustic": {

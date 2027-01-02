@@ -8,7 +8,7 @@ description: TOWER Playground je aplikace pro počítač a rádiovou síť TOWER
 
 TOWER Playground je aplikace pro počítač, která se stará o bezdrátovou síť z modulů TOWER. Nahraje do desek firmware, spáruje je přes rádio, ukazuje a ukládá, co měří, a nechá je spolupracovat. Všechno běží na vašem počítači; nepotřebujete účet ani cloud.
 
-Aplikace běží na Windows, macOS a Linuxu, v češtině a angličtině. Příručku má v sobě: na kterékoli stránce stiskněte <kbd>F1</kbd>.
+Aplikace běží na Windows, macOS a Linuxu, v češtině, slovenštině, angličtině, němčině a polštině. Příručku má v sobě: na kterékoli stránce stiskněte <kbd>F1</kbd>.
 
 <img className="app-screenshot" src="/img/tower-playground/cs/dashboard.webp" alt="Přehled v aplikaci TOWER Playground s kartami pěti uzlů, jejich hodnotami a malými grafy" width="1200" height="908" />
 

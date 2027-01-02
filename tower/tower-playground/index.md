@@ -8,7 +8,7 @@ description: TOWER Playground is a desktop app for a TOWER radio network. It ins
 
 TOWER Playground is a desktop app for a wireless network of TOWER modules. It puts firmware into your boards, pairs them over the radio, shows and records what they measure, and lets them work together. Everything runs on your computer; you need no account and no cloud.
 
-The app runs on Windows, macOS and Linux, in English and Czech. Its manual is built in: press <kbd>F1</kbd> on any page.
+The app runs on Windows, macOS and Linux, in English, Czech, Slovak, German and Polish. Its manual is built in: press <kbd>F1</kbd> on any page.
 
 <img className="app-screenshot" src="/img/tower-playground/dashboard.webp" alt="The TOWER Playground dashboard with cards of five nodes, their values and small charts" width="1200" height="908" />
 

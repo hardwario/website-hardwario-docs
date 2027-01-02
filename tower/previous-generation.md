@@ -48,13 +48,13 @@ The two generations do not understand each other over the radio. All boards of a
 
 ## What still works {#what-still-works}
 
-A network that works keeps working. The nodes, the Radio Dongle, the app and your flows need nothing from the internet. Only what downloaded files from our former repositories has ended:
+A network that works keeps working. The nodes, the Radio Dongle, the app and your flows need nothing from the internet. The old app and `bcf` still offer the list of firmware and install from it. Only what downloaded the SDK from our former repositories has ended:
 
 | | Today | What to do |
 |---|---|---|
 | Nodes, Radio Dongle, flows, dashboard | Work | |
-| HARDWARIO Playground 1.6.0 | Works, except for the list on the **Firmware** tab | [Install firmware from a file](#installing-firmware) |
-| `bcf`, `bcg`, `bch` from PyPI | Work, except for `bcf update`, `list`, `search` and `flash` with a name of a firmware | Give `bcf flash` a file or a web address |
+| HARDWARIO Playground 1.6.0 | Works | |
+| `bcf`, `bcg`, `bch` from PyPI | Work | |
 | Own project with the SDK as a Git submodule | A new clone cannot download the SDK | [Repair the link to the SDK](#sdk-link) |
 | Extension HARDWARIO TOWER for VS Code | Builds, installs and shows the log of a project you have; no new projects, no update of the SDK | [Start from a copy of `twr-skeleton`](#building-the-firmware) |
 | HARDWARIO Code, HARDWARIO Raspbian | No longer offered | VS Code with the extension; [a server without the app](#on-a-server) |
@@ -274,13 +274,13 @@ Every click of `push-button:0` switches the relay of `power-controller:0` on or 
 
 ### Installing firmware {#installing-firmware}
 
-Find the firmware in [the list](#all-firmware) and download its `.bin` file.
+HARDWARIO Playground and `bcf` have a list of the old firmware and download what you choose. The files are also in [the table below](#all-firmware).
 
 <Tabs groupId="legacy-flash">
 <TabItem value="app" label="HARDWARIO Playground">
 
 1. Connect the board with a USB cable. If it is the Radio Dongle, click **Disconnect** on the **Devices** tab first.
-2. Open the **Firmware** tab and click the three dots next to **Show all**. Choose the `.bin` file.
+2. Open the **Firmware** tab and choose the firmware and its version. To use a `.bin` file of your own, click the three dots next to **Show all**.
 3. Choose the board under **Device** and click **Flash firmware**.
 
 <img className="app-screenshot" src="/img/previous-generation/playground-firmware.webp" alt="Tab Firmware of HARDWARIO Playground: the button with three dots next to Show all opens a file" width="981" height="587" loading="lazy" />
@@ -288,18 +288,19 @@ Find the firmware in [the list](#all-firmware) and download its `.bin` file.
 </TabItem>
 <TabItem value="bcf" label="Command line">
 
-[`uv`](https://docs.astral.sh/uv/) installs the tool `bcf`. It takes a file or a web address, so you need not download anything first:
+[`uv`](https://docs.astral.sh/uv/) installs the tool `bcf`. It takes a name from its list, a file or a web address:
 
 ```bash
 uv tool install bcf
 bcf devices
-bcf flash --device /dev/ttyUSB0 https://github.com/hardwario/tower-legacy/raw/main/binaries/twr-radio-push-button/v1.6.0/twr-radio-push-button-v1.6.0.bin
+bcf flash --device /dev/ttyUSB0 hardwario/twr-radio-push-button:latest
 ```
 
-On Windows, the port is for example `COM3`. Other useful commands:
+On Windows, the port is for example `COM3`. The very first command ends with `Error load source yml`; run it once more. Other useful commands:
 
 | Command | What it does |
 |---|---|
+| `bcf search radio` | Lists the firmware with `radio` in its name. |
 | `bcf flash --device PORT --log firmware.bin` | Installs the firmware and shows its log. |
 | `bcf flash --device PORT --erase-eeprom firmware.bin` | Also erases the memory with the pairing and the settings. |
 | `bcf log --device PORT` | Shows the log of a board. |
@@ -626,7 +627,7 @@ git -c protocol.file.allow=always submodule update --init
 | A relay does not react | The payload has to be `true` or `false`, not `on` or `1`. The node needs permanent power and firmware that listens, such as `twr-radio-power-controller`. |
 | A temperature comes only now and then | It is normal: see [how often nodes report](#node-topics). |
 | CO₂ is too high or too low | Calibrate it (firmware `twr-radio-co2-monitor`): take the node outdoors and hold its button. The LED blinks for about 36 minutes; leave the node there until it stops. Another hold ends it early. |
-| Firmware from the list on the **Firmware** tab does not install | Its files are no longer there. [Install the firmware from a file](#installing-firmware). |
+| The list on the **Firmware** tab is empty | The app downloads it at its start. Connect the computer to the internet and start the app again, or [install the firmware from a file](#installing-firmware). |
 | A flow does not start, or the app reports the port 1883 | Another broker runs on the computer, TOWER Playground too. Close one of them. |
 | The LED of a board repeats short and long flashes as SOS | The firmware stopped on an error. Look at the reason with `bcf log`. |
 | `bcg` does not install | It needs Python 3.11 or older: `uv tool install --python 3.11 bcg`. |

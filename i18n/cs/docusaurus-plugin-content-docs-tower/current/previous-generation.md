@@ -48,13 +48,13 @@ Obě generace si po rádiu nerozumějí. Všechny desky jedné sítě musí být
 
 ## Co ještě funguje {#what-still-works}
 
-Síť, která funguje, bude fungovat dál. Uzly, Radio Dongle, aplikace ani vaše flow nic z internetu nepotřebují. Skončilo jen to, co stahovalo soubory z našich bývalých repozitářů:
+Síť, která funguje, bude fungovat dál. Uzly, Radio Dongle, aplikace ani vaše flow nic z internetu nepotřebují. Stará aplikace i nástroj `bcf` dál nabízejí seznam firmwaru a nahrávají z něj. Skončilo jen to, co z našich bývalých repozitářů stahovalo SDK:
 
 | | Dnes | Co s tím |
 |---|---|---|
 | Uzly, Radio Dongle, flow, dashboard | Fungují | |
-| HARDWARIO Playground 1.6.0 | Funguje kromě seznamu na záložce **Firmware** | [Nahrajte firmware ze souboru](#installing-firmware) |
-| `bcf`, `bcg`, `bch` z PyPI | Fungují kromě příkazů `bcf update`, `list`, `search` a `flash` s názvem firmwaru | Zadejte příkazu `bcf flash` soubor nebo webovou adresu |
+| HARDWARIO Playground 1.6.0 | Funguje | |
+| `bcf`, `bcg`, `bch` z PyPI | Fungují | |
 | Vlastní projekt s SDK jako submodulem Gitu | Nový klon si SDK nestáhne | [Opravte odkaz na SDK](#sdk-link) |
 | Rozšíření HARDWARIO TOWER pro VS Code | Sestaví a nahraje projekt, který už máte, a ukáže jeho log; nezaloží nový a neaktualizuje SDK | [Začněte kopií `twr-skeleton`](#building-the-firmware) |
 | HARDWARIO Code, HARDWARIO Raspbian | Už je nenabízíme | VS Code s rozšířením; [server bez aplikace](#on-a-server) |
@@ -274,13 +274,13 @@ Každý krátký stisk tlačítka `push-button:0` zapne nebo vypne relé uzlu `p
 
 ### Nahrání firmwaru {#installing-firmware}
 
-Najděte firmware v [seznamu](#all-firmware) a stáhněte si jeho soubor `.bin`.
+HARDWARIO Playground i `bcf` mají seznam starého firmwaru a vybraný firmware si samy stáhnou. Soubory jsou i v [tabulce níže](#all-firmware).
 
 <Tabs groupId="legacy-flash">
 <TabItem value="app" label="HARDWARIO Playground">
 
 1. Připojte desku kabelem USB. Pokud je to Radio Dongle, nejdřív klikněte na záložce **Devices** na **Disconnect**.
-2. Otevřete záložku **Firmware** a klikněte na tři tečky vedle volby **Show all**. Vyberte soubor `.bin`.
+2. Otevřete záložku **Firmware** a vyberte firmware a jeho verzi. Vlastní soubor `.bin` otevřete třemi tečkami vedle volby **Show all**.
 3. V poli **Device** vyberte desku a klikněte na **Flash firmware**.
 
 <img className="app-screenshot" src="/img/previous-generation/playground-firmware.webp" alt="Záložka Firmware v HARDWARIO Playground: tlačítko se třemi tečkami vedle volby Show all otevře soubor" width="981" height="587" loading="lazy" />
@@ -288,18 +288,19 @@ Najděte firmware v [seznamu](#all-firmware) a stáhněte si jeho soubor `.bin`.
 </TabItem>
 <TabItem value="bcf" label="Příkazová řádka">
 
-Nástroj `bcf` nainstaluje [`uv`](https://docs.astral.sh/uv/). Zadáte mu soubor nebo webovou adresu, takže předem nemusíte nic stahovat:
+Nástroj `bcf` nainstaluje [`uv`](https://docs.astral.sh/uv/). Zadáte mu název ze seznamu, soubor nebo webovou adresu:
 
 ```bash
 uv tool install bcf
 bcf devices
-bcf flash --device /dev/ttyUSB0 https://github.com/hardwario/tower-legacy/raw/main/binaries/twr-radio-push-button/v1.6.0/twr-radio-push-button-v1.6.0.bin
+bcf flash --device /dev/ttyUSB0 hardwario/twr-radio-push-button:latest
 ```
 
-Ve Windows je port například `COM3`. Další užitečné příkazy:
+Ve Windows je port například `COM3`. Úplně první příkaz skončí chybou `Error load source yml`; spusťte ho ještě jednou. Další užitečné příkazy:
 
 | Příkaz | Co udělá |
 |---|---|
+| `bcf search radio` | Vypíše firmware, který má v názvu `radio`. |
 | `bcf flash --device PORT --log firmware.bin` | Nahraje firmware a ukáže jeho log. |
 | `bcf flash --device PORT --erase-eeprom firmware.bin` | Smaže navíc paměť se spárováním a nastavením. |
 | `bcf log --device PORT` | Ukáže log desky. |
@@ -626,7 +627,7 @@ git -c protocol.file.allow=always submodule update --init
 | Relé nereaguje | Obsah zprávy musí být `true` nebo `false`, ne `on` nebo `1`. Uzel potřebuje stálé napájení a firmware, který naslouchá, například `twr-radio-power-controller`. |
 | Teplota chodí jen občas | To je v pořádku: viz [jak často se uzly hlásí](#node-topics). |
 | CO₂ je příliš vysoké nebo nízké | Zkalibrujte ho (firmware `twr-radio-co2-monitor`): vezměte uzel ven a podržte jeho tlačítko. LED bliká asi 36 minut; nechte tam uzel, dokud nepřestane. Dalším podržením kalibraci ukončíte dřív. |
-| Firmware ze seznamu na záložce **Firmware** se nenahraje | Jeho soubory už tam nejsou. [Nahrajte firmware ze souboru](#installing-firmware). |
+| Seznam na záložce **Firmware** je prázdný | Aplikace si ho stahuje při spuštění. Připojte počítač k internetu a aplikaci spusťte znovu, nebo [nahrajte firmware ze souboru](#installing-firmware). |
 | Flow se nespustí nebo aplikace hlásí port 1883 | Na počítači běží jiný broker, třeba i TOWER Playground. Jeden z nich zavřete. |
 | LED desky opakuje krátká a dlouhá bliknutí jako SOS | Firmware se zastavil na chybě. Důvod ukáže `bcf log`. |
 | `bcg` se nenainstaluje | Potřebuje Python 3.11 nebo starší: `uv tool install --python 3.11 bcg`. |

@@ -11,7 +11,7 @@ Většina změn platí hned. Změny brány a brokeru čekají na **Uložit**: br
 
 | Nastavení | Co dělá |
 |---|---|
-| **Vzhled**, **Jazyk** | Světlý nebo tmavý, čeština nebo angličtina. Zpočátku se obojí řídí systémem. |
+| **Vzhled**, **Jazyk** | Světlý nebo tmavý; čeština, slovenština, angličtina, němčina nebo polština. Zpočátku se obojí řídí systémem. |
 | **Otevřít po přihlášení** | Spustí aplikaci spolu s počítačem. Brána, pravidla, flow a historie pracují, jen dokud je aplikace otevřená. |
 | **Kde běží** | Bránou je Radio Dongle v tomto počítači, nebo běží jinde (`tower gateway`) a aplikace se k ní připojí. |
 | **Kdo se může připojit k brokeru** | Jen programy na tomto počítači, nebo celá síť s přihlášením. Viz [**Propojení s dalšími programy**](connect.md#from-another-computer). |

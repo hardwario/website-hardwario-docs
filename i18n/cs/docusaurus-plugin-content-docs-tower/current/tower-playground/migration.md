@@ -36,12 +36,6 @@ Síť má jednu bránu a ta mluví jen s jednou generací. Pokud potřebujete uz
 
 ## 1. Nainstalujte novou aplikaci {#1-install-the-new-app}
 
-:::info
-
-První vydání aplikace TOWER Playground připravujeme. Dokud nevyjde, je na stránce s vydáními jen program `tower` pro příkazovou řádku.
-
-:::
-
 1. V aplikaci HARDWARIO Playground exportujte svá flow: na záložce **Functions** otevřete nabídku editoru a zvolte **Export**.
 2. Zavřete HARDWARIO Playground. Obě aplikace používají stejný Radio Dongle a stejný port MQTT.
 3. [**Nainstalujte TOWER Playground**](installation.md) a spusťte ho.

@@ -934,3 +934,9 @@ html[data-theme='dark'] {
 .navbar [class*='iconLanguage'] {
   translate: 0 0.125rem;
 }
+
+/* The logo's own proportions: its place in the bar is kept before the file is there, so the menu beside it
+   does not jump to the right. */
+.navbar__logo img {
+  aspect-ratio: auto 381.74 / 60;
+}

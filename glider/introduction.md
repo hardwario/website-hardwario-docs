@@ -16,7 +16,7 @@ To get your GLIDER running, read the [**Quick Start Guide**](first-steps).
 
 <div className="device-photo" style={{"--dp-w": "331px"}}>
 
-<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" alt="GLIDER" />
+<img src="/img/glider.webp" data-zoom-src="/img/glider.webp" alt="GLIDER" width="1080" height="888" />
 
 </div>
 

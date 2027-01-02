@@ -9,7 +9,7 @@ description: "TOWER s C SDK a aplikací HARDWARIO Playground: jak ji poznáte, j
 
 TOWER má nový firmware a novou aplikaci [**TOWER Playground**](tower-playground/index.md). Moduly zůstávají stejné. Tato stránka je o tom, co bylo předtím: o firmwaru v jazyce C (`twr-sdk`) a aplikaci HARDWARIO Playground.
 
-Předchozí generace je uzavřená. Nic nového v ní nepřibývá a její repozitáře najdete v jednom souboru ke stažení. Pokud s platformou TOWER teprve začínáte, tuto stránku nepotřebujete: pokračujte na [**rychlý start**](tower-playground/quick-start.md).
+Předchozí generace je uzavřená. Nic nového v ní nepřibývá a z jejích mnoha repozitářů je teď jeden, [**hardwario/tower-legacy**](https://github.com/hardwario/tower-legacy). Pokud s platformou TOWER teprve začínáte, tuto stránku nepotřebujete: pokračujte na [**rychlý start**](tower-playground/quick-start.md).
 
 ## Kterou generaci mám? {#which-generation-do-i-have}
 
@@ -31,11 +31,19 @@ U předchozí generace zůstaňte, pokud potřebujete něco, co nový firmware j
 
 ## Ke stažení {#downloads}
 
-Obojí najdete na stránce [**hardwario/tower-legacy**](https://github.com/hardwario/tower-legacy/releases/latest):
+Všechno si můžete prohlížet přímo na webu v repozitáři [**hardwario/tower-legacy**](https://github.com/hardwario/tower-legacy):
+
+- [`applications`](https://github.com/hardwario/tower-legacy/tree/main/applications): zdrojové kódy aplikací
+- [`binaries`](https://github.com/hardwario/tower-legacy/tree/main/binaries): vydaný firmware připravený k nahrání
+- [`sdk`](https://github.com/hardwario/tower-legacy/tree/main/sdk) a [`tools`](https://github.com/hardwario/tower-legacy/tree/main/tools): SDK, HARDWARIO Playground a nástroje pro příkazovou řádku
+- [`hardware`](https://github.com/hardwario/tower-legacy/tree/main/hardware): schémata modulů a krabičky pro 3D tisk
+- [`documentation`](https://github.com/hardwario/tower-legacy/tree/main/documentation): dřívější dokumentace s průvodcem SDK a všemi návody
+
+Soubory ke stažení jsou ve [**vydání**](https://github.com/hardwario/tower-legacy/releases/latest):
 
 | Soubor | Co obsahuje |
 |---|---|
-| `tower-legacy.zip` (350 MB) | Zdrojové kódy SDK, aplikací a nástrojů, každý s celou historií. Vydaný firmware připravený k nahrání. Dřívější dokumentaci s průvodcem SDK a všemi návody. |
+| `tower-legacy.zip` (350 MB) | Všechno výše uvedené v jednom souboru, každý bývalý repozitář s celou historií. |
 | `hio-playground-v1.6.0-…` | HARDWARIO Playground 1.6.0 pro Windows, macOS a Linux. |
 
 :::caution
@@ -46,11 +54,11 @@ Používejte HARDWARIO Playground **1.6.0**. Verze 1.7.0 a 2.0.0 mají kritickou
 
 ## Jak udržet stávající síť v chodu {#keeping-an-existing-network-running}
 
-Síť, která funguje, bude fungovat dál: uzly, Radio Dongle ani aplikace nic z internetu nepotřebují. Jen seznam firmwarů v aplikaci a v nástroji `bcf` je teď prázdný, firmware proto nahrávejte ze souboru.
+Síť, která funguje, bude fungovat dál: uzly, Radio Dongle ani aplikace nic z internetu nepotřebují. Jen stahování firmwaru v aplikaci a v nástroji `bcf` už nefunguje, firmware proto nahrávejte ze souboru.
 
 ### Nahrání firmwaru {#installing-firmware}
 
-1. Rozbalte `tower-legacy.zip` a firmware najděte ve složce `firmware`, například `firmware/twr-radio-push-button/v1.6.0/`. Soubor s `us915` v názvu je pro Ameriku (915 MHz), soubor bez něj pro Evropu (868 MHz).
+1. Stáhněte si firmware ze složky [`binaries`](https://github.com/hardwario/tower-legacy/tree/main/binaries), například z `binaries/twr-radio-push-button/v1.6.0`. Soubor s `us915` v názvu je pro Ameriku (915 MHz), soubor bez něj pro Evropu (868 MHz).
 2. Připojte desku kabelem USB. Pokud je to Radio Dongle, nejdřív klikněte na záložce **Devices** na **Disconnect**.
 3. V aplikaci HARDWARIO Playground otevřete záložku **Firmware**, klikněte na tři tečky vpravo, vyberte soubor `.bin` a nahrajte ho.
 
@@ -165,14 +173,15 @@ Efekty jsou `test`, `rainbow`, `rainbow-cycle`, `theater-chase-rainbow` a s barv
 
 ## Sestavení firmwaru {#building-the-firmware}
 
-Potřebujete Git, CMake, Ninja a GNU Arm Embedded Toolchain (`arm-none-eabi-gcc`). Projekty používají SDK jako submodul Gitu; vezměte ho ze složky vedle projektu:
+Potřebujete Git, CMake, Ninja a GNU Arm Embedded Toolchain (`arm-none-eabi-gcc`).
 
 ```bash
-cd tower-legacy/twr-radio-push-button
-git config submodule.sdk.url "$PWD/../twr-sdk"
-git -c protocol.file.allow=always submodule update --init
+git clone https://github.com/hardwario/tower-legacy.git
+cd tower-legacy/applications/twr-radio-push-button
 cmake -B obj/debug -G Ninja -DTYPE=debug -DCMAKE_TOOLCHAIN_FILE=sdk/toolchain/toolchain.cmake
 ninja -C obj/debug
 ```
 
-Firmware je v souboru `out/debug/firmware.bin`. Prázdný projekt, ze kterého můžete vyjít, je `twr-skeleton`. Průvodce SDK a návody jsou ve složce `documentation`.
+V každé aplikaci je `sdk` odkaz na složku `sdk/twr-sdk`. Ve Windows ho nahraďte kopií této složky.
+
+Firmware je v souboru `out/debug/firmware.bin`. Prázdný projekt, ze kterého můžete vyjít, je `twr-skeleton`. Průvodce SDK a návody jsou ve složce [`documentation`](https://github.com/hardwario/tower-legacy/tree/main/documentation).

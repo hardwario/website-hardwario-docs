@@ -21,5 +21,5 @@ import Image from '@theme/IdealImage';
 - Mechanické rozměry: 33 x 55 mm
 
 ## Odkazy {#references}
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-1-wire)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-1-wire)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73837)

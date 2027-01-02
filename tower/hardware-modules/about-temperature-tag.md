@@ -32,5 +32,5 @@ The <b>Temperature Tag</b> uses a high-accuracy temperature sensor <b>TMP112</b>
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/temperature-tag)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-temperature)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-temperature)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=108577)

@@ -32,5 +32,5 @@ Modul má také pull-up rezistory na signálech **SDA/SCL** sběrnice **I2C1**.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/tag-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-barometer)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-tag)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=108578)

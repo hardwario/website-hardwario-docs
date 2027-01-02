@@ -47,5 +47,5 @@ Relé a výstup pro LED pásek se napájejí z 5V DC adaptéru.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/power-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-power)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-power)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73717)

@@ -62,5 +62,5 @@ We **do not recommend** putting the top part of the sensor under the ground. Gro
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/soil-sensor-set)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-soil-sensor)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-soil-sensor)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=117389)

@@ -24,4 +24,4 @@ In addition to connecting <b>any TOWER module</b>, the kit also includes a termi
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/maxi-base-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-base-maxi)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-base-maxi)

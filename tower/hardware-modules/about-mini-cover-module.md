@@ -29,4 +29,4 @@ If you are using bigger modules you can use our [**Standard Cover Module**](./ab
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/mini-cover-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-cover-mini)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-cover-mini)

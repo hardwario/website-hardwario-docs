@@ -88,5 +88,5 @@ První série modulu Core Module (R1.x) nemá čip FTDI. USB zařízením je př
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/core-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-core)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-core)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73681)

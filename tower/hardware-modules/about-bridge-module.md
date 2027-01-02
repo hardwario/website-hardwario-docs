@@ -26,4 +26,4 @@ MicroUSB connector not only <b>provides communication link</b> but also <b>deliv
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/bridge-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-bridge)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-bridge)

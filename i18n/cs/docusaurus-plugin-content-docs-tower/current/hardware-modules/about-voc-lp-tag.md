@@ -24,4 +24,4 @@ Firmware **Klimatický monitor** si tag najde sám a jeho hodnotu hlásí jako t
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/voc-lp-tag)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-voc-lp)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-voc-lp)

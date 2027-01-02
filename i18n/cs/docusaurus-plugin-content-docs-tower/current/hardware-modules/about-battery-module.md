@@ -40,5 +40,5 @@ Se **2 bateriemi** ovšem vydrží kratší dobu.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/battery-module)
-- [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-battery)
+- [**Schéma**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-battery)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73734)

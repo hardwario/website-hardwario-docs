@@ -31,5 +31,5 @@ Modul je osazen <b>digitálním senzorem s ultranízkou spotřebou</b> z rodiny 
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/pir-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-pir)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-pir)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73716)

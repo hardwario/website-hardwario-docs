@@ -62,7 +62,7 @@ Parasitic power (a two-wire connection without VDD) is not supported. For long c
 
 ## Voltage divider
 
-The inputs of the Sensor Module measure up to about 3 V. For a higher voltage, fit a divider on the board of Sensor Module R1.1 (see the [**schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)):
+The inputs of the Sensor Module measure up to about 3 V. For a higher voltage, fit a divider on the board of Sensor Module R1.1 (see the [**schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-sensor)):
 
 - **Channel A:** replace the 0 Ω resistor R15 with the upper resistor of the divider and fit R4 (not fitted from the factory) as the lower one.
 - **Channel B:** R16 and R11 in the same way.
@@ -77,5 +77,5 @@ An analog input measures from 0 V to the supply voltage of the Core Module, abou
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/sensor-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-sensor)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73750)

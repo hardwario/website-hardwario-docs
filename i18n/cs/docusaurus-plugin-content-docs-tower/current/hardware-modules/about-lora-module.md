@@ -33,5 +33,5 @@ Modem modulu LoRa Module má z výroby firmware od firmy Murata. Alternativou je
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/lora-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-lora)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-lora)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=74067)

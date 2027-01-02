@@ -32,5 +32,5 @@ import Image from '@theme/IdealImage';
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/temperature-tag)
-- [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-temperature)
+- [**Schéma**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-temperature)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=108577)

@@ -37,5 +37,5 @@ The pressure is absolute; how to convert it to sea level is described in [**Baro
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/climate-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-climate)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-climate)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73735)

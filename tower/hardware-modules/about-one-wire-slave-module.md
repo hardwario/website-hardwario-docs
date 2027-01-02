@@ -21,6 +21,6 @@ The <b>1-Wire Slave Module</b> allows you to connect I²C devices over a distanc
 - Mechanical dimensions: 33 x 55 mm
 
 ## References
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-1-wire)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-1-wire)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73837)
 

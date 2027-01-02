@@ -32,7 +32,7 @@ You can visit the separate chapter to learn more [**Core Module**](./about-core-
 
 ## Eagle footprint library
 
-You can download the [**TOWER library for Eagle EDA**](https://github.com/hardwario/twr-hardware/tree/master/lbr) software which contains **Standard Module** and **Cloony** format.
+You can download the [**TOWER library for Eagle EDA**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/lbr) software which contains **Standard Module** and **Cloony** format.
 
 ## Module drawing and pinout
 

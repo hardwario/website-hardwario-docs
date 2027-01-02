@@ -29,4 +29,4 @@ Modul nepotřebuje záložní baterii: firmware může držet záložní napáje
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/gps-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-gps)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-gps)

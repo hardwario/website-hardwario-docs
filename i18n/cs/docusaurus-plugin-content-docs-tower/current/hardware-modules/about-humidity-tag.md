@@ -50,5 +50,5 @@ Můžete narazit na všechny tyto revize; aktuální je R4.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/humidity-tag)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-humidity)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-humidity)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=108576)

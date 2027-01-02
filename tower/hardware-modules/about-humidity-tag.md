@@ -50,5 +50,5 @@ You can come across all of these revisions; the current one is R4.
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/humidity-tag)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-humidity)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-humidity)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=108576)

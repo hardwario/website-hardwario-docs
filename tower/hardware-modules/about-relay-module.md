@@ -30,5 +30,5 @@ The energy is needed only during the transition state. Once the new state has be
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/relay-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-relay)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-relay)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73841)

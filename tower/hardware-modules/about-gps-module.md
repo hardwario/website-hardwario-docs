@@ -29,4 +29,4 @@ The module needs no backup battery: the firmware can keep the backup supply of t
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/gps-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-gps)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-gps)

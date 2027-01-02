@@ -17,7 +17,7 @@ This page tracks all notable changes across the TOWER platform, including **firm
 
 - Firmware, the `tower` command-line tool and TOWER Playground: [hardwario/tower](https://github.com/hardwario/tower)
 - TOWER Bridge: [hardwario/tower-bridge](https://github.com/hardwario/tower-bridge)
-- Hardware schematics: [hardwario/twr-hardware](https://github.com/hardwario/twr-hardware)
+- Hardware schematics: [hardwario/tower-legacy](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware)
 
 The C SDK and HARDWARIO Playground are on the page [**Previous generation of TOWER**](previous-generation.md).
 

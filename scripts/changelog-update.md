@@ -20,7 +20,7 @@ a commit log or a Slack message when the source below exists.
 | `tapper/changelog.md` | TAPPER | [`hardwario/tapper`](https://github.com/hardwario/tapper) — releases |
 | `fiber/changelog.md` | FIBER | **No usable source.** See the note below |
 | `gauger/changelog.md` | GAUGER, the Wi-Fi/Ethernet counter | `gitlab.hardwario.com/softli/collector/firmware` — tags. **Not** `gitlab.hardwario.com/gauger/firmware`, which is the LTE device |
-| `tower/changelog.md` | TOWER | Legacy [`hardwario/twr-sdk`](https://github.com/hardwario/twr-sdk) (dormant since 2023) and the current Rust stack: the [`hardwario/tower`](https://github.com/hardwario/tower) monorepo (releases tagged `cli-v*`) and [`hardwario/tower-bridge`](https://github.com/hardwario/tower-bridge). The former `tower-cli` and `tower-firmware` repos are gone |
+| `tower/changelog.md` | TOWER | The C SDK `twr-sdk` (dormant since 2023, now in [`hardwario/tower-legacy`](https://github.com/hardwario/tower-legacy)) and the current Rust stack: the [`hardwario/tower`](https://github.com/hardwario/tower) monorepo (releases tagged `cli-v*`) and [`hardwario/tower-bridge`](https://github.com/hardwario/tower-bridge). The former `tower-cli` and `tower-firmware` repos are gone |
 | `ember/changelog.md` | EMBER | External — EMBER runs MikroTik RouterOS, see the [MikroTik changelog](https://mikrotik.com/download/changelogs). Only HARDWARIO-side changes belong here |
 
 Two traps worth stating plainly:

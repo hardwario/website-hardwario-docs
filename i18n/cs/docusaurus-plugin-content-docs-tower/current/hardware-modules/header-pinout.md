@@ -32,7 +32,7 @@ Více informací najdete v samostatné kapitole [**Core Module**](./about-core-m
 
 ## Knihovna footprintů pro Eagle {#eagle-footprint-library}
 
-Stáhnout si můžete [**knihovnu TOWER pro program Eagle EDA**](https://github.com/hardwario/twr-hardware/tree/master/lbr) s formáty **Standard Module** a **Cloony**.
+Stáhnout si můžete [**knihovnu TOWER pro program Eagle EDA**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/lbr) s formáty **Standard Module** a **Cloony**.
 
 ## Výkres a pinout modulu {#module-drawing-and-pinout}
 

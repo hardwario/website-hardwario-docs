@@ -22,5 +22,5 @@ The <b>Button Module</b> is a simple module with one <b>big button</b>. You can 
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/button-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-button)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-button)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73683)

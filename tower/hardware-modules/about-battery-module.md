@@ -40,5 +40,5 @@ It will of course last less time because of just **2 batteries**.
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/battery-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-battery)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-battery)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73734)

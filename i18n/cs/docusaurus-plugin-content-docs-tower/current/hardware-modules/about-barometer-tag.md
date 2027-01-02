@@ -42,5 +42,5 @@ Tag měří **absolutní tlak**. Meteorologické služby uvádějí tlak přepo�
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/barometer-tag)
-- [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-barometer)
+- [**Schéma**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-barometer)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=108578)

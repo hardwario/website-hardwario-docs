@@ -62,5 +62,5 @@ Senzor je také možné použít pro **měření hladiny vody**.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/soil-sensor-set)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-soil-sensor)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-soil-sensor)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=117389)

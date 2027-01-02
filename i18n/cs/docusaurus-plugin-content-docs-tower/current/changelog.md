@@ -17,7 +17,7 @@ Tato stránka shrnuje všechny významné změny platformy TOWER včetně **firm
 
 - Firmware, nástroj příkazové řádky `tower` a TOWER Playground: [hardwario/tower](https://github.com/hardwario/tower)
 - TOWER Bridge: [hardwario/tower-bridge](https://github.com/hardwario/tower-bridge)
-- Hardwarová schémata: [hardwario/twr-hardware](https://github.com/hardwario/twr-hardware)
+- Hardwarová schémata: [hardwario/tower-legacy](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware)
 
 C SDK a HARDWARIO Playground najdete na stránce [**Předchozí generace TOWER**](previous-generation.md).
 

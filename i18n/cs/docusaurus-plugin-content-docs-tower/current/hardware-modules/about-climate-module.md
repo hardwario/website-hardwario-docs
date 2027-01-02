@@ -37,5 +37,5 @@ Tlak je absolutní; jak ho přepočítat na hladinu moře, popisuje [**Barometer
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/climate-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-climate)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-climate)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73735)

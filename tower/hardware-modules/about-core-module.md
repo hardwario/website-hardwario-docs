@@ -88,5 +88,5 @@ The first series of the Core Module (R1.x) has no FTDI chip. The MCU itself is t
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/core-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-core)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-core)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73681)

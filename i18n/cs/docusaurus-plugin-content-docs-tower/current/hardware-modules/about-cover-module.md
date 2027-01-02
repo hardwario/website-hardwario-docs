@@ -29,4 +29,4 @@ můžete místo toho použít náš [**Mini Cover Module**](./about-mini-cover-m
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/cover-module)
-- [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-cover)
+- [**Schéma**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-cover)

@@ -35,5 +35,5 @@ The aluminum knob on the photo is not a part of the module and is sold as an [**
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/encoder-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-encoder)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-encoder)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=738388)

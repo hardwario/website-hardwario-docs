@@ -44,5 +44,5 @@ Oxid uhličitý (CO₂) je bezbarvý plyn bez zápachu, který je nezbytný pro 
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/co2-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-co2)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-co2)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73699)

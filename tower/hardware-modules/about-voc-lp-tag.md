@@ -24,4 +24,4 @@ The firmware **Climate monitor** finds the tag by itself and reports its value a
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/voc-lp-tag)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-voc-lp)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-voc-lp)

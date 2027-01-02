@@ -9,7 +9,7 @@ description: "TOWER with the C SDK and HARDWARIO Playground: how to recognize it
 
 TOWER has new firmware and a new app, [**TOWER Playground**](tower-playground/index.md). The modules are the same. This page is about what came before: firmware in the C language (the `twr-sdk`) and the app HARDWARIO Playground.
 
-The previous generation is closed. Nothing new is added to it, and its many repositories are in one download. If you start with TOWER now, you don't need this page: go to the [**quick start**](tower-playground/quick-start.md).
+The previous generation is closed. Nothing new is added to it, and its many repositories are now one, [**hardwario/tower-legacy**](https://github.com/hardwario/tower-legacy). If you start with TOWER now, you don't need this page: go to the [**quick start**](tower-playground/quick-start.md).
 
 ## Which generation do I have?
 
@@ -31,11 +31,19 @@ Stay with the previous generation if you need something that has no new firmware
 
 ## Downloads
 
-Both are on the page [**hardwario/tower-legacy**](https://github.com/hardwario/tower-legacy/releases/latest):
+You can read everything online at [**hardwario/tower-legacy**](https://github.com/hardwario/tower-legacy):
+
+- [`applications`](https://github.com/hardwario/tower-legacy/tree/main/applications): the source code of the applications
+- [`binaries`](https://github.com/hardwario/tower-legacy/tree/main/binaries): the released firmware, ready to install
+- [`sdk`](https://github.com/hardwario/tower-legacy/tree/main/sdk) and [`tools`](https://github.com/hardwario/tower-legacy/tree/main/tools): the SDK, HARDWARIO Playground and the command-line tools
+- [`hardware`](https://github.com/hardwario/tower-legacy/tree/main/hardware): schematics of the modules and enclosures for a 3D printer
+- [`documentation`](https://github.com/hardwario/tower-legacy/tree/main/documentation): the former documentation, with the SDK guide and all how-to pages
+
+The [**release**](https://github.com/hardwario/tower-legacy/releases/latest) has the files to download:
 
 | File | What is in it |
 |---|---|
-| `tower-legacy.zip` (350 MB) | The source code of the SDK, the applications and the tools, each with its whole history. The released firmware, ready to install. The former documentation, with the SDK guide and all how-to pages. |
+| `tower-legacy.zip` (350 MB) | All of the above in one file, each former repository with its whole history. |
 | `hio-playground-v1.6.0-…` | HARDWARIO Playground 1.6.0 for Windows, macOS and Linux. |
 
 :::caution
@@ -46,11 +54,11 @@ Use HARDWARIO Playground **1.6.0**. Versions 1.7.0 and 2.0.0 have a critical sec
 
 ## Keeping an existing network running
 
-A network that works keeps working: the nodes, the Radio Dongle and the app need nothing from the internet. Only the list of firmware in the app and in `bcf` is empty now, so install firmware from a file.
+A network that works keeps working: the nodes, the Radio Dongle and the app need nothing from the internet. Only the download of firmware in the app and in `bcf` no longer works, so install firmware from a file.
 
 ### Installing firmware {#installing-firmware}
 
-1. Unpack `tower-legacy.zip` and find the firmware in the folder `firmware`, for example `firmware/twr-radio-push-button/v1.6.0/`. A file with `us915` in its name is for America (915 MHz), one without it for Europe (868 MHz).
+1. Download the firmware from the folder [`binaries`](https://github.com/hardwario/tower-legacy/tree/main/binaries), for example from `binaries/twr-radio-push-button/v1.6.0`. A file with `us915` in its name is for America (915 MHz), one without it for Europe (868 MHz).
 2. Connect the board with a USB cable. If it is the Radio Dongle, click **Disconnect** on the **Devices** tab first.
 3. In HARDWARIO Playground, open the **Firmware** tab, click the three dots on the right, choose the `.bin` file and install it.
 
@@ -165,14 +173,15 @@ The effects are `test`, `rainbow`, `rainbow-cycle`, `theater-chase-rainbow`, and
 
 ## Building the firmware
 
-You need Git, CMake, Ninja and the GNU Arm Embedded Toolchain (`arm-none-eabi-gcc`). The projects take the SDK as a Git submodule; take it from the folder next to the project:
+You need Git, CMake, Ninja and the GNU Arm Embedded Toolchain (`arm-none-eabi-gcc`).
 
 ```bash
-cd tower-legacy/twr-radio-push-button
-git config submodule.sdk.url "$PWD/../twr-sdk"
-git -c protocol.file.allow=always submodule update --init
+git clone https://github.com/hardwario/tower-legacy.git
+cd tower-legacy/applications/twr-radio-push-button
 cmake -B obj/debug -G Ninja -DTYPE=debug -DCMAKE_TOOLCHAIN_FILE=sdk/toolchain/toolchain.cmake
 ninja -C obj/debug
 ```
 
-The firmware is in `out/debug/firmware.bin`. An empty project to start from is `twr-skeleton`. The SDK guide and the how-to pages are in the folder `documentation`.
+In each application, `sdk` is a link to the folder `sdk/twr-sdk`. On Windows, replace it by a copy of that folder.
+
+The firmware is in `out/debug/firmware.bin`. An empty project to start from is `twr-skeleton`. The SDK guide and the how-to pages are in the folder [`documentation`](https://github.com/hardwario/tower-legacy/tree/main/documentation).

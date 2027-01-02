@@ -22,5 +22,5 @@ import Image from '@theme/IdealImage';
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/button-module)
-- [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-button)
+- [**Schéma**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-button)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73683)

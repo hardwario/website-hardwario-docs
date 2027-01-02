@@ -38,5 +38,5 @@ Pokud má zařízení vydržet ještě déle a nezáleží vám na rozměrech, p
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/mini-battery-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-battery-mini)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-battery-mini)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73682)

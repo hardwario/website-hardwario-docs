@@ -42,5 +42,5 @@ The **altitude** reported by the sensor is calculated from the pressure for a st
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/barometer-tag)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-barometer)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-barometer)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=108578)

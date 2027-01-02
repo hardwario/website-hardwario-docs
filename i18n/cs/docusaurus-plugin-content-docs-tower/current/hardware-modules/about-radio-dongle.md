@@ -43,5 +43,5 @@ Je plně kompatibilní s modulem Core Module. Má 32bitový mikrokontrolér ARM 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/radio-dongle)
 - [**E-shop: Radio Dongle EA**](https://www.hardwario.store/cs/tower/radio-dongle-ea)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-usb-dongle)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-usb-dongle)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73696)

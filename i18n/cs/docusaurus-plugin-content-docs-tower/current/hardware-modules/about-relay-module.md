@@ -30,5 +30,5 @@ Energii relé spotřebuje jen při přepnutí. Jakmile se nový stav nastaví, <
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/relay-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-relay)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-relay)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73841)

@@ -62,7 +62,7 @@ Parazitní napájení (dvouvodičové zapojení bez VDD) není podporováno. K d
 
 ## Dělič napětí {#voltage-divider}
 
-Vstupy Sensor Module měří asi do 3 V. Pro vyšší napětí osaďte dělič přímo na desce Sensor Module R1.1 (viz [**schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)):
+Vstupy Sensor Module měří asi do 3 V. Pro vyšší napětí osaďte dělič přímo na desce Sensor Module R1.1 (viz [**schéma**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-sensor)):
 
 - **Kanál A:** nulový rezistor R15 nahraďte horním rezistorem děliče a jako dolní osaďte R4 (z výroby neosazený).
 - **Kanál B:** stejně R16 a R11.
@@ -77,5 +77,5 @@ Analogový vstup měří od 0 V do napájecího napětí modulu Core Module, ted
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/sensor-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-sensor)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73750)

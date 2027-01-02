@@ -28,6 +28,6 @@ This module can be used as a stand on a desk (four rubber feet assure stable pos
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/base-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-base)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-base)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73844)
 

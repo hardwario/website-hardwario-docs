@@ -29,7 +29,7 @@ Hodnoty pod tímto rozsahem (**suchý vzduch**) mohou vést k různým **zdravot
 - Přesnost měření: ±2 %
 - Volitelný výstup přerušení
 - Provozní proud: 10 µA
-- Rozsah provozního napětí: 1,8 V až 3,3 V
+- Rozsah provozního napětí: 2,15 V až 3,3 V
 - Rozsah provozních teplot: -40 až 125 °C
 - Mechanické rozměry: 16 x 16 mm
 

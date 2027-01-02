@@ -163,8 +163,6 @@
 # the dynamic block at the end of the file — see the note there before moving it.
 /apps/ubidots                                        /apps/                                                        301
 /apps/ubidots/                                       /apps/                                                        301
-/tower/platform-integrations/ubidots-dashboards      /tower/category/platform-integrations/                          301
-/tower/platform-integrations/ubidots-dashboards/     /tower/category/platform-integrations/                          301
 
 # TOWER split/compact-split module children flattened into hardware-modules
 # (statics only: a catch-all splat would empty-match the live bare pages)
@@ -267,10 +265,6 @@
 /sticker/chirpstack/                                 /sticker/connectivity/lorawan-chirpstack/             301
 
 # tower: empty how-to stubs + discontinued modules (Cloony / Infra Grid / NFC Tag)
-/tower/firmware-sdk/how-to/how-to-rs-485-module      /tower/firmware-sdk/                                           301
-/tower/firmware-sdk/how-to/how-to-rs-485-module/     /tower/firmware-sdk/                                           301
-/tower/firmware-sdk/how-to/how-to-servo-motor        /tower/firmware-sdk/                                           301
-/tower/firmware-sdk/how-to/how-to-servo-motor/       /tower/firmware-sdk/                                           301
 /tower/hardware-modules/about-cloony                 /tower/hardware-modules/                                       301
 /tower/hardware-modules/about-cloony/                /tower/hardware-modules/                                       301
 /tower/hardware-modules/about-infragrid-module       /tower/hardware-modules/                                       301
@@ -726,10 +720,10 @@
 /assets/files/sensors-25b348d0da0de01523d48690feedbd39.pdf/  /sticker/hardware-diagrams/sensors.pdf                       301
 /cs/assets/files/sensors-25b348d0da0de01523d48690feedbd39.pdf /sticker/hardware-diagrams/sensors.pdf                       301
 /cs/assets/files/sensors-25b348d0da0de01523d48690feedbd39.pdf/ /sticker/hardware-diagrams/sensors.pdf                       301
-/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json /tower/platform-integrations/dashboard.json 301
-/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json/ /tower/platform-integrations/dashboard.json 301
-/cs/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json /tower/platform-integrations/dashboard.json 301
-/cs/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json/ /tower/platform-integrations/dashboard.json 301
+/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json /tower/previous-generation/                                  301
+/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json/ /tower/previous-generation/                                  301
+/cs/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json /tower/previous-generation/                                  301
+/cs/assets/files/dashboard-686a244412e2c9fa30a48bb9eb78bd6b.json/ /tower/previous-generation/                                  301
 
 # --- Docusaurus copies static/ into every locale, so each download also answered under
 # --- /cs/ and Google reported the pair as duplicates. The English path is the one copy;
@@ -738,7 +732,6 @@
 /cs/chester/hardware-description/hio-chester-m-r3.4.pdf      /chester/hardware-description/hio-chester-m-r3.4.pdf         301
 /cs/chester/hardware-description/hio-chester-u1-r1.1.pdf     /chester/hardware-description/hio-chester-u1-r1.1.pdf        301
 /cs/chester/supported-devices/modbus/OR-WE-516_program.7z    /chester/supported-devices/modbus/OR-WE-516_program.7z       301
-/cs/tower/platform-integrations/dashboard.json               /tower/platform-integrations/dashboard.json                  301
 # Czech pages link the board viewers with .html: send that spelling straight to the clean URL
 /cs/download/ibom/chester-m-r3.4.html                        /download/ibom/chester-m-r3.4                                301
 /cs/download/ibom/hio-chester-k1-r1.4.html                   /download/ibom/hio-chester-k1-r1.4                           301
@@ -890,6 +883,109 @@
 /cs/tower/hardware-modules/about-temperature-tag/            /cs/tower/hardware-modules/temperature-tag/  301
 /cs/tower/hardware-modules/about-voc-lp-tag                  /cs/tower/hardware-modules/voc-lp-tag/  301
 /cs/tower/hardware-modules/about-voc-lp-tag/                 /cs/tower/hardware-modules/voc-lp-tag/  301
+
+# The pages of the previous generation of TOWER are one page now (T15 in hardwario/tower)
+/tower/firmware-sdk/how-to/how-to-ds18b20  /tower/hardware-modules/sensor-module/#1-wire-wiring         301
+/tower/firmware-sdk/how-to/how-to-ds18b20/  /tower/hardware-modules/sensor-module/#1-wire-wiring         301
+/tower/firmware-sdk/how-to/how-to-analog-digital-converter  /tower/hardware-modules/sensor-module/#voltage-divider       301
+/tower/firmware-sdk/how-to/how-to-analog-digital-converter/  /tower/hardware-modules/sensor-module/#voltage-divider       301
+/tower/firmware-sdk/how-to/how-to-soil-sensor  /tower/hardware-modules/soil-sensor/                         301
+/tower/firmware-sdk/how-to/how-to-soil-sensor/  /tower/hardware-modules/soil-sensor/                         301
+/tower/firmware-sdk/how-to/how-to-co2-module  /tower/hardware-modules/co2-module/                          301
+/tower/firmware-sdk/how-to/how-to-co2-module/  /tower/hardware-modules/co2-module/                          301
+/tower/firmware-sdk/how-to/how-to-lcd-module  /tower/hardware-modules/lcd-module/                          301
+/tower/firmware-sdk/how-to/how-to-lcd-module/  /tower/hardware-modules/lcd-module/                          301
+/tower/firmware-sdk/how-to/how-to-pir-module  /tower/hardware-modules/pir-module/                          301
+/tower/firmware-sdk/how-to/how-to-pir-module/  /tower/hardware-modules/pir-module/                          301
+/tower/firmware-sdk/how-to/how-to-relay-module  /tower/hardware-modules/relay-module/                        301
+/tower/firmware-sdk/how-to/how-to-relay-module/  /tower/hardware-modules/relay-module/                        301
+/tower/firmware-sdk/how-to/how-to-power-module  /tower/hardware-modules/power-module/                        301
+/tower/firmware-sdk/how-to/how-to-power-module/  /tower/hardware-modules/power-module/                        301
+/tower/firmware-sdk/how-to/how-to-battery-module  /tower/hardware-modules/battery-module/                      301
+/tower/firmware-sdk/how-to/how-to-battery-module/  /tower/hardware-modules/battery-module/                      301
+/tower/firmware-sdk/how-to/how-to-gps-module  /tower/hardware-modules/gps-module/                          301
+/tower/firmware-sdk/how-to/how-to-gps-module/  /tower/hardware-modules/gps-module/                          301
+/tower/firmware-sdk/how-to/how-to-lora-module  /tower/hardware-modules/lora-module/                         301
+/tower/firmware-sdk/how-to/how-to-lora-module/  /tower/hardware-modules/lora-module/                         301
+/tower/radio-communication/sub-ghz-radio                     /tower/hardware-modules/radio-dongle/#improving-the-range    301
+/tower/radio-communication/sub-ghz-radio/                    /tower/hardware-modules/radio-dongle/#improving-the-range    301
+/tower/radio-communication/lora-wan-radio                    /tower/hardware-modules/lora-module/                         301
+/tower/radio-communication/lora-wan-radio/                   /tower/hardware-modules/lora-module/                         301
+/tower/getting-started                                       /tower/tower-playground/                                     301
+/tower/getting-started/                                      /tower/tower-playground/                                     301
+/tower/desktop-programming                                   /tower/previous-generation/                                  301
+/tower/desktop-programming/                                  /tower/previous-generation/                                  301
+/tower/server-raspberry-pi                                   /tower/previous-generation/#on-a-server                      301
+/tower/server-raspberry-pi/                                  /tower/previous-generation/#on-a-server                      301
+/tower/platform-integrations                                 /tower/previous-generation/                                  301
+/tower/platform-integrations/                                /tower/previous-generation/                                  301
+/tower/command-line-tools                                    /tower/previous-generation/#keeping-an-existing-network-running 301
+/tower/command-line-tools/                                   /tower/previous-generation/#keeping-an-existing-network-running 301
+/tower/mqtt-protocol                                         /tower/previous-generation/#mqtt-topics                      301
+/tower/mqtt-protocol/                                        /tower/previous-generation/#mqtt-topics                      301
+/tower/firmware-development                                  /tower/previous-generation/#building-the-firmware            301
+/tower/firmware-development/                                 /tower/previous-generation/#building-the-firmware            301
+/tower/firmware-sdk                                          /tower/previous-generation/#building-the-firmware            301
+/tower/firmware-sdk/                                         /tower/previous-generation/#building-the-firmware            301
+/tower/radio-communication                                   /tower/previous-generation/                                  301
+/tower/radio-communication/                                  /tower/previous-generation/                                  301
+/tower/category/getting-started                              /tower/tower-playground/                                     301
+/tower/category/getting-started/                             /tower/tower-playground/                                     301
+/tower/category/desktop-programming                          /tower/previous-generation/                                  301
+/tower/category/desktop-programming/                         /tower/previous-generation/                                  301
+/tower/category/platform-integrations                        /tower/previous-generation/                                  301
+/tower/category/platform-integrations/                       /tower/previous-generation/                                  301
+/cs/tower/firmware-sdk/how-to/how-to-ds18b20  /cs/tower/hardware-modules/sensor-module/#1-wire-wiring      301
+/cs/tower/firmware-sdk/how-to/how-to-ds18b20/  /cs/tower/hardware-modules/sensor-module/#1-wire-wiring      301
+/cs/tower/firmware-sdk/how-to/how-to-analog-digital-converter  /cs/tower/hardware-modules/sensor-module/#voltage-divider    301
+/cs/tower/firmware-sdk/how-to/how-to-analog-digital-converter/  /cs/tower/hardware-modules/sensor-module/#voltage-divider    301
+/cs/tower/firmware-sdk/how-to/how-to-soil-sensor  /cs/tower/hardware-modules/soil-sensor/                      301
+/cs/tower/firmware-sdk/how-to/how-to-soil-sensor/  /cs/tower/hardware-modules/soil-sensor/                      301
+/cs/tower/firmware-sdk/how-to/how-to-co2-module  /cs/tower/hardware-modules/co2-module/                       301
+/cs/tower/firmware-sdk/how-to/how-to-co2-module/  /cs/tower/hardware-modules/co2-module/                       301
+/cs/tower/firmware-sdk/how-to/how-to-lcd-module  /cs/tower/hardware-modules/lcd-module/                       301
+/cs/tower/firmware-sdk/how-to/how-to-lcd-module/  /cs/tower/hardware-modules/lcd-module/                       301
+/cs/tower/firmware-sdk/how-to/how-to-pir-module  /cs/tower/hardware-modules/pir-module/                       301
+/cs/tower/firmware-sdk/how-to/how-to-pir-module/  /cs/tower/hardware-modules/pir-module/                       301
+/cs/tower/firmware-sdk/how-to/how-to-relay-module  /cs/tower/hardware-modules/relay-module/                     301
+/cs/tower/firmware-sdk/how-to/how-to-relay-module/  /cs/tower/hardware-modules/relay-module/                     301
+/cs/tower/firmware-sdk/how-to/how-to-power-module  /cs/tower/hardware-modules/power-module/                     301
+/cs/tower/firmware-sdk/how-to/how-to-power-module/  /cs/tower/hardware-modules/power-module/                     301
+/cs/tower/firmware-sdk/how-to/how-to-battery-module  /cs/tower/hardware-modules/battery-module/                   301
+/cs/tower/firmware-sdk/how-to/how-to-battery-module/  /cs/tower/hardware-modules/battery-module/                   301
+/cs/tower/firmware-sdk/how-to/how-to-gps-module  /cs/tower/hardware-modules/gps-module/                       301
+/cs/tower/firmware-sdk/how-to/how-to-gps-module/  /cs/tower/hardware-modules/gps-module/                       301
+/cs/tower/firmware-sdk/how-to/how-to-lora-module  /cs/tower/hardware-modules/lora-module/                      301
+/cs/tower/firmware-sdk/how-to/how-to-lora-module/  /cs/tower/hardware-modules/lora-module/                      301
+/cs/tower/radio-communication/sub-ghz-radio                  /cs/tower/hardware-modules/radio-dongle/#improving-the-range 301
+/cs/tower/radio-communication/sub-ghz-radio/                 /cs/tower/hardware-modules/radio-dongle/#improving-the-range 301
+/cs/tower/radio-communication/lora-wan-radio                 /cs/tower/hardware-modules/lora-module/                      301
+/cs/tower/radio-communication/lora-wan-radio/                /cs/tower/hardware-modules/lora-module/                      301
+/cs/tower/getting-started                                    /cs/tower/tower-playground/                                  301
+/cs/tower/getting-started/                                   /cs/tower/tower-playground/                                  301
+/cs/tower/desktop-programming                                /cs/tower/previous-generation/                               301
+/cs/tower/desktop-programming/                               /cs/tower/previous-generation/                               301
+/cs/tower/server-raspberry-pi                                /cs/tower/previous-generation/#on-a-server                   301
+/cs/tower/server-raspberry-pi/                               /cs/tower/previous-generation/#on-a-server                   301
+/cs/tower/platform-integrations                              /cs/tower/previous-generation/                               301
+/cs/tower/platform-integrations/                             /cs/tower/previous-generation/                               301
+/cs/tower/command-line-tools                                 /cs/tower/previous-generation/#keeping-an-existing-network-running 301
+/cs/tower/command-line-tools/                                /cs/tower/previous-generation/#keeping-an-existing-network-running 301
+/cs/tower/mqtt-protocol                                      /cs/tower/previous-generation/#mqtt-topics                   301
+/cs/tower/mqtt-protocol/                                     /cs/tower/previous-generation/#mqtt-topics                   301
+/cs/tower/firmware-development                               /cs/tower/previous-generation/#building-the-firmware         301
+/cs/tower/firmware-development/                              /cs/tower/previous-generation/#building-the-firmware         301
+/cs/tower/firmware-sdk                                       /cs/tower/previous-generation/#building-the-firmware         301
+/cs/tower/firmware-sdk/                                      /cs/tower/previous-generation/#building-the-firmware         301
+/cs/tower/radio-communication                                /cs/tower/previous-generation/                               301
+/cs/tower/radio-communication/                               /cs/tower/previous-generation/                               301
+/cs/tower/category/getting-started                           /cs/tower/tower-playground/                                  301
+/cs/tower/category/getting-started/                          /cs/tower/tower-playground/                                  301
+/cs/tower/category/desktop-programming                       /cs/tower/previous-generation/                               301
+/cs/tower/category/desktop-programming/                      /cs/tower/previous-generation/                               301
+/cs/tower/category/platform-integrations                     /cs/tower/previous-generation/                               301
+/cs/tower/category/platform-integrations/                    /cs/tower/previous-generation/                               301
+
 /chester/supported-sensors/*                         /chester/supported-devices/:splat                              301
 /chester/platform-management/*                       /chester/platform-connectivity/:splat                          301
 /cloud/cloud-v2/*                                    /cloud/:splat                                                  301
@@ -906,3 +1002,22 @@
 /cs/chester/extension-modules/schematics/*                   /chester/extension-modules/schematics/:splat                 301
 /cs/sticker/hardware-diagrams/*                              /sticker/hardware-diagrams/:splat                            301
 /cs/tapper/media/*                                           /tapper/media/:splat                                         301
+# The rest of the previous generation of TOWER
+/tower/getting-started/*                                     /tower/tower-playground/                                     301
+/tower/desktop-programming/*                                 /tower/previous-generation/                                  301
+/tower/server-raspberry-pi/*                                 /tower/previous-generation/#on-a-server                      301
+/tower/platform-integrations/*                               /tower/previous-generation/                                  301
+/tower/command-line-tools/*                                  /tower/previous-generation/#keeping-an-existing-network-running 301
+/tower/mqtt-protocol/*                                       /tower/previous-generation/#mqtt-topics                      301
+/tower/firmware-development/*                                /tower/previous-generation/#building-the-firmware            301
+/tower/firmware-sdk/*                                        /tower/previous-generation/#building-the-firmware            301
+/tower/radio-communication/*                                 /tower/previous-generation/                                  301
+/cs/tower/getting-started/*                                  /cs/tower/tower-playground/                                  301
+/cs/tower/desktop-programming/*                              /cs/tower/previous-generation/                               301
+/cs/tower/server-raspberry-pi/*                              /cs/tower/previous-generation/#on-a-server                   301
+/cs/tower/platform-integrations/*                            /cs/tower/previous-generation/                               301
+/cs/tower/command-line-tools/*                               /cs/tower/previous-generation/#keeping-an-existing-network-running 301
+/cs/tower/mqtt-protocol/*                                    /cs/tower/previous-generation/#mqtt-topics                   301
+/cs/tower/firmware-development/*                             /cs/tower/previous-generation/#building-the-firmware         301
+/cs/tower/firmware-sdk/*                                     /cs/tower/previous-generation/#building-the-firmware         301
+/cs/tower/radio-communication/*                              /cs/tower/previous-generation/                               301

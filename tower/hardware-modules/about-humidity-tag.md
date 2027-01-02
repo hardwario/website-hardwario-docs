@@ -48,12 +48,7 @@ You can come across all of these revisions; the current one is R4.
 - **R3** has a single address, 0x40, which the Climate Module R1.x also uses.
 - **R2** measured too high values and was replaced by R3.
 
-In the firmware, pass the revision of your tag to `twr_tag_humidity_init()`, e.g. `TWR_TAG_HUMIDITY_REVISION_R4`.
-
 ## References
 - [**Store**](https://www.hardwario.store/tower/humidity-tag)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-humidity)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_tag_humidity.c)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-humidity)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=108576)

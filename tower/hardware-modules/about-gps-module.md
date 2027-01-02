@@ -25,11 +25,8 @@ The <b>GPS Module</b> allows you to know the <b>exact position</b> of your devic
 - Operating voltage range: 2.7 V to 3.6 V
 - Operating temperature range: -40 to 85 °C
 
-The module needs no backup battery: the SDK keeps the backup supply of the receiver on through the I/O expander of the module, so the receiver keeps its data between `twr_module_gps_stop()` and the next start.
+The module needs no backup battery: the firmware can keep the backup supply of the receiver on through the I/O expander of the module, and the receiver then keeps its data while it is off.
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/gps-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-gps)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_gps.c)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-gps)

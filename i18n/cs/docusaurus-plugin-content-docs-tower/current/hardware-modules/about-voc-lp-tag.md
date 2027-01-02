@@ -9,7 +9,7 @@ import Image from '@theme/IdealImage';
 
 :::caution
 
-Senzor potřebuje asi **24 hodin** nepřetržitého provozu, než jsou jeho hodnoty spolehlivé; do té doby může hlásit 0. Mezi měřeními ho nevypínejte: po každém zapnutí potřebuje 24 hodin znovu. SDK nechává senzor napájený a nechá ho měřit každých 30 sekund.
+Senzor potřebuje asi **24 hodin** nepřetržitého provozu, než jsou jeho hodnoty spolehlivé; do té doby může hlásit 0. Mezi měřeními ho nevypínejte: po každém zapnutí potřebuje 24 hodin znovu. Firmware nechává senzor napájený a nechá ho měřit každých 30 sekund.
 
 :::
 
@@ -20,50 +20,8 @@ Senzor potřebuje asi **24 hodin** nepřetržitého provozu, než jsou jeho hodn
 
 ## Firmware {#firmware}
 
-SDK tag čte funkcemi `twr_tag_voc_lp_init()` a `twr_tag_voc_lp_get_tvoc_ppb()`. [**Firmware Air Quality Monitor**](https://github.com/hardwario/twr-radio-air-quality-monitor/blob/main/src/application.c) hodnotu publikuje jako `node/{id}/voc-lp-sensor/0:0/tvoc`.
-
-<details>
-<summary>
-<b>
-Příklad kódu: VOC-LP Tag
-</b>
-</summary>
-
-```c showLineNumbers
-#include <application.h>
-
-static twr_tag_voc_lp_t voc_lp;
-
-void voc_lp_event_handler(twr_tag_voc_lp_t *self, twr_tag_voc_lp_event_t event, void *event_param)
-{
-    (void) event_param;
-
-    if (event == TWR_TAG_VOC_LP_EVENT_UPDATE)
-    {
-        uint16_t tvoc;
-
-        if (twr_tag_voc_lp_get_tvoc_ppb(self, &tvoc))
-        {
-            int value = tvoc;
-            twr_radio_pub_int("voc-lp-sensor/0:0/tvoc", &value);
-        }
-    }
-}
-
-void application_init(void)
-{
-    twr_radio_init(TWR_RADIO_MODE_NODE_SLEEPING);
-
-    twr_tag_voc_lp_init(&voc_lp, TWR_I2C_I2C0);
-    twr_tag_voc_lp_set_event_handler(&voc_lp, voc_lp_event_handler, NULL);
-    twr_tag_voc_lp_set_update_interval(&voc_lp, 5 * 60 * 1000);
-}
-```
-
-</details>
+Firmware **Klimatický monitor** si tag najde sám a jeho hodnotu hlásí jako těkavé látky (VOC). Viz [**Zařízení a firmware**](../tower-playground/devices.md).
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/voc-lp-tag)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-voc-lp)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_voc_lp.h)
-- [**Ovladač senzoru**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sgpc3.h)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-tag-voc-lp)

@@ -42,6 +42,6 @@ TOWER Bridge talks to the modules over the two I²C buses of the TOWER header. A
 | [**LoRa Module**](../hardware-modules/about-lora-module.md) | It talks over UART, which TOWER Bridge keeps switched off. |
 | [**1-Wire Slave Module**](../hardware-modules/about-one-wire-slave-module.md), [**Soil Sensor**](../hardware-modules/about-soil-sensor.md) | They connect over 1-Wire through terminals A and B of the Sensor Module, which the Bridge Module cannot read. |
 | [**Core Module**](../hardware-modules/about-core-module.md) | It runs its own firmware. The Bridge Module takes its place in the stack. |
-| [**Radio Dongle**](../hardware-modules/about-radio-dongle.md) | It receives radio messages from TOWER devices and works with [**HARDWARIO Playground**](../desktop-programming/about-playground.md), not with TOWER Bridge. |
+| [**Radio Dongle**](../hardware-modules/about-radio-dongle.md) | It receives radio messages from TOWER devices and works with [**TOWER Playground**](../tower-playground/index.md), not with TOWER Bridge. |
 
 The Tag Module, the Split Module and the other modules without electronics only pass the signals on. The [**Wiring and I²C channels**](wiring.md) page shows how the Tag Module divides the tags between the channels.

@@ -23,7 +23,7 @@ Zařízení 1-Wire k platformě TOWER připojíte snadno: vyvinuli jsme modul [*
 - [**Machine Probe**](https://www.hardwario.store/cs/accessories/machine-probe)
 - [**Teplotní senzor DS18B20**](https://www.hardwario.store/cs/accessories/temperature-sensor-ds18b20-10m)
 
-Čtení teploměrů DS18B20 ve firmwaru popisuje [**Jak na: teploměr DS18B20**](../firmware-sdk/how-to/ds18b20.md).
+Jak připojit teploměry DS18B20 k modulu Sensor Module, popisuje [**Zapojení 1-Wire**](../hardware-modules/about-sensor-module.md#1-wire-wiring).
 
 ## Doporučení pro zapojení {#wiring-recommendations}
 

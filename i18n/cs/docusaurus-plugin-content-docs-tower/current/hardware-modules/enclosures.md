@@ -6,7 +6,7 @@ description: "Krabičky pro 3D tisk pro sestavy modulů TOWER a nastavení tisku
 ---
 import Image from '@theme/IdealImage';
 
-Repozitář [**HARDWARIO Enclosures**](https://github.com/hardwario/twr-enclosures) obsahuje krabičky pro 3D tisk pro běžné sestavy modulů TOWER, jako soubory STL i jako zdrojové soubory OpenSCAD, které můžete upravit. V jeho README najdete, které moduly se do kterého modelu vejdou.
+Složka [**HARDWARIO Enclosures**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-enclosures) obsahuje krabičky pro 3D tisk pro běžné sestavy modulů TOWER, jako soubory STL i jako zdrojové soubory OpenSCAD, které můžete upravit. V jeho README najdete, které moduly se do kterého modelu vejdou.
 
 <div class="container">
   <div class="row">

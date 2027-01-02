@@ -23,5 +23,5 @@ import Image from '@theme/IdealImage';
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/breadboard-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-breadboard)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-breadboard)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73867)

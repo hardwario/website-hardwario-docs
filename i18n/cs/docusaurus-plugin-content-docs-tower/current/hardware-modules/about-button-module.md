@@ -1,7 +1,7 @@
 ---
 slug: button-module
 title: Button Module
-description: "Button Module pro TOWER: velké tlačítko na signálu BOOT modulu Core Module se životností přes jeden milion stisků, schéma a odkazy na SDK."
+description: "Button Module pro TOWER: velké tlačítko na signálu BOOT modulu Core Module se životností přes jeden milion stisků, schéma a projekty."
 ---
 import Image from '@theme/IdealImage';
 
@@ -22,8 +22,5 @@ import Image from '@theme/IdealImage';
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/button-module)
-- [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-button)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
-- [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
-- [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_button.c)
+- [**Schéma**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-button)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73683)

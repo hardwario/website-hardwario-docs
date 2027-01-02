@@ -28,5 +28,5 @@ Modul můžete postavit na stůl (čtyři gumové nožičky ho drží stabilně)
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/base-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-base)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-base)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73844)

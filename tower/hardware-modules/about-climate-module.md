@@ -1,7 +1,7 @@
 ---
 slug: climate-module
 title: Climate Module
-description: "TOWER Climate Module with four digital I²C sensors for temperature, humidity, light intensity and atmospheric pressure, and SDK links for each sensor."
+description: "TOWER Climate Module with four digital I²C sensors for temperature, humidity, light intensity and atmospheric pressure."
 ---
 import Image from '@theme/IdealImage';
 
@@ -37,10 +37,5 @@ The pressure is absolute; how to convert it to sea level is described in [**Baro
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/climate-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-climate)
-- [**SDK – Humidity & Temperature, R2.x (SHT30)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht30.h)
-- [**SDK – Humidity & Temperature, R1.x (SHT20)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht20.h)
-- [**SDK – Temperature, R1.x (TMP112)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tmp112.h)
-- [**SDK – Light (OPT3001)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_opt3001.h)
-- [**SDK – Pressure (MPL3115A2)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_mpl3115a2.h)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-climate)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73735)

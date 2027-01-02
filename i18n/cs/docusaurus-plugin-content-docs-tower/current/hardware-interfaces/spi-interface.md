@@ -23,6 +23,6 @@ Přečtěte si [**více informací o SPI**](https://www.circuitbasics.com/basics
 
 :::info
 
-Jak TOWER používá SPI, popisuje kapitola [**Jak na: Sběrnice SPI**](../firmware-sdk/how-to/spi-bus.md).
+Sběrnici SPI používá například [**LCD Module**](../hardware-modules/about-lcd-module.md).
 
 :::

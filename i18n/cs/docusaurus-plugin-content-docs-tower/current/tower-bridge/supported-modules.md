@@ -42,6 +42,6 @@ Aplikace TOWER Bridge s moduly komunikuje přes obě sběrnice I²C konektoru TO
 | [**LoRa Module**](../hardware-modules/about-lora-module.md) | Komunikuje přes UART, který aplikace TOWER Bridge nechává vypnutý. |
 | [**1-Wire Slave Module**](../hardware-modules/about-one-wire-slave-module.md), [**Soil Sensor**](../hardware-modules/about-soil-sensor.md) | Připojují se po 1-Wire přes svorky A a B modulu Sensor Module, které Bridge Module číst neumí. |
 | [**Core Module**](../hardware-modules/about-core-module.md) | Běží na něm vlastní firmware. Bridge Module zaujímá jeho místo ve stohu. |
-| [**Radio Dongle**](../hardware-modules/about-radio-dongle.md) | Přijímá rádiové zprávy ze zařízení TOWER a pracuje s aplikací [**HARDWARIO Playground**](../desktop-programming/about-playground.md), ne s aplikací TOWER Bridge. |
+| [**Radio Dongle**](../hardware-modules/about-radio-dongle.md) | Přijímá rádiové zprávy ze zařízení TOWER a pracuje s aplikací [**TOWER Playground**](../tower-playground/index.md), ne s aplikací TOWER Bridge. |
 
 Tag Module, Split Module a další moduly bez elektroniky signály jen předávají. Jak Tag Module rozděluje tagy mezi kanály, ukazuje stránka [**Zapojení a kanály I²C**](wiring.md).

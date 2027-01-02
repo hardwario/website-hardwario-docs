@@ -1,7 +1,7 @@
 ---
 slug: relay-module
 title: Relay Module
-description: "TOWER Relay Module: a bistable (latching) relay for loads up to 60 W at 12 V DC / 5 A or 24 V DC / 2.5 A, I²C control, schematics and SDK links."
+description: "TOWER Relay Module: a bistable (latching) relay for loads up to 60 W at 12 V DC / 5 A or 24 V DC / 2.5 A, I²C control, schematics and projects."
 ---
 import Image from '@theme/IdealImage';
 
@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-The <b>Relay Module</b> is suitable for switching <b>small power appliances</b>, e.g. LED strip, cooling fan, siren, buzzer, garage door opener, etc. It features a <b>bistable (or latching) relay</b> and that makes it suitable for battery-operated applications, because the relay simply <b>remembers its state</b>. To receive commands over the radio, the node must listen: power it from USB or the Power Module, or let a battery-powered node listen for a moment after each of its messages (see <a href="../../radio-communication/sub-ghz-radio/#radio-power-management">radio power management</a>).
+The <b>Relay Module</b> is suitable for switching <b>small power appliances</b>, e.g. LED strip, cooling fan, siren, buzzer, garage door opener, etc. It features a <b>bistable (or latching) relay</b> and that makes it suitable for battery-operated applications, because the relay simply <b>remembers its state</b>. To receive commands over the radio, the node must listen: power it from USB or the Power Module, or let a battery-powered node listen for a moment after each of its messages.
 
 The energy is needed only during the transition state. Once the new state has been set, it is <b>not necessary to energize the relay’s coil anymore</b>. The switching period is indicated using the <b>green LED</b> (in software referred to as <b>TRUE</b> state), or <b>red LED</b> (in software referred to as <b>FALSE</b> state).
 
@@ -30,8 +30,5 @@ The energy is needed only during the transition state. Once the new state has be
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/relay-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-relay)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_relay.c)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-relay)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73841)

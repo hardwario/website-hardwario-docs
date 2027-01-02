@@ -17,20 +17,14 @@ Používá se v průmyslu, ve výuce STEM a v hobby projektech (domácí automat
 
 ## Rychlé odkazy {#quick-links}
 
+* [**TOWER Playground**](tower-playground/index.md): Postavte bezdrátovou síť z modulů TOWER bez programování.
 * [**TOWER Bridge**](tower-bridge/index.md): Čtěte moduly a tagy TOWER přes USB a modul Bridge Module bez programování.
-* [**První kroky**](category/getting-started): Začněte s platformou TOWER od úplného začátku.
-* [**Programování na počítači**](category/desktop-programming): Rychlý start s platformou TOWER a první projekt.
-* [**Server na Raspberry Pi**](server-raspberry-pi): Nasaďte svůj projekt na Raspberry Pi v režimu headless.
-* [**Nástroje příkazové řádky**](command-line-tools): Ovládání komponent TOWER z příkazové řádky.
-* [**Vývoj firmwaru**](firmware-development): Ponořte se do programování embedded systémů.
-* [**Firmware SDK**](firmware-sdk): Tvorba vlastního firmwaru od základů.
-* [**Rádiová komunikace**](radio-communication): Rádiové protokoly podporované platformou TOWER.
-* [**Protokol MQTT**](mqtt-protocol): Páteř systému TOWER na serveru.
-* [**Integrace platforem**](category/platform-integrations): Zobrazte svá data v grafech nebo svůj projekt propojte na dálku.
+* [**Firmware v Rustu**](https://github.com/hardwario/tower): Zdrojový kód firmwaru, nástroje příkazové řádky a aplikace TOWER Playground.
 * [**Projekty krok za krokem**](https://www.hackster.io/hardwario/projects): Postupy, jak postavit skutečné a užitečné projekty.
 * [**Hardwarové moduly**](hardware-modules/): Podrobné informace o modulech a tagech TOWER.
 * [**Hardwarová rozhraní**](category/hardware-interfaces): Hardwarové vrstvy, nejen mezi moduly TOWER.
 * [**Seznam změn**](changelog): Nejnovější změny firmwaru a platformy.
+* [**Předchozí generace**](previous-generation.md): HARDWARIO Playground a firmware v jazyce C, i ke stažení.
 
 ## Typické využití {#typical-use-cases}
 

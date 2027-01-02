@@ -24,4 +24,4 @@ Kromě <b>libovolného modulu TOWER</b> má i svorkovnici, ke které připojíte
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/maxi-base-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-base-maxi)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-base-maxi)

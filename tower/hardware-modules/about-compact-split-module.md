@@ -24,4 +24,4 @@ This module cannot be connected directly to the [**Battery Module**](./about-bat
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/compact-split-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-split-compact)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-split-compact)

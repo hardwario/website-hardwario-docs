@@ -26,4 +26,4 @@ Konektor micro-USB <b>slouží ke komunikaci</b> a zároveň <b>napájí</b> mod
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/bridge-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-bridge)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-bridge)

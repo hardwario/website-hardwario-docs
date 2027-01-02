@@ -29,4 +29,4 @@ You can use our [**Mini Cover Module**](./about-mini-cover-module.md) instead.
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/cover-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-cover)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-cover)

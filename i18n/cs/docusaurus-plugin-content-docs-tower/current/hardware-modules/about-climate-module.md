@@ -1,7 +1,7 @@
 ---
 slug: climate-module
 title: Climate Module
-description: "Climate Module pro TOWER: čtyři digitální senzory na sběrnici I²C pro teplotu, vlhkost, intenzitu osvětlení a atmosférický tlak a odkazy na jejich SDK."
+description: "Climate Module pro TOWER: čtyři digitální senzory na sběrnici I²C pro teplotu, vlhkost, intenzitu osvětlení a atmosférický tlak."
 ---
 import Image from '@theme/IdealImage';
 
@@ -37,10 +37,5 @@ Tlak je absolutní; jak ho přepočítat na hladinu moře, popisuje [**Barometer
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/climate-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-climate)
-- [**SDK – vlhkost a teplota, R2.x (SHT30)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht30.h)
-- [**SDK – vlhkost a teplota, R1.x (SHT20)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_sht20.h)
-- [**SDK – teplota, R1.x (TMP112)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tmp112.h)
-- [**SDK – osvětlenost (OPT3001)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_opt3001.h)
-- [**SDK – tlak (MPL3115A2)**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_mpl3115a2.h)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-climate)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73735)

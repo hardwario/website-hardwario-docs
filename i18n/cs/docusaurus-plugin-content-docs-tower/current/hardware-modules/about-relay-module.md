@@ -1,7 +1,7 @@
 ---
 slug: relay-module
 title: Relay Module
-description: "Relay Module pro TOWER: bistabilní relé pro zátěže do 60 W (12 V DC / 5 A, 24 V DC / 2,5 A), řízení po sběrnici I²C, schéma a odkazy na SDK."
+description: "Relay Module pro TOWER: bistabilní relé pro zátěže do 60 W (12 V DC / 5 A, 24 V DC / 2,5 A), řízení po sběrnici I²C, schéma a projekty."
 ---
 import Image from '@theme/IdealImage';
 
@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 
 </div>
 
-<b>Relay Module</b> se hodí ke spínání <b>spotřebičů s malým příkonem</b>, např. LED pásku, chladicího ventilátoru, sirény, bzučáku nebo pohonu garážových vrat. Má <b>bistabilní relé</b> (latching), a proto je vhodný pro zařízení na baterie: relé si jednoduše <b>pamatuje svůj stav</b>. Aby uzel přijímal příkazy po rádiu, musí naslouchat: napájejte ho z USB nebo z modulu Power Module, nebo nechte uzel na baterie chvíli naslouchat po každé své zprávě (viz <a href="../../radio-communication/sub-ghz-radio/#radio-power-management">řízení spotřeby rádia</a>).
+<b>Relay Module</b> se hodí ke spínání <b>spotřebičů s malým příkonem</b>, např. LED pásku, chladicího ventilátoru, sirény, bzučáku nebo pohonu garážových vrat. Má <b>bistabilní relé</b> (latching), a proto je vhodný pro zařízení na baterie: relé si jednoduše <b>pamatuje svůj stav</b>. Aby uzel přijímal příkazy po rádiu, musí naslouchat: napájejte ho z USB nebo z modulu Power Module, nebo nechte uzel na baterie chvíli naslouchat po každé své zprávě.
 
 Energii relé spotřebuje jen při přepnutí. Jakmile se nový stav nastaví, <b>cívku relé už není nutné napájet</b>. Přepnutí signalizuje <b>zelená LED</b> (v softwaru stav <b>TRUE</b>), nebo <b>červená LED</b> (v softwaru stav <b>FALSE</b>).
 
@@ -30,8 +30,5 @@ Energii relé spotřebuje jen při přepnutí. Jakmile se nový stav nastaví, <
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/relay-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-relay)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
-- [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_relay.h)
-- [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_relay.c)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-relay)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73841)

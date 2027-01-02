@@ -35,7 +35,7 @@ On Sensor Module R1.1, the VDD pin in the middle of the terminal block is contro
   - Control of digital 1-Wire relay block
   - Button or any type of switch
   - Voltage measurement
-  - Pulse counting from meters and flow sensors (see [**How to: Pulse counter**](../firmware-sdk/how-to/pulse-counter.md))
+  - Pulse counting from meters and flow sensors
 - Plug-in screw terminal block: 5-pin on R1.1, 4-pin on R1.0
 - Operating voltage range: 1.65 V to 5.5 V
 - Operating temperature range: -20 to 70 °C
@@ -46,21 +46,36 @@ On Sensor Module R1.1, the VDD pin in the middle of the terminal block is contro
 - **R1.1** has a 5-pin terminal block: A, GND, VDD, C, B. The VDD terminal powers the connected sensors, and many 1-Wire sensors can share the bus. From the factory, the C terminal is connected to GND (R20 = 0 Ω, R21 not fitted); to get channel C (P7/A6) on it, move the 0 Ω resistor from R20 to R21.
 - **R1.0** has a 4-pin terminal block without the VDD terminal. A 1-Wire device takes its power from channel A through the 56 Ω pull-up, which reliably powers only two sensors.
 
-The SDK detects the revision itself (`twr_module_sensor_get_revision()`). The 1-Wire wiring for both revisions is in [**How to: DS18B20 Thermometer**](../firmware-sdk/how-to/ds18b20.md#wiring).
+The firmware detects the revision itself.
+
+## 1-Wire wiring
+
+DS18B20 thermometers and the [**Soil Sensor**](about-soil-sensor.md) are connected with three wires. The data line is always on channel **B**; the power terminal depends on the revision:
+
+| DS18B20 wire           | Sensor Module R1.1 | Sensor Module R1.0 |
+| :--------------------- | :----------------- | :----------------- |
+| Red (VDD)              | VDD                | A                  |
+| Black (GND)            | GND                | GND                |
+| Yellow or white (DATA) | B                  | B                  |
+
+Parasitic power (a two-wire connection without VDD) is not supported. For long cables and larger buses, see the [**wiring recommendations**](../hardware-interfaces/one-wire-bus.md#wiring-recommendations).
 
 ## Voltage divider
 
-The inputs of the Sensor Module measure up to about 3 V. For a higher voltage, fit a divider on the board of Sensor Module R1.1 (see the [**schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)):
+The inputs of the Sensor Module measure up to about 3 V. For a higher voltage, fit a divider on the board of Sensor Module R1.1 (see the [**schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-sensor)):
 
 - **Channel A:** replace the 0 Ω resistor R15 with the upper resistor of the divider and fit R4 (not fitted from the factory) as the lower one.
 - **Channel B:** R16 and R11 in the same way.
 
-How to choose the resistors is described in [**How to: Analog/digital converter**](../firmware-sdk/how-to/analog-digital-converter.md#input-range-and-protection).
+Keep the resistors in the order of kilohms: the STM32L083 needs a low source impedance for an exact sample (R<sub>AIN</sub> in its datasheet, up to about 50 kΩ depending on the sampling time). On a battery-powered node, connect the divider only for the measurement.
+
+:::caution
+
+An analog input measures from 0 V to the supply voltage of the Core Module, about **3 V**. A higher voltage can damage the pin: the 5 V tolerance in the [**Core Module pinout**](about-core-module.md) applies to digital inputs only.
+
+:::
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/sensor-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_sensor.c)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-sensor)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73750)

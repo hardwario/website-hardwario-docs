@@ -31,13 +31,17 @@ This item is fully compatible with the Core Module. It has a 32-bit ARM microcon
 
 ## Pairing and replacement
 
-- The list of paired nodes and their aliases are stored in the EEPROM of the Radio Dongle. They survive a firmware update and moving the Radio Dongle to another computer.
-- To back them up or copy them to another Radio Dongle, use the [**firmware tool**](../command-line-tools/firmware-tool.md): `bcf eeprom --read dongle.bin` and `bcf eeprom --write dongle.bin`.
-- After replacing the Radio Dongle, pair again the nodes that receive commands (relays, LCD, LED strips, own topics).
-- The **Radio Dongle EA** variant has a connector for an external antenna; see [**improving the range**](../radio-communication/sub-ghz-radio.md#improving-the-range).
+- The Radio Dongle is the gateway of the network. The nodes paired with it stay stored in it: they survive a firmware update and moving the Radio Dongle to another computer.
+- After replacing the Radio Dongle, pair all nodes again.
+
+## Improving the range
+
+- Place the Radio Dongle vertically with the antenna up, for example on a USB extension cable, and away from metal objects such as window frames or radiators.
+- Place the nodes higher above the ground where you can.
+- The **EA** variants of the [**Radio Dongle**](https://www.hardwario.store/tower/radio-dongle-ea) and the [**Core Module**](https://www.hardwario.store/tower/core-module-ea) have a connector for an external antenna, which extends the range further.
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/radio-dongle)
 - [**Store: Radio Dongle EA**](https://www.hardwario.store/tower/radio-dongle-ea)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-usb-dongle)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-usb-dongle)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73696)

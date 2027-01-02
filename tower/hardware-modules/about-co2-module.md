@@ -40,13 +40,10 @@ Carbon dioxide (or CO₂) is a colorless and odorless gas that is vital to life 
 ## Good to know
 
 - The first value comes only after several minutes: the module first charges its supercapacitor.
-- 10 000 ppm is the upper end of the range; breathing at the sensor reaches it. A module that reads 10 000 ppm all the time, also outdoors and after a [**calibration**](../firmware-sdk/how-to/co2-module.md#calibration), is faulty: contact the support.
+- 10 000 ppm is the upper end of the range; breathing at the sensor reaches it. A module that reads 10 000 ppm all the time, also outdoors, is faulty: contact the support.
 - The supercapacitor keeps the Core Module running for a while after you remove the batteries. To restart the device, disconnect the modules from each other.
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/co2-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-co2)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_co2.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_co2.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_co2.c)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-co2)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73699)

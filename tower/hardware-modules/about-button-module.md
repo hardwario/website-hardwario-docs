@@ -1,7 +1,7 @@
 ---
 slug: button-module
 title: Button Module
-description: "TOWER Button Module with one large push button on the BOOT signal of the Core Module, rated for over one million clicks, with schematics and SDK links."
+description: "TOWER Button Module with one large push button on the BOOT signal of the Core Module, rated for over one million clicks, with schematics and projects."
 ---
 import Image from '@theme/IdealImage';
 
@@ -22,8 +22,5 @@ The <b>Button Module</b> is a simple module with one <b>big button</b>. You can 
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/button-module)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-button)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_button.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_button.c)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-button)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73683)

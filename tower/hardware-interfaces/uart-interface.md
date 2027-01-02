@@ -7,12 +7,6 @@ import Image from '@theme/IdealImage';
 
 **UART** or **U**niversal **A**synchronous **R**eceiver-**T**ransmitter is an asynchronous communication interface used mostly to transfer serial data between devices. It uses only two channels **RX** (receiver) and **TX** (transmitter) to send data, you don't need to connect any clock signal.
 
-:::info
-
-To read more about UART Interface usage with TOWER you can read the [**How To: UART Interface Chapter**](../firmware-sdk/how-to/uart-interface.md) or the [**Debugging chapter**](../firmware-development/firmware-debugging.md).
-
-:::
-
 :::tip
 
 If you want to know more about [**UART there is an article about it**](https://www.analog.com/en/analog-dialogue/articles/uart-a-hardware-communication-protocol.html).
@@ -50,7 +44,7 @@ If you set up both devices the same, you will get viable data, if not, you will 
 
 A lot of devices use the UART to send the serial data from the device to the computer terminal. This is used to send log messages so the user/developer can read them.
 
-TOWER uses UART2 for this, you can use `twr_log_*` SDK API to send the messages over this UART interface to your PC so you can debug while developing your application.
+The firmware sends its console (log messages and a shell) over UART2, which the Core Module connects to its USB connector. TOWER Playground shows it on the page [**Messages and console**](../tower-playground/messages-console.md).
 
 TOWER logging UART parameters
 
@@ -58,9 +52,3 @@ TOWER logging UART parameters
 - **8 Data bits**
 - **No Parity**
 - **1 Stop Bit**
-
-:::tip
-
-You can visit a separate [**Debugging chapter**](../firmware-development/firmware-debugging.md) to learn about how to do that.
-
-:::

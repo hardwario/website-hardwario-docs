@@ -6,7 +6,7 @@ description: "3D-printable enclosures for TOWER module stacks with their print s
 ---
 import Image from '@theme/IdealImage';
 
-The [**HARDWARIO Enclosures**](https://github.com/hardwario/twr-enclosures) repository has 3D-printable enclosures for common stacks of TOWER modules, as STL files and as OpenSCAD sources you can adapt. Its README lists which modules each model holds.
+The folder [**HARDWARIO Enclosures**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-enclosures) has 3D-printable enclosures for common stacks of TOWER modules, as STL files and as OpenSCAD sources you can adapt. Its README lists which modules each model holds.
 
 <div class="container">
   <div class="row">

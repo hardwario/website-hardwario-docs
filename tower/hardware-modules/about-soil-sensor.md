@@ -44,7 +44,7 @@ We **do not recommend** putting the top part of the sensor under the ground. Gro
 ## Measurement tips
 
 - **Power the node from batteries,** especially when the measured medium is grounded (water in a grounded tank, for example). A mains power supply adds capacitance to ground, and the readings shift a lot.
-- **Raw values differ from sensor to sensor.** Note the raw value of each sensor dry and in water, and convert the readings in your application, for example in Node-RED. See [**How to: Soil Sensor**](../firmware-sdk/how-to/soil-sensor.md#moisture-in-percent).
+- **Raw values differ from sensor to sensor.** In production, each sensor is calibrated at two points, dry and in water, and the percentages come from them. For a comparison of several sensors, note the raw value of each one dry and in water, and convert the readings in your application, for example in Node-RED.
 - **For 100 %, submerge the sensor only up to the start of the heat-shrink tube.** When the electronics or the cable get under water, the sensor shows less (for example 80 %).
 - **A sensor only partly in the soil** does not respond linearly; make your own calibration for it.
 - **A faulty sensor** reports the temperature, but its moisture stays at 0 or jumps between 0 and 100 after watering.
@@ -62,8 +62,5 @@ We **do not recommend** putting the top part of the sensor under the ground. Gro
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/soil-sensor-set)
-- [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-soil-sensor)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_soil_sensor.c)
+- [**Schematics**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-soil-sensor)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=117389)

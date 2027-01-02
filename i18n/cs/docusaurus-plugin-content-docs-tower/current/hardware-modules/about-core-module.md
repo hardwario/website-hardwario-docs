@@ -74,7 +74,7 @@ Maximální proud pro **všechny GPIO dohromady je 90 mA**.
 
 :::note
 
-Při připojeném USB ukazuje teplotní senzor kvůli teplu mikrokontroléru asi o 2 °C víc; viz [**Jak na: teplotní senzor**](../firmware-sdk/how-to/temperature-sensor.md).
+Při připojeném USB ukazuje teplotní senzor kvůli teplu mikrokontroléru asi o 2 °C víc.
 
 :::
 
@@ -82,17 +82,11 @@ Při připojeném USB ukazuje teplotní senzor kvůli teplu mikrokontroléru asi
 
 První série modulu Core Module (R1.x) nemá čip FTDI. USB zařízením je přímo mikrokontrolér (USB CDC, v Linuxu `/dev/ttyACM*`) a firmware se do něj nahrává přes zavaděč DFU mikrokontroléru STM32:
 
-1. Nainstalujte `dfu-util` (v Linuxu `sudo apt install dfu-util`). Ve Windows nainstalujte nástrojem [Zadig](https://zadig.akeo.ie) ovladač WinUSB pro zařízení `0483:DF11`.
-2. Přepněte Core Module do režimu DFU: připojte kabel USB, stiskněte a držte **BOOT** (označené **B**), stiskněte a pusťte **RESET** (označené **R**) a potom pusťte **BOOT**.
-3. Nahrajte firmware s volbou `--dfu`:
-
-```bash
-bcf flash --dfu hardwario/twr-radio-push-button:latest
-```
-
-Jako rádiová brána potřebuje Core Module R1.x gateway firmware sestavený pro Core Module. Současný Core Module, připojený přes FTDI stejně jako Radio Dongle, používá gateway firmware pro Radio Dongle.
+1. Ve Windows nainstalujte nástrojem [Zadig](https://zadig.akeo.ie) ovladač WinUSB pro zařízení `0483:DF11`. macOS nepotřebuje nic; v Linuxu přidejte pro zařízení pravidlo udev, pokud se k němu aplikace nedostane.
+2. Přepněte Core Module do režimu DFU: připojte kabel USB, stiskněte a držte **BOOT** (označené **B**), stiskněte a pusťte **RESET** (označené **R**) a potom pusťte **BOOT**. Core Module, který už má nový firmware TOWER, se do něj přepne sám.
+3. V aplikaci TOWER Playground otevřete **Zařízení** a vyberte firmware jako u každé jiné desky. Viz [**Zařízení a firmware**](../tower-playground/devices.md).
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/core-module)
-- [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-core)
+- [**Schémata**](https://github.com/hardwario/tower-legacy/tree/main/hardware/twr-hardware/out/bc-module-core)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73681)

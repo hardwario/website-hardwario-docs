@@ -25,11 +25,8 @@ import Image from '@theme/IdealImage';
 - Rozsah provozního napětí: 2,7 V až 3,6 V
 - Rozsah provozních teplot: -40 až 85 °C
 
-Modul nepotřebuje záložní baterii: SDK drží záložní napájení přijímače zapnuté přes I/O expandér modulu, takže si přijímač mezi `twr_module_gps_stop()` a dalším spuštěním uchová svá data.
+Modul nepotřebuje záložní baterii: firmware může držet záložní napájení přijímače zapnuté přes I/O expandér modulu a přijímač si pak svá data uchová, i když je vypnutý.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/gps-module)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-gps)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
-- [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_gps.h)
-- [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_gps.c)

@@ -15,13 +15,11 @@ Tato stránka shrnuje všechny významné změny platformy TOWER včetně **firm
 
 :::info
 
-Platforma TOWER je v **režimu údržby**: dostává už jen opravy chyb a drobná vylepšení. Aktivní vývoj pokračuje v repozitáři [twr-zephyr](https://github.com/hardwario/twr-zephyr), experimentálním portu Zephyr RTOS pro modul Core Module.
-
-- Zdrojový kód SDK: [hardwario/twr-sdk](https://github.com/hardwario/twr-sdk)
+- Firmware, nástroj příkazové řádky `tower` a TOWER Playground: [hardwario/tower](https://github.com/hardwario/tower)
+- TOWER Bridge: [hardwario/tower-bridge](https://github.com/hardwario/tower-bridge)
 - Hardwarová schémata: [hardwario/twr-hardware](https://github.com/hardwario/twr-hardware)
-- Port pro Zephyr (experimentální): [hardwario/twr-zephyr](https://github.com/hardwario/twr-zephyr)
-- Nástroj příkazové řádky `tower` a firmware v Rustu: [hardwario/tower](https://github.com/hardwario/tower)
-- Desktopová aplikace TOWER Bridge: [hardwario/tower-bridge](https://github.com/hardwario/tower-bridge)
+
+C SDK a HARDWARIO Playground najdete na stránce [**Předchozí generace TOWER**](previous-generation.md).
 
 :::
 
@@ -45,38 +43,6 @@ Platforma TOWER je v **režimu údržby**: dostává už jen opravy chyb a drobn
 
 - **[CLI]** `tower` [cli-v1.1.0](https://github.com/hardwario/tower/releases/tag/cli-v1.1.0): Druhé vydání nástroje příkazové řádky, ve stejný den jako 1.0.0, s odpovídajícími obrazy firmwaru. Viz [úplný seznam commitů](https://github.com/hardwario/tower/compare/cli-v1.0.0...cli-v1.1.0)
 - **[CLI]** `tower` [cli-v1.0.0](https://github.com/hardwario/tower/releases/tag/cli-v1.0.0): První vydání nástroje `tower` pro příkazovou řádku a terminál, určeného pro nový stack TOWER v Rustu. Dekóduje konzolové spojení firmwaru TOWER (logy, události, shell), přes UART bootloader STM32 nahrává firmware, maže, resetuje a identifikuje desky a přemosťuje rádiovou síť do MQTT (`tower gateway`). Sestavení pro Linux (x86_64, ARM64, Raspberry Pi), macOS a Windows. `tower` komunikuje jen s firmwarem sestaveným ze stejných zdrojů: nahrajte obrazy dodané s vydáním (`radio_push_button.bin`, `radio_dongle_gateway.bin`, `blinky.bin`) nebo sestavte firmware z tagu
-
-### 2025-09-10 {#2025-09-10}
-
-- **[FW/SDK]** `twr-zephyr`: Přidány soubory README a LICENSE, port Zephyr RTOS pro modul Core Module je tak zdokumentovaný
-
-### 2025-03-03 {#2025-03-03}
-
-- **[FW/SDK]** `twr-zephyr`: Přidána ukázková aplikace s tlačítkem
-
-### 2025-02-11 {#2025-02-11}
-
-- **[FW/SDK]** `twr-zephyr`: Zapnut časovač s nízkou spotřebou (low power timer) pro desku Core Module
-
-### 2025-02-08 {#2025-02-08}
-
-- **[FW/SDK]** `twr-zephyr`: Implementován rádiový subsystém (`twr_radio`) nad Spirit1
-
-### 2023-10-31 {#2023-10-31}
-
-- **[FW/SDK]** `twr-sdk`: Přidána možnost připojit třetí detektor zaplavení k modulu Sensor Module
-
-### 2023-02-20 {#2023-02-20}
-
-- **[FW/SDK]** `twr-sdk`: Knihovna newlib nano nahrazena knihovnou picolibc, což opravuje problémy s formátováním `%llx`
-
-### 2023-01-23 {#2023-01-23}
-
-- **[FW/SDK]** `twr-sdk`: Opraven výpočet prahu alarmu LIS2DH12 pro všechny měřicí rozsahy
-
-### 2022-12-28 {#2022-12-28}
-
-- **[FW/SDK]** `twr-sdk`: Přidána validace parametrů ve funkcích plánovače; přidán typ chyby `invalid parameter`
 
 {/* separator */}
 </TabItem>

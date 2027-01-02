@@ -32,7 +32,4 @@ The module is equipped with an <b>ultra-low-power digital sensor</b> from <b>Exc
 ## References
 - [**Store**](https://www.hardwario.store/tower/pir-module)
 - [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-pir)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_pir.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=73716)

@@ -32,7 +32,4 @@ Modul je osazen <b>digitálním senzorem s ultranízkou spotřebou</b> z rodiny 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/pir-module)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-pir)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
-- [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_pir.h)
-- [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_pir.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73716)

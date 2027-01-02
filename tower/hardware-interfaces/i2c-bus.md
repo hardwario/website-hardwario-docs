@@ -10,13 +10,7 @@ TOWER uses I²C Bus for a lot of sensor communication. Down below, you can find 
 
 :::note
 
-Most of the sensors work with their specific SDK modules so you will most likely not encounter I²C-specific functions if you don't develop some driver for a new sensor or a chip.
-
-:::
-
-:::info
-
-There is a separate chapter on how to work with [**I²C SDK Module**](../firmware-sdk/how-to/i2c-bus.md)
+Most sensors have a driver in the firmware. These addresses are useful when you connect a sensor or a chip of your own.
 
 :::
 

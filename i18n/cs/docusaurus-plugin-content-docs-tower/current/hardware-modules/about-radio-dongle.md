@@ -31,10 +31,14 @@ Je plně kompatibilní s modulem Core Module. Má 32bitový mikrokontrolér ARM 
 
 ## Párování a výměna {#pairing-and-replacement}
 
-- Seznam spárovaných uzlů a jejich aliasy se ukládají do paměti EEPROM zařízení Radio Dongle. Přežijí aktualizaci firmwaru i přenesení Radio Dongle k jinému počítači.
-- Zálohu nebo kopii do jiného Radio Dongle uděláte [**nástrojem pro nahrávání firmwaru**](../command-line-tools/firmware-tool.md): `bcf eeprom --read dongle.bin` a `bcf eeprom --write dongle.bin`.
-- Po výměně Radio Dongle spárujte znovu uzly, které přijímají příkazy (relé, LCD, LED pásky, vlastní topicy).
-- Varianta **Radio Dongle EA** má konektor pro externí anténu; viz [**jak zlepšit dosah**](../radio-communication/sub-ghz-radio.md#improving-the-range).
+- Radio Dongle je brána sítě. Uzly, které jsou s ním spárované, si pamatuje: přežijí aktualizaci firmwaru i přenesení Radio Dongle k jinému počítači.
+- Po výměně Radio Dongle spárujte všechny uzly znovu.
+
+## Jak zlepšit dosah {#improving-the-range}
+
+- Radio Dongle umístěte svisle anténou nahoru, například na prodlužovací kabel USB, a dál od kovových předmětů, jako jsou okenní rámy nebo radiátory.
+- Uzly umístěte, kde to jde, výš nad zem.
+- Varianty **EA** zařízení [**Radio Dongle**](https://www.hardwario.store/cs/tower/radio-dongle-ea) a modulu [**Core Module**](https://www.hardwario.store/cs/tower/core-module-ea) mají konektor pro externí anténu, která dosah dál prodlouží.
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/radio-dongle)

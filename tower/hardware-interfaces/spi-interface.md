@@ -23,6 +23,6 @@ You can read [**more information about SPI**](https://www.circuitbasics.com/basi
 
 :::info
 
-To see how the TOWER uses SPI, you can read the [**How To: SPI Bus**](../firmware-sdk/how-to/spi-bus.md).
+The [**LCD Module**](../hardware-modules/about-lcd-module.md) is a module that uses SPI.
 
 :::

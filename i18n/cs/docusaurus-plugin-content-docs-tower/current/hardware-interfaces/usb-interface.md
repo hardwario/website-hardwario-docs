@@ -11,4 +11,4 @@ Chování USB závisí na tom, který modul TOWER je k hostiteli připojen:
 - Zařízení [Radio Dongle](../hardware-modules/about-radio-dongle.md) připojí počítač nebo bránu přes USB k rádiové síti TOWER v pásmu sub-GHz.
 - Modul [Bridge Module](../hardware-modules/about-bridge-module.md) zpřístupní hostiteli USB podporovaná rozhraní modulů přes převodník USB FT260.
 
-Postup práce na počítači popisují kapitoly [Instalace aplikace HARDWARIO Playground](../desktop-programming/playground-installation.md), [Správa rádiové sítě](../desktop-programming/radio-network-management.md) a [Nahrání firmwaru](../desktop-programming/firmware-flashing.md).
+Jak desku připojit k počítači a nahrát do ní firmware, popisuje kapitola [Zařízení a firmware](../tower-playground/devices.md).

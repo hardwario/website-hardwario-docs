@@ -44,7 +44,7 @@ Senzor je také možné použít pro **měření hladiny vody**.
 ## Tipy pro měření {#measurement-tips}
 
 - **Uzel napájejte z baterií,** zvlášť když je měřené médium uzemněné (například voda v uzemněné nádrži). Síťový zdroj přidá kapacitu vůči zemi a hodnoty se výrazně posunou.
-- **Hodnoty RAW se liší kus od kusu.** Zapište si hodnotu RAW každého senzoru na suchu a ve vodě a hodnoty převádějte ve své aplikaci, například v Node-RED. Viz [**Jak na: Soil Sensor**](../firmware-sdk/how-to/soil-sensor.md#moisture-in-percent).
+- **Hodnoty RAW se liší kus od kusu.** Ve výrobě se každý senzor kalibruje ve dvou bodech, na suchu a ve vodě, a z nich se počítají procenta. Když porovnáváte několik senzorů, zapište si hodnotu RAW každého na suchu a ve vodě a hodnoty převádějte ve své aplikaci, například v Node-RED.
 - **Pro 100 % ponořte senzor jen po začátek smršťovací bužírky.** Když se pod vodu dostane elektronika nebo kabel, senzor ukazuje méně (například 80 %).
 - **Senzor zasunutý do půdy jen zčásti** nereaguje lineárně; udělejte si pro něj vlastní kalibraci.
 - **Vadný senzor** posílá teplotu, ale vlhkost zůstává na 0 nebo po zalití skáče mezi 0 a 100.
@@ -63,7 +63,4 @@ Senzor je také možné použít pro **měření hladiny vody**.
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/soil-sensor-set)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-soil-sensor)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
-- [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_soil_sensor.h)
-- [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_soil_sensor.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=117389)

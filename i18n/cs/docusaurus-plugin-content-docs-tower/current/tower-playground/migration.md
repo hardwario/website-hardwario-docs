@@ -25,13 +25,14 @@ Ověřte, že pro to, co vaše uzly dělají, existuje nový firmware:
 | `twr-radio-push-button` | **Tlačítko** |
 | `twr-radio-climate-monitor` | **Klimatický monitor** |
 | `twr-radio-co2-monitor` | **Klimatický monitor** |
-| `twr-radio-motion-detector` | **Detektor pohybu** |
+| `twr-radio-air-quality-monitor` | **Klimatický monitor** |
+| `twr-radio-motion-detector` | **Detektor pohybu a vibrací** |
+| `twr-radio-soil-sensor`, `twr-radio-pulse-counter`, `twr-radio-flood-detector`, `twr-radio-door-sensor`, `twr-radio-1wire-thermometer` | **Počítadlo a půdní čidlo** |
 | `twr-radio-power-controller` | **Ovládání relé a světel** |
 | `twr-radio-lcd-thermostat` | **Termostat** |
-| `twr-radio-soil-sensor`, `twr-radio-voc-sensor`, `twr-radio-flood-detector`, `twr-radio-door-sensor` | Zatím není |
-| `twr-lora-…` | Zatím není |
+| `twr-lora-…` a další | Zatím není |
 
-Síť má jednu bránu a ta mluví jen s jednou generací. Pokud potřebujete uzel, který nový firmware ještě nemá, nechte celou síť, jak je, nebo pro novou použijte druhý Radio Dongle.
+Síť má jednu bránu a ta mluví jen s jednou generací. Pokud potřebujete uzel, který nový firmware ještě nemá, nechte celou síť, jak je, nebo pro novou použijte druhý Radio Dongle. Co potřebuje dřívější síť, najdete na stránce [**Předchozí generace TOWER**](../previous-generation.md).
 
 ## 1. Nainstalujte novou aplikaci {#1-install-the-new-app}
 

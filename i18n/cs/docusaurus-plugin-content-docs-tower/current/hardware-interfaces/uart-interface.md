@@ -7,12 +7,6 @@ import Image from '@theme/IdealImage';
 
 **UART** neboli **U**niversal **A**synchronous **R**eceiver-**T**ransmitter je asynchronní komunikační rozhraní, které se nejčastěji používá k sériovému přenosu dat mezi zařízeními. Data přenáší jen po dvou kanálech, **RX** (přijímač) a **TX** (vysílač), bez hodinového signálu.
 
-:::info
-
-Jak se rozhraní UART používá na platformě TOWER, popisuje kapitola [**Jak na: Rozhraní UART**](../firmware-sdk/how-to/uart-interface.md) a [**kapitola Debugování**](../firmware-development/firmware-debugging.md).
-
-:::
-
 :::tip
 
 Pokud se chcete o UART dozvědět víc, přečtěte si [**článek o tomto rozhraní**](https://www.analog.com/en/analog-dialogue/articles/uart-a-hardware-communication-protocol.html).
@@ -50,7 +44,7 @@ Pokud obě zařízení nastavíte stejně, dostanete čitelná data; jinak budou
 
 Mnoho zařízení posílá přes UART sériová data do terminálu počítače. Tak se odesílají logovací zprávy, které si pak uživatel nebo vývojář přečte.
 
-TOWER k tomu používá UART2. Funkcemi API `twr_log_*` ze SDK můžete přes toto rozhraní posílat zprávy do počítače a aplikaci tak při vývoji debugovat.
+Firmware posílá svou konzoli (výpisy a příkazový řádek) přes UART2, který Core Module propojuje se svým konektorem USB. TOWER Playground ji ukazuje na stránce [**Zprávy a konzole**](../tower-playground/messages-console.md).
 
 Parametry rozhraní UART pro logování na platformě TOWER:
 
@@ -58,9 +52,3 @@ Parametry rozhraní UART pro logování na platformě TOWER:
 - **8 datových bitů**
 - **Žádná parita**
 - **1 stop bit**
-
-:::tip
-
-Jak na to, popisuje samostatná [**kapitola Debugování**](../firmware-development/firmware-debugging.md).
-
-:::

@@ -74,7 +74,7 @@ The maximum current for all **GPIOs combined is 90 mA**.
 
 :::note
 
-With USB connected, the temperature sensor reads about 2 °C more because of the heat of the MCU; see [**How to: Temperature Sensor**](../firmware-sdk/how-to/temperature-sensor.md).
+With USB connected, the temperature sensor reads about 2 °C more because of the heat of the MCU.
 
 :::
 
@@ -82,15 +82,9 @@ With USB connected, the temperature sensor reads about 2 °C more because of the
 
 The first series of the Core Module (R1.x) has no FTDI chip. The MCU itself is the USB device (USB CDC, `/dev/ttyACM*` on Linux), and its firmware is flashed through the DFU bootloader of the STM32:
 
-1. Install `dfu-util` (on Linux `sudo apt install dfu-util`). On Windows, install the WinUSB driver for the device `0483:DF11` with [Zadig](https://zadig.akeo.ie).
-2. Switch the Core Module to DFU mode: connect the USB cable, press and hold **BOOT** (marked **B**), press and release **RESET** (marked **R**), then release **BOOT**.
-3. Flash the firmware with the `--dfu` option:
-
-```bash
-bcf flash --dfu hardwario/twr-radio-push-button:latest
-```
-
-As a radio gateway, the Core Module R1.x needs the gateway firmware built for the Core Module. The current Core Module, connected over FTDI like the Radio Dongle, runs the Radio Dongle gateway firmware.
+1. On Windows, install the WinUSB driver for the device `0483:DF11` with [Zadig](https://zadig.akeo.ie). macOS needs nothing; on Linux, add a udev rule for the device if the app cannot reach it.
+2. Switch the Core Module to DFU mode: connect the USB cable, press and hold **BOOT** (marked **B**), press and release **RESET** (marked **R**), then release **BOOT**. A Core Module that already has the new TOWER firmware switches to it by itself.
+3. In TOWER Playground, open **Devices** and choose the firmware, as with any other board. See [**Devices and firmware**](../tower-playground/devices.md).
 
 ## References
 - [**Store**](https://www.hardwario.store/tower/core-module)

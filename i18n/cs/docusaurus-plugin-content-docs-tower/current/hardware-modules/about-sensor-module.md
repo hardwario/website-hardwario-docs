@@ -35,7 +35,7 @@ U modulu Sensor Module R1.1 se prostřední pin VDD svorkovnice ovládá softwar
   - Ovládání digitálního reléového bloku 1-Wire
   - Tlačítko nebo jakýkoli typ spínače
   - Měření napětí
-  - Počítání impulzů z měřičů a průtokoměrů (viz [**Jak na: čítač impulzů**](../firmware-sdk/how-to/pulse-counter.md))
+  - Počítání impulzů z měřičů a průtokoměrů
 - Odnímatelná šroubovací svorkovnice: 5pinová u R1.1, 4pinová u R1.0
 - Rozsah provozního napětí: 1,65 V až 5,5 V
 - Rozsah provozních teplot: -20 až 70 °C
@@ -46,7 +46,19 @@ U modulu Sensor Module R1.1 se prostřední pin VDD svorkovnice ovládá softwar
 - **R1.1** má 5pinovou svorkovnici: A, GND, VDD, C, B. Svorka VDD napájí připojená čidla a na sběrnici může být mnoho čidel 1-Wire. Z výroby je svorka C spojená s GND (R20 = 0 Ω, R21 neosazený); kanál C (P7/A6) na ni dostanete přesunutím nulového rezistoru z R20 na R21.
 - **R1.0** má 4pinovou svorkovnici bez svorky VDD. Zařízení 1-Wire se napájí z kanálu A přes pull-up 56 Ω, který spolehlivě napájí jen dvě čidla.
 
-SDK revizi rozpozná samo (`twr_module_sensor_get_revision()`). Zapojení 1-Wire pro obě revize najdete v [**Jak na: teploměr DS18B20**](../firmware-sdk/how-to/ds18b20.md#wiring).
+Firmware revizi rozpozná sám.
+
+## Zapojení 1-Wire {#1-wire-wiring}
+
+Teploměry DS18B20 i [**Soil Sensor**](about-soil-sensor.md) se připojují třemi vodiči. Datový vodič je vždy na kanálu **B**, svorka pro napájení záleží na revizi:
+
+| Vodič DS18B20             | Sensor Module R1.1 | Sensor Module R1.0 |
+| :------------------------ | :----------------- | :----------------- |
+| Červený (VDD)             | VDD                | A                  |
+| Černý (GND)               | GND                | GND                |
+| Žlutý nebo bílý (DATA)    | B                  | B                  |
+
+Parazitní napájení (dvouvodičové zapojení bez VDD) není podporováno. K dlouhým kabelům a větším sběrnicím viz [**doporučení pro zapojení**](../hardware-interfaces/one-wire-bus.md#wiring-recommendations).
 
 ## Dělič napětí {#voltage-divider}
 
@@ -55,12 +67,15 @@ Vstupy Sensor Module měří asi do 3 V. Pro vyšší napětí osaďte dělič p
 - **Kanál A:** nulový rezistor R15 nahraďte horním rezistorem děliče a jako dolní osaďte R4 (z výroby neosazený).
 - **Kanál B:** stejně R16 a R11.
 
-Jak rezistory zvolit, popisuje [**Jak na: Analogově-digitální převodník**](../firmware-sdk/how-to/analog-digital-converter.md#input-range-and-protection).
+Rezistory volte v řádu kiloohmů: STM32L083 potřebuje pro přesný vzorek nízkou impedanci zdroje (R<sub>AIN</sub> v jeho datasheetu, podle doby vzorkování až asi 50 kΩ). U uzlu na baterie připojujte dělič jen po dobu měření.
+
+:::caution
+
+Analogový vstup měří od 0 V do napájecího napětí modulu Core Module, tedy asi **3 V**. Vyšší napětí může pin poškodit: tolerance 5 V v [**zapojení pinů Core Module**](about-core-module.md) platí jen pro digitální vstupy.
+
+:::
 
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/sensor-module)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-sensor)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
-- [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_module_sensor.h)
-- [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_module_sensor.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=73750)

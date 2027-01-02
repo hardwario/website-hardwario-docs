@@ -34,7 +34,4 @@ The modem of the LoRa Module comes with the firmware from Murata. The open-sourc
 ## References
 - [**Store**](https://www.hardwario.store/tower/lora-module)
 - [**Schematics**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-module-lora)
-- [**SDK Library**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
-- [**Header File**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_cmwx1zzabz.h)
-- [**Source File**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_cmwx1zzabz.c)
 - [**Projects**](https://www.hackster.io/hardwario/projects?part_id=74067)

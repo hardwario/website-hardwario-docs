@@ -48,12 +48,7 @@ Můžete narazit na všechny tyto revize; aktuální je R4.
 - **R3** má jedinou adresu 0x40, kterou používá i Climate Module R1.x.
 - **R2** ukazovala příliš vysoké hodnoty a nahradila ji R3.
 
-Ve firmwaru předejte revizi svého tagu funkci `twr_tag_humidity_init()`, např. `TWR_TAG_HUMIDITY_REVISION_R4`.
-
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/humidity-tag)
 - [**Schémata**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-humidity)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
-- [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_humidity.h)
-- [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_tag_humidity.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=108576)

@@ -10,13 +10,7 @@ TOWER přes sběrnici I²C komunikuje s mnoha senzory. Níže najdete seznam adr
 
 :::note
 
-Většina senzorů má vlastní moduly SDK, takže na funkce pro I²C nejspíš narazíte, jen pokud budete vyvíjet ovladač pro nový senzor nebo čip.
-
-:::
-
-:::info
-
-Práci s [**modulem SDK pro I²C**](../firmware-sdk/how-to/i2c-bus.md) popisuje samostatná kapitola.
+Většina senzorů má ve firmwaru svůj ovladač. Adresy se hodí, když připojujete vlastní senzor nebo čip.
 
 :::
 

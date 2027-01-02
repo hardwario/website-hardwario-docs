@@ -13,14 +13,15 @@ The page **Devices** lists the TOWER boards connected to the computer by USB. Ea
 
 ## Choose the firmware
 
-Firmware decides what a board is. The app contains one for the gateway and five for the nodes:
+Firmware decides what a board is. The app contains one for the gateway and six for the nodes:
 
 | Firmware | Board | Modules it uses | What it does |
 |---|---|---|---|
 | **Gateway** | Radio Dongle | none | Connects the nodes to the computer. |
 | **Push button** | Core Module | none | Sends clicks and holds of the button. |
-| **Climate monitor** | Core Module | [Climate Module](../hardware-modules/about-climate-module.md), [CO2 Module](../hardware-modules/about-co2-module.md), or both | Measures temperature, humidity, illuminance, air pressure and CO₂. |
-| **Motion detector** | Core Module | [PIR Module](../hardware-modules/about-pir-module.md) | Reports that somebody moved. |
+| **Climate monitor** | Core Module | [Climate Module](../hardware-modules/about-climate-module.md), [CO2 Module](../hardware-modules/about-co2-module.md) or sensor tags, [LCD Module](../hardware-modules/about-lcd-module.md) if you want to see the values | Measures temperature, humidity, illuminance, air pressure, CO₂ and volatile compounds. |
+| **Motion and vibration detector** | Core Module | [PIR Module](../hardware-modules/about-pir-module.md), or none | Reports that somebody moved. Without the PIR Module, it tells how strongly a machine or a door shakes. |
+| **Meter and soil sensor** | Core Module | [Sensor Module](../hardware-modules/about-sensor-module.md) | Counts the pulses of a meter and reads a door contact, a flood detector, a [Soil Sensor](../hardware-modules/about-soil-sensor.md) and DS18B20 thermometers. |
 | **Relay and light control** | Core Module | [Power Module](../hardware-modules/about-power-module.md) with or without an LED strip, [Relay Module](../hardware-modules/about-relay-module.md) | Switches relays and drives an LED strip. |
 | **Thermostat** | Core Module | [LCD Module](../hardware-modules/about-lcd-module.md) | Keeps a temperature by a weekly program. |
 

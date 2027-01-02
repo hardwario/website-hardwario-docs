@@ -73,12 +73,12 @@ Formát **Module** definuje:
 
 Přehled základních periferií dostupných na konektoru modulu:
 
-- 18x [**kanál GPIO**](../firmware-sdk/how-to/gpio-pins.md) (General Purpose Input/Output)
-- 6x [**kanál ADC**](../firmware-sdk/how-to/analog-digital-converter.md) (Analog-to-Digital Converter)
-- 2x [**kanál DAC**](../firmware-sdk/how-to/digital-analog-converter.md) (Digital-to-Analog Converter)
-- 3x [**kanál UART**](../firmware-sdk/how-to/uart-interface.md) (Universal Asynchronous Receiver Transmitter)
-- 2x [**sběrnice I²C**](../firmware-sdk/how-to/i2c-bus.md) (Inter-Integrated Circuit)
-- 1x [**sběrnice SPI**](../firmware-sdk/how-to/spi-bus.md) (Serial Peripheral Interface)
+- 18x **kanál GPIO** (General Purpose Input/Output)
+- 6x **kanál ADC** (Analog-to-Digital Converter)
+- 2x **kanál DAC** (Digital-to-Analog Converter)
+- 3x **kanál UART** (Universal Asynchronous Receiver Transmitter)
+- 2x **sběrnice I²C** (Inter-Integrated Circuit)
+- 1x **sběrnice SPI** (Serial Peripheral Interface)
 
 Přiřazení signálů na konektoru modulu ukazuje tato tabulka:
 
@@ -97,8 +97,8 @@ Přiřazení signálů na konektoru modulu ukazuje tato tabulka:
 | 10   | P9                                                 | Kanál GPIO 9                                                                               | PB2        |
 | 11   | RESET                                              | Reset systému                                                                                 | NRST       |
 | 12   | BOOT                                               | Režim bootování                                                                                    | BOOT0      |
-| 13   | [**VDD_OFF**](../firmware-sdk/power-management.md) | Z horní strany: **VDD_OFF_OUT**<br/>Ze spodní strany: **VDD_OFF_IN**                          |            |
-| 14   | [**BAT_OFF**](../firmware-sdk/power-management.md) | Signál odpojení baterie                                                                    |            |
+| 13   | **VDD_OFF** | Z horní strany: **VDD_OFF_OUT**<br/>Ze spodní strany: **VDD_OFF_IN**                          |            |
+| 14   | **BAT_OFF** | Signál odpojení baterie                                                                    |            |
 | 15   | GND                                                | Systémová GND (zem)                                                                          |            |
 | 16   | VDD                                                | Systémové VDD (kladná větev)                                                                   |            |
 | 17   | SCL0                                               | Sběrnice I²C 0 (signál SCL)                                                                       | PB10       |
@@ -119,6 +119,15 @@ Přiřazení signálů na konektoru modulu ukazuje tato tabulka:
 Na signály **VDD_OFF** a **BAT_OFF** nic nepřipojujte, pokud si nejste jisti, co děláte.
 
 :::
+
+### Signály VDD_OFF a BAT_OFF {#signals-vdd_off-and-bat_off}
+
+V jedné sestavě může napájet několik modulů. O tom, který z nich to bude, rozhodují dva signály:
+
+- **BAT_OFF** odpojí baterie a zabrání jejich vybíjení, pokud je dostupný jiný zdroj napájení.
+- **VDD_OFF** je rozdělen na dvě části:
+  - **VDD_OFF_IN** na spodní straně modulu (strana s piny) říká modulu se zdrojem napájení, že má svůj výstup odpojit, protože je aktivní jiný zdroj (logická ***1*** = **odpojit**).
+  - **VDD_OFF_OUT** na horní straně (strana se zdířkami) je propojený se signálem **VDD_OFF_IN** modulu nad ním. Modul se zdrojem napájení jím ostatním oznamuje, že dodává napájení.
 
 ## Výkres a pinout formátu Tag {#tag-drawing-and-pinout}
 

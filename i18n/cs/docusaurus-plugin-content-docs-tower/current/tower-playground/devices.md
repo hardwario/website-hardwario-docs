@@ -13,14 +13,15 @@ Stránka **Zařízení** vypisuje desky TOWER připojené k počítači přes US
 
 ## Výběr firmwaru {#choose-the-firmware}
 
-Čím deska je, rozhoduje firmware. Aplikace má jeden pro bránu a pět pro uzly:
+Čím deska je, rozhoduje firmware. Aplikace má jeden pro bránu a šest pro uzly:
 
 | Firmware | Deska | Moduly, které používá | Co dělá |
 |---|---|---|---|
 | **Brána** | Radio Dongle | žádné | Spojuje uzly s počítačem. |
 | **Tlačítko** | Core Module | žádné | Posílá krátké a dlouhé stisky tlačítka. |
-| **Klimatický monitor** | Core Module | [Climate Module](../hardware-modules/about-climate-module.md), [CO2 Module](../hardware-modules/about-co2-module.md), nebo oba | Měří teplotu, vlhkost, osvětlenost, tlak vzduchu a CO₂. |
-| **Detektor pohybu** | Core Module | [PIR Module](../hardware-modules/about-pir-module.md) | Ohlásí, že se někdo pohnul. |
+| **Klimatický monitor** | Core Module | [Climate Module](../hardware-modules/about-climate-module.md), [CO2 Module](../hardware-modules/about-co2-module.md) nebo tagy se senzory, [LCD Module](../hardware-modules/about-lcd-module.md), pokud chcete hodnoty vidět | Měří teplotu, vlhkost, osvětlenost, tlak vzduchu, CO₂ a těkavé látky. |
+| **Detektor pohybu a vibrací** | Core Module | [PIR Module](../hardware-modules/about-pir-module.md), nebo žádné | Ohlásí, že se někdo pohnul. Bez modulu PIR Module řekne, jak silně se chvěje stroj nebo dveře. |
+| **Počítadlo a půdní čidlo** | Core Module | [Sensor Module](../hardware-modules/about-sensor-module.md) | Počítá impulzy měřidla a čte dveřní kontakt, detektor zaplavení, [Soil Sensor](../hardware-modules/about-soil-sensor.md) a teploměry DS18B20. |
 | **Ovládání relé a světel** | Core Module | [Power Module](../hardware-modules/about-power-module.md) s LED páskem i bez něj, [Relay Module](../hardware-modules/about-relay-module.md) | Spíná relé a ovládá LED pásek. |
 | **Termostat** | Core Module | [LCD Module](../hardware-modules/about-lcd-module.md) | Drží teplotu podle týdenního programu. |
 

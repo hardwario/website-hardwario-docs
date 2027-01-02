@@ -11,69 +11,9 @@
     "message": "Přehled",
     "description": "The label for the doc item 'Overview' in sidebar 'docs', linking to the doc tower-playground/index"
   },
-  "sidebar.docs.category.User guide": {
-    "message": "Uživatelská příručka",
-    "description": "The label for category 'User Guide' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Advanced": {
-    "message": "Pokročilé",
-    "description": "The label for category 'Advanced' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Development": {
-    "message": "Vývoj",
-    "description": "The label for category 'Development' in sidebar 'docs'"
-  },
   "sidebar.docs.category.Other": {
     "message": "Ostatní",
     "description": "The label for category 'Other' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Getting started": {
-    "message": "První kroky",
-    "description": "The label for category 'Getting Started' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Getting started.link.generated-index.description": {
-    "message": "Seznamte se s architekturou HARDWARIO TOWER, principy návrhu, programováním a dalšími zdroji. Moduly přes USB bez programování čte aplikace TOWER Bridge.",
-    "description": "The generated-index page description for category 'Getting started' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Desktop programming": {
-    "message": "Programování na počítači",
-    "description": "The label for category 'Desktop Programming' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Desktop Programming.link.generated-index.description": {
-    "message": "Instalace a používání aplikace HARDWARIO Playground pro rádio, MQTT, Node-RED, dashboardy a nahrávání firmwaru.",
-    "description": "The generated-index page description for category 'Desktop Programming' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Server on Raspberry Pi": {
-    "message": "Server na Raspberry Pi",
-    "description": "The label for category 'Server on Raspberry Pi' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Command line tools": {
-    "message": "Nástroje příkazové řádky",
-    "description": "The label for category 'Command Line Tools' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Firmware development": {
-    "message": "Vývoj firmwaru",
-    "description": "The label for category 'Firmware Development' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Firmware SDK": {
-    "message": "Firmware SDK",
-    "description": "The label for category 'Firmware SDK' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Radio communication": {
-    "message": "Rádiová komunikace",
-    "description": "The label for category 'Radio Communication' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.MQTT protocol": {
-    "message": "Protokol MQTT",
-    "description": "The label for category 'MQTT Protocol' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Platform integrations": {
-    "message": "Integrace platforem",
-    "description": "The label for category 'Platform Integrations' in sidebar 'docs'"
-  },
-  "sidebar.docs.category.Platform Integrations.link.generated-index.description": {
-    "message": "Propojte HARDWARIO TOWER s vizualizačními, automatizačními a dalšími službami IoT.",
-    "description": "The generated-index page description for category 'Platform Integrations' in sidebar 'docs'"
   },
   "sidebar.docs.category.Hardware modules": {
     "message": "Hardwarové moduly",
@@ -110,5 +50,9 @@
   "sidebar.docs.doc.Overview": {
     "message": "Přehled",
     "description": "The label for the doc item 'Overview' in sidebar 'docs', linking to the doc tower-bridge/index"
+  },
+  "sidebar.docs.category.Hardware": {
+    "message": "Hardware",
+    "description": "The label for category 'Hardware' in sidebar 'docs'"
   }
 }

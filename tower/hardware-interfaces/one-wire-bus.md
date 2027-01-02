@@ -23,7 +23,7 @@ We made it easy for our users to connect 1-Wire devices to the TOWER device. For
 - [**Machine Probe**](https://www.hardwario.store/accessories/machine-probe)
 - [**Temperature sensor DS18B20**](https://www.hardwario.store/accessories/temperature-sensor-ds18b20-10m)
 
-How to read DS18B20 thermometers in the firmware is described in [**How to: DS18B20 Thermometer**](../firmware-sdk/how-to/ds18b20.md).
+How to connect DS18B20 thermometers to the Sensor Module is described in [**1-Wire wiring**](../hardware-modules/about-sensor-module.md#1-wire-wiring).
 
 ## Wiring recommendations
 

@@ -11,4 +11,4 @@ USB behavior depends on the TOWER module connected to the host:
 - The [Radio Dongle](../hardware-modules/about-radio-dongle.md) connects a computer or gateway to the TOWER sub-GHz radio network through USB.
 - The [Bridge Module](../hardware-modules/about-bridge-module.md) exposes supported module interfaces to a USB host through its FT260 USB bridge.
 
-For the desktop workflow, see [Playground installation](../desktop-programming/playground-installation.md), [radio network management](../desktop-programming/radio-network-management.md), and [firmware flashing](../desktop-programming/firmware-flashing.md).
+How to connect a board to a computer and install its firmware is described in [Devices and firmware](../tower-playground/devices.md).

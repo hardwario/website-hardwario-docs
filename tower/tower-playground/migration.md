@@ -25,13 +25,14 @@ Check that there is new firmware for what your nodes do:
 | `twr-radio-push-button` | **Push button** |
 | `twr-radio-climate-monitor` | **Climate monitor** |
 | `twr-radio-co2-monitor` | **Climate monitor** |
-| `twr-radio-motion-detector` | **Motion detector** |
+| `twr-radio-air-quality-monitor` | **Climate monitor** |
+| `twr-radio-motion-detector` | **Motion and vibration detector** |
+| `twr-radio-soil-sensor`, `twr-radio-pulse-counter`, `twr-radio-flood-detector`, `twr-radio-door-sensor`, `twr-radio-1wire-thermometer` | **Meter and soil sensor** |
 | `twr-radio-power-controller` | **Relay and light control** |
 | `twr-radio-lcd-thermostat` | **Thermostat** |
-| `twr-radio-soil-sensor`, `twr-radio-voc-sensor`, `twr-radio-flood-detector`, `twr-radio-door-sensor` | Not available yet |
-| `twr-lora-…` | Not available yet |
+| `twr-lora-…` and others | Not available yet |
 
-A network has one gateway, and it speaks to one generation only. If you need a node that has no new firmware yet, leave the whole network as it is, or use a second Radio Dongle for the new one.
+A network has one gateway, and it speaks to one generation only. If you need a node that has no new firmware yet, leave the whole network as it is, or use a second Radio Dongle for the new one. What the earlier network needs is on the page [**Previous generation of TOWER**](../previous-generation.md).
 
 ## 1. Install the new app
 

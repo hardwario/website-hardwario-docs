@@ -36,7 +36,4 @@ Senzor můžete použít k **detekci dne a noci** nebo jako doplňkovou informac
 ## Odkazy {#references}
 - [**E-shop**](https://www.hardwario.store/cs/tower/lux-meter-tag)
 - [**Schéma**](https://github.com/hardwario/twr-hardware/tree/master/out/bc-tag-lux-meter)
-- [**Knihovna SDK**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_lux_meter.h)
-- [**Hlavičkový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/inc/twr_tag_lux_meter.h)
-- [**Zdrojový soubor**](https://github.com/hardwario/twr-sdk/blob/master/twr/src/twr_tag_lux_meter.c)
 - [**Projekty**](https://www.hackster.io/hardwario/projects?part_id=80227)

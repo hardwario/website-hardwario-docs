@@ -73,12 +73,12 @@ Format **Module** defines
 
 This is a summary of basic peripherals available on the module header
 
-- 18x [**GPIO channels**](../firmware-sdk/how-to/gpio-pins.md) (General Purpose Input/Output)
-- 6x [**ADC channels**](../firmware-sdk/how-to/analog-digital-converter.md) (Analog-to-Digital Converter)
-- 2x [**DAC channels**](../firmware-sdk/how-to/digital-analog-converter.md) (Digital-to-Analog Converter)
-- 3x [**UART channels**](../firmware-sdk/how-to/uart-interface.md) (Universal Asynchronous Receiver Transmitter)
-- 2x [**I²C bus**](../firmware-sdk/how-to/i2c-bus.md) (Inter-Integrated Circuit)
-- 1x [**SPI bus**](../firmware-sdk/how-to/spi-bus.md) (Serial Peripheral Interface)
+- 18x **GPIO channels** (General Purpose Input/Output)
+- 6x **ADC channels** (Analog-to-Digital Converter)
+- 2x **DAC channels** (Digital-to-Analog Converter)
+- 3x **UART channels** (Universal Asynchronous Receiver Transmitter)
+- 2x **I²C bus** (Inter-Integrated Circuit)
+- 1x **SPI bus** (Serial Peripheral Interface)
 
 The following table defines signal assignment on the module header
 
@@ -97,8 +97,8 @@ The following table defines signal assignment on the module header
 | 10   | P9                                                 | GPIO channel 9                                                                               | PB2        |
 | 11   | RESET                                              | System reset                                                                                 | NRST       |
 | 12   | BOOT                                               | Boot mode                                                                                    | BOOT0      |
-| 13   | [**VDD_OFF**](../firmware-sdk/power-management.md) | From top side: **VDD_OFF_OUT**<br/>From bottom side: **VDD_OFF_IN**                          |            |
-| 14   | [**BAT_OFF**](../firmware-sdk/power-management.md) | Battery disconnect signal                                                                    |            |
+| 13   | **VDD_OFF** | From top side: **VDD_OFF_OUT**<br/>From bottom side: **VDD_OFF_IN**                          |            |
+| 14   | **BAT_OFF** | Battery disconnect signal                                                                    |            |
 | 15   | GND                                                | System GND (ground)                                                                          |            |
 | 16   | VDD                                                | System VDD (positive rail)                                                                   |            |
 | 17   | SCL0                                               | I²C bus 0 (SCL signal)                                                                       | PB10       |
@@ -119,6 +119,15 @@ The following table defines signal assignment on the module header
 Do not connect anything on the **VDD_OFF** and **BAT_OFF** signals unless you are sure what you are doing.
 
 :::
+
+### Signals VDD_OFF and BAT_OFF
+
+Several modules in one stack can supply power. These two signals decide which one does:
+
+- **BAT_OFF** disconnects the batteries and prevents their discharging when another power source is available.
+- **VDD_OFF** is split into two parts:
+  - **VDD_OFF_IN**, on the bottom side of the module (the side with the pins), tells a power source module to disconnect its output, as there is another active power source (logic ***1*** = **disconnect**).
+  - **VDD_OFF_OUT**, on the top side (the side with the sockets), is connected to **VDD_OFF_IN** of the module above. A power source module tells the others with it that it provides power.
 
 ## Tag drawing and pinout
 
